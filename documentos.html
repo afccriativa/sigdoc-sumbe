@@ -1897,29 +1897,81 @@ select {
 .aviso-op--wa:hover { background: #f0fdf4; border-color: #16a34a; }
 .aviso-op--tel { font-weight: 600; color: var(--s-600); }
 .aviso-nota { font-size: 10.5px; color: var(--s-500); line-height: 1.45; padding: 0 2px; }
+
+/* ══ Fase 3h · Documentos no novo design (07/12/2026). Só aparência; valores base em core/tokens.css ══ */
+:root {
+  --g-950: #072A1F; --g-900: #0B3B2C; --g-800: #0E563E; --g-700: #146C4E; --g-600: #146C4E;
+  --g-400: #4E9A7B; --g-300: #9CC7B3; --g-200: #CFE3D8; --g-100: #E7F1EC; --g-50: #F2F7F4;
+  --s-900: #17201B; --s-800: #26302B; --s-700: #3A4540; --s-600: #4A554F; --s-500: #5B6660; --s-400: #6B756F;
+  --s-300: #D5DAD3; --s-200: #E3E6E1; --s-100: #EEF0EC; --s-50: #F7F8F5;
+  --danger: #B42318; --warning: #B45309; --info: #1D4ED8;
+  --bg: #F4F5F2; --border: #E3E6E1; --border-s: #D5DAD3;
+  --sh-xs: none; --sh-sm: none; --sh-md: 0 2px 8px rgba(23,32,27,.06);
+}
+body { background: #F4F5F2; }
+
+/* Cabeçalho da página, igual às outras */
+.pag-cab { width: 100%; max-width: 1344px; min-width: 0; box-sizing: border-box; padding: 32px 32px 8px; }
+.pag-migalha { font: var(--sd-t-rotulo); color: var(--sd-texto-aux); }
+.pag-titulo { font: var(--sd-t-titulo); letter-spacing: -.4px; margin-top: 4px; color: var(--sd-texto); }
+.pag-desc { color: var(--sd-texto-aux); margin-top: 6px; max-width: 640px; font: var(--sd-t-corpo); }
+
+/* #sigdoc-page-content é coluna flex: sem largura explícita os blocos encolhiam ao centro
+   (computador) ou alargavam além do ecrã (telemóvel) */
+.layout, .arquivo-wrap { width: 100%; max-width: 1344px; min-width: 0; box-sizing: border-box; margin: 0; }
+.layout { grid-template-columns: 420px minmax(0, 1fr); padding: 20px 32px; }
+.arquivo-wrap { padding: 0 32px 40px; }
+.painel-form, .painel-preview { min-width: 0; }
+@media (min-width: 1041px) { .painel-preview { top: 20px; } }
+@media (max-width: 1040px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) {
+  .pag-cab { padding: 72px 16px 4px; }
+  .layout { padding: 14px 16px; } .arquivo-wrap { padding: 0 16px 32px; }
+}
+
+/* Cartões e etapas */
+.cartao { border-radius: 14px; border-color: #E3E6E1; box-shadow: none; }
+.step-card--ativo { border-color: #146C4E !important; }
+.step-card--ativo::before { background: #146C4E; }
+.step-card--completo { border-color: #CFE3D8 !important; }
+.step-card--completo::before { background: #0B3B2C; }
+.step-card--ativo .step-num { background: #146C4E; box-shadow: 0 0 0 3px rgba(20,108,78,.18); }
+.step-card--ativo .cartao-cabecalho { background: #F2F7F4; }
+
+/* Botões */
+.btn-gerar { background: #146C4E; height: 44px; border-radius: 10px; box-shadow: none; }
+.btn-gerar:hover:not(:disabled) { background: #0E563E; transform: none; box-shadow: none; }
+.btn-submeter, .btn-imprimir, .btn-whatsapp { height: 40px; border-radius: 10px; border-width: 1px; }
+.btn-submeter { border-color: #146C4E; color: #0B3B2C; }
+.btn-imprimir { border-color: #D5DAD3; color: #3A4540; }
+/* WhatsApp: o verde claro com texto branco não se lia (contraste 2:1) */
+.btn-whatsapp, .btn-arquivo-acao.btn-arquivo-wa { background: #075E54; color: #fff; }
+.btn-arquivo-acao { border-radius: 10px; min-height: 32px; font-size: 12px; background: #fff; color: #0B3B2C; border: 1px solid #D5DAD3; }
+.btn-arquivo-acao:hover:not(:disabled) { background: #EEF1EC; opacity: 1; transform: none; }
+.btn-arquivo-acao.btn-arquivo-wa { border-color: #075E54; }
+.btn-arquivo-acao.btn-arquivo-wa.avisado { background: #E7F1EC; color: #0B3B2C; border-color: #CFE3D8; }
+.btn-gerar:focus-visible, .btn-submeter:focus-visible, .btn-imprimir:focus-visible, .btn-arquivo-acao:focus-visible, .btn-whatsapp:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+
+/* Área de pré-visualização: cinzento neutro em vez de azulado */
+.area-preview { background: #E3E6E1; }
+.area-preview::before { background-image: radial-gradient(rgba(23,32,27,.06) 1px, transparent 1px); }
+.doc-folha-wrap { margin-left: auto; margin-right: auto; }
+
+/* Campos */
+.cartao-corpo input, .cartao-corpo select, .cartao-corpo textarea, .arquivo-filtro { border-radius: 10px; border-color: #D5DAD3; }
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
+  <link rel="stylesheet" href="core/tokens.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-<header class="barra-topo">
-  <a href="index.html" class="btn-voltar">
-    <svg class="sigdoc-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-    Voltar
-  </a>
-  <div class="barra-topo-sep"></div>
-  <div class="titulo-pagina">
-    <div class="titulo-pagina-icon">
-      <svg class="sigdoc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    </div>
-    <div class="titulo-pagina-txt">
-      <div class="titulo-pagina-nome">Geração de Documentos</div>
-      <div class="titulo-pagina-sub">Direcção Municipal da Saúde do Sumbe</div>
-    </div>
-  </div>
+<header class="pag-cab">
+  <div class="pag-migalha">Principal · Documentos</div>
+  <h1 class="pag-titulo">Geração de documentos</h1>
+  <p class="pag-desc">Emita guias de férias, guias médicas e declarações, e consulte os documentos já emitidos.</p>
 </header>
 
 <div class="layout">
