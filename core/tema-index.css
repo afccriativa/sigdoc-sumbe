@@ -1,0 +1,63 @@
+/* ══ SIGDOC-SUMBE · tema do novo design para o Dashboard e secções do index (Fase 3f, 07/12/2026)
+   Carregado DEPOIS de index.css. Só redefine cores e alguns detalhes; não mexe em layout.
+   Valores base em core/tokens.css. ══ */
+
+:root {
+  --pri: #146C4E; --pri-h: #0E563E;
+  --pri-10: rgba(20,108,78,.08); --pri-20: rgba(20,108,78,.16); --pri-30: rgba(20,108,78,.28);
+  --hlth: #146C4E; --hlth-h: #0E563E; --hlth-10: rgba(20,108,78,.10);
+  --bg: #F4F5F2; --surface: #FFFFFF; --surface-2: #F7F8F5;
+  --border: #E3E6E1; --border-f: rgba(20,108,78,.35);
+  --txt-1: #17201B; --txt-2: #5B6660; --txt-3: #5B6660;
+  --ok: #067647; --ok-bg: #E7F4EC; --ok-border: rgba(6,118,71,.22);
+  --warn: #B45309; --warn-bg: #FEF5E7; --warn-border: rgba(180,83,9,.22);
+  --err: #B42318; --err-bg: #FDECEA; --err-border: rgba(180,35,24,.22);
+  --info: #1D4ED8; --info-bg: #EEF3FE; --info-border: rgba(29,78,216,.22);
+  --glow: 0 0 0 3px rgba(20,108,78,.22);
+  --sb-bg: #0B3B2C; --sb-line: rgba(255,255,255,.10);
+  --sb-txt: #C4D6CE; --sb-txt-h: #FFFFFF;
+  --b-600: #1D4ED8; --r-600: #B42318; --a-500: #B45309;
+}
+
+/* Menu lateral igual ao das outras páginas */
+.sidebar { background: var(--sb-bg); border-right: 0; }
+.sidebar-brand-txt span, .sidebar-user-cargo { color: #C4D6CE; }
+.sidebar-section-label { color: rgba(196,214,206,.72); }
+.sidebar-emblema, .sidebar-avatar { background: #146C4E; box-shadow: none; }
+.nav-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-item.activo { background: #16503D; color: #fff; }
+.nav-item:focus-visible { outline: 2px solid #F5C451; outline-offset: -2px; }
+.sidebar-user { background: rgba(255,255,255,.06); }
+.sidebar-logout { color: #C4D6CE; }
+.sidebar-logout:hover { color: #FCA5A5; }
+
+/* Saudação: verde institucional sóbrio, sem brilhos */
+.hero-banner {
+  background: #0B3B2C;
+  box-shadow: none; border-radius: 14px;
+}
+.hero-deco-1 { background: rgba(245,196,81,.08); }
+.hero-deco-2 { background: rgba(20,108,78,.45); }
+.hero-sessao-pill { background: rgba(245,196,81,.16); color: #F5C451; }
+
+/* Botão "+ Novo Registo": tinha texto branco sobre fundo claro */
+.topbar-btn-new, .topbar-btn-new.hero-data {
+  background: var(--pri); border: 1px solid var(--pri); color: #fff; min-height: 40px;
+}
+.topbar-btn-new:hover, .topbar-btn-new.hero-data:hover { background: var(--pri-h); transform: none; }
+
+/* Indicadores */
+.kpi-card { border: 1px solid var(--border); border-radius: 14px; }
+.kpi-card:hover { transform: none; box-shadow: var(--sh-sm); border-color: var(--border-f); }
+.kpi-num { font-family: 'DM Mono', monospace; font-weight: 500; letter-spacing: -.02em; }
+.kpi-trend { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.kpi-trend[hidden] { display: none; }
+.kpi-sparkline { height: 30px; opacity: 1; }
+
+/* Cartões de módulos e acções rápidas */
+.modulo-card, .qa-btn { border-radius: 14px; }
+.modulo-card:hover, .qa-btn:hover { transform: none; }
+
+/* Foco visível para teclado em todo o index */
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.kpi-top { flex-wrap: wrap; gap: 4px 8px; }

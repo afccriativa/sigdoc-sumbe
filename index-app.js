@@ -91,7 +91,7 @@ function _exigirPerfil(perfisPermitidos) {
   return temAlgumRoleLocal(perfilActual, perfisPermitidos);
 }
 
-import { esc as escaparHtml } from "./core/utils.js";
+import { esc as escaparHtml, toDate } from "./core/utils.js";
 
 function textoNormalizado(valor) {
   return String(valor || "").trim().toLowerCase();
@@ -976,21 +976,70 @@ function mostrarLogin() {
 }
 
 
+// ── Indicadores do Dashboard ────────────────────────────────
+// Números reais, calculados a partir das leituras que já eram feitas
+// (utilizadores e funcionarios). Não acrescenta leituras ao Firestore.
+const _KPI_DIA = 86400000;
+function _kpiTendencia(id, texto, tipo) {
+  const el = document.getElementById(id); if (!el) return;
+  if (!texto) { el.hidden = true; return; }
+  el.textContent = texto; el.className = "kpi-trend " + (tipo || "trend-stable"); el.hidden = false;
+}
+function _kpiTexto(id, texto) { const el = document.getElementById(id); if (el) el.textContent = texto; }
+// Mini-gráfico de barras: novos registos por mês, últimos 6 meses
+function _kpiBarrasMensais(id, datas, cor) {
+  const el = document.getElementById(id); if (!el) return;
+  if (!datas.length) { el.innerHTML = ""; return; }
+  const agora = new Date(), meses = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(agora.getFullYear(), agora.getMonth() - i, 1); meses.push({ a: d.getFullYear(), m: d.getMonth(), n: 0 }); }
+  datas.forEach(d => { const x = meses.find(z => z.a === d.getFullYear() && z.m === d.getMonth()); if (x) x.n++; });
+  const max = Math.max(1, ...meses.map(z => z.n)), w = 100 / 6;
+  el.innerHTML = meses.map((z, i) => {
+    const alt = z.n ? Math.max(3, (z.n / max) * 26) : 1.5;
+    return `<rect x="${(i * w + 2).toFixed(1)}" y="${(30 - alt).toFixed(1)}" width="${(w - 4).toFixed(1)}" height="${alt.toFixed(1)}" rx="1.5" fill="${cor}" opacity="${i === 5 ? 1 : .45}"><title>${z.n}</title></rect>`;
+  }).join("");
+}
+// Barra de proporção (parte / total)
+function _kpiProporcao(id, parte, total, cor) {
+  const el = document.getElementById(id); if (!el) return;
+  const p = total ? Math.min(1, parte / total) : 0;
+  el.innerHTML = `<rect x="0" y="12" width="100" height="6" rx="3" fill="var(--sd-superficie-alt, #EEF0EC)"/><rect x="0" y="12" width="${(p * 100).toFixed(1)}" height="6" rx="3" fill="${cor}"/>`;
+}
+
 async function carregarIndicadores() {
+  const limite30 = Date.now() - 30 * _KPI_DIA;
   try {
     const snap = await getDocs(collection(db,"utilizadores"));
-    let activos = 0;
-    snap.forEach(d=>{ if(d.data().activo) activos++; });
-    document.getElementById("total-utilizadores").textContent = snap.size;
+    let activos = 0; const datas = [];
+    snap.forEach(d => { const u = d.data(); if (u.activo) activos++; const c = toDate(u.criadoEm); if (c) datas.push(c); });
+    const total = snap.size, novos = datas.filter(d => d.getTime() >= limite30).length;
+    document.getElementById("total-utilizadores").textContent = total;
     document.getElementById("total-activos").textContent = activos;
+    _kpiTendencia("kpi-tend-utilizadores", novos ? `+${novos} em 30 dias` : "", "trend-up");
+    _kpiTexto("kpi-sub-utilizadores", datas.length ? "Novas contas por mês (6 meses)" : "Contas com acesso ao sistema");
+    _kpiBarrasMensais("kpi-graf-utilizadores", datas, "var(--pri)");
+    const pct = total ? Math.round(activos / total * 100) : 0;
+    _kpiTendencia("kpi-tend-activos", total ? `${pct}%` : "", pct >= 80 ? "trend-up" : "trend-stable");
+    _kpiTexto("kpi-sub-activos", total ? `de ${total} contas estão activas` : "Sem contas registadas");
+    _kpiProporcao("kpi-graf-activos", activos, total, "var(--ok)");
   } catch(e) { console.error(e); mostrarNotif("⚠️ Erro ao carregar indicadores.","aviso"); }
   try {
     const snapF = await getDocs(collection(db,"funcionarios"));
-    const uns = new Set();
-    snapF.forEach(d=>{ const u=d.data().unidade; if(u) uns.add(u); });
+    const uns = new Set(); const datas = []; let emServico = 0;
+    snapF.forEach(d => {
+      const f = d.data(); const u = f.unidade; if (u) uns.add(u);
+      if (!f.estado || f.estado === "activo") emServico++;
+      const c = toDate(f.criadoEm); if (c) datas.push(c);
+    });
+    const novos = datas.filter(d => d.getTime() >= limite30).length;
     document.getElementById("total-funcionarios").textContent = snapF.size;
-    document.getElementById("total-unidades").textContent = uns.size || 16;
-  } catch(e) {}
+    document.getElementById("total-unidades").textContent = uns.size;
+    _kpiTendencia("kpi-tend-funcionarios", novos ? `+${novos} em 30 dias` : "", "trend-up");
+    _kpiTexto("kpi-sub-funcionarios", `${emServico} em serviço activo`);
+    _kpiBarrasMensais("kpi-graf-funcionarios", datas, "#6D28D9");
+    const media = uns.size ? Math.round(snapF.size / uns.size) : 0;
+    _kpiTexto("kpi-sub-unidades", uns.size ? `com funcionários · média de ${media} por unidade` : "Sem funcionários registados");
+  } catch(e) { console.error(e); }
 }
 
 async function carregarUtilizadores() {

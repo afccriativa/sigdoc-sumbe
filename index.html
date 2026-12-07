@@ -11,7 +11,9 @@
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
   <script src="sigdoc-builder-utils.js"></script>
+  <link rel="stylesheet" href="core/tokens.css"/>
   <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="core/tema-index.css"/>
 </head>
 <body>
 
@@ -364,50 +366,50 @@
           <div class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Utilizadores</span>
-              <span class="kpi-trend trend-up">+2.1%</span>
+              <span class="kpi-trend" id="kpi-tend-utilizadores" hidden></span>
             </div>
             <div class="kpi-middle">
               <div class="kpi-num" id="total-utilizadores">—</div>
               <div class="kpi-icon" style="background:rgba(18,65,161,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             </div>
-            <div class="kpi-sub">Vs. mês passado</div>
-            <svg class="kpi-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0,25 Q10,20 20,25 T40,15 T60,20 T80,10 T100,18" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="kpi-sub" id="kpi-sub-utilizadores">&nbsp;</div>
+            <svg class="kpi-sparkline" id="kpi-graf-utilizadores" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Contas Activas</span>
-              <span class="kpi-trend trend-up" style="background:rgba(5,150,105,.1);color:var(--ok)">Activo</span>
+              <span class="kpi-trend" id="kpi-tend-activos" hidden></span>
             </div>
             <div class="kpi-middle">
               <div class="kpi-num" id="total-activos">—</div>
               <div class="kpi-icon" style="background:rgba(5,150,105,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
             </div>
-            <div class="kpi-sub">Sincronizado agora</div>
-            <svg class="kpi-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0,28 L10,25 L20,27 L30,22 L40,24 L50,15 L60,18 L70,12 L80,14 L90,8 L100,5" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="kpi-sub" id="kpi-sub-activos">&nbsp;</div>
+            <svg class="kpi-sparkline" id="kpi-graf-activos" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Unidades de Saúde</span>
-              <span class="kpi-trend trend-stable">Estável</span>
+              <span class="kpi-trend" id="kpi-tend-unidades" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-unidades">16</div>
+              <div class="kpi-num" id="total-unidades">—</div>
               <div class="kpi-icon" style="background:rgba(245,158,11,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
             </div>
-            <div class="kpi-sub">Em 4 distritos</div>
-            <svg class="kpi-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0,15 H20 V10 H40 V15 H60 V12 H80 V18 H100" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="kpi-sub" id="kpi-sub-unidades">&nbsp;</div>
+            <svg class="kpi-sparkline" id="kpi-graf-unidades" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Funcionários</span>
-              <span class="kpi-trend trend-up">+12%</span>
+              <span class="kpi-trend" id="kpi-tend-funcionarios" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-funcionarios">200+</div>
+              <div class="kpi-num" id="total-funcionarios">—</div>
               <div class="kpi-icon" style="background:rgba(139,92,246,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
             </div>
-            <div class="kpi-sub">Crescimento anual</div>
-            <svg class="kpi-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0,25 Q15,5 30,20 Q45,10 60,25 Q75,5 100,15" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="kpi-sub" id="kpi-sub-funcionarios">&nbsp;</div>
+            <svg class="kpi-sparkline" id="kpi-graf-funcionarios" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
         </div>
 
