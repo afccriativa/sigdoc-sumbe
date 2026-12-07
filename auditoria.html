@@ -1210,8 +1210,7 @@
 
 <!-- FIREBASE -->
 <script type="module">
-const escAud = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { esc as escAud } from "./core/utils.js";
   import { getAuth, onAuthStateChanged }
     from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
   import {
@@ -1220,11 +1219,8 @@ const escAud = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'
   } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   // ── CONFIGURAÇÃO FIREBASE (mesma dos outros módulos) ──
-  const firebaseConfig = window.SIGDOC_CONFIG.config;
 
-  const app  = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db   = getFirestore(app);
+  import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
   // ── PERFIS COM ACESSO A ESTE MÓDULO ──
   const PERFIS_COM_ACESSO = ["admin", "chefe", "director"];

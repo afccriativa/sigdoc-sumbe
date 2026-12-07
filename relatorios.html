@@ -621,16 +621,12 @@
 <div id="notif"></div>
 
 <script type="module">
-  import { initializeApp }     from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut }
                                from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
   import { getFirestore, initializeFirestore, collection, getDocs, doc, getDoc, query, where, orderBy, Timestamp }
                                from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  const firebaseConfig = window.SIGDOC_CONFIG.config;
-  const app  = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db   = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+  import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
   const PERFIS_ACESSO = ["admin","director","chefe","tecnico"];
   let _funcs = [], _unidades = {}, _perfil = '', _perfilDoc = null;
@@ -940,17 +936,7 @@
   const fmtKz   = v => v ? Number(v).toLocaleString("pt-PT") + " Kz" : "—";
   const lv      = v => ({quadro:"Pessoal do Quadro",provisorio:"Prov. Provisório"}[v] || v || "—");
   const le      = v => ({activo:"Em Serviço",licenca:"De Licença",inactivo:"Inactivo"}[v] || v || "—");
-  function escapeHTML(str) {
-    return String(str ?? "").replace(/[&<>"']/g, function(m) {
-      return {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-      }[m];
-    });
-  }
+  import { esc as escapeHTML } from "./core/utils.js";
   const cellHTML   = (value, attrs = "") => `<td${attrs}>${escapeHTML(value ?? "—")}</td>`;
   const headerHTML = value => `<th>${escapeHTML(value ?? "")}</th>`;
   const linhasParaHTML = linhas =>

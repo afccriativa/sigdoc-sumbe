@@ -942,9 +942,9 @@
 
 <!-- ══════════ FIREBASE + LÓGICA ══════════ -->
 <script src="sigdoc-unidades.js"></script>
+<script src="sigdoc-config.js"></script>
 <script src="sigdoc-session.js"></script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import {
     getAuth, onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
@@ -953,18 +953,8 @@
     collection, query, where, serverTimestamp, runTransaction, writeBatch
   } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCCgn96OJulWh-xhj0jE8y-LtO8uEqwdEE",
-    authDomain: "sigdoc-sumbe.firebaseapp.com",
-    projectId: "sigdoc-sumbe",
-    storageBucket: "sigdoc-sumbe.firebasestorage.app",
-    messagingSenderId: "323467521938",
-    appId: "1:323467521938:web:1e8170bfd3961784241b4b"
-  };
-
-  const app     = initializeApp(firebaseConfig);
-  const auth    = getAuth(app);
-  const db      = initializeFirestore(app, { experimentalAutoDetectLongPolling: true }); const escF = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
+import { esc as escF } from "./core/utils.js";
 
   let _utilizador = null;
   let _funcDocId  = null;

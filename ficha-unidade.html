@@ -87,13 +87,10 @@ a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:poi
   </div>
 </main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, collection, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-const app = initializeApp(window.SIGDOC_CONFIG.config);
-const auth = getAuth(app);
-const db = getFirestore(app);
+import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
 const PODE_ACEDER = ['admin','director','chefe','chefe_unidade','tecnico','secretaria'];
 const ETIQUETAS = {
@@ -183,18 +180,7 @@ function tipoLabel(tipo){
   }[tipo] || (tipo || 'Unidade');
 }
 
-function esc(valor){
-  return String(valor ?? '')
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/'/g,'&#39;');
-}
-
-function escMultiline(valor){
-  return esc(valor).replace(/\n/g,'<br>');
-}
+import { esc, escMultiline } from "./core/utils.js";
 
 function valorOuFallback(valor, fallback='Não informado'){
   const texto = String(valor ?? '').trim();

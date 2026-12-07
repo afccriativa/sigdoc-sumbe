@@ -1896,7 +1896,6 @@ mark.hl{
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { initializeApp }                             from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"
 import { getAuth, signInWithEmailAndPassword,
          onAuthStateChanged }                        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"
 import { getFirestore, doc, setDoc, getDoc,
@@ -1904,9 +1903,7 @@ import { getFirestore, doc, setDoc, getDoc,
          serverTimestamp, writeBatch }                       from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
 
 // ── Config ─────────────────────────────────────────────────
-const app  = initializeApp(window.SIGDOC_CONFIG.config);
-const auth = getAuth(app);
-const db   = getFirestore(app);
+import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
 // ── Perfis com permissão de edição ─────────────────────────
 const PODE_EDITAR  = ['admin','chefe','tecnico'];
@@ -2730,14 +2727,7 @@ function actualizarResultadosInfo(actual, total){
   }
 }
 
-function escapeHTMLUnidades(valor){
-  return String(valor ?? '')
-    .replace(/&/g,'&amp;')
-    .replace(/</g,'&lt;')
-    .replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;')
-    .replace(/'/g,'&#39;');
-}
+import { esc as escapeHTMLUnidades } from "./core/utils.js";
 
 function slugArquivo(valor){
   return String(valor || 'lista')
