@@ -14,9 +14,9 @@ import { getFirestore, initializeFirestore, doc, setDoc, getDoc, getDocs, collec
 
 const firebaseConfig = window.SIGDOC_CONFIG.config;
 
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db   = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+// Fase 1: a sessão principal vem do núcleo comum. firebaseConfig e initializeApp
+// continuam aqui só para a app secundária que cria contas sem trocar a sessão do admin.
+import { app, auth, db } from "./core/firebase.js";
 
 setPersistence(auth, browserLocalPersistence).catch(console.warn);
 
@@ -91,11 +91,7 @@ function _exigirPerfil(perfisPermitidos) {
   return temAlgumRoleLocal(perfilActual, perfisPermitidos);
 }
 
-function escaparHtml(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[ch]);
-}
+import { esc as escaparHtml } from "./core/utils.js";
 
 function textoNormalizado(valor) {
   return String(valor || "").trim().toLowerCase();

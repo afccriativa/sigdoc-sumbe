@@ -2,13 +2,11 @@
 // type="module" — importado por cadastro.html via <script type="module" src="cadastro-app.js">
 // Firebase Auth + Firestore + lógica de cadastro, ficha, duplicados e auditoria.
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs,
          addDoc, setDoc, updateDoc, serverTimestamp, writeBatch, query, orderBy, where, runTransaction }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = window.SIGDOC_CONFIG.config;
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 const etiquetasPerfil={admin:"Administrador do Sistema",director:"Director Municipal",chefe:"Chefe de Secção",tecnico:"Técnico de RH",secretaria:"Secretaria",funcionario:"Funcionário de Unidade"};
 const perfisPermitidos=["admin","tecnico","chefe","director","secretaria"];
 let todosOsFuncionarios=[], utilizadorActual=null, funcionarioEmEdicao=null, _perfilActual=null;

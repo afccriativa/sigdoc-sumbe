@@ -1,6 +1,7 @@
 /*
  * SIGDOC-SUMBE — core/tokens.css
- * Tokens do novo design (mockups aprovados em 07/12/2026).
+ * Tokens do novo design (mockups aprovados em 07/12/2026; refinados com o Google Stitch
+ * e validados no mesmo dia: contraste >= 4,5:1 em todo o texto).
  * Fase 1: só define variáveis (prefixo --sd-), não altera nenhuma página.
  * Fase 3: as páginas passam a usar estas variáveis e os componentes de core/components.css.
  * Um refinamento vindo do Google Stitch entra AQUI, uma vez, para todas as páginas.
@@ -8,35 +9,51 @@
 :root {
   /* Cor */
   --sd-autoridade: #0B3B2C;      /* menu lateral, títulos fortes */
-  --sd-primaria: #146C4E;        /* acções, item activo */
+  --sd-autoridade-activo: #16503D; /* item activo do menu */
+  --sd-autoridade-txt: #C4D6CE;  /* texto do menu inactivo (8,3:1) */
+  --sd-primaria: #146C4E;        /* acções */
+  --sd-primaria-hover: #0E563E;
   --sd-primaria-suave: #D7E5DD;  /* realces, avatar */
   --sd-fundo: #F4F5F2;           /* fundo da página */
   --sd-superficie: #FFFFFF;      /* cartões, tabelas */
-  --sd-superficie-alt: #EEF0EC;  /* trilhos de barras, linhas de tabela */
+  --sd-superficie-alt: #EEF0EC;  /* trilhos de barras */
+  --sd-superficie-hover: #EEF1EC; /* linha de tabela sob o rato */
   --sd-linha: #E3E6E1;           /* bordas de cartão */
   --sd-linha-forte: #D5DAD3;     /* bordas de campos e botões secundários */
   --sd-texto: #17201B;
-  --sd-texto-aux: #5B6660;       /* contraste ≥ 6:1 sobre branco */
+  --sd-texto-aux: #5B6660;       /* 5,5:1 sobre o fundo, 5,2:1 em linha seleccionada */
 
   --sd-critico: #B42318;   --sd-critico-bg: #FEE4E2;   --sd-critico-txt: #912018;
-  --sd-atencao: #B45309;   --sd-atencao-bg: #FEF0C7;   --sd-atencao-txt: #93370D;
+  --sd-atencao: #B45309;   --sd-atencao-bg: #FEF3C7;   --sd-atencao-txt: #92400E;
   --sd-info: #1D4ED8;      --sd-info-bg: #DBEAFE;      --sd-info-txt: #1E40AF;
-  --sd-ok: #067647;        --sd-ok-bg: #DCFAE6;        --sd-ok-txt: #05603A;
+  --sd-ok: #067647;        --sd-ok-bg: #D7E5DD;        --sd-ok-txt: #065F46;
   --sd-destaque: #F5C451;  /* contadores no menu */
+  --sd-neutro-bg: #EEF0EC; --sd-neutro-txt: #47524C; /* estado "Desactivada" */
+  --sd-marca-meta: #5B6660; /* linha da meta nos gráficos (>= 3:1) */
 
   /* Tipografia */
   --sd-fonte: "Plus Jakarta Sans", system-ui, sans-serif;
   --sd-fonte-num: "DM Mono", ui-monospace, monospace;
-  --sd-t-titulo: 28px;
-  --sd-t-cartao: 16px;
-  --sd-t-corpo: 14px;
-  --sd-t-aux: 12.5px;
+  /* escala (tamanho / altura de linha / peso) */
+  --sd-t-titulo: 700 28px/34px var(--sd-fonte);       /* h1 da página, -0.4px */
+  --sd-t-seccao: 700 18px/24px var(--sd-fonte);       /* título de painel */
+  --sd-t-cartao: 600 16px/22px var(--sd-fonte);       /* título de cartão */
+  --sd-t-corpo: 400 14px/20px var(--sd-fonte);
+  --sd-t-corpo-sm: 400 13px/18px var(--sd-fonte);
+  --sd-t-rotulo: 600 12px/16px var(--sd-fonte);       /* rótulos de campos */
+  --sd-t-cabecalho: 700 11px/14px var(--sd-fonte);    /* cabeçalhos de tabela, MAIÚSCULAS, +0.6px */
+  --sd-t-num-lg: 500 28px/34px var(--sd-fonte-num);   /* KPIs */
+  --sd-t-num-md: 500 20px/26px var(--sd-fonte-num);
+  --sd-t-num-sm: 400 13px/18px var(--sd-fonte-num);   /* números e datas em tabela */
 
   /* Forma e espaço */
+  --sd-raio-pequeno: 6px;
   --sd-raio-controlo: 10px;
   --sd-raio-cartao: 14px;
   --sd-raio-pilula: 999px;
-  --sd-esp: 4px;
-  --sd-alvo-min: 38px;
+  --sd-esp-xs: 4px; --sd-esp-sm: 8px; --sd-esp-md: 12px;
+  --sd-esp-lg: 16px; --sd-esp-xl: 24px; --sd-esp-2xl: 32px;
+  --sd-alvo-min: 40px;
+  --sd-transicao: 120ms ease-out;
   --sd-menu-largura: 248px;
 }
