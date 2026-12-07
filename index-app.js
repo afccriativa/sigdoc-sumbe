@@ -1016,8 +1016,10 @@ async function carregarIndicadores() {
     document.getElementById("total-utilizadores").textContent = total;
     document.getElementById("total-activos").textContent = activos;
     _kpiTendencia("kpi-tend-utilizadores", novos ? `+${novos} em 30 dias` : "", "trend-up");
-    _kpiTexto("kpi-sub-utilizadores", datas.length ? "Novas contas por mês (6 meses)" : "Contas com acesso ao sistema");
-    _kpiBarrasMensais("kpi-graf-utilizadores", datas, "var(--pri)");
+    const limite6m = new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1).getTime();
+    const recentes = datas.filter(d => d.getTime() >= limite6m);
+    _kpiTexto("kpi-sub-utilizadores", recentes.length ? "Novas contas por mês (6 meses)" : "Nenhuma conta nova nos últimos 6 meses");
+    _kpiBarrasMensais("kpi-graf-utilizadores", recentes, "var(--pri)");
     const pct = total ? Math.round(activos / total * 100) : 0;
     _kpiTendencia("kpi-tend-activos", total ? `${pct}%` : "", pct >= 80 ? "trend-up" : "trend-stable");
     _kpiTexto("kpi-sub-activos", total ? `de ${total} contas estão activas` : "Sem contas registadas");
@@ -1036,7 +1038,8 @@ async function carregarIndicadores() {
     document.getElementById("total-unidades").textContent = uns.size;
     _kpiTendencia("kpi-tend-funcionarios", novos ? `+${novos} em 30 dias` : "", "trend-up");
     _kpiTexto("kpi-sub-funcionarios", `${emServico} em serviço activo`);
-    _kpiBarrasMensais("kpi-graf-funcionarios", datas, "#6D28D9");
+    const limite6mF = new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1).getTime();
+    _kpiBarrasMensais("kpi-graf-funcionarios", datas.filter(d => d.getTime() >= limite6mF), "#6D28D9");
     const media = uns.size ? Math.round(snapF.size / uns.size) : 0;
     _kpiTexto("kpi-sub-unidades", uns.size ? `com funcionários · média de ${media} por unidade` : "Sem funcionários registados");
   } catch(e) { console.error(e); }
