@@ -6,6 +6,7 @@
   <title>Estatísticas Avançadas — SIGDOC-SUMBE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="core/tokens.css"/>
   <script src="sigdoc-config.js"></script>
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
@@ -485,6 +486,23 @@
     .regime-unidade-leg span{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:rgba(23,32,27,0.72)}
     .regime-unidade-leg .rg{color:#1D4ED8}
     .regime-unidade-leg .re{color:#6D28D9}
+  
+    /* ══ Fase 3e · cabeçalho no padrão das outras páginas (variáveis em core/tokens.css) ══ */
+    .topbar.pag-cab{height:auto;position:static;background:transparent;border-bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px 24px 20px}
+    .pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+    .pag-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px;margin:4px 0 0;color:var(--sd-texto)}
+    .pag-cab .topbar-sub{font:var(--sd-t-num-sm);color:var(--sd-texto-aux);margin-top:6px}
+    .pag-cab .topbar-actions{flex-wrap:wrap;gap:8px}
+    .pag-cab .btn-exp{min-height:40px;padding:0 16px;border-radius:var(--sd-raio-controlo,10px);font:var(--sd-t-rotulo);background:var(--sd-superficie);border:1px solid var(--sd-linha-forte);color:var(--sd-texto)}
+    .pag-cab .btn-exp:hover{background:var(--sd-superficie-hover);border-color:var(--sd-linha-forte)}
+    .pag-cab .btn-exp i[data-lucide] svg{width:16px;height:16px}
+    .pag-cab .btn-pdf{order:3;background:var(--sd-primaria);border-color:var(--sd-primaria);color:#fff}
+    .pag-cab .btn-pdf:hover{background:var(--sd-primaria-hover,#0E563E);border-color:var(--sd-primaria-hover,#0E563E)}
+    .pag-cab .btn-xls{order:1}.pag-cab .btn-prn{order:2}.pag-cab .badge-perfil{order:4}
+    .pag-cab .badge-perfil{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:var(--sd-raio-pilula,999px);background:var(--sd-primaria-suave);color:var(--sd-autoridade);font:var(--sd-t-rotulo)}
+    .pag-cab .btn-exp:focus-visible{outline:2px solid var(--sd-primaria);outline-offset:2px}
+    #filtros-wrap{top:0;border-top:1px solid var(--sd-linha)}
+    @media(max-width:768px){.topbar.pag-cab{padding:72px 16px 16px}}
   </style>
 </head>
 <body>
@@ -514,9 +532,10 @@
     </div>
   </div>
 
-  <div class="topbar">
+  <header class="topbar pag-cab">
     <div>
-      <div class="topbar-titulo"><i data-lucide="bar-chart-2"></i> Estatísticas Avançadas</div>
+      <div class="pag-migalha">Gestão · Estatísticas</div>
+      <h1 class="pag-titulo">Estatísticas avançadas</h1>
       <div class="topbar-sub" id="topbar-sub">A carregar dados…</div>
     </div>
     <div class="topbar-actions">
@@ -525,7 +544,7 @@
       <button class="btn-exp btn-prn pronto" id="btn-prn" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
       <span class="badge-perfil" id="badge-perfil">—</span>
     </div>
-  </div>
+  </header>
   <div id="filtros-wrap" style="display:none"></div>
   <div id="periodo-global-wrap"></div>
   <div class="content" id="content">
@@ -1719,7 +1738,9 @@ import { esc as escHtml } from "./core/utils.js";
       
       return `<g style="cursor:pointer" onclick="window._abrirDrill('Funil: ${L[e]}', 'Pedidos que atingiram o estado ${e}', ${dataStr}, 'pedido')">
                 <polygon points="${xT},${y} ${xT+wT},${y} ${xB+wB},${y+slotH} ${xB},${y+slotH}" fill="${C[i]}" fill-opacity=".2" stroke="${C[i]}" stroke-width="1"/>
-                <text x="${W/2}" y="${y+slotH/2+4}" text-anchor="middle" fill="${C[i]}" font-size="11" font-weight="800">${vals[i]} ${L[e]}</text>
+                ${((wT+wB)/2 < (String(vals[i]).length + L[e].length + 1) * 7.5)
+                  ? `<text x="${Math.max(xT+wT,xB+wB)+6}" y="${y+slotH/2+4}" text-anchor="start" fill="${C[i]}" font-size="11" font-weight="800">${vals[i]} ${L[e]}</text>`
+                  : `<text x="${W/2}" y="${y+slotH/2+4}" text-anchor="middle" fill="${C[i]}" font-size="11" font-weight="800">${vals[i]} ${L[e]}</text>`}
               </g>`; 
     }).join('')}</svg>`;
   }
