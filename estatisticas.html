@@ -16,11 +16,11 @@
   <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Plus Jakarta Sans',sans-serif;background:#0d1422;color:#e2e8f0;min-height:100vh}
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:#F4F5F2;color:#17201B;min-height:100vh}
     /* ── ecrãs ── */
-    #ecra-carregando{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px;color:rgba(255,255,255,.4)}
+    #ecra-carregando{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px;color:rgba(23,32,27,0.72)}
     #ecra-negado{display:none;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px}
-    .spinner{width:22px;height:22px;border:2px solid rgba(255,255,255,.1);border-top-color:#3b82f6;border-radius:50%;animation:spin .7s linear infinite}
+    .spinner{width:22px;height:22px;border:2px solid rgba(23,32,27,0.16);border-top-color:#2563EB;border-radius:50%;animation:spin .7s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
 
     /* ── Phase 3: Skeleton Loading ──────────────────────────── */
@@ -31,9 +31,9 @@
     .sk {
       background: linear-gradient(
         90deg,
-        rgba(255,255,255,.04) 25%,
-        rgba(255,255,255,.10) 50%,
-        rgba(255,255,255,.04) 75%
+        rgba(23,32,27,0.08) 25%,
+        rgba(23,32,27,0.16) 50%,
+        rgba(23,32,27,0.08) 75%
       );
       background-size: 2400px 100%;
       animation: sk-shimmer 2.2s ease-in-out infinite;
@@ -61,17 +61,17 @@
     }
     .content-reveal { animation: content-reveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
     /* ── topbar ── */
-    .topbar{height:56px;background:#111827;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50}
+    .topbar{height:56px;background:#FFFFFF;border-bottom:1px solid rgba(23,32,27,0.125);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:50}
     .topbar-titulo{font-size:15px;font-weight:800;letter-spacing:-.3px}
-    .topbar-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
-    .badge-perfil{padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;background:rgba(59,130,246,.15);color:#3b82f6}
+    .topbar-sub{font-size:11px;color:rgba(23,32,27,0.72);margin-top:2px}
+    .badge-perfil{padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;background:rgba(59,130,246,.15);color:#2563EB}
     /* ── conteúdo ── */
     .content{padding:24px}
     /* ── kpis ── */
     .kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
     @media(max-width:1100px){.kpi-strip{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:700px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
-    .kpi{background:#1a2236;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:24px 28px}
+    .kpi{background:#FFFFFF;border:1px solid rgba(23,32,27,0.125);border-radius:14px;padding:24px 28px}
     .kpi-icon{margin-bottom:8px;display:flex;align-items:center}
     .kpi-icon svg{width:20px;height:20px;stroke-width:1.5}
     /* ── Ícones globais Lucide ── */
@@ -82,117 +82,117 @@
     .topbar-titulo i[data-lucide] svg{width:16px;height:16px;stroke-width:2;vertical-align:-2px}
     .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0;vertical-align:middle;margin-right:2px}
     .kpi-val{font-size:26px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-1px;line-height:1}
-    .kpi-lbl{font-size:11px;color:rgba(255,255,255,.65);margin-top:5px;font-weight:700}
-    .kpi-sub{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;font-weight:600}
+    .kpi-lbl{font-size:11px;color:rgba(23,32,27,0.72);margin-top:5px;font-weight:700}
+    .kpi-sub{font-size:10px;color:rgba(23,32,27,0.72);margin-top:2px;font-weight:600}
     /* ── secção ── */
-    .sec{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
-    .sec::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07)}
+    .sec{font-size:10px;font-weight:700;color:rgba(23,32,27,0.72);text-transform:uppercase;letter-spacing:1px;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+    .sec::after{content:'';flex:1;height:1px;background:rgba(23,32,27,0.125)}
     /* ── grelhas ── */
     .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
     .g1{margin-bottom:20px}
     @media(max-width:900px){.g2{grid-template-columns:1fr}}
     /* ── card gráfico ── */
-    .gc{background:#1a2236;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:24px 28px}
+    .gc{background:#FFFFFF;border:1px solid rgba(23,32,27,0.125);border-radius:14px;padding:24px 28px}
     .gc-titulo{font-size:13px;font-weight:800;margin-bottom:3px}
-    .gc-sub{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:16px;font-weight:600}
+    .gc-sub{font-size:11px;color:rgba(23,32,27,0.72);margin-bottom:16px;font-weight:600}
     /* ── barras horizontais ── */
     .bh{margin-bottom:9px}
     .bh-head{display:flex;justify-content:space-between;margin-bottom:4px}
     .bh-lbl{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}
     .bh-val{font-size:12px;font-weight:800;font-family:'DM Mono',monospace}
-    .bh-track{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+    .bh-track{height:7px;background:rgba(23,32,27,0.125);border-radius:99px;overflow:hidden}
     .bh-fill{height:100%;border-radius:99px}
     /* ── pirâmide ── */
     .pir-linha{display:grid;grid-template-columns:36px 1fr 44px 1fr 36px;align-items:center;gap:4px;margin-bottom:5px}
-    .pir-n{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:rgba(255,255,255,.6);text-align:center}
-    .pir-bm{height:20px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3b82f6,#60a5fa);margin-left:auto}
-    .pir-bf{height:20px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#f472b6,#fb7185)}
-    .pir-eixo{font-size:9px;font-weight:700;color:#e2e8f0;text-align:center;font-family:'DM Mono',monospace}
+    .pir-n{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:rgba(23,32,27,0.72);text-align:center}
+    .pir-bm{height:20px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#2563EB,#1D4ED8);margin-left:auto}
+    .pir-bf{height:20px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#BE185D,#fb7185)}
+    .pir-eixo{font-size:9px;font-weight:700;color:#17201B;text-align:center;font-family:'DM Mono',monospace}
     .pir-leg{display:flex;gap:14px;margin-top:12px}
-    .pir-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,.65);font-weight:600}
+    .pir-leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(23,32,27,0.72);font-weight:600}
     .pir-dot{width:9px;height:9px;border-radius:2px}
     /* ── donut svg ── */
     .donut-wrap{display:flex;align-items:center;gap:20px}
     .donut-leg{flex:1;display:flex;flex-direction:column;gap:7px}
     .donut-item{display:flex;align-items:center;gap:8px}
     .donut-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-    .donut-txt{font-size:12px;color:rgba(255,255,255,.65);flex:1;font-weight:600}
+    .donut-txt{font-size:12px;color:rgba(23,32,27,0.72);flex:1;font-weight:600}
     .donut-n{font-size:12px;font-weight:800;font-family:'DM Mono',monospace}
     /* ── cobertura ── */
-    .cob-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .cob-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(23,32,27,0.125)}
     .cob-item:last-child{border-bottom:none}
     .cob-nome{flex:1;font-size:12px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .cob-nums{display:flex;align-items:center;gap:4px;flex-shrink:0}
-    .cob-cad{font-family:'DM Mono',monospace;font-weight:800;font-size:13px;color:#3b82f6}
-    .cob-sep{color:rgba(255,255,255,.2);font-size:11px}
-    .cob-esp{font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,.4)}
+    .cob-cad{font-family:'DM Mono',monospace;font-weight:800;font-size:13px;color:#2563EB}
+    .cob-sep{color:rgba(23,32,27,0.5);font-size:11px}
+    .cob-esp{font-family:'DM Mono',monospace;font-size:12px;color:rgba(23,32,27,0.72)}
     .cob-badge{padding:2px 7px;border-radius:99px;font-size:10px;font-weight:800;font-family:'DM Mono',monospace;flex-shrink:0}
-    .cv{background:rgba(16,200,134,.12);color:#10c886}
-    .ca{background:rgba(245,158,11,.12);color:#f59e0b}
-    .cr{background:rgba(239,68,68,.12);color:#ef4444}
-    .c0{background:rgba(255,255,255,.06);color:rgba(255,255,255,.3)}
-    .cob-bar{width:80px;height:5px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;flex-shrink:0;position:relative}
+    .cv{background:rgba(16,200,134,.12);color:#067647}
+    .ca{background:rgba(245,158,11,.12);color:#B45309}
+    .cr{background:rgba(239,68,68,.12);color:#B42318}
+    .c0{background:rgba(23,32,27,0.11);color:rgba(23,32,27,0.72)}
+    .cob-bar{width:80px;height:5px;background:rgba(23,32,27,0.125);border-radius:99px;overflow:hidden;flex-shrink:0;position:relative}
     .cob-bar-fill{height:100%;border-radius:99px}
     /* ── inss ── */
-    .inss-big{font-size:52px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-2px;line-height:1;color:#10c886}
+    .inss-big{font-size:52px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-2px;line-height:1;color:#067647}
     /* ── vazio ── */
-    .vazio{padding:24px;text-align:center;color:rgba(255,255,255,.2);font-size:12px}
+    .vazio{padding:24px;text-align:center;color:rgba(23,32,27,0.5);font-size:12px}
     /* ── cartão género ── */
-    .gen-card{background:#1a2236;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px 28px 22px;margin-bottom:20px}
+    .gen-card{background:#FFFFFF;border:1px solid rgba(23,32,27,0.125);border-radius:16px;padding:28px 28px 22px;margin-bottom:20px}
     .gen-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
     .gen-card-titulo{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:3px}
-    .gen-card-sub{font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
-    .gen-total-pill{display:flex;align-items:center;gap:6px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.2);color:#60a5fa;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+    .gen-card-sub{font-size:12px;color:rgba(23,32,27,0.72);font-weight:600}
+    .gen-total-pill{display:flex;align-items:center;gap:6px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.2);color:#1D4ED8;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
     .gen-body{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
     /* donut grande */
     .gen-donut-wrap{position:relative;flex-shrink:0}
     .gen-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-    .gen-donut-pct{font-size:40px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-2px;line-height:1;color:#e2e8f0}
-    .gen-donut-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.55);margin-top:4px}
+    .gen-donut-pct{font-size:40px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-2px;line-height:1;color:#17201B}
+    .gen-donut-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(23,32,27,0.72);margin-top:4px}
     /* detail cards */
     .gen-details{flex:1;min-width:240px;display:flex;flex-direction:column;gap:12px}
-    .gen-det-card{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);transition:border-color .2s}
-    .gen-det-card:hover{border-color:rgba(255,255,255,.15)}
+    .gen-det-card{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:12px;background:rgba(23,32,27,0.065);border:1px solid rgba(23,32,27,0.125);transition:border-color .2s}
+    .gen-det-card:hover{border-color:rgba(23,32,27,0.16)}
     .gen-det-left{display:flex;align-items:center;gap:14px}
     .gen-det-pill{width:4px;height:44px;border-radius:99px;flex-shrink:0}
     .gen-det-nome{font-size:15px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:6px}
-    .gen-det-sub{font-size:12px;color:rgba(255,255,255,.6);font-weight:600}
+    .gen-det-sub{font-size:12px;color:rgba(23,32,27,0.72);font-weight:600}
     .gen-det-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}
     .gen-det-right{text-align:right}
     .gen-det-pct{font-size:30px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-1px;line-height:1}
-    .gen-det-delta{font-size:10px;font-family:'DM Mono',monospace;color:rgba(255,255,255,.5);margin-top:3px;font-weight:600}
+    .gen-det-delta{font-size:10px;font-family:'DM Mono',monospace;color:rgba(23,32,27,0.72);margin-top:3px;font-weight:600}
     /* footer stats */
-    .gen-footer{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .gen-footer{margin-top:22px;padding-top:18px;border-top:1px solid rgba(23,32,27,0.125);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
     @media(max-width:700px){.gen-footer{grid-template-columns:repeat(2,1fr)}}
-    .gen-stat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:rgba(255,255,255,.55);margin-bottom:5px}
+    .gen-stat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:rgba(23,32,27,0.72);margin-bottom:5px}
     .gen-stat-val{font-size:20px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-1px}
     @media(max-width:600px){.gen-body{flex-direction:column;align-items:center}}
     /* ── painel de filtros ── */
-    #filtros-wrap{background:#111827;border-bottom:1px solid rgba(255,255,255,.07);padding:12px 24px;position:sticky;top:56px;z-index:40}
+    #filtros-wrap{background:#FFFFFF;border-bottom:1px solid rgba(23,32,27,0.125);padding:12px 24px;position:sticky;top:56px;z-index:40}
     .filtros-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .filtro-grupo{display:flex;flex-direction:column;gap:3px;min-width:0}
-    .filtro-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.55)}
-    .filtro-sel{background:#1a2236;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#e2e8f0;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 28px 6px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,.3)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;transition:border-color .18s;min-width:130px;max-width:200px}
+    .filtro-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(23,32,27,0.72)}
+    .filtro-sel{background:#FFFFFF;border:1px solid rgba(23,32,27,0.16);border-radius:8px;color:#17201B;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;padding:6px 28px 6px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(23,32,27,0.72)'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;transition:border-color .18s;min-width:130px;max-width:200px}
     .filtro-sel:focus{outline:none;border-color:rgba(59,130,246,.6)}
-    .filtro-sel.activo{border-color:#3b82f6;background-color:#1e2d45;color:#60a5fa}
+    .filtro-sel.activo{border-color:#2563EB;background-color:#1e2d45;color:#1D4ED8}
     .filtros-acoes{display:flex;align-items:flex-end;gap:8px;margin-left:auto;flex-shrink:0}
-    .filtros-badge{display:none;padding:3px 9px;border-radius:99px;background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.3);color:#60a5fa;font-size:10px;font-weight:800;white-space:nowrap;align-items:center;gap:4px}
+    .filtros-badge{display:none;padding:3px 9px;border-radius:99px;background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.3);color:#1D4ED8;font-size:10px;font-weight:800;white-space:nowrap;align-items:center;gap:4px}
     .filtros-badge.vis{display:flex}
-    .btn-limpar{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#ef4444;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;transition:all .18s;display:none;white-space:nowrap}
+    .btn-limpar{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#B42318;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;padding:6px 12px;cursor:pointer;transition:all .18s;display:none;white-space:nowrap}
     .btn-limpar:hover{background:rgba(239,68,68,.2)}
     .btn-limpar.vis{display:block}
-    .filtros-resultado{font-size:11px;color:rgba(255,255,255,.55);font-weight:600;white-space:nowrap;align-self:flex-end;padding-bottom:1px}
+    .filtros-resultado{font-size:11px;color:rgba(23,32,27,0.72);font-weight:600;white-space:nowrap;align-self:flex-end;padding-bottom:1px}
     @media(max-width:900px){.filtros-inner{gap:8px}.filtro-sel{min-width:110px}}
     @media(max-width:600px){#filtros-wrap{padding:10px 16px}.filtros-acoes{margin-left:0;width:100%}}
     /* ── botões de exportação ── */
     .topbar-actions{display:flex;align-items:center;gap:8px}
     .btn-exp{display:none;align-items:center;gap:5px;padding:6px 13px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;border:1px solid;white-space:nowrap}
     .btn-exp.pronto{display:flex}
-    .btn-xls{background:rgba(16,200,134,.1);border-color:rgba(16,200,134,.25);color:#10c886}
+    .btn-xls{background:rgba(16,200,134,.1);border-color:rgba(16,200,134,.25);color:#067647}
     .btn-xls:hover{background:rgba(16,200,134,.22);border-color:rgba(16,200,134,.5)}
-    .btn-pdf{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.25);color:#a78bfa}
+    .btn-pdf{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.25);color:#6D28D9}
     .btn-pdf:hover{background:rgba(167,139,250,.22);border-color:rgba(167,139,250,.5)}
-    .btn-prn{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);color:#60a5fa}
+    .btn-prn{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);color:#1D4ED8}
     .btn-prn:hover{background:rgba(59,130,246,.22);border-color:rgba(59,130,246,.5)}
     /* ── cabeçalho de impressão (oculto no ecrã) ── */
     #print-header{display:none}
@@ -250,60 +250,60 @@
     }
 
     /* ── Estilos do Período Global ── */
-    .pg-container { background: #111827; border-bottom: 1px solid rgba(255,255,255,.07); padding: 16px 24px; }
+    .pg-container { background: #FFFFFF; border-bottom: 1px solid rgba(23,32,27,0.125); padding: 16px 24px; }
     .pg-section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .pg-section-title-icon { display:flex;align-items:center }
-    .pg-section-title-icon svg { width:18px;height:18px;stroke-width:1.5;color:rgba(255,255,255,.5) }
-    .pg-section-title-text { font-size: 13px; font-weight: 800; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
-    .pg-section-title-highlight { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.3); text-transform: uppercase; letter-spacing: .5px; }
+    .pg-section-title-icon svg { width:18px;height:18px;stroke-width:1.5;color:rgba(23,32,27,0.72) }
+    .pg-section-title-text { font-size: 13px; font-weight: 800; color: #17201B; display: flex; align-items: center; gap: 8px; }
+    .pg-section-title-highlight { font-size: 11px; font-weight: 600; color: rgba(23,32,27,0.72); text-transform: uppercase; letter-spacing: .5px; }
     .pg-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    .pg-card { background: #1a2236; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 10px 14px; cursor: pointer; transition: all .2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
-    .pg-card:hover { border-color: rgba(59,130,246,.4); background: #1e2943; transform: translateY(-2px); }
-    .pg-card-active { border-color: #3b82f6; background: rgba(59,130,246,.1); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
-    .pg-card-active::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: 10px; color: #3b82f6; font-weight: 900; }
-    .pg-card-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: rgba(255,255,255,.3); margin-bottom: 4px; }
-    .pg-card-value { font-size: 15px; font-weight: 800; color: #e2e8f0; font-family: 'DM Mono', monospace; }
-    .pg-card-active .pg-card-label { color: #60a5fa; }
-    .pg-card-active .pg-card-value { color: #fff; }
-    .pg-info-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.04); }
+    .pg-card { background: #FFFFFF; border: 1px solid rgba(23,32,27,0.125); border-radius: 12px; padding: 10px 14px; cursor: pointer; transition: all .2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+    .pg-card:hover { border-color: rgba(59,130,246,.4); background: #EEF0EC; transform: translateY(-2px); }
+    .pg-card-active { border-color: #2563EB; background: rgba(59,130,246,.1); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+    .pg-card-active::after { content: '✓'; position: absolute; top: 6px; right: 8px; font-size: 10px; color: #2563EB; font-weight: 900; }
+    .pg-card-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: rgba(23,32,27,0.72); margin-bottom: 4px; }
+    .pg-card-value { font-size: 15px; font-weight: 800; color: #17201B; font-family: 'DM Mono', monospace; }
+    .pg-card-active .pg-card-label { color: #1D4ED8; }
+    .pg-card-active .pg-card-value { color: #17201B; }
+    .pg-info-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(23,32,27,0.08); }
     .pg-period-info { display: flex; align-items: center; gap: 12px; }
-    .pg-period-badge { background: rgba(16,200,134,.1); color: #10c886; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .5px; border: 1px solid rgba(16,200,134,.2); }
-    .pg-range-display { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.4); font-family: 'DM Mono', monospace; }
-    .pg-card-custom { border-style: dashed; border-color: rgba(255,255,255,.15); }
+    .pg-period-badge { background: rgba(16,200,134,.1); color: #067647; font-size: 9px; font-weight: 800; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .5px; border: 1px solid rgba(16,200,134,.2); }
+    .pg-range-display { font-size: 11px; font-weight: 600; color: rgba(23,32,27,0.72); font-family: 'DM Mono', monospace; }
+    .pg-card-custom { border-style: dashed; border-color: rgba(23,32,27,0.16); }
     .pg-datepicker-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
     .pg-datepicker-modal.active { display: flex; }
-    .pg-datepicker-card { background: #1a2236; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; width: 100%; max-width: 340px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-    .pg-datepicker-title { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .pg-datepicker-card { background: #FFFFFF; border: 1px solid rgba(23,32,27,0.16); border-radius: 16px; width: 100%; max-width: 340px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .pg-datepicker-title { font-size: 16px; font-weight: 800; color: #17201B; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
     .pg-datepicker-fields { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
     .pg-datepicker-field { display: flex; flex-direction: column; gap: 6px; }
-    .pg-datepicker-field label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .5px; }
-    .pg-datepicker-field input { background: #0d1422; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: #fff; padding: 10px 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
-    .pg-datepicker-field input:focus { outline: none; border-color: #3b82f6; }
+    .pg-datepicker-field label { font-size: 10px; font-weight: 700; color: rgba(23,32,27,0.72); text-transform: uppercase; letter-spacing: .5px; }
+    .pg-datepicker-field input { background: #F4F5F2; border: 1px solid rgba(23,32,27,0.16); border-radius: 8px; color: #17201B; padding: 10px 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+    .pg-datepicker-field input:focus { outline: none; border-color: #2563EB; }
     .pg-datepicker-actions { display: flex; gap: 10px; }
     .pg-datepicker-btn { flex: 1; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s; border: 1px solid transparent; }
-    .pg-datepicker-btn-primary { background: #3b82f6; color: #fff; }
+    .pg-datepicker-btn-primary { background: #146C4E; color: #fff; }
     .pg-datepicker-btn-primary:hover { background: #2563eb; }
-    .pg-datepicker-btn-secondary { background: rgba(255,255,255,.05); color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.1); }
-    .pg-datepicker-btn-secondary:hover { background: rgba(255,255,255,.1); }
+    .pg-datepicker-btn-secondary { background: rgba(23,32,27,0.095); color: rgba(23,32,27,0.72); border-color: rgba(23,32,27,0.16); }
+    .pg-datepicker-btn-secondary:hover { background: rgba(23,32,27,0.16); }
     @media (max-width: 600px) { .pg-cards-grid { grid-template-columns: 1fr 1fr; } .pg-container { padding: 12px 16px; } }
 
     /* ── Estilos do Modal de Detalhes (Drill-down) ── */
     .modal-drill { position: fixed; inset: 0; background: rgba(13,20,34,.85); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; animation: fadeIn .2s ease; }
     .modal-drill.active { display: flex; }
-    .modal-drill-card { background: #1a2236; border: 1px solid rgba(255,255,255,.1); border-radius: 20px; width: 100%; max-width: 800px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,.5); overflow: hidden; }
-    .modal-drill-header { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.02); }
+    .modal-drill-card { background: #FFFFFF; border: 1px solid rgba(23,32,27,0.16); border-radius: 20px; width: 100%; max-width: 800px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,.5); overflow: hidden; }
+    .modal-drill-header { padding: 20px 24px; border-bottom: 1px solid rgba(23,32,27,0.125); display: flex; align-items: center; justify-content: space-between; background: rgba(23,32,27,0.05); }
     .modal-drill-title { display: flex; flex-direction: column; gap: 2px; }
-    .modal-drill-title h3 { font-size: 16px; font-weight: 800; color: #fff; }
-    .modal-drill-title p { font-size: 11px; color: rgba(255,255,255,.4); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
-    .modal-drill-close { width: 32px; height: 32px; border-radius: 8px; border: none; background: rgba(255,255,255,.05); color: rgba(255,255,255,.5); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all .2s; }
-    .modal-drill-close:hover { background: rgba(239,68,68,.15); color: #ef4444; }
+    .modal-drill-title h3 { font-size: 16px; font-weight: 800; color: #17201B; }
+    .modal-drill-title p { font-size: 11px; color: rgba(23,32,27,0.72); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+    .modal-drill-close { width: 32px; height: 32px; border-radius: 8px; border: none; background: rgba(23,32,27,0.095); color: rgba(23,32,27,0.72); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all .2s; }
+    .modal-drill-close:hover { background: rgba(239,68,68,.15); color: #B42318; }
     .modal-drill-body { padding: 0; overflow-y: auto; flex: 1; }
     .drill-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .drill-table th { position: sticky; top: 0; background: #1e2943; padding: 12px 16px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,.3); font-weight: 800; border-bottom: 1px solid rgba(255,255,255,.07); z-index: 10; }
-    .drill-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.04); color: rgba(255,255,255,.8); }
-    .drill-table tr:hover td { background: rgba(255,255,255,.02); }
+    .drill-table th { position: sticky; top: 0; background: #EEF0EC; padding: 12px 16px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(23,32,27,0.72); font-weight: 800; border-bottom: 1px solid rgba(23,32,27,0.125); z-index: 10; }
+    .drill-table td { padding: 14px 16px; border-bottom: 1px solid rgba(23,32,27,0.08); color: rgba(23,32,27,0.72); }
+    .drill-table tr:hover td { background: rgba(23,32,27,0.05); }
     .drill-badge { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; white-space: nowrap; }
-    .drill-empty { padding: 60px; text-align: center; color: rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .drill-empty { padding: 60px; text-align: center; color: rgba(23,32,27,0.5); display: flex; flex-direction: column; gap: 12px; align-items: center; }
     .drill-empty-icon { font-size: 40px; opacity: .5; display:flex;align-items:center;justify-content:center }
     .drill-empty-icon svg { width:48px;height:48px;stroke-width:1;opacity:.4 }
     .modal-drill-close svg { width:16px;height:16px;stroke-width:2 }
@@ -333,60 +333,60 @@
       padding: 4px 11px; border-radius: 99px;
       font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
     }
-    .ee-badge-novo  { background: rgba(59,130,246,.15);  color: #60a5fa;  border: 1px solid rgba(59,130,246,.25); }
-    .ee-badge-velho { background: rgba(245,158,11,.15);  color: #fbbf24;  border: 1px solid rgba(245,158,11,.25); }
+    .ee-badge-novo  { background: rgba(59,130,246,.15);  color: #1D4ED8;  border: 1px solid rgba(59,130,246,.25); }
+    .ee-badge-velho { background: rgba(245,158,11,.15);  color: #B45309;  border: 1px solid rgba(245,158,11,.25); }
     .ee-idade { font-size: 52px; font-weight: 900; font-family: 'DM Mono', monospace; letter-spacing: -3px; line-height: 1; }
-    .ee-idade-lbl { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.6); margin-top: 3px; }
-    .ee-nome { font-size: 15px; font-weight: 800; color: #e2e8f0; line-height: 1.3; word-break: break-word; }
+    .ee-idade-lbl { font-size: 11px; font-weight: 700; color: rgba(23,32,27,0.72); margin-top: 3px; }
+    .ee-nome { font-size: 15px; font-weight: 800; color: #17201B; line-height: 1.3; word-break: break-word; }
     .ee-meta { display: flex; flex-direction: column; gap: 5px; }
-    .ee-meta-linha { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,.6); font-weight: 600; }
-    .ee-meta-linha span { color: rgba(255,255,255,.62); }
+    .ee-meta-linha { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(23,32,27,0.72); font-weight: 600; }
+    .ee-meta-linha span { color: rgba(23,32,27,0.72); }
     .ee-diff-bar {
-      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      background: rgba(23,32,27,0.08); border: 1px solid rgba(23,32,27,0.125);
       border-radius: 12px; padding: 14px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .ee-diff-txt { font-size: 12px; color: rgba(255,255,255,.65); font-weight: 700; }
-    .ee-diff-val { font-size: 22px; font-weight: 900; font-family: 'DM Mono', monospace; letter-spacing: -1px; color: #e2e8f0; }
-    .ee-diff-sub { font-size: 10px; color: rgba(255,255,255,.5); font-weight: 600; margin-top: 1px; }
+    .ee-diff-txt { font-size: 12px; color: rgba(23,32,27,0.72); font-weight: 700; }
+    .ee-diff-val { font-size: 22px; font-weight: 900; font-family: 'DM Mono', monospace; letter-spacing: -1px; color: #17201B; }
+    .ee-diff-sub { font-size: 10px; color: rgba(23,32,27,0.72); font-weight: 600; margin-top: 1px; }
 
     /* ── Reforma ── */
     .reforma-toggle { transition: background .18s, border-color .18s; }
-    .reforma-toggle:hover { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.14) !important; }
+    .reforma-toggle:hover { background: rgba(23,32,27,0.125) !important; border-color: rgba(23,32,27,0.16) !important; }
     .reforma-chevron.rodado { transform: rotate(180deg); }
     .reforma-lista { display: none; }
     .reforma-lista.aberta { display: block; }
     .reforma-item {
       display: flex; align-items: center; gap: 12px;
       padding: 12px 14px; border-radius: 10px;
-      background: var(--reforma-bg, rgba(255,255,255,.03));
-      border: 1px solid color-mix(in srgb, var(--reforma-cor, rgba(255,255,255,.08)) 20%, transparent);
+      background: var(--reforma-bg, rgba(23,32,27,0.065));
+      border: 1px solid color-mix(in srgb, var(--reforma-cor, rgba(23,32,27,0.14)) 20%, transparent);
       margin-bottom: 8px; transition: border-color .18s, background .18s;
     }
     .reforma-item:last-child { margin-bottom: 0; }
-    .reforma-item:hover { border-color: color-mix(in srgb, var(--reforma-cor, rgba(255,255,255,.2)) 40%, transparent); }
+    .reforma-item:hover { border-color: color-mix(in srgb, var(--reforma-cor, rgba(23,32,27,0.5)) 40%, transparent); }
     .reforma-rank {
       width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      background: rgba(23,32,27,0.11); border: 1px solid rgba(23,32,27,0.14);
       display: flex; align-items: center; justify-content: center;
-      font-size: 11px; font-weight: 800; color: rgba(255,255,255,.65);
+      font-size: 11px; font-weight: 800; color: rgba(23,32,27,0.72);
       font-family: 'DM Mono', monospace;
     }
     .reforma-info { flex: 1; min-width: 0; }
-    .reforma-nome { font-size: 13px; font-weight: 700; color: #e2e8f0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .reforma-unidade { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .reforma-nome { font-size: 13px; font-weight: 700; color: #17201B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reforma-unidade { font-size: 11px; color: rgba(23,32,27,0.72); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
     .reforma-stats { display: flex; gap: 16px; flex-shrink: 0; }
     .reforma-stat { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-    .reforma-stat-val { font-size: 15px; font-weight: 800; color: #e2e8f0; font-family: 'DM Mono', monospace; line-height: 1; }
-    .reforma-stat-lbl { font-size: 9px; font-weight: 700; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+    .reforma-stat-val { font-size: 15px; font-weight: 800; color: #17201B; font-family: 'DM Mono', monospace; line-height: 1; }
+    .reforma-stat-lbl { font-size: 9px; font-weight: 700; color: rgba(23,32,27,0.72); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
     .reforma-badge { padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; flex-shrink: 0; white-space: nowrap; }
     .reforma-excedido-msg {
       display: flex; align-items: center; gap: 5px;
       margin-top: 7px; font-size: 11px; font-weight: 700;
-      color: #fca5a5;
+      color: #B42318;
     }
     .reforma-excedido-msg svg { width: 13px; height: 13px; flex-shrink: 0; }
-    .reforma-excedido-msg strong { color: #fff; font-family: 'DM Mono', monospace; font-weight: 800; }
+    .reforma-excedido-msg strong { color: #17201B; font-family: 'DM Mono', monospace; font-weight: 800; }
     @keyframes reforma-pulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,.4); }
       50%      { box-shadow: 0 0 0 5px rgba(220,38,38,0); }
@@ -402,17 +402,17 @@
       position: fixed;
       z-index: 9999;
       pointer-events: none;
-      background: rgba(8, 14, 28, 0.97);
-      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(23,32,27,.96);
+      border: 1px solid rgba(23,32,27,0.16);
       border-radius: 10px;
       padding: 9px 13px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
-      color: #e2e8f0;
+      color: #17201B;
       line-height: 1.45;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 10px 32px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.06) inset;
+      box-shadow: 0 10px 32px rgba(0,0,0,.55), 0 1px 0 rgba(23,32,27,0.11) inset;
       max-width: 220px;
       white-space: nowrap;
       opacity: 0;
@@ -441,18 +441,18 @@
     }
     #sigdoc-tt .tt-row {
       font-size: 11px;
-      color: rgba(255,255,255,.52);
+      color: rgba(23,32,27,0.72);
       font-family: 'DM Mono', monospace;
       display: flex;
       align-items: center;
       gap: 5px;
     }
     #sigdoc-tt .tt-pct {
-      color: #e2e8f0;
+      color: #17201B;
       font-weight: 700;
     }
     #sigdoc-tt .tt-sep {
-      color: rgba(255,255,255,.2);
+      color: rgba(23,32,27,0.5);
     }
     /* Garante que [data-tt] com min-height seja hoverable */
     [data-tt] { cursor: default; }
@@ -462,29 +462,29 @@
     /* ── REGIME — KPI cards de topo ── */
     .regime-kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
     @media(max-width:900px){.regime-kpi-strip{grid-template-columns:repeat(2,1fr)}}
-    .regime-kpi{background:#1a2236;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px 24px;position:relative;overflow:hidden}
+    .regime-kpi{background:#FFFFFF;border:1px solid rgba(23,32,27,0.125);border-radius:14px;padding:20px 24px;position:relative;overflow:hidden}
     .regime-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:14px 14px 0 0}
-    .regime-kpi.geral::before{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
-    .regime-kpi.especial::before{background:linear-gradient(90deg,#a78bfa,#c4b5fd)}
-    .regime-kpi.total::before{background:linear-gradient(90deg,#10c886,#34d399)}
-    .regime-kpi.alerta::before{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+    .regime-kpi.geral::before{background:linear-gradient(90deg,#2563EB,#1D4ED8)}
+    .regime-kpi.especial::before{background:linear-gradient(90deg,#6D28D9,#6D28D9)}
+    .regime-kpi.total::before{background:linear-gradient(90deg,#067647,#067647)}
+    .regime-kpi.alerta::before{background:linear-gradient(90deg,#B45309,#B45309)}
     .regime-kpi-val{font-size:32px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-1.5px;line-height:1;margin:8px 0 4px}
-    .regime-kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.55)}
-    .regime-kpi-sub{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);margin-top:3px}
+    .regime-kpi-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(23,32,27,0.72)}
+    .regime-kpi-sub{font-size:11px;font-weight:600;color:rgba(23,32,27,0.72);margin-top:3px}
     .regime-kpi-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:800;font-family:'DM Mono',monospace;margin-top:8px}
 
     /* ── REGIME — gráfico de barras empilhadas por unidade ── */
     .regime-unidade-item{margin-bottom:14px}
     .regime-unidade-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}
     .regime-unidade-nome{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-    .regime-unidade-total{font-size:11px;font-weight:800;font-family:'DM Mono',monospace;color:rgba(255,255,255,.5);flex-shrink:0}
+    .regime-unidade-total{font-size:11px;font-weight:800;font-family:'DM Mono',monospace;color:rgba(23,32,27,0.72);flex-shrink:0}
     .regime-stack{height:8px;border-radius:99px;overflow:hidden;display:flex;gap:1px}
-    .regime-stack-g{height:100%;background:#3b82f6;transition:width .4s ease}
-    .regime-stack-e{height:100%;background:#a78bfa;transition:width .4s ease}
+    .regime-stack-g{height:100%;background:#2563EB;transition:width .4s ease}
+    .regime-stack-e{height:100%;background:#6D28D9;transition:width .4s ease}
     .regime-unidade-leg{display:flex;gap:10px;margin-top:4px}
-    .regime-unidade-leg span{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:rgba(255,255,255,.45)}
-    .regime-unidade-leg .rg{color:#60a5fa}
-    .regime-unidade-leg .re{color:#c4b5fd}
+    .regime-unidade-leg span{font-size:10px;font-weight:700;font-family:'DM Mono',monospace;color:rgba(23,32,27,0.72)}
+    .regime-unidade-leg .rg{color:#1D4ED8}
+    .regime-unidade-leg .re{color:#6D28D9}
   </style>
 </head>
 <body>
@@ -495,10 +495,10 @@
 </div>
 
 <div id="ecra-negado">
-<div style="font-size:48px;display:flex;align-items:center;justify-content:center"><i data-lucide="lock-keyhole" style="width:64px;height:64px;color:rgba(255,255,255,.3)"></i></div>
+<div style="font-size:48px;display:flex;align-items:center;justify-content:center"><i data-lucide="lock-keyhole" style="width:64px;height:64px;color:rgba(23,32,27,0.72)"></i></div>
   <div style="font-size:18px;font-weight:800">Acesso Negado</div>
-  <div style="font-size:13px;color:rgba(255,255,255,.5);text-align:center;max-width:300px">Esta página é exclusiva para a Direcção e Administração do SIGDOC.</div>
-  <a href="index.html" style="margin-top:16px;padding:10px 24px;background:#3b82f6;color:#fff;border-radius:99px;text-decoration:none;font-weight:700;font-size:13px">Voltar ao Início</a>
+  <div style="font-size:13px;color:rgba(23,32,27,0.72);text-align:center;max-width:300px">Esta página é exclusiva para a Direcção e Administração do SIGDOC.</div>
+  <a href="index.html" style="margin-top:16px;padding:10px 24px;background:#2563EB;color:#fff;border-radius:99px;text-decoration:none;font-weight:700;font-size:13px">Voltar ao Início</a>
 </div>
 
 <div id="ecra-principal">
@@ -529,7 +529,7 @@
   <div id="filtros-wrap" style="display:none"></div>
   <div id="periodo-global-wrap"></div>
   <div class="content" id="content">
-    <div style="display:flex;align-items:center;gap:10px;padding:40px;color:rgba(255,255,255,.4);font-size:13px">
+    <div style="display:flex;align-items:center;gap:10px;padding:40px;color:rgba(23,32,27,0.72);font-size:13px">
       <div class="spinner"></div> A carregar estatísticas…
     </div>
   </div>
@@ -578,7 +578,7 @@ import { esc as escHtml } from "./core/utils.js";
       ? window.SIGDOC_AUTHZ.temAlgumRole(docPerfil, roles)
       : [].concat(roles || []).includes(obterPerfilPrincipalEstatisticas(docPerfil));
   }
-  const CORES = ['#3b82f6','#10c886','#f59e0b','#ef4444','#a78bfa','#22d3ee','#f472b6','#84cc16','#fb923c','#e879f9'];
+  const CORES = ['#2563EB','#067647','#B45309','#B42318','#6D28D9','#22d3ee','#BE185D','#84cc16','#C2410C','#e879f9'];
   const ASSUNTOS_EST = {
     'ferias-licencas':'Férias e Licenças','abonos-salarios':'Abonos e Salários',
     'documentacao':'Documentação Pessoal','transferencias':'Transferências',
@@ -644,7 +644,7 @@ import { esc as escHtml } from "./core/utils.js";
     const skSec = (w = 160) => `
       <div style="margin:24px 0 12px;display:flex;align-items:center;gap:8px">
         ${skBlock(11, `${w}px`, 'border-radius:3px;flex-shrink:0')}
-        <div style="flex:1;height:1px;background:rgba(255,255,255,.07)"></div>
+        <div style="flex:1;height:1px;background:rgba(23,32,27,0.125)"></div>
       </div>`;
 
     const skKPI = () => `
@@ -732,7 +732,7 @@ import { esc as escHtml } from "./core/utils.js";
             ${skBlock(68, '100%', 'border-radius:12px')}
           </div>
         </div>
-        <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(23,32,27,0.125);display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
           ${Array(4).fill(0).map(() => `
             <div style="display:flex;flex-direction:column;gap:6px">
               ${skBlock(10, '62%', 'border-radius:3px')}
@@ -764,7 +764,7 @@ import { esc as escHtml } from "./core/utils.js";
         <div class="gc">
           ${skBlock(14, '52%', 'margin-bottom:18px;border-radius:4px')}
           ${Array(5).fill(0).map(() => `
-            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(23,32,27,0.095)">
               ${skBlock(12, '40%', 'border-radius:3px')}
               <div style="flex:1"></div>
               ${skBlock(22, '44px', 'border-radius:6px;flex-shrink:0')}
@@ -853,10 +853,10 @@ import { esc as escHtml } from "./core/utils.js";
     } catch(e) {
       console.error("Auth/Firestore error:", e);
       document.getElementById("ecra-carregando").innerHTML =
-        `<div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:99px;background:rgba(239,68,68,.1)"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></div>
-         <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.7)">Erro ao carregar</div>
-         <div style="font-size:11px;font-family:monospace;background:rgba(239,68,68,.1);padding:8px 14px;border-radius:8px;color:#fca5a5;max-width:300px;text-align:center">${e.code || e.message || String(e)}</div>
-         <a href="index.html" style="margin-top:8px;padding:9px 22px;border-radius:8px;background:rgba(59,130,246,.2);color:#60a5fa;border:1px solid rgba(59,130,246,.3);font-size:13px;font-weight:700;text-decoration:none">← Voltar</a>`;
+        `<div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:99px;background:rgba(239,68,68,.1)"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></div>
+         <div style="font-size:14px;font-weight:700;color:rgba(23,32,27,0.72)">Erro ao carregar</div>
+         <div style="font-size:11px;font-family:monospace;background:rgba(239,68,68,.1);padding:8px 14px;border-radius:8px;color:#B42318;max-width:300px;text-align:center">${e.code || e.message || String(e)}</div>
+         <a href="index.html" style="margin-top:8px;padding:9px 22px;border-radius:8px;background:rgba(59,130,246,.2);color:#1D4ED8;border:1px solid rgba(59,130,246,.3);font-size:13px;font-weight:700;text-decoration:none">← Voltar</a>`;
     }
   });
 
@@ -916,11 +916,11 @@ import { esc as escHtml } from "./core/utils.js";
     } catch(e) {
       console.error("Firestore error:", e);
       document.getElementById("content").innerHTML =
-        `<div style="display:flex;flex-direction:column;align-items:center;padding:48px;gap:14px;color:rgba(255,255,255,.4)">
-           <div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:99px;background:rgba(245,158,11,.1)"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
-           <div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.7)">Erro ao carregar estatísticas</div>
-           <div style="font-size:11px;font-family:monospace;background:rgba(239,68,68,.1);padding:8px 14px;border-radius:8px;color:#fca5a5">${e.code || e.message}</div>
-           <button onclick="location.reload()" style="display:flex;align-items:center;gap:6px;padding:9px 22px;border-radius:8px;background:rgba(59,130,246,.2);color:#60a5fa;border:1px solid rgba(59,130,246,.3);font-size:13px;font-weight:700;cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Tentar novamente</button>
+        `<div style="display:flex;flex-direction:column;align-items:center;padding:48px;gap:14px;color:rgba(23,32,27,0.72)">
+           <div style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:99px;background:rgba(245,158,11,.1)"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+           <div style="font-size:14px;font-weight:700;color:rgba(23,32,27,0.72)">Erro ao carregar estatísticas</div>
+           <div style="font-size:11px;font-family:monospace;background:rgba(239,68,68,.1);padding:8px 14px;border-radius:8px;color:#B42318">${e.code || e.message}</div>
+           <button onclick="location.reload()" style="display:flex;align-items:center;gap:6px;padding:9px 22px;border-radius:8px;background:rgba(59,130,246,.2);color:#1D4ED8;border:1px solid rgba(59,130,246,.3);font-size:13px;font-weight:700;cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Tentar novamente</button>
          </div>`;
     }
   }
@@ -1181,11 +1181,11 @@ import { esc as escHtml } from "./core/utils.js";
       <div id="banner-filtro" style="display:none;align-items:center;gap:10px;
            background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.18);
            border-radius:10px;padding:10px 16px;margin-bottom:16px;flex-wrap:wrap">
-        <span style="font-size:13px;font-weight:700;color:#60a5fa;display:flex;align-items:center;gap:6px"><i data-lucide="search" style="width:14px;height:14px"></i> Visualização filtrada</span>
-        <span id="banner-texto" style="font-size:12px;color:rgba(255,255,255,.5)"></span>
+        <span style="font-size:13px;font-weight:700;color:#1D4ED8;display:flex;align-items:center;gap:6px"><i data-lucide="search" style="width:14px;height:14px"></i> Visualização filtrada</span>
+        <span id="banner-texto" style="font-size:12px;color:rgba(23,32,27,0.72)"></span>
         <button onclick="window._limparFiltros()"
                 style="margin-left:auto;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);
-                       color:#60a5fa;border-radius:6px;font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px">
+                       color:#1D4ED8;border-radius:6px;font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px">
           <i data-lucide="x" style="width:11px;height:11px;stroke-width:2.5"></i> Limpar
         </button>
       </div>
@@ -1196,32 +1196,32 @@ import { esc as escHtml } from "./core/utils.js";
       <!-- KPIs: estrutura fixa — só os valores são actualizados -->
       <div class="kpi-strip">
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="users" style="color:#3b82f6"></i></div>
-          <div class="kpi-val" style="color:#3b82f6" data-kpi="total">—</div>
+          <div class="kpi-icon"><i data-lucide="users" style="color:#2563EB"></i></div>
+          <div class="kpi-val" style="color:#2563EB" data-kpi="total">—</div>
           <div class="kpi-lbl">Total Funcionários</div>
           <div class="kpi-sub" data-kpi="activos">—</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="user-round" style="color:#3b82f6"></i></div>
-          <div class="kpi-val" style="color:#3b82f6" data-kpi="masc">—</div>
+          <div class="kpi-icon"><i data-lucide="user-round" style="color:#2563EB"></i></div>
+          <div class="kpi-val" style="color:#2563EB" data-kpi="masc">—</div>
           <div class="kpi-lbl">Masculino</div>
           <div class="kpi-sub" data-kpi="pctMasc">—</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="user-round" style="color:#f472b6"></i></div>
-          <div class="kpi-val" style="color:#f472b6" data-kpi="fem">—</div>
+          <div class="kpi-icon"><i data-lucide="user-round" style="color:#BE185D"></i></div>
+          <div class="kpi-val" style="color:#BE185D" data-kpi="fem">—</div>
           <div class="kpi-lbl">Feminino</div>
           <div class="kpi-sub" data-kpi="pctFem">—</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="cake" style="color:#f59e0b"></i></div>
-          <div class="kpi-val" style="color:#f59e0b" data-kpi="idMed">—</div>
+          <div class="kpi-icon"><i data-lucide="cake" style="color:#B45309"></i></div>
+          <div class="kpi-val" style="color:#B45309" data-kpi="idMed">—</div>
           <div class="kpi-lbl">Idade Média</div>
           <div class="kpi-sub">anos</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="banknote" style="color:#10c886"></i></div>
-          <div class="kpi-val" style="color:#10c886;font-size:17px" data-kpi="massa">—</div>
+          <div class="kpi-icon"><i data-lucide="banknote" style="color:#067647"></i></div>
+          <div class="kpi-val" style="color:#067647;font-size:17px" data-kpi="massa">—</div>
           <div class="kpi-lbl">Massa Salarial</div>
           <div class="kpi-sub" data-kpi="nSalarios">—</div>
         </div>
@@ -1342,7 +1342,7 @@ import { esc as escHtml } from "./core/utils.js";
     if (!banner || !texto) return;
     const nFiltros = Object.values(_filtros).filter(Boolean).length;
     if (nFiltros > 0) {
-      texto.innerHTML = `Mostrando <strong style="color:#e2e8f0">${funcs.length}</strong> de <strong style="color:#e2e8f0">${_todosOsFuncs.length}</strong> funcionários.`;
+      texto.innerHTML = `Mostrando <strong style="color:#17201B">${funcs.length}</strong> de <strong style="color:#17201B">${_todosOsFuncs.length}</strong> funcionários.`;
       banner.style.display = 'flex';
     } else {
       banner.style.display = 'none';
@@ -1432,12 +1432,12 @@ import { esc as escHtml } from "./core/utils.js";
       <div onclick="window._abrirDrill('Actividade no Período', 'Todos os documentos gerados no intervalo selecionado', _todosOsDocs, 'documento')" 
            style="background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);border-radius:12px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer">
         <div>
-          <div style="font-size:24px;font-weight:900;color:#60a5fa;font-family:'DM Mono',monospace">${n}</div>
-          <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px">Documentos gerados no período</div>
+          <div style="font-size:24px;font-weight:900;color:#1D4ED8;font-family:'DM Mono',monospace">${n}</div>
+          <div style="font-size:11px;font-weight:700;color:rgba(23,32,27,0.72);text-transform:uppercase;letter-spacing:1px">Documentos gerados no período</div>
         </div>
         <div style="text-align:right">
-          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-bottom:4px">Média diária</div>
-          <div style="font-size:16px;font-weight:800;color:#e2e8f0;font-family:'DM Mono',monospace">${_periodoDocs ? (n/_periodoDocs).toFixed(1) : '—'}</div>
+          <div style="font-size:11px;color:rgba(23,32,27,0.72);margin-bottom:4px">Média diária</div>
+          <div style="font-size:16px;font-weight:800;color:#17201B;font-family:'DM Mono',monospace">${_periodoDocs ? (n/_periodoDocs).toFixed(1) : '—'}</div>
         </div>
       </div>`;
   }
@@ -1467,20 +1467,20 @@ import { esc as escHtml } from "./core/utils.js";
         <div class="gen-body">
           <div class="gen-donut-wrap">
             <svg width="160" height="160" viewBox="0 0 100 100" style="transform:rotate(-90deg)">
-              <circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="12"/>
-              <circle cx="50" cy="50" r="${R}" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round" stroke-dasharray="${segM} ${circ-segM}" stroke-dashoffset="${offM}" data-tt="Masculino|${masc} func.|${pctM}%|#3b82f6" style="cursor:pointer"/>
-              <circle cx="50" cy="50" r="${R}" fill="none" stroke="#f472b6" stroke-width="12" stroke-linecap="round" stroke-dasharray="${segF} ${circ-segF}" stroke-dashoffset="${offF}" data-tt="Feminino|${fem} func.|${pctF}%|#f472b6" style="cursor:pointer"/>
+              <circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(23,32,27,0.095)" stroke-width="12"/>
+              <circle cx="50" cy="50" r="${R}" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-dasharray="${segM} ${circ-segM}" stroke-dashoffset="${offM}" data-tt="Masculino|${masc} func.|${pctM}%|#2563EB" style="cursor:pointer"/>
+              <circle cx="50" cy="50" r="${R}" fill="none" stroke="#BE185D" stroke-width="12" stroke-linecap="round" stroke-dasharray="${segF} ${circ-segF}" stroke-dashoffset="${offF}" data-tt="Feminino|${fem} func.|${pctF}%|#BE185D" style="cursor:pointer"/>
             </svg>
             <div class="gen-donut-center"><div class="gen-donut-pct">${pctM}%</div><div class="gen-donut-lbl">Masculino</div></div>
           </div>
           <div class="gen-details">
-            <div class="gen-det-card"><div class="gen-det-left"><div class="gen-det-pill" style="background:#3b82f6"></div><div><div class="gen-det-nome">Masculino</div><div class="gen-det-sub">${masc} funcionários</div></div></div><div class="gen-det-right"><div class="gen-det-pct" style="color:#3b82f6">${pctM}%</div></div></div>
-            <div class="gen-det-card"><div class="gen-det-left"><div class="gen-det-pill" style="background:#f472b6"></div><div><div class="gen-det-nome">Feminino</div><div class="gen-det-sub">${fem} funcionárias</div></div></div><div class="gen-det-right"><div class="gen-det-pct" style="color:#f472b6">${pctF}%</div></div></div>
+            <div class="gen-det-card"><div class="gen-det-left"><div class="gen-det-pill" style="background:#2563EB"></div><div><div class="gen-det-nome">Masculino</div><div class="gen-det-sub">${masc} funcionários</div></div></div><div class="gen-det-right"><div class="gen-det-pct" style="color:#2563EB">${pctM}%</div></div></div>
+            <div class="gen-det-card"><div class="gen-det-left"><div class="gen-det-pill" style="background:#BE185D"></div><div><div class="gen-det-nome">Feminino</div><div class="gen-det-sub">${fem} funcionárias</div></div></div><div class="gen-det-right"><div class="gen-det-pct" style="color:#BE185D">${pctF}%</div></div></div>
           </div>
         </div>
         <div class="gen-footer">
-          <div><div class="gen-stat-lbl">Activos M</div><div class="gen-stat-val" style="color:#60a5fa">${activosM}</div></div>
-          <div><div class="gen-stat-lbl">Activas F</div><div class="gen-stat-val" style="color:#f472b6">${activosF}</div></div>
+          <div><div class="gen-stat-lbl">Activos M</div><div class="gen-stat-val" style="color:#1D4ED8">${activosM}</div></div>
+          <div><div class="gen-stat-lbl">Activas F</div><div class="gen-stat-val" style="color:#BE185D">${activosF}</div></div>
           <div><div class="gen-stat-lbl">Idade Média M</div><div class="gen-stat-val">${idM}</div></div>
           <div><div class="gen-stat-lbl">Idade Média F</div><div class="gen-stat-val">${idF}</div></div>
         </div>
@@ -1499,8 +1499,8 @@ import { esc as escHtml } from "./core/utils.js";
     });
     const mx = Math.max(...d.map(x => Math.max(x.m, x.fem)), 1);
     document.getElementById("piramide").innerHTML = [...d].reverse().map(x =>
-      `<div class="pir-linha"><div class="pir-n">${x.m}</div><div style="display:flex;justify-content:flex-end;width:100%"><div class="pir-bm" style="width:${Math.round(x.m/mx*100)}%" data-tt="Masculino · ${x.f}|${x.m} func.||#60a5fa"></div></div><div class="pir-eixo">${x.f}</div><div style="width:100%"><div class="pir-bf" style="width:${Math.round(x.fem/mx*100)}%" data-tt="Feminino · ${x.f}|${x.fem} func.||#f472b6"></div></div><div class="pir-n">${x.fem}</div></div>`).join("") +
-      `<div class="pir-leg"><div class="pir-leg-item"><div class="pir-dot" style="background:#60a5fa"></div>Masculino</div><div class="pir-leg-item"><div class="pir-dot" style="background:#f472b6"></div>Feminino</div></div>`;
+      `<div class="pir-linha"><div class="pir-n">${x.m}</div><div style="display:flex;justify-content:flex-end;width:100%"><div class="pir-bm" style="width:${Math.round(x.m/mx*100)}%" data-tt="Masculino · ${x.f}|${x.m} func.||#1D4ED8"></div></div><div class="pir-eixo">${x.f}</div><div style="width:100%"><div class="pir-bf" style="width:${Math.round(x.fem/mx*100)}%" data-tt="Feminino · ${x.f}|${x.fem} func.||#BE185D"></div></div><div class="pir-n">${x.fem}</div></div>`).join("") +
+      `<div class="pir-leg"><div class="pir-leg-item"><div class="pir-dot" style="background:#1D4ED8"></div>Masculino</div><div class="pir-leg-item"><div class="pir-dot" style="background:#BE185D"></div>Feminino</div></div>`;
   }
 
   function renderDonut(id, dados) {
@@ -1514,7 +1514,7 @@ import { esc as escHtml } from "./core/utils.js";
       const s = { ...d, pct, offset: cm, color: CORES[i % CORES.length] };
       cm += pct; return s;
     });
-    el.innerHTML = `<div class="donut-wrap"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="${sw}"/>${segs.map(s => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${circ*s.pct/100} ${circ*(1-s.pct/100)}" stroke-dashoffset="${circ*(25-s.offset)/100}" data-tt="${s.label}|${s.val} func.|${Math.round(s.pct)}%|${s.color}" style="cursor:pointer"/>`).join("")}<text x="${cx}" y="${cy+6}" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="22" font-weight="800" font-family="DM Mono,monospace">${total}</text></svg><div class="donut-leg">${segs.map(s => `<div class="donut-item"><div class="donut-dot" style="background:${s.color}"></div><div class="donut-txt">${s.label}</div><div class="donut-n">${s.val}</div></div>`).join("")}</div></div>`;
+    el.innerHTML = `<div class="donut-wrap"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(23,32,27,0.095)" stroke-width="${sw}"/>${segs.map(s => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${circ*s.pct/100} ${circ*(1-s.pct/100)}" stroke-dashoffset="${circ*(25-s.offset)/100}" data-tt="${s.label}|${s.val} func.|${Math.round(s.pct)}%|${s.color}" style="cursor:pointer"/>`).join("")}<text x="${cx}" y="${cy+6}" text-anchor="middle" fill="rgba(23,32,27,0.72)" font-size="22" font-weight="800" font-family="DM Mono,monospace">${total}</text></svg><div class="donut-leg">${segs.map(s => `<div class="donut-item"><div class="donut-dot" style="background:${s.color}"></div><div class="donut-txt">${s.label}</div><div class="donut-n">${s.val}</div></div>`).join("")}</div></div>`;
   }
 
   function renderEvolucaoCadastros(funcs) {
@@ -1540,16 +1540,16 @@ import { esc as escHtml } from "./core/utils.js";
     let bars = '';
     for (let i = 0; i <= 3; i++) {
       const y = padT + (svgH - padT - padB) * i / 3;
-      bars += `<line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" opacity=".1"/>`;
+      bars += `<line x1="${padL}" y1="${y}" x2="${svgW-padR}" y2="${y}" stroke="#17201B" stroke-width="1" opacity=".1"/>`;
     }
     meses.forEach((m, i) => {
       const esteM = m.mes === agora.getMonth() && m.ano === agora.getFullYear();
       const barH = Math.max((m.n/maxN) * (svgH-padT-padB), m.n > 0 ? 3 : 1);
       const x = padL + i * barW + gap/2, y = padT + (svgH-padT-padB) - barH;
-      bars += `<rect x="${x}" y="${y}" width="${barW-gap}" height="${barH}" rx="3" fill="${esteM?'#10c886':'#a78bfa'}" data-tt="${m.label}|${m.n} cadastro${m.n!==1?'s':''}||${esteM?'#10c886':'#a78bfa'}"/>`;
-      if (m.n > 0) bars += `<text x="${x+(barW-gap)/2}" y="${y-4}" text-anchor="middle" font-size="9" fill="${esteM?'#10c886':'#a78bfa'}" font-weight="700" font-family="DM Mono,monospace">${m.n}</text>`;
+      bars += `<rect x="${x}" y="${y}" width="${barW-gap}" height="${barH}" rx="3" fill="${esteM?'#067647':'#6D28D9'}" data-tt="${m.label}|${m.n} cadastro${m.n!==1?'s':''}||${esteM?'#067647':'#6D28D9'}"/>`;
+      if (m.n > 0) bars += `<text x="${x+(barW-gap)/2}" y="${y-4}" text-anchor="middle" font-size="9" fill="${esteM?'#067647':'#6D28D9'}" font-weight="700" font-family="DM Mono,monospace">${m.n}</text>`;
     });
-    el.innerHTML = `<svg width="100%" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">${bars}</svg><div style="display:flex;padding:3px 0 0 ${padL}px">${meses.map(m => `<span style="flex:1;text-align:center;font-size:9px;color:#94a3b8">${m.label}</span>`).join('')}</div>`;
+    el.innerHTML = `<svg width="100%" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">${bars}</svg><div style="display:flex;padding:3px 0 0 ${padL}px">${meses.map(m => `<span style="flex:1;text-align:center;font-size:9px;color:#5B6660">${m.label}</span>`).join('')}</div>`;
   }
 
   function renderQualidade(funcs) {
@@ -1561,8 +1561,8 @@ import { esc as escHtml } from "./core/utils.js";
       { key:'inss', label:'INSS', critico:true }, { key:'banco', label:'Banco', critico:true }
     ];
     const score = Math.round(CAMPOS.reduce((acc, c) => acc + (funcs.filter(f => f[c.key]).length / total * 100), 0) / CAMPOS.length);
-    const cor = p => p >= 85 ? '#10c886' : p >= 65 ? '#f59e0b' : '#ef4444';
-    el.innerHTML = `<div style="background:#1a2236;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px;display:flex;align-items:center;gap:24px"><div style="text-align:center"><div style="font-size:32px;font-weight:900;color:${cor(score)};font-family:'DM Mono',monospace">${score}%</div><div style="font-size:9px;color:rgba(255,255,255,.3);text-transform:uppercase">Score Global</div></div><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${CAMPOS.map(c => { const p = Math.round(funcs.filter(f => f[c.key]).length/total*100); return `<div><div style="font-size:9px;color:rgba(255,255,255,.4);margin-bottom:3px">${c.label}</div><div style="height:4px;background:rgba(255,255,255,.05);border-radius:2px"><div style="height:100%;width:${p}%;background:${cor(p)};border-radius:2px"></div></div></div>`; }).join('')}</div></div>`;
+    const cor = p => p >= 85 ? '#067647' : p >= 65 ? '#B45309' : '#B42318';
+    el.innerHTML = `<div style="background:#FFFFFF;border:1px solid rgba(23,32,27,0.125);border-radius:14px;padding:20px;display:flex;align-items:center;gap:24px"><div style="text-align:center"><div style="font-size:32px;font-weight:900;color:${cor(score)};font-family:'DM Mono',monospace">${score}%</div><div style="font-size:9px;color:rgba(23,32,27,0.72);text-transform:uppercase">Score Global</div></div><div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${CAMPOS.map(c => { const p = Math.round(funcs.filter(f => f[c.key]).length/total*100); return `<div><div style="font-size:9px;color:rgba(23,32,27,0.72);margin-bottom:3px">${c.label}</div><div style="height:4px;background:rgba(23,32,27,0.095);border-radius:2px"><div style="height:100%;width:${p}%;background:${cor(p)};border-radius:2px"></div></div></div>`; }).join('')}</div></div>`;
   }
 
   function renderCobertura(funcs, unidades) {
@@ -1641,22 +1641,22 @@ import { esc as escHtml } from "./core/utils.js";
     elKpi.innerHTML = `
       <div class="regime-kpi total">
         <div class="regime-kpi-lbl">Total Funcionários</div>
-        <div class="regime-kpi-val" style="color:#10c886">${r.total}</div>
+        <div class="regime-kpi-val" style="color:#067647">${r.total}</div>
         <div class="regime-kpi-sub">universo filtrado</div>
       </div>
       <div class="regime-kpi geral">
         <div class="regime-kpi-lbl">Regime Geral</div>
-        <div class="regime-kpi-val" style="color:#60a5fa">${r.geral}</div>
-        <span class="regime-kpi-badge" style="background:rgba(59,130,246,.15);color:#60a5fa">${r.pctGeral}%</span>
+        <div class="regime-kpi-val" style="color:#1D4ED8">${r.geral}</div>
+        <span class="regime-kpi-badge" style="background:rgba(59,130,246,.15);color:#1D4ED8">${r.pctGeral}%</span>
       </div>
       <div class="regime-kpi especial">
         <div class="regime-kpi-lbl">Regime Especial</div>
-        <div class="regime-kpi-val" style="color:#c4b5fd">${r.especial}</div>
-        <span class="regime-kpi-badge" style="background:rgba(167,139,250,.15);color:#c4b5fd">${r.pctEspecial}%</span>
+        <div class="regime-kpi-val" style="color:#6D28D9">${r.especial}</div>
+        <span class="regime-kpi-badge" style="background:rgba(167,139,250,.15);color:#6D28D9">${r.pctEspecial}%</span>
       </div>
       <div class="regime-kpi alerta">
         <div class="regime-kpi-lbl">Sem Regime Definido</div>
-        <div class="regime-kpi-val" style="color:${r.semRegime > 0 ? '#f59e0b' : 'rgba(255,255,255,.3)'}">${r.semRegime}</div>
+        <div class="regime-kpi-val" style="color:${r.semRegime > 0 ? '#B45309' : 'rgba(23,32,27,0.72)'}">${r.semRegime}</div>
         <div class="regime-kpi-sub">${r.semRegime > 0 ? 'requer atenção' : 'cadastro completo'}</div>
       </div>`;
 
@@ -1702,7 +1702,7 @@ import { esc as escHtml } from "./core/utils.js";
 
   function renderFunilEstados(pedidos) {
     const el = document.getElementById('sec-funil'); if (!el || !pedidos.length) return;
-    const O = ['novo','em_analise','respondido','fechado'], L = {novo:'Novo',em_analise:'Análise',respondido:'Resp.',fechado:'Fechado'}, C = ['#60a5fa','#fcd34d','#6ee7b7','#94a3b8'];
+    const O = ['novo','em_analise','respondido','fechado'], L = {novo:'Novo',em_analise:'Análise',respondido:'Resp.',fechado:'Fechado'}, C = ['#1D4ED8','#B45309','#067647','#5B6660'];
     const counts = {}; pedidos.forEach(p => { const e = p.estado||'novo'; counts[e] = (counts[e]||0)+1; });
     const total = pedidos.length, vals = [total, total-(counts['novo']||0), (counts['respondido']||0)+(counts['fechado']||0), counts['fechado']||0];
     const W = 260, slotH = 40, gap = 4;
@@ -1727,8 +1727,8 @@ import { esc as escHtml } from "./core/utils.js";
   function renderWaffle(pedidos) {
     const el = document.getElementById('sec-waffle'); if (!el || !pedidos.length) return;
     const taxa = Math.round(pedidos.filter(p=>p.estado==='fechado').length/pedidos.length*100);
-    let pts = ''; for(let i=0; i<100; i++) pts += `<circle cx="${(i%10)*20+10}" cy="${Math.floor(i/10)*20+10}" r="7" fill="${i<taxa?'#10c886':'rgba(255,255,255,.05)'}"/>`;
-    el.innerHTML = `<div style="text-align:center"><div style="font-size:32px;font-weight:900;color:#10c886">${taxa}%</div><svg width="200" height="200" viewBox="0 0 200 200">${pts}</svg></div>`;
+    let pts = ''; for(let i=0; i<100; i++) pts += `<circle cx="${(i%10)*20+10}" cy="${Math.floor(i/10)*20+10}" r="7" fill="${i<taxa?'#067647':'rgba(23,32,27,0.095)'}"/>`;
+    el.innerHTML = `<div style="text-align:center"><div style="font-size:32px;font-weight:900;color:#067647">${taxa}%</div><svg width="200" height="200" viewBox="0 0 200 200">${pts}</svg></div>`;
   }
 
   function renderSparkline(pedidos) {
@@ -1743,7 +1743,7 @@ import { esc as escHtml } from "./core/utils.js";
     const el = document.getElementById('sec-heatmap'); if (!el || !pedidos.length) return;
     const counts = Array(7).fill(0); pedidos.forEach(p => { const ms = toMs(p.criadoEm); if(ms) counts[new Date(ms).getDay()]++; });
     const max = Math.max(...counts, 1), DIAS = ['D','S','T','Q','Q','S','S'];
-    el.innerHTML = `<div style="display:flex;gap:4px;justify-content:center">${counts.map((n,i) => `<div style="flex:1;text-align:center"><div style="height:40px;background:rgba(99,102,241,${0.1+(n/max)*0.8});border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">${n}</div><div style="font-size:9px;margin-top:4px;color:rgba(255,255,255,.3)">${DIAS[i]}</div></div>`).join('')}</div>`;
+    el.innerHTML = `<div style="display:flex;gap:4px;justify-content:center">${counts.map((n,i) => `<div style="flex:1;text-align:center"><div style="height:40px;background:rgba(99,102,241,${0.1+(n/max)*0.8});border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">${n}</div><div style="font-size:9px;margin-top:4px;color:rgba(23,32,27,0.72)">${DIAS[i]}</div></div>`).join('')}</div>`;
   }
 
   function renderLollipop(pedidos) {
@@ -1754,8 +1754,8 @@ import { esc as escHtml } from "./core/utils.js";
     el.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px">${dados.map(([k,v],i) => `
       <div onclick="window._abrirDrill('Assunto: ${ASSUNTOS_EST[k]||k}', 'Lista de pedidos sobre este tema', _pedidosSec.filter(p => (p.assunto||'outro') === '${k}'), 'pedido')" 
            style="display:flex;align-items:center;gap:10px;cursor:pointer">
-        <div style="width:80px;font-size:10px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis">${ASSUNTOS_EST[k]||k}</div>
-        <div style="flex:1;height:2px;background:rgba(255,255,255,.1);position:relative">
+        <div style="width:80px;font-size:10px;color:rgba(23,32,27,0.72);overflow:hidden;text-overflow:ellipsis">${ASSUNTOS_EST[k]||k}</div>
+        <div style="flex:1;height:2px;background:rgba(23,32,27,0.16);position:relative">
           <div style="position:absolute;right:0;top:-4px;width:10px;height:10px;border-radius:50%;background:${CORES[i%CORES.length]}"></div>
           <div style="height:100%;width:${v/max*100}%;background:${CORES[i%CORES.length]}"></div>
         </div>
@@ -1766,7 +1766,7 @@ import { esc as escHtml } from "./core/utils.js";
   function renderReunioesRing(reunioes) {
     const el = document.getElementById('sec-reunioes-ring'); if (!el || !reunioes.length) return;
     const total = reunioes.length, c = {}; reunioes.forEach(r => { const e = r.estado||'pendente'; c[e]=(c[e]||0)+1; });
-    const E = ['realizada','confirmada','pendente'], CO = {realizada:'#8b5cf6',confirmada:'#10b981',pendente:'#f59e0b'};
+    const E = ['realizada','confirmada','pendente'], CO = {realizada:'#8b5cf6',confirmada:'#067647',pendente:'#B45309'};
     el.innerHTML = `<div style="display:flex;align-items:center;gap:15px">
       <div onclick="window._abrirDrill('Todas as Reuniões', 'Lista completa de reuniões no período', _reunioesSec, 'reuniao')" 
            style="font-size:24px;font-weight:900;font-family:'DM Mono',monospace;cursor:pointer">${total}</div>
@@ -1777,7 +1777,7 @@ import { esc as escHtml } from "./core/utils.js";
             <span>${e}</span>
             <span style="color:${CO[e]}">${c[e]||0}</span>
           </div>
-          <div style="height:3px;background:rgba(255,255,255,.05);border-radius:2px">
+          <div style="height:3px;background:rgba(23,32,27,0.095);border-radius:2px">
             <div style="height:100%;width:${(c[e]||0)/total*100}%;background:${CO[e]};border-radius:2px"></div>
           </div>
         </div>`).join('')}</div>
@@ -1877,7 +1877,7 @@ import { esc as escHtml } from "./core/utils.js";
       margin:       [10, 10],
       filename:     `SIGDOC_Relatorio_Executivo_${new Date().toISOString().slice(0,10)}.pdf`,
       image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#0d1422' },
+      html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#F4F5F2' },
       jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
 
@@ -1939,7 +1939,7 @@ import { esc as escHtml } from "./core/utils.js";
         dados.forEach(d => {
           const data = new Date(toMs(d.criadoEm)).toLocaleDateString('pt-PT');
           const assunto = ASSUNTOS_EST[d.assunto] || d.assunto || '—';
-          const cor = d.estado === 'fechado' ? '#10c886' : d.estado === 'respondido' ? '#3b82f6' : '#f59e0b';
+          const cor = d.estado === 'fechado' ? '#067647' : d.estado === 'respondido' ? '#2563EB' : '#B45309';
           html += `<tr>
             <td>${data}</td>
             <td style="font-weight:700">${escHtml(assunto)}</td>
@@ -1951,7 +1951,7 @@ import { esc as escHtml } from "./core/utils.js";
         html += `<th>Data</th><th>Assunto</th><th>Participantes</th><th>Estado</th></tr></thead><tbody>`;
         dados.forEach(d => {
           const data = new Date(toMs(d.criadoEm)).toLocaleDateString('pt-PT');
-          const cor = d.estado === 'realizada' ? '#8b5cf6' : d.estado === 'confirmada' ? '#10b981' : '#f59e0b';
+          const cor = d.estado === 'realizada' ? '#8b5cf6' : d.estado === 'confirmada' ? '#067647' : '#B45309';
           html += `<tr>
             <td>${data}</td>
             <td style="font-weight:700">${escHtml(d.assunto || '—')}</td>
@@ -2053,7 +2053,7 @@ import { esc as escHtml } from "./core/utils.js";
     // ── Renderizar um cartão de extremo ──
     function cartaoExtremo({ f, tipo }) {
       const isMaisNovo  = tipo === 'novo';
-      const cor         = isMaisNovo ? '#60a5fa' : '#fbbf24';
+      const cor         = isMaisNovo ? '#1D4ED8' : '#B45309';
       const cardClass   = isMaisNovo ? 'ee-card-novo' : 'ee-card-velho';
       const badgeClass  = isMaisNovo ? 'ee-badge-novo' : 'ee-badge-velho';
       const icone       = isMaisNovo
@@ -2088,7 +2088,7 @@ import { esc as escHtml } from "./core/utils.js";
       <div class="ee-diff-bar">
         <div class="ee-diff-txt">Amplitude geracional entre os dois extremos</div>
         <div style="text-align:right">
-          <div class="ee-diff-val">${diffAnos} <span style="font-size:14px;color:rgba(255,255,255,.35)">anos</span></div>
+          <div class="ee-diff-val">${diffAnos} <span style="font-size:14px;color:rgba(23,32,27,0.72)">anos</span></div>
           <div class="ee-diff-sub">de diferença</div>
         </div>
       </div>` : '';
@@ -2208,13 +2208,13 @@ import { esc as escHtml } from "./core/utils.js";
       if (f.emReforma) {
         if (distAnosDec >= 1)
           return { cor: '#dc2626', bg: 'rgba(220,38,38,.22)', dot: '<span class="status-dot" style="background:#dc2626"></span>', label: 'Atraso crítico', urgente: true };
-        return   { cor: '#ef4444', bg: 'rgba(239,68,68,.18)', dot: '<span class="status-dot" style="background:#ef4444"></span>', label: 'Em reforma', urgente: false };
+        return   { cor: '#B42318', bg: 'rgba(239,68,68,.18)', dot: '<span class="status-dot" style="background:#B42318"></span>', label: 'Em reforma', urgente: false };
       }
       if (distAnosDec <= 1)
-        return { cor: '#f59e0b', bg: 'rgba(245,158,11,.18)', dot: '<span class="status-dot" style="background:#f59e0b"></span>', label: 'Crítico', urgente: false };
+        return { cor: '#B45309', bg: 'rgba(245,158,11,.18)', dot: '<span class="status-dot" style="background:#B45309"></span>', label: 'Crítico', urgente: false };
       if (distAnosDec <= 3)
-        return { cor: '#f59e0b', bg: 'rgba(245,158,11,.14)', dot: '<span class="status-dot" style="background:#f59e0b"></span>', label: 'Atenção', urgente: false };
-      return    { cor: '#10c886', bg: 'rgba(16,200,134,.12)', dot: '<span class="status-dot" style="background:#10c886"></span>', label: 'Normal', urgente: false };
+        return { cor: '#B45309', bg: 'rgba(245,158,11,.14)', dot: '<span class="status-dot" style="background:#B45309"></span>', label: 'Atenção', urgente: false };
+      return    { cor: '#067647', bg: 'rgba(16,200,134,.12)', dot: '<span class="status-dot" style="background:#067647"></span>', label: 'Normal', urgente: false };
     }
 
     // ── Abreviatura de unidade (reutiliza padrão existente no ficheiro) ──
@@ -2256,13 +2256,13 @@ import { esc as escHtml } from "./core/utils.js";
     const nAtencao  = candidatos.filter(f => !f.emReforma && (f.distancia.anos + f.distancia.meses / 12) > 1 && (f.distancia.anos + f.distancia.meses / 12) <= 3).length;
 
     const badgeVencidos = nVencidos > 0
-      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(220,38,38,.20);color:#fca5a5;border:1px solid rgba(220,38,38,.35);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#dc2626"></span> ${nVencidos} com reforma vencida</span>`
+      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(220,38,38,.20);color:#B42318;border:1px solid rgba(220,38,38,.35);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#dc2626"></span> ${nVencidos} com reforma vencida</span>`
       : '';
     const badgesCriticos = nCriticos > 0
-      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(245,158,11,.14);color:#f59e0b;border:1px solid rgba(245,158,11,.25);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#f59e0b"></span> ${nCriticos} crítico${nCriticos > 1 ? 's' : ''} (≤ 1 ano)</span>`
+      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(245,158,11,.14);color:#B45309;border:1px solid rgba(245,158,11,.25);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#B45309"></span> ${nCriticos} crítico${nCriticos > 1 ? 's' : ''} (≤ 1 ano)</span>`
       : '';
     const badgesAtencao = nAtencao > 0
-      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(245,158,11,.14);color:#f59e0b;border:1px solid rgba(245,158,11,.25);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#f59e0b"></span> ${nAtencao} em atenção (≤ 3 anos)</span>`
+      ? `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(245,158,11,.14);color:#B45309;border:1px solid rgba(245,158,11,.25);display:inline-flex;align-items:center;gap:5px"><span class="status-dot" style="background:#B45309"></span> ${nAtencao} em atenção (≤ 3 anos)</span>`
       : '';
 
     // ── Gerar itens da lista ──
@@ -2300,7 +2300,7 @@ import { esc as escHtml } from "./core/utils.js";
           <div class="reforma-info">
             <div class="reforma-nome">${escHtml(f.nome || '—')}</div>
             <div class="reforma-unidade">${escHtml(abrvUnidade(f.unidade))}</div>
-            <div style="margin-top:6px;height:4px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden">
+            <div style="margin-top:6px;height:4px;background:rgba(23,32,27,0.125);border-radius:99px;overflow:hidden">
               <div style="height:100%;width:${barra}%;background:${cor};border-radius:99px;transition:width .4s ease"></div>
             </div>${linhaExcedido}
           </div>${blocoStats}
@@ -2334,8 +2334,8 @@ import { esc as escHtml } from "./core/utils.js";
               lista.classList.contains('aberta') ? 'Recolher lista' : 'Ver lista detalhada';
           "
           style="width:100%;display:flex;align-items:center;justify-content:space-between;
-                 background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
-                 border-radius:10px;padding:12px 16px;cursor:pointer;color:#e2e8f0;
+                 background:rgba(23,32,27,0.08);border:1px solid rgba(23,32,27,0.14);
+                 border-radius:10px;padding:12px 16px;cursor:pointer;color:#17201B;
                  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;
                  margin-bottom:12px">
           <span class="reforma-toggle-txt">Recolher lista</span>
@@ -2437,7 +2437,7 @@ import { esc as escHtml } from "./core/utils.js";
 
     const d = calcFormacao(funcs);
 
-    const CORES = ['#3b82f6','#10b981','#f59e0b','#a78bfa','#f472b6','#34d399','#fb923c','#60a5fa'];
+    const CORES = ['#2563EB','#067647','#B45309','#6D28D9','#BE185D','#067647','#C2410C','#1D4ED8'];
 
     function barra(label, count, max, cor, clickFn) {
       const pct = max ? Math.round(count / max * 100) : 0;
@@ -2477,14 +2477,14 @@ import { esc as escHtml } from "./core/utils.js";
       return `
         <div class="donut-wrap">
           <svg width="80" height="80" viewBox="0 0 80 80" style="transform:rotate(-90deg);flex-shrink:0">
-            <circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="9"/>
+            <circle cx="40" cy="40" r="${R}" fill="none" stroke="rgba(23,32,27,0.095)" stroke-width="9"/>
             ${segs}
           </svg>
           <div class="donut-leg">${legItems}</div>
         </div>`;
     }
 
-    const kpiCor = d.percentagem > 30 ? '#10b981' : d.percentagem > 10 ? '#f59e0b' : '#3b82f6';
+    const kpiCor = d.percentagem > 30 ? '#067647' : d.percentagem > 10 ? '#B45309' : '#2563EB';
     const maxCurso = d.porCurso[0]?.count || 1;
     const maxInst  = d.porInst[0]?.count  || 1;
 
@@ -2501,27 +2501,27 @@ import { esc as escHtml } from "./core/utils.js";
 
     // Barras de ano curricular
     const barrasAno = d.porAno.map(({ label, count }) =>
-      barra(label, count, d.porAno[0]?.count || 1, '#a78bfa')
+      barra(label, count, d.porAno[0]?.count || 1, '#6D28D9')
     ).join('') || '<div class="vazio">Ano não registado</div>';
 
     // Tabela inline (max 50 linhas; botão para ver todos no drill)
     const MAX_TAB = 50;
     const linhasTab = d.listaDetalhada.slice(0, MAX_TAB).map(p => `
       <tr>
-        <td style="font-weight:700;color:#e2e8f0">${escHtml(p.nome)}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.numero)}</td>
+        <td style="font-weight:700;color:#17201B">${escHtml(p.nome)}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.numero)}</td>
         <td>${escHtml(p.curso)}</td>
-        <td><span class="drill-badge" style="background:rgba(167,139,250,.12);color:#a78bfa">${p.ano}</span></td>
-        <td style="font-size:11px;color:rgba(255,255,255,.5)">${escHtml(p.inst)}</td>
-        <td style="font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.modalidade)}</td>
-        <td style="font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.unidade)}</td>
+        <td><span class="drill-badge" style="background:rgba(167,139,250,.12);color:#6D28D9">${p.ano}</span></td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.inst)}</td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.modalidade)}</td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.unidade)}</td>
       </tr>`).join('');
 
     const rodapeTab = d.listaDetalhada.length > MAX_TAB
-      ? `<tr><td colspan="7" style="text-align:center;padding:12px;font-size:11px;color:rgba(255,255,255,.3)">
+      ? `<tr><td colspan="7" style="text-align:center;padding:12px;font-size:11px;color:rgba(23,32,27,0.72)">
            … e mais ${d.listaDetalhada.length - MAX_TAB} funcionários.
            <span onclick="window._abrirDrillFormacao('todos')"
-                 style="color:#3b82f6;cursor:pointer;font-weight:700"> Ver todos →</span>
+                 style="color:#2563EB;cursor:pointer;font-weight:700"> Ver todos →</span>
          </td></tr>` : '';
 
     wrap.innerHTML = `
@@ -2534,14 +2534,14 @@ import { esc as escHtml } from "./core/utils.js";
           <div class="kpi-sub">${d.percentagem}% do efectivo</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="book-open" style="color:#a78bfa"></i></div>
-          <div class="kpi-val" style="color:#a78bfa">${d.porCurso.length}</div>
+          <div class="kpi-icon"><i data-lucide="book-open" style="color:#6D28D9"></i></div>
+          <div class="kpi-val" style="color:#6D28D9">${d.porCurso.length}</div>
           <div class="kpi-lbl">Cursos Distintos</div>
           <div class="kpi-sub">${d.porCurso[0] ? d.porCurso[0].label.substring(0,26) : '—'}</div>
         </div>
         <div class="kpi">
-          <div class="kpi-icon"><i data-lucide="landmark" style="color:#f59e0b"></i></div>
-          <div class="kpi-val" style="color:#f59e0b">${d.porInst.length}</div>
+          <div class="kpi-icon"><i data-lucide="landmark" style="color:#B45309"></i></div>
+          <div class="kpi-val" style="color:#B45309">${d.porInst.length}</div>
           <div class="kpi-lbl">Instituições</div>
           <div class="kpi-sub">${d.porInst[0] ? d.porInst[0].label.substring(0,26) : '—'}</div>
         </div>
@@ -2557,7 +2557,7 @@ import { esc as escHtml } from "./core/utils.js";
         <div class="gc">
           <div class="gc-titulo">Nível Académico em Curso</div>
           <div class="gc-sub">Distribuição por grau académico</div>
-          ${donut(d.porNivel, ['#3b82f6','#10b981','#f59e0b','#a78bfa','#f472b6','#34d399'])}
+          ${donut(d.porNivel, ['#2563EB','#067647','#B45309','#6D28D9','#BE185D','#067647'])}
         </div>
       </div>
 
@@ -2571,7 +2571,7 @@ import { esc as escHtml } from "./core/utils.js";
         <div class="gc">
           <div class="gc-titulo">Modalidade de Ensino</div>
           <div class="gc-sub">Presencial, pós-laboral, EAD…</div>
-          ${donut(d.porModalidade, ['#60a5fa','#34d399','#fb923c','#f472b6'])}
+          ${donut(d.porModalidade, ['#1D4ED8','#067647','#C2410C','#BE185D'])}
         </div>
       </div>
 
@@ -2594,7 +2594,7 @@ import { esc as escHtml } from "./core/utils.js";
             <div class="gc-sub">${d.listaDetalhada.length} registo(s) encontrado(s)</div>
           </div>
           <button onclick="window._abrirDrillFormacao('todos')"
-            style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:#60a5fa;
+            style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:#1D4ED8;
                    border-radius:8px;padding:6px 14px;font-size:11px;font-weight:700;
                    font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer">
             Ver lista completa →
@@ -2637,13 +2637,13 @@ import { esc as escHtml } from "./core/utils.js";
 
     const linhas = lista.map(p => `
       <tr>
-        <td style="font-weight:700;color:#e2e8f0">${escHtml(p.nome)}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.numero)}</td>
+        <td style="font-weight:700;color:#17201B">${escHtml(p.nome)}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.numero)}</td>
         <td>${escHtml(p.curso)}</td>
-        <td><span class="drill-badge" style="background:rgba(167,139,250,.12);color:#a78bfa">${p.ano}</span></td>
-        <td style="font-size:11px;color:rgba(255,255,255,.5)">${escHtml(p.inst)}</td>
-        <td style="font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.modalidade)}</td>
-        <td style="font-size:11px;color:rgba(255,255,255,.4)">${escHtml(p.unidade)}</td>
+        <td><span class="drill-badge" style="background:rgba(167,139,250,.12);color:#6D28D9">${p.ano}</span></td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.inst)}</td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.modalidade)}</td>
+        <td style="font-size:11px;color:rgba(23,32,27,0.72)">${escHtml(p.unidade)}</td>
       </tr>`).join('');
 
     const vazio = lista.length === 0
