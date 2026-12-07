@@ -4979,9 +4979,15 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (!a) return;
     const { fora, dentro } = a;
     // medir o tamanho natural (as medidas offset ignoram transformações)
-    // max-content: sem isto um bloco flex (Guia Médica) mede a largura do visor, não a da folha A4
-    dentro.style.transform = "none"; dentro.style.width = "max-content";
-    const W = dentro.offsetWidth, H = dentro.offsetHeight;
+    // Largura natural da folha:
+    //  - Guia Médica: o contentor é flex e ocupa o visor; a folha real é cada .gm-pagina (A4)
+    //  - Guia de Férias / Declaração: .doc-wrapper tem largura fixa no CSS (2 vias lado a lado);
+    //    o conteúdo interno usa width:100%, por isso não se pode medir por max-content
+    dentro.style.transform = "none"; dentro.style.width = "";
+    const paginas = dentro.querySelectorAll(".gm-pagina");
+    const W = paginas.length ? Math.max(...Array.from(paginas, p => p.offsetWidth)) : dentro.offsetWidth;
+    if (paginas.length) dentro.style.width = W + "px";
+    const H = dentro.offsetHeight;
     if (!W || !H) return;
     const cs = getComputedStyle(area);
     const disponivel = area.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -4998,8 +5004,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     btn("real").setAttribute("aria-pressed", String(modo === "manual" && zoom === 1));
     btn("menos").disabled = s <= NIVEIS[0] + 0.001;
     btn("mais").disabled = s >= NIVEIS[NIVEIS.length - 1] - 0.001;
-    const paginas = dentro.querySelectorAll(".gm-pagina").length;
-    info.textContent = paginas > 1 ? paginas + " páginas · role dentro do visor" : (s < 1 ? "Ampliar para ler os detalhes" : "");
+    info.textContent = paginas.length > 1 ? paginas.length + " páginas · role dentro do visor" : (s < 1 ? "Ampliar para ler os detalhes" : "");
   }
 
   let pedido = 0;
