@@ -2557,7 +2557,8 @@ window.iniciarSinoPortal = function(uid) {
     query(
       collection(db, 'notificacoes'),
       where('destinatarioUid', '==', uid),
-      orderBy('criadaEm', 'desc')
+      orderBy('criadaEm', 'desc'),
+      limit(30)   // Fase 2: só as 30 mais recentes (antes: todas, para sempre)
     ),
     snap => {
       _notifCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
