@@ -3,7 +3,6 @@
  Requer: sigdoc-config.js, sigdoc-nav.js, sigdoc-session.js
  ============================================================ */
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut,
          createUserWithEmailAndPassword, onAuthStateChanged,
          signInAnonymously, linkWithCredential, EmailAuthProvider,
@@ -11,8 +10,7 @@ import { getAuth, signInWithEmailAndPassword, signOut,
          setPersistence, browserLocalPersistence }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, initializeFirestore, collection, getDocs, getDoc, addDoc, updateDoc, setDoc, doc, query, where, orderBy, limit, serverTimestamp, onSnapshot, arrayUnion, increment, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = window.SIGDOC_CONFIG.config;
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=initializeFirestore(app,{ experimentalAutoDetectLongPolling: true });
+import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 setPersistence(auth,browserLocalPersistence).catch(e=>console.warn(e));
 
 let _funcDoc=null,_funcDocId=null,_utilizador=null,_tipoSel=null;
@@ -27,14 +25,7 @@ const LABELS_TIPO={
 };
 const LABELS_ESTADO={nova:{texto:"Recebida",classe:"est-nova"},processando:{texto:"Em processamento",classe:"est-processando"},concluida:{texto:"Disponível",classe:"est-aprovado"},rejeitada:{texto:"Anulada",classe:"est-rejeitado"},pendente:{texto:"Em validação",classe:"est-processando"},aprovado:{texto:"Disponível",classe:"est-aprovado"},gerado:{texto:"Em validação",classe:"est-processando"}};
 
-function escapeHtml(valor){
-  return String(valor ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#39;");
-}
+import { esc as escapeHtml } from "./core/utils.js";
 
 function obterNumeroKzPortal(valor){
   const bruto = String(valor ?? "").trim();
