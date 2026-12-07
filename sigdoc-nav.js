@@ -16,22 +16,22 @@ window.SIGDOC_NAV = (function () {
     {
       label: 'PRINCIPAL',
       itens: [
-        { id: 'index',       icon: '📊', texto: 'Dashboard',    href: 'index.html',       perfis: ['admin','director','chefe','tecnico','funcionario','chefe_unidade','secretaria'] },
-        { id: 'cadastro',    icon: '👤', texto: 'Cadastro',     href: 'cadastro.html',    perfis: ['admin','director','chefe','tecnico'] },
-        { id: 'portal',      icon: '📄', texto: 'Documentos',   href: 'documentos.html',  perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
-        { id: 'aprovacoes',  icon: '✅', texto: 'Aprovações',   href: 'aprovacao.html',  perfis: ['admin','director','chefe'] },
+        { id: 'index',       icon: 'dashboard', texto: 'Dashboard',    href: 'index.html',       perfis: ['admin','director','chefe','tecnico','funcionario','chefe_unidade','secretaria'] },
+        { id: 'cadastro',    icon: 'user', texto: 'Cadastro',     href: 'cadastro.html',    perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'portal',      icon: 'file', texto: 'Documentos',   href: 'documentos.html',  perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
+        { id: 'aprovacoes',  icon: 'check', texto: 'Aprovações',   href: 'aprovacao.html',  perfis: ['admin','director','chefe'] },
       ]
     },
     {
       label: 'GESTÃO',
       itens: [
-        { id: 'auditoria',   icon: '🔍', texto: 'Auditoria',    href: 'auditoria.html',   perfis: ['admin','director','chefe'] },
-        { id: 'painel',      icon: '📈', texto: 'Painel RH',    href: 'painel.html',      perfis: ['admin','director'] },
-        { id: 'unidades',    icon: '🏥', texto: 'Unidades',     href: 'unidades.html',    perfis: ['admin','director','chefe','tecnico','secretaria','chefe_unidade'] },
-        { id: 'estatisticas', icon: '📊', texto: 'Estatísticas',  href: 'estatisticas.html', perfis: ['admin','director','chefe','tecnico'] },
-        { id: 'relatorios',  icon: '📋', texto: 'Relatórios',   href: 'relatorios.html',  perfis: ['admin','director','chefe','tecnico'] },
-        { id: 'ferias',      icon: '🌴', texto: 'Férias/Ausências', href: 'ferias.html', perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
-        { id: 'utilizadores',icon: '⚙️', texto: 'Utilizadores', href: 'index.html#utilizadores', perfis: ['admin'] },
+        { id: 'auditoria',   icon: 'search', texto: 'Auditoria',    href: 'auditoria.html',   perfis: ['admin','director','chefe'] },
+        { id: 'painel',      icon: 'trend', texto: 'Painel RH',    href: 'painel.html',      perfis: ['admin','director'] },
+        { id: 'unidades',    icon: 'building', texto: 'Unidades',     href: 'unidades.html',    perfis: ['admin','director','chefe','tecnico','secretaria','chefe_unidade'] },
+        { id: 'estatisticas', icon: 'chart', texto: 'Estatísticas',  href: 'estatisticas.html', perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'relatorios',  icon: 'clipboard', texto: 'Relatórios',   href: 'relatorios.html',  perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'ferias',      icon: 'calendar', texto: 'Férias/Ausências', href: 'ferias.html', perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
+        { id: 'utilizadores',icon: 'users', texto: 'Utilizadores', href: 'index.html#utilizadores', perfis: ['admin'] },
       ]
     }
   ];
@@ -50,226 +50,114 @@ window.SIGDOC_NAV = (function () {
      CSS
   ───────────────────────────────────────── */
   const CSS = `
-    /* ── Reset de layout para acomodar sidebar ── */
+    /* SIGDOC-SUMBE · menu lateral — design aprovado em 07/12/2026 (Fase 3a).
+       Cores e medidas = core/tokens.css (repetidas aqui porque o menu injecta o seu CSS). */
     html, body { height: 100%; }
     body.sigdoc-nav-ready { display: flex; min-height: 100vh; }
 
-    /* ── Sidebar ── */
     #sigdoc-sidebar {
-      width: 220px;
-      min-width: 220px;
-      background: #111827;
-      border-right: 1px solid rgba(255,255,255,.07);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
+      width: 248px; min-width: 248px;
+      background: #0B3B2C;
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0; bottom: 0;
       z-index: 200;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,.1) transparent;
-      transition: transform .3s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto; overflow-x: hidden;
+      scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: width .2s ease-out, min-width .2s ease-out, transform .25s ease-out;
     }
     #sigdoc-sidebar::-webkit-scrollbar { width: 4px; }
-    #sigdoc-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+    #sigdoc-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+    #sigdoc-sidebar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* ── Conteúdo da página desloca para a direita ── */
     #sigdoc-page-content {
-      flex: 1;
-      margin-left: 220px;
-      min-width: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      flex: 1; margin-left: 248px; min-width: 0; min-height: 100vh;
+      display: flex; flex-direction: column;
+      transition: margin-left .2s ease-out;
     }
 
-    /* ── Brand ── */
-    .snav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 20px 18px 18px;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
+    /* Marca */
+    .snav-brand { display: flex; align-items: center; gap: 12px; padding: 22px 20px 18px; }
     .snav-brand-icon {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, #064e35, #10c886);
-      border-radius: 9px;
+      width: 36px; height: 36px; border-radius: 10px; background: #146C4E; color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 17px; flex-shrink: 0;
+      font-size: 13px; font-weight: 800; letter-spacing: .3px; flex-shrink: 0;
     }
-    .snav-brand-nome {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 13px; font-weight: 800; color: #fff; line-height: 1.1;
-    }
-    .snav-brand-sub {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px;
-    }
+    .snav-brand-nome { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.15; letter-spacing: -.1px; }
+    .snav-brand-sub  { font-size: 12px; font-weight: 500; color: #C4D6CE; margin-top: 2px; }
 
-    /* ── Grupos de navegação ── */
-    .snav-body { flex: 1; padding: 14px 0; }
-    .snav-grupo { margin-bottom: 6px; }
+    /* Grupos e itens */
+    .snav-body { flex: 1; padding: 4px 0 12px; }
+    .snav-grupo { margin-bottom: 10px; }
     .snav-grupo-label {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 9px; font-weight: 700;
-      letter-spacing: 1.4px; text-transform: uppercase;
-      color: rgba(255,255,255,.25);
-      padding: 10px 18px 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #8FB0A0; padding: 12px 24px 6px;
     }
-
-    /* ── Item de navegação ── */
     .snav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 18px;
-      margin: 1px 8px;
-      border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 13px; font-weight: 500;
-      color: rgba(255,255,255,.55);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all .18s ease;
-      position: relative;
-    }
-    .snav-item:hover {
-      background: rgba(255,255,255,.07);
-      color: rgba(255,255,255,.9);
-    }
-    .snav-item.snav-activo {
-      background: rgba(16,200,134,.14);
-      color: #10c886;
-      font-weight: 700;
-    }
-    .snav-item.snav-activo::before {
-      content: '';
-      position: absolute;
-      left: -8px; top: 50%;
-      transform: translateY(-50%);
-      width: 3px; height: 20px;
-      background: #10c886;
-      border-radius: 0 3px 3px 0;
-    }
-    .snav-item-icon {
-      width: 20px; text-align: center;
-      font-size: 14px; flex-shrink: 0;
-    }
-    .snav-item-texto { line-height: 1; }
-
-    /* ── Badge de notificação (opcional) ── */
-    .snav-badge {
-      margin-left: auto;
-      background: #ef4444;
-      color: #fff;
-      font-size: 10px; font-weight: 700;
-      padding: 1px 6px;
+      display: flex; align-items: center; gap: 12px;
+      min-height: 40px; padding: 0 12px; margin: 2px 12px;
       border-radius: 10px;
-      min-width: 18px; text-align: center;
+      font-size: 14px; font-weight: 500; color: #C4D6CE;
+      text-decoration: none; cursor: pointer; position: relative;
+      transition: background .12s ease-out, color .12s ease-out;
+    }
+    .snav-item:hover { background: rgba(22,80,61,.6); color: #fff; }
+    .snav-item:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
+    .snav-item.snav-activo { background: #16503D; color: #fff; font-weight: 700; }
+    .snav-item-icon { display: flex; align-items: center; justify-content: center; width: 20px; flex-shrink: 0; }
+    .snav-item-texto { line-height: 1.2; white-space: nowrap; }
+
+    .snav-badge {
+      margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px;
+      background: #F5C451; color: #17201B;
+      font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center;
     }
 
-    /* ── Divider ── */
-    .snav-divider {
-      height: 1px;
-      background: rgba(255,255,255,.06);
-      margin: 8px 18px;
-    }
+    .snav-divider { height: 1px; background: #16503D; margin: 4px 20px; }
 
-    /* ── Footer: utilizador ── */
-    .snav-footer {
-      padding: 14px 14px;
-      border-top: 1px solid rgba(255,255,255,.07);
-      display: flex; align-items: center; gap: 10px;
-    }
+    /* Utilizador */
+    .snav-footer { padding: 14px 16px 18px 20px; display: flex; align-items: center; gap: 12px; }
     .snav-avatar {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: linear-gradient(135deg, #064e35, #10c886);
+      width: 36px; height: 36px; border-radius: 50%; background: #D7E5DD; color: #0B3B2C;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 13px; color: #fff;
-      flex-shrink: 0;
+      font-weight: 800; font-size: 13px; flex-shrink: 0;
     }
     .snav-user-info { flex: 1; min-width: 0; }
-    .snav-user-nome {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 12px; font-weight: 700; color: #fff;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .snav-user-perfil {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
-      font-size: 10px; color: rgba(255,255,255,.4); margin-top: 2px;
-    }
+    .snav-user-nome { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .snav-user-perfil { font-size: 12px; color: #C4D6CE; margin-top: 2px; }
     .snav-logout-btn {
-      background: none; border: none;
-      color: rgba(255,255,255,.3); font-size: 15px;
-      cursor: pointer; padding: 4px; border-radius: 6px;
-      transition: all .18s; flex-shrink: 0;
+      background: none; border: none; color: #C4D6CE; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .12s ease-out, color .12s ease-out;
     }
-    .snav-logout-btn:hover { color: #ef4444; background: rgba(239,68,68,.1); }
+    .snav-logout-btn:hover { color: #fff; background: rgba(180,35,24,.55); }
+    .snav-logout-btn:focus-visible, .snav-collapse-btn:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
 
-    /* ── Botão toggler mobile ── */
+    /* Botão do menu (telemóvel) */
     #sigdoc-nav-toggle {
-      display: none;
-      position: fixed;
-      top: 14px; left: 14px; z-index: 300;
-      background: #111827;
-      border: 1px solid rgba(255,255,255,.12);
-      color: #fff; width: 36px; height: 36px;
-      border-radius: 8px; font-size: 17px;
-      align-items: center; justify-content: center;
-      cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.4);
+      display: none; position: fixed; top: 12px; left: 12px; z-index: 300;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #0B3B2C; color: #fff; border: 1px solid rgba(255,255,255,.14);
+      align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(11,59,44,.35);
     }
+    #sigdoc-nav-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    #sigdoc-nav-overlay { display: none; position: fixed; inset: 0; background: rgba(11,59,44,.55); z-index: 190; }
 
-    /* ── Overlay mobile ── */
-    #sigdoc-nav-overlay {
-      display: none;
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,.6);
-      z-index: 190;
-      backdrop-filter: blur(2px);
-    }
-
-    /* ── Tooltip para modo colapsado ── */
+    /* Dica no modo recolhido */
     .snav-tooltip {
-      position: absolute;
-      left: calc(100% + 10px); top: 50%;
-      transform: translateY(-50%);
-      background: #1a2236;
-      border: 1px solid rgba(255,255,255,.12);
-      color: #fff; font-size: 11px; font-weight: 600;
-      padding: 4px 10px; border-radius: 6px;
-      white-space: nowrap; pointer-events: none;
-      opacity: 0; transition: opacity .15s;
-      z-index: 999;
+      position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+      background: #17201B; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity .12s; z-index: 999;
     }
 
-    /* ══════════════════════════════════════════════════
-       SIDEBAR COLAPSADA — desktop
-       Activado por .snav-colapsado no #sigdoc-sidebar
-       Estado guardado em localStorage('sigdoc-sidebar-colapsada')
-    ══════════════════════════════════════════════════ */
-
-    /* Transição suave na largura */
-    #sigdoc-sidebar {
-      transition: width .28s cubic-bezier(.4,0,.2,1),
-                  min-width .28s cubic-bezier(.4,0,.2,1),
-                  transform .3s cubic-bezier(.4,0,.2,1);
-    }
-    #sigdoc-page-content {
-      transition: margin-left .28s cubic-bezier(.4,0,.2,1);
-    }
-
-    /* Dimensões colapsadas */
-    #sigdoc-sidebar.snav-colapsado {
-      width: 60px;
-      min-width: 60px;
-    }
-    #sigdoc-page-content.snav-conteudo-colapsado {
-      margin-left: 60px;
-    }
-
-    /* Ocultar textos quando colapsado */
+    /* Menu recolhido (desktop) */
+    #sigdoc-sidebar.snav-colapsado { width: 72px; min-width: 72px; }
+    #sigdoc-page-content.snav-conteudo-colapsado { margin-left: 72px; }
     #sigdoc-sidebar.snav-colapsado .snav-brand-nome,
     #sigdoc-sidebar.snav-colapsado .snav-brand-sub,
     #sigdoc-sidebar.snav-colapsado .snav-grupo-label,
@@ -277,70 +165,44 @@ window.SIGDOC_NAV = (function () {
     #sigdoc-sidebar.snav-colapsado .snav-badge,
     #sigdoc-sidebar.snav-colapsado .snav-user-info,
     #sigdoc-sidebar.snav-colapsado .snav-logout-btn {
-      opacity: 0;
-      width: 0;
-      overflow: hidden;
-      pointer-events: none;
-      transition: opacity .15s, width .15s;
+      opacity: 0; width: 0; min-width: 0; overflow: hidden; pointer-events: none; padding: 0; margin: 0;
     }
+    #sigdoc-sidebar.snav-colapsado .snav-brand  { justify-content: center; padding: 22px 0 18px; }
+    #sigdoc-sidebar.snav-colapsado .snav-item   { justify-content: center; padding: 0; margin: 2px 12px; gap: 0; }
+    #sigdoc-sidebar.snav-colapsado .snav-brand, #sigdoc-sidebar.snav-colapsado .snav-footer { gap: 0; }
+    #sigdoc-sidebar.snav-colapsado .snav-user-info { flex: 0 0 0; }
+    #sigdoc-sidebar.snav-colapsado .snav-footer { justify-content: center; padding: 14px 0 18px; }
+    #sigdoc-sidebar.snav-colapsado .snav-divider { margin: 4px 12px; }
+    #sigdoc-sidebar.snav-colapsado .snav-item:hover .snav-tooltip,
+    #sigdoc-sidebar.snav-colapsado .snav-item:focus-visible .snav-tooltip { opacity: 1; }
 
-    /* Centrar elementos quando colapsado */
-    #sigdoc-sidebar.snav-colapsado .snav-brand   { justify-content: center; padding: 20px 0 18px; }
-    #sigdoc-sidebar.snav-colapsado .snav-item    { justify-content: center; padding: 9px 0; margin: 1px 4px; }
-    #sigdoc-sidebar.snav-colapsado .snav-footer  { justify-content: center; padding: 14px 0; }
-    #sigdoc-sidebar.snav-colapsado .snav-divider { margin: 8px 8px; }
-
-    /* Indicator bar do item activo: ajustar posição */
-    #sigdoc-sidebar.snav-colapsado .snav-item.snav-activo::before { left: -4px; }
-
-    /* Activar tooltip quando colapsado + hover */
-    #sigdoc-sidebar.snav-colapsado .snav-item:hover .snav-tooltip { opacity: 1; }
-
-    /* ── Botão de colapso (só visível em desktop) ── */
-    .snav-collapse-wrap {
-      display: flex;
-      justify-content: flex-end;
-      padding: 6px 10px 2px;
-    }
-    #sigdoc-sidebar.snav-colapsado .snav-collapse-wrap {
-      justify-content: center;
-      padding: 6px 0 2px;
-    }
+    .snav-collapse-wrap { display: flex; justify-content: flex-end; padding: 0 14px 4px; }
+    #sigdoc-sidebar.snav-colapsado .snav-collapse-wrap { justify-content: center; padding: 0 0 4px; }
     .snav-collapse-btn {
-      background: rgba(255,255,255,.06);
-      border: none;
-      color: rgba(255,255,255,.35);
-      width: 28px; height: 28px;
-      border-radius: 7px;
-      cursor: pointer;
+      background: rgba(255,255,255,.06); border: none; color: #C4D6CE;
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      transition: background .18s, color .18s, transform .18s;
-      flex-shrink: 0;
+      transition: background .12s, color .12s, transform .2s;
     }
-    .snav-collapse-btn:hover { background: rgba(255,255,255,.12); color: rgba(255,255,255,.8); }
-    /* Ícone roda 180° quando colapsado */
+    .snav-collapse-btn:hover { background: #16503D; color: #fff; }
     #sigdoc-sidebar.snav-colapsado .snav-collapse-btn { transform: rotate(180deg); }
-    /* Esconder botão em mobile (tem o toggle próprio) */
-    @media (max-width: 768px) { .snav-collapse-wrap { display: none; } }
 
-    /* ── Responsivo ── */
     @media (max-width: 768px) {
-      #sigdoc-sidebar {
-        transform: translateX(-100%);
-        box-shadow: 4px 0 40px rgba(0,0,0,.5);
-      }
-      #sigdoc-sidebar.snav-aberto {
-        transform: translateX(0);
-      }
-      #sigdoc-page-content {
-        margin-left: 0 !important;
-      }
-      #sigdoc-nav-toggle {
-        display: flex;
-      }
-      #sigdoc-nav-overlay.snav-aberto {
-        display: block;
-      }
+      .snav-collapse-wrap { display: none; }
+      .snav-brand { padding: 18px 20px 14px 72px; min-height: 44px; }
+      .snav-brand-icon { display: none; }
+      #sigdoc-sidebar { transform: translateX(-100%); box-shadow: 4px 0 32px rgba(0,0,0,.35); width: 280px; min-width: 280px; }
+      #sigdoc-sidebar.snav-aberto { transform: translateX(0); }
+      #sigdoc-page-content { margin-left: 0 !important; }
+      #sigdoc-nav-toggle { display: flex; }
+      #sigdoc-nav-overlay.snav-aberto { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #sigdoc-sidebar, #sigdoc-page-content, .snav-item, .snav-collapse-btn { transition: none; }
+    }
+    @media print {
+      #sigdoc-sidebar, #sigdoc-nav-toggle, #sigdoc-nav-overlay { display: none !important; }
+      #sigdoc-page-content { margin-left: 0 !important; }
     }
   `;
 
@@ -349,6 +211,27 @@ window.SIGDOC_NAV = (function () {
   ───────────────────────────────────────── */
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+  }
+
+  const ICONES = {
+    dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+    user:      '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    file:      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>',
+    check:     '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    search:    '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    trend:     '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    building:  '<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M3 21h18"/><path d="M10 7v4M8 9h4"/>',
+    chart:     '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-3"/>',
+    clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/>',
+    calendar:  '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    users:     '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/>',
+    sair:      '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    menu:      '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    fechar:    '<path d="M18 6 6 18M6 6l12 12"/>',
+    recolher:  '<path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/>'
+  };
+  function svg(nome) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICONES[nome] || '') + '</svg>';
   }
 
   function buildSidebar(config) {
@@ -372,8 +255,8 @@ window.SIGDOC_NAV = (function () {
           const badge = (config.badges && config.badges[item.id])
             ? `<span class="snav-badge">${esc(config.badges[item.id])}</span>` : '';
           return `
-            <a class="snav-item${activo}" href="${item.href}" data-pagina="${item.id}">
-              <span class="snav-item-icon">${item.icon}</span>
+            <a class="snav-item${activo}" href="${item.href}" data-pagina="${item.id}"${activo ? ' aria-current="page"' : ''}>
+              <span class="snav-item-icon">${svg(item.icon)}</span>
               <span class="snav-item-texto">${item.texto}</span>
               ${badge}
               <span class="snav-tooltip" aria-hidden="true">${item.texto}</span>
@@ -390,7 +273,7 @@ window.SIGDOC_NAV = (function () {
 
     return `
       <!-- TOGGLE MOBILE -->
-      <button id="sigdoc-nav-toggle" onclick="SIGDOC_NAV.toggle()" aria-label="Menu">☰</button>
+      <button id="sigdoc-nav-toggle" onclick="SIGDOC_NAV.toggle()" aria-label="Abrir menu" aria-expanded="false" aria-controls="sigdoc-sidebar">${svg('menu')}</button>
       <div id="sigdoc-nav-overlay" onclick="SIGDOC_NAV.toggle()"></div>
 
       <!-- SIDEBAR -->
@@ -398,18 +281,18 @@ window.SIGDOC_NAV = (function () {
 
         <!-- Brand -->
         <div class="snav-brand">
-          <div class="snav-brand-icon">📋</div>
+          <div class="snav-brand-icon" aria-hidden="true">SD</div>
           <div>
             <div class="snav-brand-nome">SIGDOC-SUMBE</div>
-            <div class="snav-brand-sub">Gestão Documental e RH</div>
+            <div class="snav-brand-sub">DMS · Sumbe</div>
           </div>
         </div>
 
         <!-- Botão de colapso (desktop) -->
         <div class="snav-collapse-wrap">
           <button class="snav-collapse-btn" onclick="SIGDOC_NAV.toggleColapso()"
-                  aria-label="Colapsar/Expandir navegação" title="Colapsar navegação">
-            ◀
+                  aria-label="Recolher ou expandir o menu" title="Recolher menu">
+            ${svg('recolher')}
           </button>
         </div>
 
@@ -428,7 +311,7 @@ window.SIGDOC_NAV = (function () {
             <div class="snav-user-nome" id="snav-nome">${esc(config.nome || '—')}</div>
             <div class="snav-user-perfil" id="snav-perfil">${perfilLabel}</div>
           </div>
-          <button class="snav-logout-btn" onclick="SIGDOC_NAV.logout()" title="Terminar sessão">⇥</button>
+          <button class="snav-logout-btn" onclick="SIGDOC_NAV.logout()" title="Terminar sessão" aria-label="Terminar sessão">${svg('sair')}</button>
         </div>
 
       </aside>`;
@@ -545,7 +428,11 @@ window.SIGDOC_NAV = (function () {
       _aberto = !_aberto;
       sidebar.classList.toggle('snav-aberto', _aberto);
       overlay.classList.toggle('snav-aberto', _aberto);
-      if (toggle) toggle.textContent = _aberto ? '✕' : '☰';
+      if (toggle) {
+        toggle.innerHTML = svg(_aberto ? 'fechar' : 'menu');
+        toggle.setAttribute('aria-expanded', _aberto ? 'true' : 'false');
+        toggle.setAttribute('aria-label', _aberto ? 'Fechar menu' : 'Abrir menu');
+      }
     },
 
     fechar() {
@@ -555,7 +442,11 @@ window.SIGDOC_NAV = (function () {
       _aberto = false;
       sidebar.classList.remove('snav-aberto');
       overlay.classList.remove('snav-aberto');
-      if (toggle) toggle.textContent = '☰';
+      if (toggle) {
+        toggle.innerHTML = svg('menu');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
+      }
     },
 
     /** Colapsa/expande a sidebar em desktop. Estado persiste via localStorage. */
