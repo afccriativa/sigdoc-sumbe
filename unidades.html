@@ -10,6 +10,7 @@
 <script src="sigdoc-unidades.js"></script>
 <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
+<link rel="stylesheet" href="core/tokens.css"/>
 <style>
 :root{
   --pri:#0b4f3a; --pri-10:rgba(11,79,58,.10); --pri-20:rgba(11,79,58,.20);
@@ -1325,6 +1326,68 @@ mark.hl{
   .filtros-activos-bar{gap:6px}
   .btn-limpar-tudo{margin-left:0;width:100%}
 }
+/* ═══════════ FASE 3c — DESIGN APROVADO (07/12/2026) ═══════════
+   Camada final: alinha a página aos tokens do core/tokens.css sem mexer na lógica.
+   As variáveis antigas (--pri, --txt-3, …) passam a apontar para a paleta aprovada. */
+:root{
+  --pri:var(--sd-primaria); --pri-10:rgba(20,108,78,.10); --pri-20:rgba(20,108,78,.20);
+  --bg:var(--sd-fundo); --card:var(--sd-superficie); --border:var(--sd-linha);
+  --txt-1:var(--sd-texto); --txt-2:var(--sd-texto-aux); --txt-3:var(--sd-texto-aux); /* antes #94a3b8: contraste 2,6:1 */
+  --sh:none; --sh-md:0 8px 24px rgba(0,0,0,.08);
+  --green:var(--sd-ok); --amber:var(--sd-atencao); --red:var(--sd-critico);
+  --r:var(--sd-raio-cartao); --r-sm:var(--sd-raio-controlo); --r-lg:var(--sd-raio-cartao);
+}
+html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
+#topbar{display:none!important}                 /* duplicava a marca e o utilizador do menu lateral */
+.page{max-width:1280px;margin:0;padding:32px 32px 100px;min-width:0;width:100%} /* min-width:0 corrige a página mais larga que o ecrã */
+.page-header{margin-bottom:24px}
+.pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux);margin-bottom:4px}
+.page-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px}
+.page-sub{font:var(--sd-t-corpo);color:var(--sd-texto-aux);margin-top:6px}
+.kpi-strip{gap:16px}
+.kpi-strip-card{border:1px solid var(--sd-linha);box-shadow:none;padding:16px 18px}
+.kpi-strip-label{font:var(--sd-t-cabecalho);letter-spacing:.6px;color:var(--sd-texto-aux)}
+.kpi-strip-val{font:var(--sd-t-num-lg);color:var(--sd-texto)}
+.kpi-strip-sub{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.search-wrap,.select-wrap,.resultados-info,.decision-toggle-btn,.filtros-activos-bar,.lista-surface{box-shadow:none}
+.search-wrap{min-height:var(--sd-alvo-min);padding:0 14px;border-color:var(--sd-linha-forte)}
+.search-wrap:focus-within{border-color:var(--sd-primaria);box-shadow:0 0 0 1px var(--sd-primaria)}
+.search-ic{display:inline-flex;color:var(--sd-texto-aux)}
+.select-wrap{border-color:var(--sd-linha-forte);padding:6px 12px}
+.select-wrap label{font:var(--sd-t-cabecalho);letter-spacing:.6px;color:var(--sd-texto-aux)}
+.select-wrap select{font:var(--sd-t-corpo-sm);font-weight:600;color:var(--sd-texto)}
+.filtros{gap:8px}
+.filtro{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;font:var(--sd-t-rotulo);border-color:var(--sd-linha-forte);color:var(--sd-texto)}
+.filtro:hover{background:var(--sd-superficie-hover);border-color:var(--sd-linha-forte);color:var(--sd-texto)}
+.filtro.activo{background:var(--sd-autoridade);border-color:var(--sd-autoridade);color:#fff}
+.filtro:focus-visible,.btn-lista-export:focus-visible,.decision-toggle-btn:focus-visible{outline:2px solid var(--sd-primaria);outline-offset:2px}
+.btn-lista-export{min-height:var(--sd-alvo-min);padding:0 16px;font:var(--sd-t-rotulo);border-radius:var(--sd-raio-controlo)}
+.btn-lista-export:hover{background:var(--sd-primaria-hover)}
+.btn-lista-export.sec{background:var(--sd-superficie);color:var(--sd-texto);border-color:var(--sd-linha-forte)}
+.btn-lista-export.sec:hover{background:var(--sd-superficie-hover)}
+.btn-lista-export.sec .btn-export-badge{background:var(--sd-superficie-alt);color:var(--sd-texto)}
+.resultados-info{min-height:var(--sd-alvo-min);padding:0 12px;font:var(--sd-t-corpo-sm)}
+.decision-toggle-btn{min-height:var(--sd-alvo-min);font:var(--sd-t-rotulo);border-color:var(--sd-linha-forte);color:var(--sd-texto)}
+.decision-toggle-hint{font-style:normal;color:var(--sd-texto-aux)}
+.lista-surface{border-radius:var(--sd-raio-cartao)}
+.lista-header{background:var(--sd-superficie)}
+.lista-header h3{font:var(--sd-t-cartao)}
+.u-table{min-width:900px}
+.u-col-nome{min-width:220px}
+.u-table th{white-space:normal}
+.u-table th{background:var(--sd-fundo);color:var(--sd-texto-aux);font:var(--sd-t-cabecalho);letter-spacing:.6px;padding:10px 12px}
+.u-table th.sortavel:hover,.u-table th.sort-activo{background:var(--sd-superficie-hover);color:var(--sd-autoridade)}
+.u-table td{padding:12px 12px;vertical-align:middle;border-bottom-color:var(--sd-linha)}
+.u-table tbody tr:hover{background:var(--sd-superficie-hover)}
+.u-linha-titulo{font-weight:700}
+.u-tipo-badge{white-space:nowrap;margin-bottom:0;font:var(--sd-t-cabecalho);letter-spacing:.4px}
+.tipo-dms{background:var(--sd-primaria-suave);color:var(--sd-autoridade)}
+.tipo-centro{background:var(--sd-info-bg);color:var(--sd-info-txt)}
+.tipo-posto{background:var(--sd-neutro-bg);color:var(--sd-neutro-txt)}
+.tipo-seccao{background:var(--sd-atencao-bg);color:var(--sd-atencao-txt)}
+.cell-cob-bar-fundo{background:var(--sd-superficie-alt);height:6px}
+.batch-bar{background:var(--sd-autoridade)}
+@media(max-width:768px){.page{padding:72px 16px 100px}}
 </style>
 </head>
 <body>
@@ -1332,7 +1395,7 @@ mark.hl{
 <!-- LOGIN -->
 <div id="ecrã-login">
   <div class="login-card">
-    <div class="login-logo">🏥</div>
+    <div class="login-logo">SD</div>
     <div class="login-titulo">SIGDOC-SUMBE</div>
     <div class="login-sub">Directório de Unidades Sanitárias</div>
     <div class="login-campo">
@@ -1368,6 +1431,7 @@ mark.hl{
 <main class="page" id="pagina" style="display:none">
 
   <div class="page-header">
+    <div class="pag-migalha">Gestão · Unidades</div>
     <h1 class="page-titulo">Unidades Sanitárias</h1>
     <p class="page-sub" id="page-sub">Directório da rede de saúde do Município do Sumbe</p>
   </div>
@@ -1423,7 +1487,7 @@ mark.hl{
   <!-- TOOLBAR -->
   <div class="toolbar">
     <div class="search-wrap">
-      <span class="search-ic">🔍</span>
+      <span class="search-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
       <input type="text" id="campo-pesquisa" placeholder="Pesquisar unidade, município, chefe, serviço…" oninput="filtrar()"/>
     </div>
     <div class="select-wrap" id="select-wrap-tipo">
@@ -1464,11 +1528,11 @@ mark.hl{
     </div>
     <div class="filtros">
       <button class="filtro activo" data-filtro="todos" onclick="setFiltro(this,'todos')">Todos</button>
-      <button class="filtro" data-filtro="incompleto" onclick="setFiltro(this,'incompleto')">⚠️ Cobertura &lt;80%</button>
-      <button class="filtro" data-filtro="sem_chefe" onclick="setFiltro(this,'sem_chefe')">Sem Chefia</button>
+      <button class="filtro" data-filtro="incompleto" onclick="setFiltro(this,'incompleto')">Cobertura &lt;80%</button>
+      <button class="filtro" data-filtro="sem_chefe" onclick="setFiltro(this,'sem_chefe')">Sem chefia</button>
       <button class="filtro" data-filtro="distante" onclick="setFiltro(this,'distante')">Distância ≥25km</button>
-      <button class="filtro" data-filtro="nao_operacional" onclick="setFiltro(this,'nao_operacional')" title="Suspensas, interditadas, em construção ou desactivadas">🔴 Não Operacionais</button>
-      <button class="filtro" data-filtro="prioridade_alta" onclick="setFiltro(this,'prioridade_alta')" title="Combina estado, cobertura, chefia e distância">Prioridade Alta</button>
+      <button class="filtro" data-filtro="nao_operacional" onclick="setFiltro(this,'nao_operacional')" title="Suspensas, interditadas, em construção ou desactivadas">Não operacionais</button>
+      <button class="filtro" data-filtro="prioridade_alta" onclick="setFiltro(this,'prioridade_alta')" title="Combina estado, cobertura, chefia e distância">Prioridade alta</button>
     </div>
   </div>
 
@@ -1491,10 +1555,10 @@ mark.hl{
       <span id="batch-count-label">seleccionada(s)</span>
     </div>
     <button class="batch-btn prim" onclick="batchAlterarEstado()" title="Alterar estado operacional das unidades seleccionadas">
-      🔄 Alterar estado
+      Alterar estado
     </button>
     <button class="batch-btn prim" onclick="batchExportarExcel()" title="Exportar só as unidades seleccionadas para Excel">
-      📥 Exportar selecção
+      Exportar selecção
     </button>
     <div class="batch-sep"></div>
     <button class="batch-btn ghost" onclick="limparSeleccao()" title="Limpar selecção" aria-label="Limpar selecção">✕</button>
@@ -1563,15 +1627,15 @@ mark.hl{
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap">
           <select id="mf-estado" class="mf-estado-header" title="Estado operacional da unidade"
             onchange="actualizarCorEstadoHeader(this);marcarSecaoDirty('estado')">
-            <option value="operacional">🟢 Operacional</option>
-            <option value="temporariamente_suspensa">🟡 Suspensa</option>
-            <option value="em_construcao">🔵 Em Construção</option>
-            <option value="interditada">🔴 Interditada</option>
-            <option value="desactivada">⚫ Desactivada</option>
+            <option value="operacional">Operacional</option>
+            <option value="temporariamente_suspensa">Suspensa</option>
+            <option value="em_construcao">Em construção</option>
+            <option value="interditada">Interditada</option>
+            <option value="desactivada">Desactivada</option>
           </select>
           <button class="estado-header-save" id="btn-guardar-estado"
             onclick="guardarSeccao('estado')" title="Guardar só o estado operacional">
-            💾 Guardar estado
+            Guardar estado
           </button>
           <span id="status-estado" class="tab-save-status" style="font-size:11px"></span>
           <button class="drawer-fechar" onclick="fecharModalFicha()" title="Fechar (ESC)">✕</button>
@@ -1579,12 +1643,12 @@ mark.hl{
       </div>
       <!-- Tabs -->
       <div class="mef-tabs">
-        <button class="mef-tab activo" id="tab-btn-resp"      onclick="mudarTab(this,'tab-resp')">👤 Responsável<span class="tab-dirty-dot"></span></button>
-        <button class="mef-tab"        id="tab-btn-contactos" onclick="mudarTab(this,'tab-contactos')">📍 Localização<span class="tab-dirty-dot"></span></button>
-        <button class="mef-tab"        id="tab-btn-horario"   onclick="mudarTab(this,'tab-horario')">🕐 Horário<span class="tab-dirty-dot"></span></button>
-        <button class="mef-tab"        id="tab-btn-servicos"  onclick="mudarTab(this,'tab-servicos')">🏥 Serviços<span class="tab-dirty-dot"></span></button>
-        <button class="mef-tab"        id="tab-btn-infraestrutura" onclick="mudarTab(this,'tab-infraestrutura')">🏗️ Infra<span class="tab-dirty-dot"></span></button>
-        <button class="mef-tab"        id="tab-btn-historial" onclick="mudarTab(this,'tab-historial')">📋 Historial &amp; Notas<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab activo" id="tab-btn-resp"      onclick="mudarTab(this,'tab-resp')">Responsável<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab"        id="tab-btn-contactos" onclick="mudarTab(this,'tab-contactos')">Localização<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab"        id="tab-btn-horario"   onclick="mudarTab(this,'tab-horario')">Horário<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab"        id="tab-btn-servicos"  onclick="mudarTab(this,'tab-servicos')">Serviços<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab"        id="tab-btn-infraestrutura" onclick="mudarTab(this,'tab-infraestrutura')">Infra-estrutura<span class="tab-dirty-dot"></span></button>
+        <button class="mef-tab"        id="tab-btn-historial" onclick="mudarTab(this,'tab-historial')">Historial e notas<span class="tab-dirty-dot"></span></button>
       </div>
     </div>
     <!-- Corpo com scroll -->
@@ -1872,9 +1936,9 @@ mark.hl{
       <div class="mef-campo">
         <label for="nu-estado">Estado inicial</label>
         <select id="nu-estado">
-          <option value="operacional">🟢 Operacional</option>
-          <option value="em_construcao">🔵 Em Construção</option>
-          <option value="temporariamente_suspensa">🟡 Suspensa</option>
+          <option value="operacional">Operacional</option>
+          <option value="em_construcao">Em construção</option>
+          <option value="temporariamente_suspensa">Suspensa</option>
         </select>
       </div>
     </div>
@@ -2193,7 +2257,7 @@ async function carregarTudoFonteUnica(){
     render();
   } catch(e){
     console.error(e);
-    document.getElementById('grid').innerHTML='<div class="vazio"><div class="vazio-ic">âš ï¸</div><p>Erro ao carregar dados. Verifique a ligaÃ§Ã£o.</p></div>';
+    document.getElementById('grid').innerHTML='<div class="vazio"><div class="vazio-ic">!</div><p>Erro ao carregar dados. Verifique a ligação.</p></div>';
   }
 }
 

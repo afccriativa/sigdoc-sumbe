@@ -184,7 +184,7 @@ function limparPainelChefeUnidade() {
   if (nome) nome.textContent = "—";
   if (meta) meta.textContent = "Sem unidade sob responsabilidade identificada.";
   if (lista) {
-    lista.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone" style="color:var(--pri)">ðŸ“„</div><p style="color:var(--txt-2)">Nenhuma equipa carregada.</p></div>`;
+    lista.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone" style="color:var(--pri)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><p style="color:var(--txt-2)">Nenhuma equipa carregada.</p></div>`;
   }
 }
 
