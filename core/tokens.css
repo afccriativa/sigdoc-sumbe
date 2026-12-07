@@ -1,0 +1,42 @@
+/*
+ * SIGDOC-SUMBE — core/tokens.css
+ * Tokens do novo design (mockups aprovados em 07/12/2026).
+ * Fase 1: só define variáveis (prefixo --sd-), não altera nenhuma página.
+ * Fase 3: as páginas passam a usar estas variáveis e os componentes de core/components.css.
+ * Um refinamento vindo do Google Stitch entra AQUI, uma vez, para todas as páginas.
+ */
+:root {
+  /* Cor */
+  --sd-autoridade: #0B3B2C;      /* menu lateral, títulos fortes */
+  --sd-primaria: #146C4E;        /* acções, item activo */
+  --sd-primaria-suave: #D7E5DD;  /* realces, avatar */
+  --sd-fundo: #F4F5F2;           /* fundo da página */
+  --sd-superficie: #FFFFFF;      /* cartões, tabelas */
+  --sd-superficie-alt: #EEF0EC;  /* trilhos de barras, linhas de tabela */
+  --sd-linha: #E3E6E1;           /* bordas de cartão */
+  --sd-linha-forte: #D5DAD3;     /* bordas de campos e botões secundários */
+  --sd-texto: #17201B;
+  --sd-texto-aux: #5B6660;       /* contraste ≥ 6:1 sobre branco */
+
+  --sd-critico: #B42318;   --sd-critico-bg: #FEE4E2;   --sd-critico-txt: #912018;
+  --sd-atencao: #B45309;   --sd-atencao-bg: #FEF0C7;   --sd-atencao-txt: #93370D;
+  --sd-info: #1D4ED8;      --sd-info-bg: #DBEAFE;      --sd-info-txt: #1E40AF;
+  --sd-ok: #067647;        --sd-ok-bg: #DCFAE6;        --sd-ok-txt: #05603A;
+  --sd-destaque: #F5C451;  /* contadores no menu */
+
+  /* Tipografia */
+  --sd-fonte: "Plus Jakarta Sans", system-ui, sans-serif;
+  --sd-fonte-num: "DM Mono", ui-monospace, monospace;
+  --sd-t-titulo: 28px;
+  --sd-t-cartao: 16px;
+  --sd-t-corpo: 14px;
+  --sd-t-aux: 12.5px;
+
+  /* Forma e espaço */
+  --sd-raio-controlo: 10px;
+  --sd-raio-cartao: 14px;
+  --sd-raio-pilula: 999px;
+  --sd-esp: 4px;
+  --sd-alvo-min: 38px;
+  --sd-menu-largura: 248px;
+}
