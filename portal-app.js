@@ -939,6 +939,8 @@ function carregarSolicitacoes(uid, funcionarioId) {
     if (pend > 0) { bp.textContent = pend; bp.style.display = "inline"; } else bp.style.display = "none";
 
     window._minhasSolicitacoes = todos;
+    // Fase 6a: o cartão "Em curso" do Início (core/portal-inicio.js) ouve este evento
+    window.dispatchEvent(new CustomEvent("sigdoc:portal-dados", { detail: todos }));
     if(homeEl) homeEl.innerHTML = renderListaDocumentos(todos,{
       limit:4,
       tituloVazio:"Sem atividade recente.",

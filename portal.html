@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="core/tokens.css"/>
   <link rel="stylesheet" href="portal.css"/>
   <link rel="stylesheet" href="core/tema-portal.css"/>
+  <link rel="stylesheet" href="core/portal-v2.css"/>
 </head>
 <body>
 <div id="ecra-loading" style="position:fixed;inset:0;z-index:9999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#071c12;">
@@ -449,6 +450,10 @@
     <div class="dt-saudacao" id="dt-saudacao">Bom dia, <em>—</em></div>
     <div class="dt-live"><span class="dt-live-dot"></span> Documentos actualizados em tempo real</div>
     <div class="dt-actions">
+      <button type="button" class="pv-btn pv-btn-prim dt-novo" onclick="navegarAba('aba-solicitar')">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Novo pedido
+      </button>
       <button class="dt-sino-btn" id="dt-sino-btn" onclick="abrirSinoPortal()" title="Notificações" aria-label="Notificações">
         <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         <span class="dt-sino-badge" id="dt-sino-badge"></span>
@@ -478,160 +483,88 @@
     </div>
   </header>
 
-  <!-- ── BANNER PERFIL INCOMPLETO ── -->
-  <div class="banner-perfil-inc" id="banner-completar">
-    <div class="bpi-topo">
-      <div class="bpi-icone"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
-      <div class="bpi-titulo">O seu perfil está incompleto</div>
-    </div>
-    <div class="bpi-texto">Preencha o formulário profissional para que os seus documentos sejam processados correctamente.</div>
-    <button class="bpi-btn" onclick="window.location.href='formulario.html'"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg> Completar Perfil
-    </button>
-  </div>
-
   <!-- ── CONTEÚDO DAS ABAS ── -->
   <div class="portal-abas-content">
+  <!-- ── BANNER PERFIL INCOMPLETO ── -->
+    <div class="banner-perfil-inc" id="banner-completar">
+      <div class="bpi-topo">
+        <div class="bpi-icone"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+        <div class="bpi-titulo">O seu perfil está incompleto</div>
+      </div>
+      <div class="bpi-texto">Preencha o formulário profissional para que os seus documentos sejam processados correctamente.</div>
+      <button class="bpi-btn" onclick="window.location.href='formulario.html'"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg> Completar Perfil
+      </button>
+    </div>
 
     <!-- ABA INÍCIO -->
     <div id="aba-docs" class="aba-portal activa">
-      <div class="portal-hero-card">
-        <div class="portal-section-kicker">Painel do Funcionário</div>
-        <div class="portal-hero-head">
-          <div class="portal-hero-copy">
-            <div class="portal-hero-title">Acompanhe pedidos, veja respostas e avance sem se perder no sistema.</div>
-            <div class="portal-section-sub">Esta área mostra o essencial do seu dia: atividade recente, estados dos pedidos e atalhos para as ações mais importantes.</div>
-          </div>
-          <div class="portal-hero-actions">
-            <button class="portal-hero-btn portal-hero-btn-prim" onclick="navegarAba('aba-solicitar')">
-              <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Novo pedido
-            </button>
-            <button class="portal-hero-btn portal-hero-btn-sec" onclick="navegarAba('aba-meus-docs')">
-              <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> Ver documentos
-            </button>
-          </div>
-        </div>
-      </div>
+      <!-- Início (Fase 6a · design aprovado no Stitch). Os ids pcv-*, dk-*, home-activity-badge e
+           lista-docs-portal são preenchidos pelo portal-app.js; o cartão "Em curso" pelo core/portal-inicio.js -->
+      <div class="pv-inicio">
 
-      <div class="portal-home-actions">
-        <button class="home-action-card primary" onclick="navegarAba('aba-solicitar')">
-          <div class="home-action-icon"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></div>
-          <div class="home-action-eyebrow">Ação principal</div>
-          <div class="home-action-title">Criar um novo pedido</div>
-          <div class="home-action-desc">Escolha o documento, preencha os dados e acompanhe a resposta em tempo real.</div>
-        </button>
-        <button class="home-action-card" onclick="navegarAba('aba-secretaria')">
-          <div class="home-action-icon"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
-          <div class="home-action-eyebrow">Apoio</div>
-          <div class="home-action-title">Falar com a secretaria</div>
-          <div class="home-action-desc">Envie mensagens e acompanhe conversas sem sair do portal.</div>
-        </button>
-        <button class="home-action-card" onclick="navegarAba('aba-perfil')">
-          <div class="home-action-icon"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></div>
-          <div class="home-action-eyebrow">Perfil</div>
-          <div class="home-action-title">Atualizar os seus dados</div>
-          <div class="home-action-desc">Mantenha o perfil e os contactos corretos para evitar atrasos nos pedidos.</div>
-        </button>
-      </div>
+        <section class="pv-stats" aria-label="Resumo dos pedidos">
+          <div class="pv-stat"><span class="pv-stat-num" id="dk-total">—</span><span class="pv-stat-lbl">Pedidos</span></div>
+          <div class="pv-stat pv-stat-ok"><span class="pv-stat-num" id="dk-aprovados">—</span><span class="pv-stat-lbl">Aprovados</span></div>
+          <div class="pv-stat pv-stat-atencao"><span class="pv-stat-num" id="dk-pendentes">—</span><span class="pv-stat-lbl">Em análise</span></div>
+        </section>
 
-      <!-- KPIs mobile (escondidos no desktop) -->
-      <div class="kpi-total-card">
-        <div class="kpi-total-icon"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
-        <div class="kpi-total-num" id="pk-total">—</div>
-        <div class="kpi-total-lbl">Total de Solicitações</div>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-mini kpi-verde">
-          <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-          <div class="kpi-mini-num" id="pk-aprovados">—</div>
-          <div class="kpi-mini-lbl">Aprovados</div>
-        </div>
-        <div class="kpi-mini kpi-laranja">
-          <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <div class="kpi-mini-num" id="pk-pendentes">—</div>
-          <div class="kpi-mini-lbl">Pendentes</div>
-        </div>
-      </div>
+        <section class="pv-cartao pv-curso" id="pv-curso" aria-label="Pedido em curso" aria-live="polite">
+          <div class="pv-curso-carregar">A carregar os seus pedidos…</div>
+        </section>
 
-      <!-- KPIs desktop (escondidos em mobile via CSS) -->
-      <div class="desk-kpi-row">
-        <div class="desk-kpi-card">
-          <div class="desk-kpi-icon azul"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
-          <div><div class="desk-kpi-num" id="dk-total">—</div><div class="desk-kpi-lbl">Total de Solicitações</div></div>
-        </div>
-        <div class="desk-kpi-card">
-          <div class="desk-kpi-icon verde"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
-          <div><div class="desk-kpi-num" id="dk-aprovados">—</div><div class="desk-kpi-lbl">Aprovados</div></div>
-        </div>
-        <div class="desk-kpi-card">
-          <div class="desk-kpi-icon amber"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <div><div class="desk-kpi-num" id="dk-pendentes">—</div><div class="desk-kpi-lbl">Pendentes</div></div>
-        </div>
-      </div>
-
-      <div class="portal-docs-panel">
-        <div class="portal-panel-head">
-          <div class="portal-panel-title-wrap">
-            <div class="portal-panel-title">Atividade recente</div>
-            <div class="portal-panel-sub">Veja os pedidos e documentos mais recentes. Para consultar o histórico completo, abra a área de documentos.</div>
-          </div>
-          <div class="portal-panel-actions">
-            <span class="portal-panel-badge" id="home-activity-badge">—</span>
-            <button class="link-inline-btn" onclick="navegarAba('aba-meus-docs')">Ver tudo</button>
-          </div>
-        </div>
-        <div id="lista-docs-portal">
-          <div class="vazio-portal"><div class="vi"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></div><p>A carregar os seus documentos…</p></div>
-        </div>
-      </div>
-
-      <!-- Coluna direita desktop: card perfil + campos -->
-      <div class="desk-col-dir">
-        <div class="perfil-card-verde">
-          <div class="perfil-card-topo">
-            <div class="perfil-card-av" id="pcv-avatar"
-                 onclick="navegarAba('aba-perfil')"
-                 title="Ir para o Perfil"
+        <aside class="pv-cartao pv-id" aria-label="Os meus dados">
+          <div class="pv-id-topo">
+            <div class="pv-id-av" id="pcv-avatar" onclick="navegarAba('aba-perfil')" title="Ir para o Perfil"
                  role="button" tabindex="0"
                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navegarAba('aba-perfil')}">?</div>
-            <div>
-              <div class="perfil-card-nome"  id="pcv-nome">—</div>
-              <div class="perfil-card-cargo" id="pcv-cargo">—</div>
+            <div class="pv-id-nome-wrap">
+              <div class="pv-id-nome" id="pcv-nome">—</div>
+              <div class="pv-id-cargo" id="pcv-cargo">—</div>
             </div>
           </div>
-          <div class="perfil-card-acoes">
-            <button class="perfil-card-btn" onclick="navegarAba('aba-perfil')" title="Ver perfil" aria-label="Ver perfil completo">
-              <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M7 15h.01"/><path d="M11 15h2"/></svg></button>
-            <button class="perfil-card-btn" onclick="navegarAba('aba-solicitar')" title="Novo pedido" aria-label="Criar novo pedido">
-              <svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+          <dl class="pv-id-lista">
+            <div><dt>Local de colocação</dt><dd id="pcv-unidade">—</dd></div>
+            <div><dt>Nº de agente</dt><dd class="pv-mono" id="pcv-numero">—</dd></div>
+            <div><dt>Bilhete de Identidade</dt><dd class="pv-mono" id="pcv-bi">—</dd></div>
+            <div hidden><dt>Categoria</dt><dd id="pcv-categoria">—</dd></div>
+          </dl>
+          <button type="button" class="pv-btn pv-btn-sec pv-btn-largo" id="pcv-unidade-card" onclick="navegarAba('aba-perfil')">Ver ficha completa</button>
+        </aside>
+
+        <section class="pv-accoes" aria-label="O que precisa?">
+          <h2 class="pv-h2 pv-so-movel">O que precisa?</h2>
+          <div class="pv-accoes-lista">
+            <button type="button" class="pv-accao pv-accao-prim" onclick="navegarAba('aba-solicitar')">
+              <span class="pv-accao-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg></span>
+              <span class="pv-accao-txt"><strong>Pedir um documento</strong><small>Guias de férias, médicas ou declarações</small></span>
+              <svg class="pv-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="pv-accao" onclick="navegarAba('aba-secretaria')">
+              <span class="pv-accao-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span class="pv-accao-txt"><strong>Falar com a secretaria</strong><small>Enviar mensagem ou pedir reunião</small></span>
+              <svg class="pv-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button type="button" class="pv-accao" onclick="navegarAba('aba-perfil')">
+              <span class="pv-accao-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="pv-accao-txt"><strong>Actualizar os meus dados</strong><small>Contactos e documentos carregados</small></span>
+              <svg class="pv-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
           </div>
-        </div>
-        <div class="perfil-campos-lista">
-          <div class="perfil-campo-card">
-            <div class="perfil-campo-rotulo">Número de Agente</div>
-            <div class="perfil-campo-valor" id="pcv-numero">—</div>
+        </section>
+
+        <section class="pv-cartao pv-actividade" aria-label="Actividade recente">
+          <div class="pv-actividade-cab">
+            <h2 class="pv-h2">Actividade recente</h2>
+            <span class="pv-contagem" id="home-activity-badge">—</span>
+            <button type="button" class="pv-link" onclick="navegarAba('aba-meus-docs')">Ver tudo</button>
           </div>
-          <div class="perfil-campo-card">
-            <div class="perfil-campo-rotulo">Bilhete de Identidade</div>
-            <div class="perfil-campo-valor" id="pcv-bi">—</div>
+          <div id="lista-docs-portal">
+            <div class="vazio-portal"><p>A carregar…</p></div>
           </div>
-          <div class="perfil-campo-card">
-            <div class="perfil-campo-rotulo">Categoria / Cargo</div>
-            <div class="perfil-campo-valor" id="pcv-categoria">—</div>
-          </div>
-          <div class="perfil-campo-card" id="pcv-unidade-card"
-               onclick="navegarAba('aba-perfil')"
-               title="Ver ficha completa da unidade"
-               style="cursor:pointer;transition:box-shadow .15s,border-color .15s;border:1.5px solid transparent">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <div class="perfil-campo-rotulo">Local de Colocação</div>
-              <span style="font-size:10px;font-weight:700;color:var(--primary-l);white-space:nowrap">Ver ficha →</span>
-            </div>
-            <div class="perfil-campo-valor" id="pcv-unidade">—</div>
-          </div>
-        </div>
+        </section>
+
       </div>
     </div>
-
     <!-- ABA MEUS DOCS -->
     <div id="aba-meus-docs" class="aba-portal">
       <div class="portal-section-intro">
@@ -992,6 +925,7 @@
 <div class="notif" id="notif"></div>
 
 <script type="module" src="portal-app.js"></script>
+<script defer src="core/portal-inicio.js"></script>
 
 <!-- ── SINO DROPDOWN ── -->
 <div class="sino-drop-overlay" id="sino-overlay" onclick="fecharSinoPortal()"></div>

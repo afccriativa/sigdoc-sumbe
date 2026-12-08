@@ -1,0 +1,227 @@
+/* ══ SIGDOC-SUMBE · Portal do Funcionário v2 (Fase 6a: Início) ══
+   Design aprovado no Stitch, traduzido para CSS próprio (sem Tailwind).
+   Carregado depois de portal.css e core/tema-portal.css. Classes novas com prefixo pv-.
+   Telemóvel primeiro; computador a partir de 1024 px. ══ */
+
+:root {
+  --pv-autoridade: #0B3B2C; --pv-autoridade-activo: #16503D; --pv-autoridade-texto: #C4D6CE;
+  --pv-prim: #146C4E; --pv-prim-hover: #0E563E; --pv-prim-suave: #D7E5DD;
+  --pv-fundo: #F4F5F2; --pv-sup: #FFFFFF; --pv-sup-hover: #EEF1EC;
+  --pv-linha: #E3E6E1; --pv-linha-forte: #D5DAD3;
+  --pv-texto: #17201B; --pv-aux: #5B6660;
+  --pv-ok: #067647; --pv-ok-suave: #E7F4EC;
+  --pv-atencao: #B45309; --pv-atencao-suave: #FEF3C7; --pv-atencao-texto: #92400E;
+  --pv-erro: #B42318; --pv-erro-suave: #FEE4E2; --pv-erro-texto: #912018;
+  --pv-info: #1D4ED8; --pv-info-suave: #DBEAFE; --pv-info-texto: #1E40AF;
+  --pv-destaque: #F5C451;
+  --pv-mono: 'DM Mono', ui-monospace, monospace;
+}
+
+/* ── peças comuns ── */
+.pv-mono { font-family: var(--pv-mono); font-variant-numeric: tabular-nums; }
+.pv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pv-h2 { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--pv-texto); margin: 0; letter-spacing: -.1px; }
+.pv-cartao { background: var(--pv-sup); border: 1px solid var(--pv-linha); border-radius: 14px; }
+.pv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: 10px; font: 600 14px/20px 'Plus Jakarta Sans', sans-serif; cursor: pointer; border: 1px solid transparent;
+  transition: background-color .12s ease-out; white-space: nowrap;
+}
+.pv-btn-prim { background: var(--pv-prim); color: #fff; }
+.pv-btn-prim:hover { background: var(--pv-prim-hover); }
+.pv-btn-sec { background: var(--pv-sup); color: var(--pv-texto); border-color: var(--pv-linha-forte); }
+.pv-btn-sec:hover { background: var(--pv-sup-hover); }
+.pv-btn-largo { width: 100%; }
+.pv-link { background: none; border: 0; padding: 0 4px; min-height: 44px; color: var(--pv-prim); font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.pv-link:hover { text-decoration: underline; }
+.pv-btn:focus-visible, .pv-link:focus-visible, .pv-accao:focus-visible, .pv-id-av:focus-visible {
+  outline: 2px solid var(--pv-prim); outline-offset: 2px;
+}
+.pv-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font: 600 12px/16px 'Plus Jakarta Sans', sans-serif; white-space: nowrap; flex-shrink: 0; }
+.pv-pill-ok { background: var(--pv-ok-suave); color: #065F46; }
+.pv-pill-atencao { background: var(--pv-atencao-suave); color: var(--pv-atencao-texto); }
+.pv-pill-erro { background: var(--pv-erro-suave); color: var(--pv-erro-texto); }
+.pv-pill-info { background: var(--pv-info-suave); color: var(--pv-info-texto); }
+.pv-erro-txt { color: var(--pv-erro-texto) !important; }
+
+/* ── o Início deixa de usar a grelha antiga ── */
+#aba-docs.activa { display: block !important; }
+.pv-inicio { display: flex; flex-direction: column; gap: 16px; }
+
+/* números */
+.pv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pv-stat { background: var(--pv-sup); border: 1px solid var(--pv-linha); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.pv-stat-num { font: 500 22px/26px var(--pv-mono); color: var(--pv-texto); font-variant-numeric: tabular-nums; }
+.pv-stat-ok .pv-stat-num { color: var(--pv-ok); }
+.pv-stat-atencao .pv-stat-num { color: var(--pv-atencao); }
+.pv-stat-lbl { font-size: 12px; line-height: 16px; color: var(--pv-aux); font-weight: 600; }
+
+/* pedido em curso */
+.pv-curso { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.pv-curso-carregar { color: var(--pv-aux); font-size: 14px; }
+.pv-curso-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pv-sobre { display: block; font-size: 13px; color: var(--pv-aux); margin-bottom: 4px; }
+.pv-curso-titulo { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--pv-texto); }
+.pv-curso-meta { margin: 4px 0 0; font-size: 13px; color: var(--pv-aux); }
+.pv-etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.pv-etapa { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.pv-etapa::before { /* traço entre etapas */
+  content: ""; position: absolute; top: 14px; left: -50%; width: 100%; height: 3px; background: var(--pv-linha); z-index: 0;
+}
+.pv-etapa:first-child::before { display: none; }
+.pv-etapa.feita::before, .pv-etapa.actual::before, .pv-etapa.rejeitada::before { background: var(--pv-prim); }
+.pv-etapa-marca {
+  position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 500 12px/1 var(--pv-mono); background: var(--pv-sup); border: 1px solid var(--pv-linha-forte); color: var(--pv-aux);
+}
+.pv-etapa.feita .pv-etapa-marca { background: var(--pv-prim); border-color: var(--pv-prim); color: #fff; }
+.pv-etapa.actual .pv-etapa-marca { background: var(--pv-prim); border-color: var(--pv-prim); color: #fff; box-shadow: 0 0 0 4px var(--pv-prim-suave); }
+.pv-etapa.actual.aguarda .pv-etapa-marca { background: var(--pv-sup); color: var(--pv-prim); border: 2px solid var(--pv-prim); }
+.pv-etapa.rejeitada .pv-etapa-marca { background: var(--pv-erro); border-color: var(--pv-erro); color: #fff; box-shadow: 0 0 0 4px var(--pv-erro-suave); }
+.pv-etapa-nome { font-size: 12px; line-height: 16px; color: var(--pv-aux); }
+.pv-etapa.feita .pv-etapa-nome { color: var(--pv-texto); }
+.pv-etapa.actual .pv-etapa-nome { color: var(--pv-prim); font-weight: 700; }
+.pv-etapa.rejeitada .pv-etapa-nome { color: var(--pv-erro); font-weight: 700; }
+.pv-curso-rodape { border-top: 1px solid var(--pv-linha); padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pv-curso-rodape p { margin: 0; font-size: 13px; color: var(--pv-aux); flex: 1 1 220px; }
+.pv-curso-accoes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pv-curso-vazio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pv-curso-vazio p { margin: 4px 0 0; font-size: 13px; color: var(--pv-aux); max-width: 46ch; }
+
+/* cartão de identidade: no telemóvel o nome já está no cabeçalho */
+.pv-id { display: none; }
+
+/* acções */
+.pv-accoes { display: flex; flex-direction: column; gap: 8px; }
+.pv-accoes-lista { background: var(--pv-sup); border: 1px solid var(--pv-linha); border-radius: 14px; overflow: hidden; }
+.pv-accao {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 64px; text-align: left;
+  background: var(--pv-sup); border: 0; border-top: 1px solid var(--pv-linha); cursor: pointer; color: var(--pv-texto);
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color .12s ease-out;
+}
+.pv-accao:first-child { border-top: 0; }
+.pv-accao:hover { background: var(--pv-sup-hover); }
+.pv-accao-ic { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: var(--pv-fundo); color: var(--pv-autoridade); border: 1px solid var(--pv-linha); }
+.pv-accao-prim .pv-accao-ic { background: var(--pv-prim); color: #fff; border-color: var(--pv-prim); }
+.pv-accao-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.pv-accao-txt strong { font-size: 14px; line-height: 20px; font-weight: 600; }
+.pv-accao-txt small { font-size: 13px; line-height: 18px; color: var(--pv-aux); }
+.pv-chev { color: var(--pv-aux); flex-shrink: 0; }
+
+/* actividade recente (a lista continua a ser desenhada pelo portal-app.js) */
+.pv-actividade { overflow: hidden; }
+.pv-actividade-cab { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--pv-linha); }
+.pv-actividade-cab .pv-h2 { flex: 1; }
+.pv-contagem { font: 600 12px/16px 'Plus Jakarta Sans', sans-serif; color: var(--pv-aux); }
+.pv-actividade .lista-docs { display: block !important; gap: 0 !important; }
+.pv-actividade .item-doc-portal {
+  display: flex !important; align-items: center; gap: 12px; padding: 12px 16px !important; margin: 0 !important;
+  border: 0 !important; border-top: 1px solid var(--pv-linha) !important; border-radius: 0 !important;
+  background: var(--pv-sup) !important; box-shadow: none !important; cursor: pointer; transform: none !important;
+}
+.pv-actividade .item-doc-portal:first-child { border-top: 0 !important; }
+.pv-actividade .item-doc-portal:hover { background: var(--pv-sup-hover) !important; }
+.pv-actividade .doc-ic-portal { width: 40px !important; height: 40px !important; border-radius: 10px !important; background: var(--pv-fundo) !important; color: var(--pv-aux); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.pv-actividade .doc-ic-portal svg { width: 20px; height: 20px; }
+.pv-actividade .doc-info-portal { flex: 1; min-width: 0; }
+.pv-actividade .doc-tipo-portal { font-size: 14px !important; font-weight: 600 !important; color: var(--pv-texto) !important; }
+.pv-actividade .doc-meta-portal { font-size: 13px !important; color: var(--pv-aux) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-actividade .doc-card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pv-actividade .btn-visualizar-portal { min-height: 36px; padding: 0 12px; border-radius: 10px; background: var(--pv-sup) !important; color: var(--pv-prim) !important; border: 1px solid var(--pv-linha-forte) !important; font-weight: 600; box-shadow: none !important; }
+.pv-actividade .badge-est-portal { border-radius: 999px !important; padding: 4px 12px !important; font-size: 12px !important; font-weight: 600 !important; border: 0 !important; }
+.pv-actividade .badge-est-portal.est-aprovado { background: var(--pv-ok-suave) !important; color: #065F46 !important; }
+.pv-actividade .badge-est-portal.est-processando { background: var(--pv-atencao-suave) !important; color: var(--pv-atencao-texto) !important; }
+.pv-actividade .badge-est-portal.est-nova { background: var(--pv-info-suave) !important; color: var(--pv-info-texto) !important; }
+.pv-actividade .badge-est-portal.est-rejeitado { background: var(--pv-erro-suave) !important; color: var(--pv-erro-texto) !important; }
+.pv-actividade .vazio-portal { padding: 32px 16px !important; border: 0 !important; }
+
+/* aviso de perfil incompleto: faixa discreta */
+#banner-completar[style*="block"] {
+  display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
+  margin: 0 0 16px !important; padding: 10px 12px !important; border-radius: 10px !important;
+  background: var(--pv-atencao-suave) !important; border: 1px solid var(--pv-linha) !important; box-shadow: none !important;
+  position: static !important; width: auto !important;
+}
+#banner-completar .bpi-topo { display: contents; }
+#banner-completar .bpi-icone { grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; background: transparent !important; color: var(--pv-atencao-texto) !important; box-shadow: none !important; }
+#banner-completar .bpi-titulo { grid-column: 2; font-size: 13px !important; font-weight: 700; color: var(--pv-atencao-texto) !important; margin: 0 !important; }
+#banner-completar .bpi-texto { grid-column: 2; font-size: 13px !important; color: var(--pv-atencao-texto) !important; margin: 0 !important; }
+#banner-completar .bpi-btn {
+  grid-column: 3; grid-row: 1 / span 2; min-height: 40px; margin: 0 !important; padding: 0 14px !important; width: auto !important;
+  background: var(--pv-sup) !important; color: var(--pv-texto) !important; border: 1px solid var(--pv-linha-forte) !important; border-radius: 10px !important; box-shadow: none !important;
+}
+@media (max-width: 560px) {
+  #banner-completar .bpi-texto { display: none; }
+  #banner-completar .bpi-btn { padding: 0 10px !important; font-size: 13px; }
+}
+
+/* cabeçalho do telemóvel: saudação + sino + avatar numa linha */
+@media (max-width: 1023px) {
+  .portal-header { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 16px !important; min-height: 0 !important; border-radius: 0 !important; }
+  .portal-header-top { display: contents !important; }
+  .portal-header-marca, .ph-status { display: none !important; }
+  .portal-header-hero { order: 1; margin: 0 !important; padding: 0 !important; }
+  .portal-header-actions { order: 2; }
+  .ph-saudacao { font-size: 20px !important; line-height: 26px !important; margin: 0 !important; }
+  .portal-abas-content { padding-top: 16px !important; }
+  .dt-novo { display: none; }
+}
+
+/* ── computador ── */
+@media (min-width: 1024px) {
+  .dt-live { display: none !important; }
+  .dt-actions { gap: 12px !important; }
+  .desk-topbar .dt-saudacao { font-size: 22px !important; }
+
+  .pv-inicio {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; max-width: 1280px;
+    grid-template-areas:
+      "curso curso curso curso curso curso curso curso id id id id"
+      "stats stats stats stats stats stats acc   acc   acc acc acc acc"
+      "act   act   act   act   act   act   act   act   act act act act";
+  }
+  .pv-curso { grid-area: curso; padding: 24px; justify-content: space-between; gap: 24px; }
+  .pv-curso-titulo { font-size: 18px; line-height: 24px; }
+  .pv-etapa-marca { width: 32px; height: 32px; }
+  .pv-etapa::before { top: 15px; }
+  .pv-etapa-nome { font-size: 13px; }
+
+  .pv-id { grid-area: id; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 24px; }
+  .pv-id-topo { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .pv-id-av { width: 48px; height: 48px; border-radius: 50%; background: var(--pv-autoridade); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; cursor: pointer; }
+  .pv-id-av img { width: 100%; height: 100%; object-fit: cover; }
+  .pv-id-nome-wrap { min-width: 0; }
+  .pv-id-nome { font-size: 16px; line-height: 22px; font-weight: 700; color: var(--pv-texto); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-id-cargo { font-size: 13px; color: var(--pv-aux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-id-lista { margin: 0; padding-top: 12px; border-top: 1px solid var(--pv-linha); display: flex; flex-direction: column; gap: 8px; }
+  .pv-id-lista > div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .pv-id-lista > div[hidden] { display: none; }
+  .pv-id-lista dt { color: var(--pv-aux); }
+  .pv-id-lista dd { margin: 0; color: var(--pv-texto); font-weight: 500; text-align: right; }
+
+  .pv-stats { grid-area: stats; gap: 12px; }
+  .pv-stat { padding: 16px; justify-content: space-between; }
+  .pv-stat-num { font-size: 28px; line-height: 34px; }
+  .pv-stat-lbl { order: -1; font-size: 13px; font-weight: 500; }
+
+  .pv-accoes { grid-area: acc; }
+  .pv-so-movel { display: none; }
+  .pv-accoes-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; background: none; border: 0; border-radius: 0; overflow: visible; height: 100%; }
+  .pv-accao { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--pv-linha); border-radius: 14px; min-height: 0; height: 100%; }
+  .pv-accao:first-child { border-top: 1px solid var(--pv-linha); }
+  .pv-accao-prim { background: var(--pv-prim); border-color: var(--pv-prim); color: #fff; }
+  .pv-accao-prim:hover { background: var(--pv-prim-hover); }
+  .pv-accao-prim .pv-accao-ic { background: rgba(255,255,255,.14); border-color: transparent; }
+  .pv-accao-prim .pv-accao-txt small { color: #D7E5DD; }
+  .pv-accao-ic { width: 40px; height: 40px; }
+  .pv-accao-txt small { display: none; }
+  .pv-chev { display: none; }
+
+  .pv-actividade { grid-area: act; }
+  .pv-actividade-cab { padding: 12px 16px 12px 24px; }
+  .pv-actividade .item-doc-portal { padding: 14px 24px !important; }
+
+  #banner-completar[style*="block"] { max-width: 1280px; margin-bottom: 24px !important; padding: 12px 16px !important; }
+}
+#banner-completar .bpi-icone { border: 0 !important; width: 20px !important; height: 20px !important; animation: none !important; }
