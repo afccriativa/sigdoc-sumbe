@@ -567,35 +567,50 @@
     </div>
     <!-- ABA MEUS DOCS -->
     <div id="aba-meus-docs" class="aba-portal">
-      <div class="portal-section-intro">
-        <div class="portal-section-kicker">Arquivo Pessoal</div>
-        <div class="aba-titulo-pg">Documentos</div>
-        <div class="portal-section-sub">Consulte aqui o histórico completo dos seus pedidos, guias e documentos emitidos, com acesso rápido às versões disponíveis.</div>
-      </div>
-      <div class="portal-docs-panel">
-        <div class="portal-panel-head">
-          <div class="portal-panel-title-wrap">
-            <div class="portal-panel-title">Arquivo completo</div>
-            <div class="portal-panel-sub">Todos os registos ficam concentrados aqui para pesquisa e consulta detalhada.</div>
-          </div>
-          <div class="portal-panel-actions">
-            <span class="portal-panel-badge" id="docs-total-badge">—</span>
-          </div>
+      <header class="pv-pag-cab">
+        <div>
+          <h1 class="pv-pag-titulo">Os meus documentos</h1>
+          <p class="pv-pag-desc">Consulte o histórico completo dos seus pedidos, guias e declarações emitidas.</p>
         </div>
+        <button type="button" class="pv-btn pv-btn-prim pv-so-comp" onclick="navegarAba('aba-solicitar')">Novo pedido</button>
+      </header>
+      <div class="pv-filtros">
+        <div class="pv-chips" role="group" aria-label="Filtrar documentos">
+          <button type="button" class="pv-chip" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="pv-chip" data-filtro="analise" aria-pressed="false">Em análise</button>
+          <button type="button" class="pv-chip" data-filtro="disponivel" aria-pressed="false">Disponíveis</button>
+          <button type="button" class="pv-chip" data-filtro="rejeitado" aria-pressed="false">Rejeitados</button>
+        </div>
+        <label class="pv-pesquisa">
+          <span class="pv-sr">Procurar por tipo ou número</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="pv-docs-pesquisa" placeholder="Procurar por tipo ou número" autocomplete="off"/>
+        </label>
+      </div>
+      <section class="pv-cartao pv-docs-lista" aria-label="Lista de documentos">
+        <div class="pv-docs-cab"><span class="pv-contagem" id="docs-total-badge">—</span></div>
         <div id="lista-docs-meus">
           <div class="vazio-portal"><div class="vi"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></div><p>A carregar…</p></div>
         </div>
-      </div>
+        <p class="pv-filtro-vazio" id="pv-filtro-vazio" hidden>Nenhum documento corresponde ao filtro.</p>
+      </section>
     </div>
 
     <!-- ABA PEDIR -->
     <div id="aba-solicitar" class="aba-portal">
       <div>
-        <div class="portal-section-intro">
-          <div class="portal-section-kicker">Nova Solicitação</div>
-          <div class="pedir-titulo">Novo pedido</div>
-          <div class="pedir-sub">Escolha o tipo de documento e envie a solicitação em poucos passos. O RH recebe, trata e atualiza o estado em tempo real.</div>
-        </div>
+        <header class="pv-pag-cab">
+          <div>
+            <h1 class="pv-pag-titulo">Novo pedido</h1>
+            <p class="pv-pag-desc">Escolha o documento, confirme os seus dados e envie ao RH.</p>
+          </div>
+          <ol class="pv-passos" id="pv-passos" aria-label="Etapas do pedido">
+            <li class="activo" aria-current="step">Escolher</li>
+            <li>Preencher</li>
+            <li>Confirmar</li>
+          </ol>
+        </header>
+        <h2 class="pv-h2 pv-pergunta">Que documento precisa?</h2>
         <div class="tipo-grid" id="tipos-doc-grid">
           <div class="tipo-card" onclick="seleccionarTipo('guia-ferias',this)">
             <div class="tdico"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div><div class="tdnome">Guia de Férias</div><div class="tdsub">Autorização de férias anuais</div>
@@ -610,15 +625,14 @@
             <div class="tdico"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div><div class="tdnome">Ofício / Nota</div><div class="tdsub">Comunicação oficial</div>
           </div>
         </div>
-      </div>
-      <div class="solicitar-side">
-        <div class="solicitar-info-card">
-          <div class="portal-section-kicker">Fluxo simples</div>
-          <div class="solicitar-info-title">Pedido, análise e retorno sem deslocação.</div>
-          <div class="portal-section-sub">Depois de enviar, pode acompanhar cada fase pelo portal e receber as mudanças de estado assim que o RH actuar.</div>
-        </div>
         <div id="form-solicitacao-extra" style="display:none">
           <div class="form-extra">
+            <h2 class="pv-h2" id="pv-form-titulo">Dados do pedido</h2>
+            <dl class="pv-fixos" aria-label="Os seus dados (preenchidos automaticamente)">
+              <div><dt>Funcionário</dt><dd id="pv-fx-nome">—</dd></div>
+              <div><dt>Nº de agente</dt><dd class="pv-mono" id="pv-fx-numero">—</dd></div>
+              <div><dt>Unidade</dt><dd id="pv-fx-unidade">—</dd></div>
+            </dl>
             <div class="campo-g" id="campo-data-inicio-wrap" style="display:none">
               <label>Data de Início das Férias <em style="color:var(--red)">*</em></label>
               <div class="campo-inp-wrap">
@@ -661,6 +675,16 @@
           </button>
         </div>
         <div id="msg-solicitacao" style="margin-top:12px"></div>
+      </div>
+      <div class="solicitar-side">
+        <aside class="pv-como" aria-label="Como funciona">
+          <h2 class="pv-h2">Como funciona</h2>
+          <ol>
+            <li><span>1</span>Escolha o tipo de documento oficial de que precisa.</li>
+            <li><span>2</span>Confirme os seus dados e complete o formulário.</li>
+            <li><span>3</span>Acompanhe o pedido no Início, etapa a etapa, até o documento ficar pronto.</li>
+          </ol>
+        </aside>
       </div>
     </div>
 
@@ -926,6 +950,7 @@
 
 <script type="module" src="portal-app.js"></script>
 <script defer src="core/portal-inicio.js"></script>
+<script defer src="core/portal-paginas.js"></script>
 
 <!-- ── SINO DROPDOWN ── -->
 <div class="sino-drop-overlay" id="sino-overlay" onclick="fecharSinoPortal()"></div>
