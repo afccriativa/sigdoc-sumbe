@@ -572,7 +572,6 @@
           <h1 class="pv-pag-titulo">Os meus documentos</h1>
           <p class="pv-pag-desc">Consulte o histórico completo dos seus pedidos, guias e declarações emitidas.</p>
         </div>
-        <button type="button" class="pv-btn pv-btn-prim pv-so-comp" onclick="navegarAba('aba-solicitar')">Novo pedido</button>
       </header>
       <div class="pv-filtros">
         <div class="pv-chips" role="group" aria-label="Filtrar documentos">
@@ -715,6 +714,7 @@
         </div>
       </div>
       <div>
+        <h2 class="pv-h2 pv-perf-tit">Os meus dados</h2>
         <div class="perfil-grelha" id="perfil-grelha">
           <div class="perf-campo"><div class="rotulo">A carregar</div><div class="valor">—</div></div>
         </div>
@@ -769,14 +769,12 @@
 
 <!-- ── ABA SECRETARIA ── -->
   <div id="aba-secretaria" class="aba-portal">
-    <div class="portal-section-intro">
-      <div class="portal-section-kicker">Apoio Administrativo</div>
-      <div class="aba-titulo-pg">Secretaria</div>
-      <div class="portal-section-sub">Contacte a secretaria, acompanhe conversas abertas e solicite reuniões com uma experiência mais clara e organizada.</div>
-    </div>
-
-    <!-- Sub-tabs -->
-    <div class="subtabs-barra">
+    <header class="pv-pag-cab">
+      <div>
+        <h1 class="pv-pag-titulo">Secretaria</h1>
+        <p class="pv-pag-desc">Mensagens directas e pedidos de reunião com a secretaria e o RH.</p>
+      </div>
+    <div class="subtabs-barra pv-chips" role="group" aria-label="Secções da secretaria">
       <button class="subtab-sec activo" id="subtab-pedidos" onclick="trocarSubtabSec('pedidos',this)">
         Mensagens
       </button>
@@ -784,12 +782,16 @@
         Reuniões
       </button>
     </div>
+    </header>
 
     <!-- Painel Pedidos -->
     <div id="sec-painel-pedidos">
+      <section class="pv-sec-col" aria-label="As minhas conversas">
+      <h2 class="pv-h2 pv-sec-tit">As minhas conversas</h2>
       <div id="sec-lista-pedidos" class="secretaria-lista">
         <!-- preenchido por JS -->
       </div>
+      </section>
       <!-- Formulário novo pedido -->
       <div id="form-novo-pedido" class="portal-inline-card">
         <div class="secretaria-form-head">
@@ -828,9 +830,12 @@
 
     <!-- Painel Reunião -->
     <div id="sec-painel-reuniao" style="display:none">
+      <section class="pv-sec-col" aria-label="As minhas reuniões">
+      <h2 class="pv-h2 pv-sec-tit">As minhas reuniões</h2>
       <div id="sec-lista-reunioes" class="secretaria-lista">
         <!-- preenchido por JS -->
       </div>
+      </section>
       <div class="portal-inline-card">
         <div class="secretaria-form-head">
           <div class="secretaria-form-title">Solicitar reunião</div>

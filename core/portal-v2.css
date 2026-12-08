@@ -358,3 +358,105 @@
   #form-solicitacao-extra::after { content: ""; display: block; clear: both; }
   .pv-como { padding: 24px; }
 }
+
+/* ══════════ Fase 6c · Secretaria e Perfil ══════════ */
+
+/* sub-abas da Secretaria como chips */
+.subtabs-barra.pv-chips { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; display: flex; gap: 8px; }
+.subtab-sec {
+  min-height: 40px; padding: 0 16px !important; border-radius: 999px !important; white-space: nowrap; cursor: pointer; flex: 0 0 auto !important;
+  background: var(--pv-sup) !important; color: var(--pv-texto) !important; border: 1px solid var(--pv-linha-forte) !important;
+  font: 600 13px/18px 'Plus Jakarta Sans', sans-serif !important; box-shadow: none !important;
+}
+.subtab-sec.activo { background: var(--pv-autoridade) !important; color: #fff !important; border-color: var(--pv-autoridade) !important; }
+.subtab-sec::after, .subtab-sec::before { display: none !important; }
+.subtab-sec:focus-visible { outline: 2px solid var(--pv-prim); outline-offset: 2px; }
+
+#aba-secretaria.activa { display: block !important; max-width: 1280px !important; }
+#sec-painel-pedidos, #sec-painel-reuniao { display: flex; flex-direction: column; gap: 16px; }
+#sec-painel-reuniao[style*="none"] { display: none !important; }
+.pv-sec-tit { margin-bottom: 10px; }
+.secretaria-lista { background: var(--pv-sup); border: 1px solid var(--pv-linha); border-radius: 14px; overflow: hidden; display: block !important; gap: 0 !important; }
+.secretaria-lista:empty { display: none !important; }
+.pedido-chat-item, .reuniao-item {
+  margin: 0 !important; border: 0 !important; border-top: 1px solid var(--pv-linha) !important; border-radius: 0 !important;
+  padding: 14px 16px !important; background: var(--pv-sup) !important; box-shadow: none !important; transform: none !important; cursor: pointer;
+}
+.pedido-chat-item:first-child, .reuniao-item:first-child { border-top: 0 !important; }
+.pedido-chat-item:hover { background: var(--pv-sup-hover) !important; }
+.pedido-chat-item.tem-nova { background: #F2F7F4 !important; box-shadow: inset 3px 0 0 var(--pv-prim) !important; }
+.pedido-chat-assunto { font-size: 14px !important; font-weight: 600 !important; color: var(--pv-texto) !important; }
+.pedido-chat-preview { font-size: 13px !important; color: var(--pv-aux) !important; }
+.pedido-chat-hora, .pedido-chat-data { font-family: var(--pv-mono); font-size: 12px !important; color: var(--pv-aux) !important; }
+.pedido-chat-badge, .pedido-chat-estado { border-radius: 999px !important; padding: 2px 10px !important; font-size: 12px !important; font-weight: 600 !important; border: 0 !important; }
+.pedido-chat-badge { background: var(--pv-fundo) !important; color: var(--pv-aux) !important; }
+.pedido-chat-estado.aberto { background: var(--pv-info-suave) !important; color: var(--pv-info-texto) !important; }
+.pedido-chat-estado.fechado { background: var(--pv-fundo) !important; color: var(--pv-aux) !important; }
+.pedido-chat-nova-badge { background: var(--pv-destaque) !important; color: var(--pv-texto) !important; border-radius: 999px !important; font-weight: 700; }
+
+#aba-secretaria .portal-inline-card { background: var(--pv-sup) !important; border: 1px solid var(--pv-linha) !important; border-radius: 14px !important; padding: 16px !important; box-shadow: none !important; }
+.secretaria-form-title { font-size: 16px !important; font-weight: 700 !important; color: var(--pv-texto) !important; }
+.secretaria-form-sub, .secretaria-help { font-size: 13px !important; color: var(--pv-aux) !important; }
+.secretaria-label { font-size: 13px !important; font-weight: 600 !important; color: var(--pv-texto) !important; text-transform: none !important; letter-spacing: 0 !important; }
+#aba-secretaria .btn-prim { background: var(--pv-prim) !important; border-radius: 10px !important; min-height: 48px; box-shadow: none !important; }
+
+/* conversa aberta: cabeçalho liso; no computador abre como painel lateral */
+.chat-header { background: var(--pv-autoridade) !important; box-shadow: none !important; }
+.chat-msg-row.recebida .chat-balao { background: var(--pv-sup) !important; border: 1px solid var(--pv-linha-forte) !important; color: var(--pv-texto) !important; }
+
+/* Perfil */
+#aba-perfil.activa { display: flex !important; flex-direction: column; gap: 16px; max-width: 1280px; }
+.perfil-header-aba {
+  background: var(--pv-autoridade) !important; border-radius: 14px !important; padding: 20px !important; box-shadow: none !important;
+  display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 !important;
+}
+.perfil-header-aba .perfil-card-nome { font-size: 20px !important; line-height: 26px; font-weight: 700 !important; color: #fff !important; }
+.perfil-header-aba .perfil-card-cargo { font-size: 13px !important; color: var(--pv-autoridade-texto) !important; }
+.perfil-header-aba .perfil-card-av { background: #fff !important; color: var(--pv-autoridade) !important; box-shadow: none !important; }
+.perfil-aba-badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 !important; }
+.perfil-aba-badge { background: var(--pv-autoridade-activo) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; padding: 4px 12px !important; font-size: 12px !important; font-weight: 600 !important; }
+.pv-perf-tit { margin: 0 0 10px; }
+.perfil-grelha { display: block !important; background: var(--pv-sup); border: 1px solid var(--pv-linha); border-radius: 14px; overflow: hidden; }
+.perf-campo {
+  display: flex !important; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px !important; margin: 0 !important;
+  border: 0 !important; border-top: 1px solid var(--pv-linha) !important; border-radius: 0 !important; background: var(--pv-sup) !important; box-shadow: none !important;
+}
+.perf-campo:first-child { border-top: 0 !important; }
+.perf-campo .rotulo { font-size: 13px !important; color: var(--pv-aux) !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; margin: 0 !important; }
+.perf-campo .valor { font-size: 14px !important; color: var(--pv-texto) !important; font-weight: 500 !important; text-align: right; word-break: break-word; }
+.perf-campo .valor.pv-falta { display: inline-flex; align-items: center; gap: 6px; color: var(--pv-atencao-texto) !important; font-size: 12px !important; font-weight: 600 !important; }
+.perf-campo .valor.pv-falta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pv-atencao); }
+.minha-unidade, .resp-unidade:not(:empty), .docs-carr, .perfil-edit-sec {
+  background: var(--pv-sup) !important; border: 1px solid var(--pv-linha) !important; border-radius: 14px !important; box-shadow: none !important; margin: 0 0 16px !important;
+}
+.docs-carr, .perfil-edit-sec { padding: 16px !important; }
+.docs-carr-titulo, .perfil-edit-titulo { font-size: 16px !important; font-weight: 700 !important; color: var(--pv-texto) !important; text-transform: none !important; letter-spacing: 0 !important; }
+.perfil-link-principal { border-radius: 10px !important; background: var(--pv-prim) !important; color: #fff !important; box-shadow: none !important; min-height: 44px; }
+.perfil-edit-acoes .btn-prim { background: var(--pv-prim) !important; border-radius: 10px !important; box-shadow: none !important; }
+.btn-perigo { border-radius: 10px !important; background: var(--pv-sup) !important; color: var(--pv-erro) !important; border: 1px solid #E4A9A3 !important; box-shadow: none !important; }
+.btn-perigo:hover { background: var(--pv-erro-suave) !important; }
+
+@media (min-width: 1024px) {
+  #sec-painel-pedidos, #sec-painel-reuniao { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); gap: 24px; align-items: start; }
+  #aba-secretaria .portal-inline-card { position: sticky; top: 0; padding: 24px !important; }
+  .chat-overlay.aberto { justify-content: flex-end !important; align-items: stretch !important; background: rgba(23,32,27,.35) !important; }
+  .chat-overlay .chat-box { width: 480px !important; height: 100vh !important; max-height: none !important; border-radius: 0 !important; box-shadow: -8px 0 32px rgba(23,32,27,.12) !important; }
+
+  #aba-perfil.activa { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px !important; align-items: start; }
+  .perfil-header-aba { grid-column: 1 / -1; padding: 24px !important; }
+  .perfil-header-aba .perfil-card-nome { font-size: 24px !important; line-height: 30px; }
+}
+
+/* painel de notificações fechado: sem sombra a vazar na margem direita */
+.sino-drop:not(.aberto) { box-shadow: none !important; visibility: hidden; }
+.sino-drop { transition: transform .25s ease, visibility 0s linear .25s; }
+.sino-drop.aberto { visibility: visible; transition: transform .25s ease; }
+
+/* avatar do perfil: o ícone da câmara só aparece ao passar o rato ou com foco */
+.perfil-header-aba .perfil-av-overlay { opacity: 0 !important; background: rgba(11,59,44,.6) !important; }
+.perfil-header-aba .perfil-av-wrap:hover .perfil-av-overlay,
+.perfil-header-aba .perfil-av-wrap:focus-visible .perfil-av-overlay { opacity: 1 !important; }
+.perfil-aba-badge.pv-vazio, .perfil-card-cargo.pv-vazio { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .sino-drop { transition: none !important; } }
+.secretaria-lista .secretaria-empty { border: 0 !important; background: none !important; margin: 0 !important; padding: 24px 16px !important; text-align: center; color: var(--pv-aux) !important; font-size: 13px !important; }
+.perfil-header-aba { min-height: 0 !important; justify-content: flex-start !important; gap: 20px !important; }

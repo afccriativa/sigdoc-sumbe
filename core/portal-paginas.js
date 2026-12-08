@@ -1,4 +1,4 @@
-/* ══ SIGDOC-SUMBE · Portal do Funcionário v2 · Documentos e Novo pedido (Fase 6b) ══
+/* ══ SIGDOC-SUMBE · Portal do Funcionário v2 · Documentos, Novo pedido, Secretaria e Perfil (Fases 6b e 6c) ══
    Aditivo: não altera a lógica do portal-app.js. Observa o que ele desenha e acrescenta
      - Documentos: filtros (Todos / Em análise / Disponíveis / Rejeitados) e pesquisa,
        aplicados à lista que o portal-app.js já desenha em #lista-docs-meus;
@@ -102,6 +102,35 @@
     actualizarPedido();
   }
 
-  function iniciar() { ligarDocumentos(); ligarPedido(); }
+  /* ───────── Secretaria e Perfil (Fase 6c) ───────── */
+  function ligarSecretaria() {
+    const tabs = document.querySelectorAll(".subtab-sec");
+    const sinc = () => tabs.forEach(t => t.setAttribute("aria-pressed", String(t.classList.contains("activo"))));
+    tabs.forEach(t => new MutationObserver(sinc).observe(t, { attributes: true, attributeFilter: ["class"] }));
+    sinc();
+  }
+  function marcarEmFalta() {
+    document.querySelectorAll("#perfil-grelha .perf-campo .valor").forEach(v => {
+      const t = v.textContent.trim();
+      if (t === "—" || t === "-" || t === "") { v.textContent = "Em falta"; v.classList.add("pv-falta"); }
+    });
+  }
+  function esconderVazios() {
+    ["perf-vinculo", "perf-estado", "perf-sub"].forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      el.classList.toggle("pv-vazio", /^[\s—·-]*$/.test(el.textContent));
+    });
+  }
+  function ligarPerfil() {
+    const g = document.getElementById("perfil-grelha");
+    if (g) new MutationObserver(marcarEmFalta).observe(g, { childList: true });
+    ["perf-vinculo", "perf-estado", "perf-sub"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) new MutationObserver(esconderVazios).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    marcarEmFalta(); esconderVazios();
+  }
+
+  function iniciar() { ligarDocumentos(); ligarPedido(); ligarSecretaria(); ligarPerfil(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();

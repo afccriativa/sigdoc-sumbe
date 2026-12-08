@@ -2118,7 +2118,7 @@ async function carregarPedidosPortal() {
       where('funcionarioUid','==',_utilizador.uid)
     ));
     if (snap.empty) {
-      el.innerHTML = '<div class="secretaria-empty">Ainda não tem mensagens com a secretaria. Use o formulário abaixo para iniciar a primeira conversa.</div>';
+      el.innerHTML = '<div class="secretaria-empty">Ainda não tem mensagens com a secretaria. Escreva a primeira mensagem no formulário «Nova mensagem».</div>';
       return;
     }
     const docs = snap.docs.map(d=>({id:d.id,...d.data()}))
