@@ -92,13 +92,13 @@
       display: flex; align-items: center; gap: 10px; flex: 1;
       position: relative;
     }
+    /* Linha entre etapas: ocupa só o espaço livre depois do nome, sem passar por cima dele */
     .passo-item:not(:last-child)::after {
       content: '';
-      position: absolute;
-      left: 32px; top: 16px;
-      width: calc(100% - 10px); height: 2px;
+      flex: 1 1 auto; min-width: 12px;
+      height: 2px; margin-right: 10px;
+      border-radius: 2px;
       background: var(--borda);
-      z-index: 0;
     }
     .passo-item.feito:not(:last-child)::after { background: var(--verde-vivo); }
     .passo-circulo {
@@ -119,6 +119,14 @@
     .passo-item.activo .passo-label { color: var(--verde); display: block; }
     .passo-item.feito .passo-label  { color: var(--verde-vivo); display: block; }
     @media(min-width:540px){ .passo-label { display: block; } }
+    @media(max-width:539px){
+      .progresso-card { padding: 16px; }
+      .passo-item { gap: 6px; }
+      .passo-item { min-width: 0; }
+      .passo-circulo { min-width: 32px; }
+      .passo-item:not(:last-child)::after { min-width: 0; margin-right: 6px; }
+      .passo-item.feito .passo-label { display: none; } /* no telemóvel só a etapa actual mostra o nome */
+    }
 
     /* ══════════ FORMULÁRIO ══════════ */
     .form-wrap {
