@@ -99,3 +99,49 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .entrada-titulo em { color: #9CC7B3 !important; }
 .ph-status-dot, .ds-online-dot, .dt-live-dot { background: #6FCF97 !important; box-shadow: none !important; }
 .bn-btn-destaque .bn-icon-wrap { color: #fff !important; }
+
+/* ══ Fase 3o · correcções do Portal (08/12/2026) ══ */
+
+/* Novo pedido: o cartão lateral ficava com texto branco sobre fundo branco */
+.solicitar-info-card { background: #0B3B2C !important; color: #fff !important; border: 0 !important; }
+.solicitar-info-card .portal-section-sub, .solicitar-info-card p { color: #C4D6CE !important; }
+.solicitar-info-card .portal-section-kicker { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+
+/* O bloco de apresentação repetia o que os botões e o menu já dizem: sai em todos os ecrãs */
+.portal-hero-card { display: none !important; }
+.home-action-eyebrow { display: none !important; }
+
+/* Computador: sem colunas a acabar a meio do ecrã
+   ┌ números (3) ──────────────┐┌ perfil ┐
+   ├ acções (3) ───────────────┤│ campos │
+   └───────────────────────────┘└────────┘
+   ┌ actividade recente — largura toda ─────┐ */
+@media (min-width: 1024px) {
+  #aba-docs.activa {
+    grid-template-columns: minmax(0, 1fr) 340px !important;
+    grid-auto-rows: auto; gap: 20px 24px !important; align-items: stretch !important;
+  }
+  #aba-docs.activa > * { margin: 0 !important; }
+  .desk-kpi-row        { grid-column: 1 !important; grid-row: 1 !important; gap: 16px !important; }
+  .portal-home-actions { grid-column: 1 !important; grid-row: 2 !important; gap: 16px !important; align-self: stretch; }
+  .desk-col-dir        { grid-column: 2 !important; grid-row: 1 / span 2 !important; gap: 12px !important; }
+  .portal-docs-panel   { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+
+  .desk-kpi-card { padding: 18px 20px !important; border-radius: 14px !important; }
+  .home-action-card { padding: 20px !important; display: flex !important; flex-direction: column; gap: 6px; text-align: left; min-height: 0 !important; }
+  .home-action-card > :first-child { margin-bottom: 8px !important; }
+  .home-action-title { font-size: 16px !important; margin: 0 !important; }
+  .home-action-desc { font-size: 13px !important; margin: 0 !important; color: inherit; opacity: .8; }
+
+  .perfil-card-verde { border-radius: 14px !important; }
+  .perfil-campos-lista { gap: 12px !important; }
+  .perfil-campo-card { padding: 14px 16px !important; }
+  .perfil-campo-valor { font-size: 15px !important; line-height: 1.35 !important; }
+
+  /* Documentos, Secretaria e Perfil encolhiam ao centro e deixavam vazios dos lados */
+  .portal-abas-content { width: 100% !important; max-width: none !important; box-sizing: border-box; }
+  #aba-meus-docs.activa, #aba-secretaria.activa { max-width: 1100px; }
+
+  /* Novo pedido: o cartão lateral acompanha a página ao rolar */
+  .solicitar-info-card { position: sticky; top: 0; }
+}
