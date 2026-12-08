@@ -361,11 +361,11 @@
       display: flex; align-items: center; gap: 12px;
       padding: 12px 14px; border-radius: 10px;
       background: var(--reforma-bg, rgba(23,32,27,0.065));
-      border: 1px solid color-mix(in srgb, var(--reforma-cor, rgba(23,32,27,0.14)) 20%, transparent);
+      border: 1px solid rgba(23,32,27,0.10); /* sem color-mix(): o gerador de PDF (html2canvas) não o suporta */
       margin-bottom: 8px; transition: border-color .18s, background .18s;
     }
     .reforma-item:last-child { margin-bottom: 0; }
-    .reforma-item:hover { border-color: color-mix(in srgb, var(--reforma-cor, rgba(23,32,27,0.5)) 40%, transparent); }
+    .reforma-item:hover { border-color: rgba(23,32,27,0.24); }
     .reforma-rank {
       width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
       background: rgba(23,32,27,0.11); border: 1px solid rgba(23,32,27,0.14);
