@@ -6,19 +6,20 @@
   <title>SIGDOC-SUMBE — Auditoria e Rastreabilidade</title>
   <meta name="theme-color" content="#0d1422"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="core/tokens.css"/>
   <script src="sigdoc-config.js"></script>
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
   <style>
     :root {
-      --bg:#0d1422; --surface:#111827; --card:#1a2236;
-      --border:rgba(255,255,255,.07); --border2:rgba(255,255,255,.13);
-      --txt:#e2e8f0; --txt-muted:rgba(255,255,255,.4); --txt-dim:rgba(255,255,255,.22);
-      --green:#10c886; --green-dim:rgba(16,200,134,.13); --green-border:rgba(16,200,134,.25);
-      --blue:#3b82f6; --blue-dim:rgba(59,130,246,.13); --blue-border:rgba(59,130,246,.25);
-      --amber:#f59e0b; --amber-dim:rgba(245,158,11,.13);
-      --red:#ef4444; --red-dim:rgba(239,68,68,.13); --red-border:rgba(239,68,68,.25);
-      --purple:#a78bfa; --purple-dim:rgba(167,139,250,.13);
+      --bg:#F4F5F2; --surface:#FFFFFF; --card:#FFFFFF;
+      --border:rgba(23,32,27,0.118); --border2:rgba(23,32,27,0.14);
+      --txt:#17201B; --txt-muted:rgba(23,32,27,0.72); --txt-dim:rgba(23,32,27,0.55);
+      --green:#067647; --green-dim:rgba(16,200,134,.13); --green-border:rgba(16,200,134,.25);
+      --blue:#1D4ED8; --blue-dim:rgba(59,130,246,.13); --blue-border:rgba(59,130,246,.25);
+      --amber:#B45309; --amber-dim:rgba(245,158,11,.13);
+      --red:#B42318; --red-dim:rgba(239,68,68,.13); --red-border:rgba(239,68,68,.25);
+      --purple:#6D28D9; --purple-dim:rgba(167,139,250,.13);
       --font:'Plus Jakarta Sans',sans-serif; --mono:'DM Mono',monospace;
       --r:10px; --r-lg:14px;
     }
@@ -31,7 +32,7 @@
       justify-content:center;flex-direction:column;gap:16px;background:var(--bg)
     }
     #ecra-carregando p{color:var(--txt-muted);font-size:13px}
-    .spinner-grande{width:44px;height:44px;border:3px solid rgba(255,255,255,.08);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+    .spinner-grande{width:44px;height:44px;border:3px solid rgba(23,32,27,0.132);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
 
     /* ── ACESSO NEGADO ── */
@@ -54,12 +55,12 @@
       justify-content:space-between;position:sticky;top:0;z-index:100
     }
     .barra-esquerda{display:flex;align-items:center;gap:16px}
-    .titulo-pagina{font-size:15px;font-weight:800;color:#fff}
+    .titulo-pagina{font-size:15px;font-weight:800;color:#17201B}
     .titulo-pagina span{font-size:10px;font-weight:400;color:var(--txt-muted);display:block;margin-top:1px}
     .info-utilizador{display:flex;align-items:center;gap:10px}
-    .nome-topo{font-size:13px;font-weight:700;color:#fff;text-align:right}
+    .nome-topo{font-size:13px;font-weight:700;color:#17201B;text-align:right}
     .perfil-topo{
-      font-size:10px;background:rgba(255,255,255,.07);
+      font-size:10px;background:rgba(23,32,27,0.118);
       padding:2px 9px;border-radius:10px;color:var(--txt-muted);
       display:block;margin-top:2px;text-align:right
     }
@@ -107,7 +108,7 @@
     .ind-bg-laranja{background:var(--amber-dim)}
     .ind-bg-roxo{background:var(--purple-dim)}
     .ind-bg-vermelho{background:var(--red-dim)}
-    .ind-num{font-size:28px;font-weight:800;color:#fff;line-height:1;font-family:var(--mono)}
+    .ind-num{font-size:28px;font-weight:800;color:#17201B;line-height:1;font-family:var(--mono)}
     .ind-label{font-size:11px;color:var(--txt-muted);margin-top:5px;font-weight:500}
 
     /* ── FILTROS ── */
@@ -130,25 +131,25 @@
     .filtro-campo input,.filtro-campo select{
       width:100%;padding:9px 12px;border:1.5px solid var(--border2);
       border-radius:8px;font-size:13px;outline:none;
-      background:rgba(255,255,255,.04);color:var(--txt);
+      background:rgba(23,32,27,0.076);color:var(--txt);
       font-family:var(--font);transition:border-color .2s
     }
     .filtro-campo input:focus,.filtro-campo select:focus{border-color:var(--green)}
-    .filtro-campo select option{background:#1a2236;color:var(--txt)}
+    .filtro-campo select option{background:#FFFFFF;color:var(--txt)}
     .filtros-acoes{display:flex;gap:8px}
     .btn-filtrar{
       background:var(--blue);color:#fff;border:none;
       padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;
       cursor:pointer;font-family:var(--font);transition:background .2s
     }
-    .btn-filtrar:hover{background:#2563eb}
+    .btn-filtrar:hover{background:#1D4ED8}
     .btn-limpar{
-      background:rgba(255,255,255,.07);color:var(--txt);
+      background:rgba(23,32,27,0.118);color:var(--txt);
       border:1px solid var(--border2);padding:9px 14px;border-radius:8px;
       font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);
       transition:background .2s
     }
-    .btn-limpar:hover{background:rgba(255,255,255,.12)}
+    .btn-limpar:hover{background:rgba(23,32,27,0.14)}
 
     /* ── ABAS ── */
     .abas-container{
@@ -167,7 +168,7 @@
       font-family:var(--font)
     }
     .aba-btn.activa{color:var(--green);border-bottom-color:var(--green)}
-    .aba-btn:hover:not(.activa){color:var(--txt);background:rgba(255,255,255,.04)}
+    .aba-btn:hover:not(.activa){color:var(--txt);background:rgba(23,32,27,0.076)}
     .aba-conteudo{display:none}
     .aba-conteudo.activa{display:block}
 
@@ -177,11 +178,11 @@
       justify-content:space-between;flex-wrap:wrap;gap:10px;
       border-bottom:1px solid var(--border)
     }
-    .cabecalho-painel h3{font-size:14px;color:#fff;font-weight:700}
+    .cabecalho-painel h3{font-size:14px;color:#17201B;font-weight:700}
     .cabecalho-acoes{display:flex;gap:8px;align-items:center}
     .contagem{
       font-size:11px;color:var(--txt-muted);
-      background:rgba(255,255,255,.06);padding:3px 10px;border-radius:10px
+      background:rgba(23,32,27,0.104);padding:3px 10px;border-radius:10px
     }
     .btn-exportar{
       background:var(--green-dim);color:var(--green);
@@ -202,16 +203,16 @@
     .tabela-wrap{overflow-x:auto}
     table{width:100%;border-collapse:collapse}
     thead th{
-      background:rgba(255,255,255,.03);padding:11px 16px;
+      background:rgba(23,32,27,0.062);padding:11px 16px;
       font-size:10px;font-weight:700;color:var(--txt-dim);
       text-align:left;text-transform:uppercase;letter-spacing:.8px;
       white-space:nowrap;border-bottom:1px solid var(--border)
     }
     tbody td{
-      padding:13px 16px;border-top:1px solid rgba(255,255,255,.04);
+      padding:13px 16px;border-top:1px solid rgba(23,32,27,0.076);
       font-size:13px;vertical-align:middle;color:var(--txt)
     }
-    tbody tr:hover td{background:rgba(255,255,255,.03)}
+    tbody tr:hover td{background:rgba(23,32,27,0.062)}
     tbody tr{cursor:pointer;transition:background .15s}
 
     .timestamp{font-family:var(--mono);font-size:11px;color:var(--txt-muted);white-space:nowrap}
@@ -234,9 +235,9 @@
     .badge-APROVAR{background:var(--green-dim);color:var(--green)}
     .badge-REJEITAR{background:var(--red-dim);color:var(--red)}
     .badge-LOGIN{background:var(--purple-dim);color:var(--purple)}
-    .badge-LOGOUT{background:rgba(255,255,255,.07);color:var(--txt-muted)}
-    .badge-VER_FICHA{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.3)}
-    .badge-VER_DOCUMENTO{background:rgba(245,158,11,.12);color:#d97706;border:1px solid rgba(245,158,11,.25)}
+    .badge-LOGOUT{background:rgba(23,32,27,0.118);color:var(--txt-muted)}
+    .badge-VER_FICHA{background:rgba(245,158,11,.15);color:#B45309;border:1px solid rgba(245,158,11,.3)}
+    .badge-VER_DOCUMENTO{background:rgba(245,158,11,.12);color:#B45309;border:1px solid rgba(245,158,11,.25)}
 
     .doc-tipo{font-size:12px;color:var(--txt)}
     .doc-secundario{font-size:11px;color:var(--txt-muted);margin-top:2px}
@@ -260,7 +261,7 @@
       text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
     }
     .barra-track{
-      flex:1;background:rgba(255,255,255,.06);
+      flex:1;background:rgba(23,32,27,0.104);
       border-radius:4px;height:22px;overflow:hidden
     }
     .barra-fill{
@@ -268,9 +269,9 @@
       padding-left:8px;font-size:11px;font-weight:700;color:white;
       transition:width .8s ease;min-width:4px
     }
-    .barra-azul{background:linear-gradient(90deg,#1d4ed8,var(--blue))}
-    .barra-verde{background:linear-gradient(90deg,#059669,var(--green))}
-    .barra-laranja{background:linear-gradient(90deg,#d97706,var(--amber))}
+    .barra-azul{background:linear-gradient(90deg,#1E40AF,var(--blue))}
+    .barra-verde{background:linear-gradient(90deg,#067647,var(--green))}
+    .barra-laranja{background:linear-gradient(90deg,#B45309,var(--amber))}
     .barra-roxo{background:linear-gradient(90deg,#7c3aed,var(--purple))}
     .barra-valor{font-size:12px;font-weight:700;color:var(--txt-muted);width:30px;flex-shrink:0}
 
@@ -280,21 +281,21 @@
       gap:14px;padding:0 20px 20px
     }
     .card-utilizador{
-      background:rgba(255,255,255,.04);border:1px solid var(--border);
+      background:rgba(23,32,27,0.076);border:1px solid var(--border);
       border-radius:var(--r-lg);padding:18px;transition:all .2s
     }
-    .card-utilizador:hover{border-color:var(--border2);background:rgba(255,255,255,.07)}
+    .card-utilizador:hover{border-color:var(--border2);background:rgba(23,32,27,0.118)}
     .card-util-topo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
     .card-util-avatar{
       width:44px;height:44px;border-radius:50%;
       display:flex;align-items:center;justify-content:center;
       font-weight:700;font-size:17px;color:white;flex-shrink:0
     }
-    .card-util-nome{font-size:14px;font-weight:700;color:#fff}
+    .card-util-nome{font-size:14px;font-weight:700;color:#17201B}
     .card-util-sub{font-size:11px;color:var(--txt-muted);margin-top:2px}
     .card-util-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
     .stat-item{
-      background:rgba(255,255,255,.05);border-radius:8px;
+      background:rgba(23,32,27,0.09);border-radius:8px;
       padding:8px;text-align:center;border:1px solid var(--border)
     }
     .stat-num{font-size:18px;font-weight:700;color:var(--green);font-family:var(--mono)}
@@ -309,7 +310,7 @@
     .timeline-item{display:flex;gap:14px;margin-bottom:0;position:relative}
     .timeline-item::before{
       content:'';position:absolute;left:18px;top:36px;bottom:-8px;
-      width:2px;background:rgba(255,255,255,.06)
+      width:2px;background:rgba(23,32,27,0.104)
     }
     .timeline-item:last-child::before{display:none}
     .timeline-dot{
@@ -322,7 +323,7 @@
     .tl-vermelho{background:var(--red-dim)}
     .tl-roxo{background:var(--purple-dim)}
     .timeline-corpo{
-      flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);
+      flex:1;background:rgba(23,32,27,0.076);border:1px solid var(--border);
       border-radius:10px;padding:12px 14px;margin-bottom:12px;
       transition:border-color .15s
     }
@@ -350,15 +351,15 @@
       padding:20px 24px;display:flex;align-items:flex-start;
       justify-content:space-between;gap:12px
     }
-    .modal-cabecalho h3{font-size:16px;font-weight:700;color:#fff}
-    .modal-cabecalho p{font-size:12px;color:rgba(255,255,255,.45);margin-top:3px}
+    .modal-cabecalho h3{font-size:16px;font-weight:700;color:#17201B}
+    .modal-cabecalho p{font-size:12px;color:rgba(23,32,27,0.72);margin-top:3px}
     .btn-fechar{
-      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+      background:rgba(23,32,27,0.14);border:1px solid rgba(23,32,27,0.14);
       color:white;width:30px;height:30px;border-radius:50%;font-size:18px;
       cursor:pointer;display:flex;align-items:center;justify-content:center;
       flex-shrink:0;transition:background .15s
     }
-    .btn-fechar:hover{background:rgba(255,255,255,.2)}
+    .btn-fechar:hover{background:rgba(23,32,27,0.55)}
     .modal-corpo{padding:24px}
     .detalhe-linha{
       display:flex;padding:11px 0;
@@ -391,8 +392,8 @@
       display:none;z-index:500;max-width:320px;
       box-shadow:0 4px 20px rgba(0,0,0,.4)
     }
-    .notif-sucesso{background:#059669}
-    .notif-info{background:#2563eb}
+    .notif-sucesso{background:#067647}
+    .notif-info{background:#1D4ED8}
     .notif-erro{background:#dc2626}
 
     /* ── PAGINAÇÃO ── */
@@ -404,12 +405,12 @@
     .paginacao-info{font-size:12px;color:var(--txt-muted);font-family:var(--mono)}
     .paginacao-btns{display:flex;gap:6px;align-items:center}
     .pag-btn{
-      background:rgba(255,255,255,.06);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.104);border:1px solid var(--border2);
       color:var(--txt-muted);padding:5px 12px;border-radius:7px;
       font-size:12px;font-weight:600;cursor:pointer;
       font-family:var(--font);transition:all .15s;
     }
-    .pag-btn:hover:not(:disabled){background:rgba(255,255,255,.12);color:var(--txt)}
+    .pag-btn:hover:not(:disabled){background:rgba(23,32,27,0.14);color:var(--txt)}
     .pag-btn:disabled{opacity:.3;cursor:default}
     .pag-btn.activo{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
     .pag-paginas{display:flex;gap:4px}
@@ -439,21 +440,21 @@
     .pesquisa-input::placeholder{color:var(--txt-dim)}
     .pesquisa-atalho{
       font-size:10px;color:var(--txt-dim);font-family:var(--mono);
-      background:rgba(255,255,255,.05);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.09);border:1px solid var(--border2);
       padding:2px 7px;border-radius:5px;white-space:nowrap;flex-shrink:0
     }
     .pesquisa-clear{
-      background:rgba(255,255,255,.07);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.118);border:1px solid var(--border2);
       color:var(--txt-muted);padding:4px 10px;border-radius:6px;
       font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font);
       display:none;transition:background .15s
     }
     .pesquisa-clear.visivel{display:block}
-    .pesquisa-clear:hover{background:rgba(255,255,255,.13);color:var(--txt)}
+    .pesquisa-clear:hover{background:rgba(23,32,27,0.14);color:var(--txt)}
     .pesquisa-contador{
       font-size:11px;color:var(--txt-muted);font-family:var(--mono);
       white-space:nowrap;padding:3px 10px;
-      background:rgba(255,255,255,.04);border:1px solid var(--border);
+      background:rgba(23,32,27,0.076);border:1px solid var(--border);
       border-radius:8px;display:none
     }
     .pesquisa-contador.visivel{display:block}
@@ -462,7 +463,7 @@
     .ind-card.clicavel{cursor:pointer}
     .ind-card.clicavel:hover{
       transform:translateY(-3px);
-      border-color:rgba(255,255,255,.18);
+      border-color:rgba(23,32,27,0.14);
       box-shadow:0 8px 28px rgba(0,0,0,.35)
     }
     .ind-card.clicavel.activo{
@@ -490,14 +491,14 @@
       flex-shrink:0
     }
     .btn-preset{
-      background:rgba(255,255,255,.05);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.09);border:1px solid var(--border2);
       color:var(--txt-muted);padding:5px 13px;border-radius:20px;
       font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);
       transition:all .15s;white-space:nowrap
     }
     .btn-preset:hover{
-      background:rgba(255,255,255,.1);color:var(--txt);
-      border-color:rgba(255,255,255,.25)
+      background:rgba(23,32,27,0.14);color:var(--txt);
+      border-color:rgba(23,32,27,0.55)
     }
     .btn-preset.activo{
       background:var(--green-dim);border-color:var(--green-border);color:var(--green)
@@ -520,11 +521,11 @@
     button:active:not(:disabled){transform:scale(.96) !important}
     .ind-card.clicavel:active{transform:translateY(-1px) scale(.98) !important}
     /* Row hover mais expressivo */
-    tbody tr.linha-principal:hover td{background:rgba(255,255,255,.05) !important}
+    tbody tr.linha-principal:hover td{background:rgba(23,32,27,0.09) !important}
     tbody tr.linha-principal.expandida:hover td{background:rgba(59,130,246,.08) !important}
     /* Aba hover com borda arredondada */
     .aba-btn:hover:not(.activa){
-      color:var(--txt);background:rgba(255,255,255,.055);border-radius:6px 6px 0 0;
+      color:var(--txt);background:rgba(23,32,27,0.097);border-radius:6px 6px 0 0;
     }
     /* Fade suave ao mudar de aba */
     .aba-conteudo.activa{animation:abaFade .22s ease}
@@ -549,9 +550,9 @@
     .tabela-wrap::-webkit-scrollbar-track,.sec-tabela-wrap::-webkit-scrollbar-track,
     .abas-nav::-webkit-scrollbar-track{background:transparent}
     .tabela-wrap::-webkit-scrollbar-thumb,.sec-tabela-wrap::-webkit-scrollbar-thumb,
-    .abas-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+    .abas-nav::-webkit-scrollbar-thumb{background:rgba(23,32,27,0.14);border-radius:2px}
     .tabela-wrap::-webkit-scrollbar-thumb:hover,.sec-tabela-wrap::-webkit-scrollbar-thumb:hover{
-      background:rgba(255,255,255,.22)
+      background:rgba(23,32,27,0.55)
     }
     /* Notificação — slide com mola */
     .notificacao{animation:notifSlide .28s cubic-bezier(.34,1.56,.64,1)}
@@ -572,20 +573,20 @@
     @keyframes rodar{to{transform:rotate(360deg)}}
     /* Aviso live — texto menos pesado */
     .aviso-live strong{color:var(--green)}
-    .aviso-live span{color:rgba(255,255,255,.5);font-size:12px}
+    .aviso-live span{color:rgba(23,32,27,0.72);font-size:12px}
     /* Reduzir ruído nos títulos dos filtros */
-    .filtros-titulo{color:rgba(255,255,255,.28);font-size:9px}
-    .filtros-rapidos-label{color:rgba(255,255,255,.2)}
+    .filtros-titulo{color:rgba(23,32,27,0.55);font-size:9px}
+    .filtros-rapidos-label{color:rgba(23,32,27,0.55)}
     /* Contador de registos — menos peso */
-    .contagem{font-size:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:rgba(255,255,255,.35)}
+    .contagem{font-size:10px;background:rgba(23,32,27,0.076);border:1px solid var(--border);color:rgba(23,32,27,0.72)}
     /* Paginação — botão activo com anel */
     .pag-btn.activo{box-shadow:0 0 0 1px var(--green)}
     .pag-btn:hover:not(:disabled):not(.activo){
-      background:rgba(255,255,255,.1);color:var(--txt);border-color:rgba(255,255,255,.2)
+      background:rgba(23,32,27,0.14);color:var(--txt);border-color:rgba(23,32,27,0.55)
     }
     /* Timeline — hover com deslocamento horizontal */
     .timeline-corpo{transition:all .18s cubic-bezier(.4,0,.2,1) !important}
-    .timeline-corpo:hover{border-color:var(--border2);transform:translateX(3px);background:rgba(255,255,255,.055)}
+    .timeline-corpo:hover{border-color:var(--border2);transform:translateX(3px);background:rgba(23,32,27,0.097)}
     /* Cards utilizador — sombra no hover */
     .card-utilizador:hover{box-shadow:0 8px 28px rgba(0,0,0,.3);transform:translateY(-2px)}
     /* Pesquisa — ícone anima no focus */
@@ -603,7 +604,7 @@
     .skel-linha{
       height:13px;border-radius:4px;
       background:linear-gradient(90deg,
-        rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 75%
+        rgba(23,32,27,0.076) 25%,rgba(23,32,27,0.14) 50%,rgba(23,32,27,0.076) 75%
       );
       background-size:200% 100%;animation:shimmer 1.4s infinite
     }
@@ -624,7 +625,7 @@
       color:var(--txt-muted);margin-bottom:10px;display:flex;align-items:center;gap:7px
     }
     .prog-spinner{
-      width:10px;height:10px;border:2px solid rgba(255,255,255,.1);
+      width:10px;height:10px;border:2px solid rgba(23,32,27,0.14);
       border-top-color:var(--green);border-radius:50%;
       animation:spin .7s linear infinite;flex-shrink:0
     }
@@ -632,7 +633,7 @@
     .prog-item{
       display:inline-flex;align-items:center;gap:5px;
       font-size:11px;font-weight:600;padding:4px 11px;border-radius:8px;
-      border:1px solid var(--border2);background:rgba(255,255,255,.04);
+      border:1px solid var(--border2);background:rgba(23,32,27,0.076);
       color:var(--txt-muted);transition:all .25s
     }
     .prog-item.a-carregar{
@@ -645,11 +646,11 @@
       border-color:var(--red-border);background:var(--red-dim);color:var(--red)
     }
     .prog-barra-wrap{
-      margin-top:10px;height:3px;background:rgba(255,255,255,.06);
+      margin-top:10px;height:3px;background:rgba(23,32,27,0.104);
       border-radius:2px;overflow:hidden
     }
     .prog-barra-fill{
-      height:100%;background:linear-gradient(90deg,#1d4ed8,var(--green));
+      height:100%;background:linear-gradient(90deg,#1E40AF,var(--green));
       border-radius:2px;transition:width .4s ease;width:0%
     }
 
@@ -659,12 +660,12 @@
       gap:10px;padding:16px 20px;border-bottom:1px solid var(--border)
     }
     .sec-kpi-card{
-      background:rgba(255,255,255,.04);border:1px solid var(--border);
+      background:rgba(23,32,27,0.076);border:1px solid var(--border);
       border-radius:10px;padding:12px 10px;text-align:center;transition:all .18s
     }
-    .sec-kpi-card:hover{border-color:var(--border2);background:rgba(255,255,255,.06)}
+    .sec-kpi-card:hover{border-color:var(--border2);background:rgba(23,32,27,0.104)}
     .sec-kpi-icone{font-size:18px;margin-bottom:4px}
-    .sec-kpi-num{font-size:20px;font-weight:900;font-family:var(--mono);line-height:1;color:#fff}
+    .sec-kpi-num{font-size:20px;font-weight:900;font-family:var(--mono);line-height:1;color:#17201B}
     .sec-kpi-label{
       font-size:9px;color:var(--txt-muted);font-weight:700;
       text-transform:uppercase;letter-spacing:.5px;margin-top:4px
@@ -679,29 +680,29 @@
       color:var(--txt-muted);font-size:13px;font-weight:700;
       cursor:pointer;font-family:var(--font);transition:all .15s;white-space:nowrap
     }
-    .sec-subtab-btn:hover:not(.activa){color:var(--txt);background:rgba(255,255,255,.04)}
+    .sec-subtab-btn:hover:not(.activa){color:var(--txt);background:rgba(23,32,27,0.076)}
     .sec-subtab-btn.activa{color:var(--green);border-bottom-color:var(--green)}
     .sec-tabela-wrap{overflow-x:auto}
     .sec-tabela{width:100%;border-collapse:collapse;font-size:12px}
-    .sec-tabela thead tr{border-bottom:1px solid rgba(255,255,255,.1)}
+    .sec-tabela thead tr{border-bottom:1px solid rgba(23,32,27,0.14)}
     .sec-tabela thead th{
       padding:9px 14px;text-align:left;color:var(--txt-dim);
       font-size:10px;font-weight:700;text-transform:uppercase;
-      letter-spacing:.6px;background:rgba(255,255,255,.025);white-space:nowrap
+      letter-spacing:.6px;background:rgba(23,32,27,0.055);white-space:nowrap
     }
-    .sec-tabela tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:background .12s}
-    .sec-tabela tbody tr:hover td{background:rgba(255,255,255,.03)}
+    .sec-tabela tbody tr{border-bottom:1px solid rgba(23,32,27,0.076);transition:background .12s}
+    .sec-tabela tbody tr:hover td{background:rgba(23,32,27,0.062)}
     .sec-tabela tbody td{padding:10px 14px;vertical-align:middle}
     .sec-td-data{white-space:nowrap;font-size:11px;color:var(--txt-muted);font-family:var(--mono)}
     .sec-func-nome{font-size:12px;font-weight:700;color:var(--txt)}
     .sec-func-sub{font-size:10px;color:var(--txt-muted);margin-top:2px}
-    .sec-td-texto{font-size:11px;color:rgba(255,255,255,.65)}
+    .sec-td-texto{font-size:11px;color:rgba(23,32,27,0.72)}
     .sec-td-msgs{font-size:12px;font-weight:700;color:var(--txt-muted)}
     .sec-td-motivo{font-size:11px;color:rgba(239,68,68,.75);max-width:200px}
     .badge-assunto{
       background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.22);
       border-radius:5px;padding:2px 9px;font-size:11px;font-weight:700;
-      color:#a5b4fc;display:inline-block
+      color:#4338CA;display:inline-block
     }
     .badge-estado{
       border-radius:5px;padding:2px 9px;font-size:11px;
@@ -710,9 +711,9 @@
     .msg-bubble{border-radius:7px;padding:7px 10px;margin-top:5px;font-size:11px;border:1px solid transparent}
     .msg-bubble-sec{background:rgba(34,211,238,.06);border-color:rgba(34,211,238,.18)}
     .msg-bubble-func{background:rgba(99,102,241,.07);border-color:rgba(99,102,241,.18)}
-    .msg-bubble-autor{font-weight:700;color:rgba(255,255,255,.72)}
+    .msg-bubble-autor{font-weight:700;color:rgba(23,32,27,0.72)}
     .msg-bubble-hora{font-size:10px;color:var(--txt-dim);margin-left:8px;font-family:var(--mono)}
-    .msg-bubble-texto{color:rgba(255,255,255,.55);margin-top:3px;line-height:1.45}
+    .msg-bubble-texto{color:rgba(23,32,27,0.72);margin-top:3px;line-height:1.45}
     .sec-empty{font-size:11px;color:var(--txt-dim)}
 
     /* ── FASE 2: DESTACAR EVENTOS CRÍTICOS ── */
@@ -771,9 +772,9 @@
     tbody tr.linha-expand{display:none}
     tbody tr.linha-expand.activa{display:table-row}
     .expand-painel{
-      background:rgba(255,255,255,.025);
-      border-top:1px solid rgba(255,255,255,.06);
-      border-bottom:1px solid rgba(255,255,255,.06);
+      background:rgba(23,32,27,0.055);
+      border-top:1px solid rgba(23,32,27,0.104);
+      border-bottom:1px solid rgba(23,32,27,0.104);
       padding:14px 20px 16px;
       animation:slideDown .18s ease
     }
@@ -786,7 +787,7 @@
       grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
       gap:10px 20px;margin-bottom:12px
     }
-    .expand-campo{border-left:2px solid rgba(255,255,255,.08);padding-left:10px}
+    .expand-campo{border-left:2px solid rgba(23,32,27,0.132);padding-left:10px}
     .expand-rotulo{
       font-size:9px;font-weight:700;text-transform:uppercase;
       letter-spacing:.8px;color:var(--txt-dim);margin-bottom:3px
@@ -794,7 +795,7 @@
     .expand-valor{font-size:12px;color:var(--txt);font-weight:500;line-height:1.4}
     .expand-obs{
       font-size:12px;color:var(--txt-muted);
-      background:rgba(255,255,255,.03);border:1px solid var(--border);
+      background:rgba(23,32,27,0.062);border:1px solid var(--border);
       border-radius:8px;padding:9px 12px;margin-top:6px;line-height:1.55
     }
     .expand-obs.obs-rejeicao{
@@ -806,12 +807,12 @@
       border-top:1px solid var(--border)
     }
     .btn-expand-toggle{
-      background:rgba(255,255,255,.06);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.104);border:1px solid var(--border2);
       color:var(--txt-muted);padding:4px 11px;border-radius:6px;
       font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font);
       transition:all .15s;white-space:nowrap
     }
-    .btn-expand-toggle:hover{background:rgba(255,255,255,.12);color:var(--txt)}
+    .btn-expand-toggle:hover{background:rgba(23,32,27,0.14);color:var(--txt)}
     .btn-expand-detalhe{
       background:var(--blue-dim);color:var(--blue);
       border:1px solid var(--blue-border);padding:4px 12px;border-radius:6px;
@@ -822,12 +823,12 @@
 
     /* ── FASE 2: DENSIDADE ── */
     .btn-densidade{
-      background:rgba(255,255,255,.05);border:1px solid var(--border2);
+      background:rgba(23,32,27,0.09);border:1px solid var(--border2);
       color:var(--txt-muted);padding:5px 11px;border-radius:8px;
       font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font);
       transition:all .15s;display:inline-flex;align-items:center;gap:5px
     }
-    .btn-densidade:hover{background:rgba(255,255,255,.1);color:var(--txt)}
+    .btn-densidade:hover{background:rgba(23,32,27,0.14);color:var(--txt)}
     .btn-densidade.activo{
       background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3);color:var(--blue)
     }
@@ -849,7 +850,40 @@
     body.densidade-confortavel .utilizador-nome{font-size:14px}
     body.densidade-confortavel .mini-avatar{width:36px;height:36px;font-size:13px}
     body.densidade-confortavel .timestamp strong{font-size:14px}
-  </style>
+  
+    /* ══ Fase 3l · Auditoria no tema claro do novo design (08/12/2026). Valores em core/tokens.css ══ */
+    :root{
+      --bg:#F4F5F2;--surface:#FFFFFF;--card:#FFFFFF;
+      --border:#E3E6E1;--border2:#D5DAD3;
+      --txt:#17201B;--txt-muted:#5B6660;--txt-dim:#6B756F;
+      --green:#067647;--green-dim:#E7F4EC;--green-border:rgba(6,118,71,.25);
+      --blue:#1D4ED8;--blue-dim:#EEF3FE;--blue-border:rgba(29,78,216,.25);
+      --amber:#B45309;--amber-dim:#FEF5E7;
+      --red:#B42318;--red-dim:#FDECEA;--red-border:rgba(180,35,24,.25);
+      --purple:#6D28D9;--purple-dim:#F1EBFD;
+    }
+    .pag-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;max-width:1344px;min-width:0;box-sizing:border-box;padding:32px 32px 8px}
+    .pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+    .pag-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px;margin-top:4px;color:var(--sd-texto)}
+    .pag-desc{color:var(--sd-texto-aux);margin-top:6px;max-width:680px;font:var(--sd-t-corpo)}
+    .pag-cab .info-utilizador{display:none}   /* o utilizador já aparece no menu lateral */
+    .conteudo{width:100%;max-width:1344px;min-width:0;box-sizing:border-box;margin:0;padding:16px 32px 48px}
+    @media(max-width:768px){.pag-cab{padding:72px 16px 4px}.conteudo{padding:12px 16px 40px}}
+    .indicadores-rapidos{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    .ind-card{box-shadow:none}
+    .ind-icone{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+    .ind-bg-azul{background:#EEF3FE;color:#1D4ED8}.ind-bg-verde{background:#E7F4EC;color:#067647}
+    .ind-bg-laranja{background:#E7F1EC;color:#146C4E}.ind-bg-vermelho{background:#FDECEA;color:#B42318}
+    .ind-bg-roxo{background:#F1EBFD;color:#6D28D9}.ind-bg-ambar{background:#FEF5E7;color:#B45309}
+    .ind-num{font-weight:500}
+    /* botões principais no verde institucional */
+    .btn-filtrar,.btn-primario{background:#146C4E!important;color:#fff!important}
+    input,select,textarea{color-scheme:light}
+    .pesquisa-icon{width:18px;height:18px;background:#5B6660;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+    .barra-pesquisa-global:focus-within .pesquisa-icon{background:#146C4E}
+</style>
 </head>
 <body>
 
@@ -861,7 +895,7 @@
 
 <!-- ECRÃ DE ACESSO NEGADO -->
 <div id="ecra-negado" style="display:none;">
-  <div class="icone">🔒</div>
+  <div class="icone"></div>
   <h2>Acesso Restrito</h2>
   <p>Não tem permissão para aceder ao módulo de Auditoria.<br>Este módulo é exclusivo para Administradores, Chefes de Secção e Directores.</p>
   <a href="index.html" style="margin-top:12px;background:var(--blue);color:white;padding:10px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-family:var(--font);">← Voltar ao Painel</a>
@@ -870,12 +904,11 @@
 <!-- CONTEÚDO PRINCIPAL -->
 <div id="ecra-principal">
 
-  <div class="barra-topo">
-    <div class="barra-esquerda">
-      <div class="titulo-pagina">
-        Auditoria e Rastreabilidade
-        <span>Módulo 5 — SIGDOC-SUMBE</span>
-      </div>
+  <header class="pag-cab">
+    <div>
+      <div class="pag-migalha">Gestão · Auditoria</div>
+      <h1 class="pag-titulo">Auditoria e rastreabilidade</h1>
+      <p class="pag-desc">Quem gerou, aprovou, rejeitou ou consultou o quê, e quando.</p>
     </div>
     <div class="info-utilizador">
       <div>
@@ -884,7 +917,7 @@
       </div>
       <div class="avatar" id="avatar-topo">?</div>
     </div>
-  </div>
+  </header>
 
   <div class="conteudo">
 
@@ -901,18 +934,18 @@
         A sincronizar dados do Firebase…
       </div>
       <div class="prog-lista">
-        <span class="prog-item" id="prog-utilizadores">👤 Utilizadores</span>
-        <span class="prog-item" id="prog-documentos">📄 Documentos</span>
-        <span class="prog-item" id="prog-sessoes">🔑 Sessões</span>
-        <span class="prog-item" id="prog-auditoria">👁️ Fichas</span>
-        <span class="prog-item" id="prog-secretaria">✉️ Secretaria</span>
+        <span class="prog-item" id="prog-utilizadores">Utilizadores</span>
+        <span class="prog-item" id="prog-documentos">Documentos</span>
+        <span class="prog-item" id="prog-sessoes">Sessões</span>
+        <span class="prog-item" id="prog-auditoria">Fichas</span>
+        <span class="prog-item" id="prog-secretaria">Secretaria</span>
       </div>
       <div class="prog-barra-wrap"><div class="prog-barra-fill" id="prog-barra"></div></div>
     </div>
 
     <!-- PESQUISA GLOBAL -->
     <div class="barra-pesquisa-global">
-      <span class="pesquisa-icon">🔍</span>
+      <span class="pesquisa-icon"></span>
       <input
         class="pesquisa-input"
         id="pesquisa-global"
@@ -930,37 +963,37 @@
     <!-- INDICADORES -->
     <div class="indicadores-rapidos">
       <div class="ind-card clicavel" id="kpi-total" onclick="filtrarPorKPI('total')" title="Ver todos os eventos">
-        <div class="ind-icone ind-bg-azul">📋</div>
+        <div class="ind-icone ind-bg-azul"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M5 5h.01M5 12h.01M5 19h.01"/></svg></div>
         <div class="ind-num" id="ind-total">—</div>
         <div class="ind-label">Total de Eventos</div>
         <div class="ind-kpi-hint">Clique para ver todos</div>
       </div>
       <div class="ind-card clicavel" id="kpi-docs" onclick="filtrarPorKPI('GERAR')" title="Filtrar documentos gerados">
-        <div class="ind-icone ind-bg-verde">📄</div>
+        <div class="ind-icone ind-bg-verde"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
         <div class="ind-num" id="ind-docs">—</div>
         <div class="ind-label">Documentos Gerados</div>
         <div class="ind-kpi-hint">Filtrar por GERAR</div>
       </div>
       <div class="ind-card clicavel" id="kpi-aprovados" onclick="filtrarPorKPI('APROVAR')" title="Filtrar aprovações">
-        <div class="ind-icone ind-bg-laranja">✅</div>
+        <div class="ind-icone ind-bg-laranja"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
         <div class="ind-num" id="ind-aprovados">—</div>
         <div class="ind-label">Aprovações</div>
         <div class="ind-kpi-hint">Filtrar por APROVAR</div>
       </div>
       <div class="ind-card clicavel" id="kpi-rejeicoes" onclick="filtrarPorKPI('REJEITAR')" title="Filtrar rejeições">
-        <div class="ind-icone ind-bg-vermelho">❌</div>
+        <div class="ind-icone ind-bg-vermelho"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></div>
         <div class="ind-num" id="ind-rejeicoes">—</div>
         <div class="ind-label">Rejeições</div>
         <div class="ind-kpi-hint">Filtrar por REJEITAR</div>
       </div>
       <div class="ind-card clicavel" id="kpi-logins" onclick="filtrarPorKPI('LOGIN')" title="Filtrar sessões">
-        <div class="ind-icone ind-bg-roxo">🔑</div>
+        <div class="ind-icone ind-bg-roxo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></div>
         <div class="ind-num" id="ind-logins">—</div>
         <div class="ind-label">Sessões Iniciadas</div>
         <div class="ind-kpi-hint">Filtrar por LOGIN</div>
       </div>
       <div class="ind-card clicavel" id="kpi-leituras" onclick="filtrarPorKPI('leituras')" title="Filtrar consultas de dados" style="background:var(--card)">
-        <div class="ind-icone" style="background:rgba(245,158,11,.15)">👁️</div>
+        <div class="ind-icone ind-bg-ambar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="ind-num" id="ind-leituras">—</div>
         <div class="ind-label">Consultas de Dados</div>
         <div class="ind-kpi-hint">Filtrar por VER_*</div>
@@ -969,19 +1002,19 @@
 
     <!-- FILTROS -->
     <div class="painel-filtros">
-      <div class="filtros-titulo">🔍 Filtrar Registos</div>
+      <div class="filtros-titulo">Filtrar Registos</div>
 
       <!-- FILTROS RÁPIDOS -->
       <div class="filtros-rapidos-row">
-        <span class="filtros-rapidos-label">⚡ Acesso rápido</span>
+        <span class="filtros-rapidos-label">Acesso rápido</span>
         <button class="btn-preset" id="preset-hoje" onclick="aplicarPreset('hoje')">Hoje</button>
         <button class="btn-preset" id="preset-24h" onclick="aplicarPreset('24h')">Últimas 24h</button>
         <button class="btn-preset" id="preset-7d" onclick="aplicarPreset('7d')">Últimos 7 dias</button>
         <button class="btn-preset" id="preset-30d" onclick="aplicarPreset('30d')">Últimos 30 dias</button>
         <span class="btn-preset-sep"></span>
-        <button class="btn-preset" id="preset-secretaria" onclick="aplicarPreset('secretaria')">✉️ Só Secretaria</button>
-        <button class="btn-preset" id="preset-rejeicoes" onclick="aplicarPreset('rejeicoes')">❌ Só Rejeições</button>
-        <button class="btn-preset" id="preset-logins" onclick="aplicarPreset('logins')">🔑 Só Sessões</button>
+        <button class="btn-preset" id="preset-secretaria" onclick="aplicarPreset('secretaria')">Só Secretaria</button>
+        <button class="btn-preset" id="preset-rejeicoes" onclick="aplicarPreset('rejeicoes')">Só Rejeições</button>
+        <button class="btn-preset" id="preset-logins" onclick="aplicarPreset('logins')">Só Sessões</button>
       </div>
       <div class="filtros-grid">
         <div class="filtro-campo">
@@ -1000,10 +1033,10 @@
           <label>Módulo</label>
           <select id="filtro-modulo">
             <option value="">Todos</option>
-            <option value="documentos">📄 Documentos</option>
-            <option value="sessoes">🔑 Sessões</option>
-            <option value="auditoria">👁️ Fichas / Auditoria</option>
-            <option value="secretaria">✉️ Secretaria</option>
+            <option value="documentos">Documentos</option>
+            <option value="sessoes">Sessões</option>
+            <option value="auditoria">Fichas / Auditoria</option>
+            <option value="secretaria">Secretaria</option>
           </select>
         </div>
         <div class="filtro-campo">
@@ -1011,29 +1044,29 @@
           <select id="filtro-accao">
             <option value="">Todos</option>
             <optgroup label="Documentos">
-              <option value="GERAR">📄 Gerar Documento</option>
-              <option value="APROVAR">✅ Aprovar</option>
-              <option value="REJEITAR">❌ Rejeitar</option>
+              <option value="GERAR">Gerar Documento</option>
+              <option value="APROVAR">Aprovar</option>
+              <option value="REJEITAR">Rejeitar</option>
             </optgroup>
             <optgroup label="Sessões">
-              <option value="LOGIN">🔑 Login</option>
-              <option value="LOGOUT">🚪 Logout</option>
+              <option value="LOGIN">Login</option>
+              <option value="LOGOUT">Logout</option>
             </optgroup>
             <optgroup label="Fichas">
-              <option value="VER_FICHA">👁️ Consulta de Ficha</option>
-              <option value="VER_DOCUMENTO">📋 Consulta de Documento</option>
+              <option value="VER_FICHA">Consulta de Ficha</option>
+              <option value="VER_DOCUMENTO">Consulta de Documento</option>
             </optgroup>
             <optgroup label="Secretaria — Pedidos">
-              <option value="PEDIDO_NOVO">✉️ Pedido Aberto</option>
-              <option value="PEDIDO_RESPOSTA">💬 Resposta no Pedido</option>
-              <option value="PEDIDO_FECHADO">🔒 Pedido Encerrado</option>
+              <option value="PEDIDO_NOVO">Pedido Aberto</option>
+              <option value="PEDIDO_RESPOSTA">Resposta no Pedido</option>
+              <option value="PEDIDO_FECHADO">Pedido Encerrado</option>
             </optgroup>
             <optgroup label="Secretaria — Reuniões">
-              <option value="REUNIAO_PEDIDO">📅 Reunião Solicitada</option>
-              <option value="REUNIAO_CONFIRMADA">✅ Reunião Confirmada</option>
-              <option value="REUNIAO_RECUSADA">❌ Reunião Recusada</option>
-              <option value="REUNIAO_REMARCADA">🔄 Reunião Remarcada</option>
-              <option value="REUNIAO_REALIZADA">🎯 Reunião Realizada</option>
+              <option value="REUNIAO_PEDIDO">Reunião Solicitada</option>
+              <option value="REUNIAO_CONFIRMADA">Reunião Confirmada</option>
+              <option value="REUNIAO_RECUSADA">Reunião Recusada</option>
+              <option value="REUNIAO_REMARCADA">Reunião Remarcada</option>
+              <option value="REUNIAO_REALIZADA">Reunião Realizada</option>
             </optgroup>
           </select>
         </div>
@@ -1049,11 +1082,11 @@
     <!-- ABAS -->
     <div class="abas-container">
       <div class="abas-nav">
-        <button class="aba-btn activa" onclick="mudarAba('log',this)">📋 Registo de Actividade</button>
-        <button class="aba-btn" onclick="mudarAba('utilizadores',this)">👥 Por Utilizador</button>
-        <button class="aba-btn" onclick="mudarAba('documentos',this)">📄 Por Tipo de Documento</button>
-        <button class="aba-btn" onclick="mudarAba('secretaria',this)">✉️ Secretaria</button>
-        <button class="aba-btn" onclick="mudarAba('timeline',this)">⏱ Linha do Tempo</button>
+        <button class="aba-btn activa" onclick="mudarAba('log',this)">Registo de Actividade</button>
+        <button class="aba-btn" onclick="mudarAba('utilizadores',this)">Por Utilizador</button>
+        <button class="aba-btn" onclick="mudarAba('documentos',this)">Por Tipo de Documento</button>
+        <button class="aba-btn" onclick="mudarAba('secretaria',this)">Secretaria</button>
+        <button class="aba-btn" onclick="mudarAba('timeline',this)">Linha do Tempo</button>
       </div>
 
       <!-- ABA: LOG PRINCIPAL -->
@@ -1062,19 +1095,19 @@
           <h3>Registo Completo de Eventos</h3>
           <div class="cabecalho-acoes">
             <!-- Densidade -->
-            <div style="display:flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:9px;padding:3px">
+            <div style="display:flex;gap:4px;background:rgba(23,32,27,0.076);border:1px solid var(--border2);border-radius:9px;padding:3px">
               <button class="btn-densidade activo" id="dens-padrao"
-                onclick="definirDensidade('padrao')" title="Densidade padrão">⬛ Padrão</button>
+                onclick="definirDensidade('padrao')" title="Densidade padrão">Padrão</button>
               <button class="btn-densidade" id="dens-compacto"
-                onclick="definirDensidade('compacto')" title="Modo compacto — mais linhas">▤ Compacto</button>
+                onclick="definirDensidade('compacto')" title="Modo compacto — mais linhas">Compacto</button>
               <button class="btn-densidade" id="dens-confortavel"
-                onclick="definirDensidade('confortavel')" title="Modo confortável — mais espaço">☰ Conforto</button>
+                onclick="definirDensidade('confortavel')" title="Modo confortável — mais espaço">Conforto</button>
             </div>
             <!-- Indicador de cache -->
-            <span id="cache-estado" style="font-size:11px;display:flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;white-space:nowrap"></span>
+            <span id="cache-estado" style="font-size:11px;display:flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(23,32,27,0.076);border:1px solid var(--border);border-radius:8px;white-space:nowrap"></span>
             <span class="contagem" id="contagem-log">— registos</span>
             <button class="btn-recarregar" onclick="this.classList.add('a-rodar');setTimeout(()=>this.classList.remove('a-rodar'),600);forcarActualizacao()" title="Forçar actualização do Firebase (ignora cache)">↺ Actualizar</button>
-            <button class="btn-exportar" onclick="exportarCSV()">⬇ Exportar CSV</button>
+            <button class="btn-exportar" onclick="exportarCSV()">Exportar CSV</button>
           </div>
         </div>
         <div class="tabela-wrap">
@@ -1111,13 +1144,13 @@
         <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <button id="btn-carregar-mais"
             onclick="carregarMais()"
-            style="background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--txt-muted);padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .18s"
-            onmouseover="if(!this.disabled)this.style.background='rgba(255,255,255,.1)'"
-            onmouseout="this.style.background='rgba(255,255,255,.05)'"
+            style="background:rgba(23,32,27,0.09);border:1px solid var(--border2);color:var(--txt-muted);padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .18s"
+            onmouseover="if(!this.disabled)this.style.background='rgba(23,32,27,0.14)'"
+            onmouseout="this.style.background='rgba(23,32,27,0.09)'"
           >Carregar mais 50 registos por colecção</button>
           <span id="carregar-mais-info" style="font-size:11px;color:var(--txt-dim)"></span>
-          <span style="font-size:10px;color:rgba(255,255,255,.2);margin-left:auto">
-            Página actual: <strong style="color:rgba(255,255,255,.4)" id="cache-page-info">—</strong>
+          <span style="font-size:10px;color:rgba(23,32,27,0.55);margin-left:auto">
+            Página actual: <strong style="color:rgba(23,32,27,0.72)" id="cache-page-info">—</strong>
           </span>
         </div>
       </div>
@@ -1151,7 +1184,7 @@
           <h3>Historial de Atendimento — Secretaria</h3>
           <div class="cabecalho-acoes">
             <span class="contagem" id="contagem-sec">— registos</span>
-            <button class="btn-exportar" onclick="exportarCSVSecretaria()">⬇ Exportar CSV</button>
+            <button class="btn-exportar" onclick="exportarCSVSecretaria()">Exportar CSV</button>
           </div>
         </div>
 
@@ -1161,21 +1194,21 @@
         <!-- Sub-tabs: Pedidos | Reuniões -->
         <div class="sec-subtabs">
           <button id="subtab-pedidos" class="sec-subtab-btn activa" onclick="mostrarSubtab('pedidos')">
-            ✉️ Pedidos
+            Pedidos
           </button>
           <button id="subtab-reunioes" class="sec-subtab-btn" onclick="mostrarSubtab('reunioes')">
-            📅 Reuniões
+            Reuniões
           </button>
         </div>
 
         <div id="subtab-content-pedidos" style="padding:0 0 4px">
           <div id="sec-pedidos-aud" class="sec-tabela-wrap">
-            <div class="vazio"><div class="icone-vazio">⏳</div><p>A carregar…</p></div>
+            <div class="vazio"><div class="icone-vazio"></div><p>A carregar…</p></div>
           </div>
         </div>
         <div id="subtab-content-reunioes" style="display:none;padding:0 0 4px">
           <div id="sec-reunioes-aud" class="sec-tabela-wrap">
-            <div class="vazio"><div class="icone-vazio">⏳</div><p>A carregar…</p></div>
+            <div class="vazio"><div class="icone-vazio"></div><p>A carregar…</p></div>
           </div>
         </div>
       </div>
@@ -1184,7 +1217,7 @@
       <div id="aba-timeline" class="aba-conteudo">
         <div class="cabecalho-painel"><h3>Últimos 20 Eventos</h3></div>
         <div class="timeline-container" id="timeline-container">
-          <div class="vazio"><div class="icone-vazio">⏳</div><p>A carregar…</p></div>
+          <div class="vazio"><div class="icone-vazio"></div><p>A carregar…</p></div>
         </div>
       </div>
     </div>
@@ -1344,13 +1377,13 @@ import { esc as escAud } from "./core/utils.js";
     const el = document.getElementById("cache-estado");
     if (!el) return;
     const mapa = {
-      cache:   { cor:"rgba(16,200,134,.7)",  icone:"💾", txt: detalhe || "Dados do cache" },
-      live:    { cor:"rgba(59,130,246,.8)",   icone:"🔄", txt: detalhe || "Dados actualizados" },
-      parcial: { cor:"rgba(245,158,11,.75)",  icone:"⚡", txt: detalhe || "Página adicional" },
-      erro:    { cor:"rgba(239,68,68,.75)",   icone:"⚠️", txt: detalhe || "Erro de ligação" },
+      cache:   { cor:"rgba(16,200,134,.7)",  icone:"", txt: detalhe || "Dados do cache" },
+      live:    { cor:"rgba(59,130,246,.8)",   icone:"", txt: detalhe || "Dados actualizados" },
+      parcial: { cor:"rgba(245,158,11,.75)",  icone:"", txt: detalhe || "Página adicional" },
+      erro:    { cor:"rgba(239,68,68,.75)",   icone:"", txt: detalhe || "Erro de ligação" },
     };
     const cfg = mapa[estado] || mapa.live;
-    el.innerHTML = `<span style="color:${cfg.cor}">${cfg.icone}</span> <span style="color:rgba(255,255,255,.45);font-size:11px">${cfg.txt}</span>`;
+    el.innerHTML = `<span style="color:${cfg.cor}">${cfg.icone}</span> <span style="color:rgba(23,32,27,0.72);font-size:11px">${cfg.txt}</span>`;
   }
 
   // ── AUTENTICAÇÃO ──
@@ -1415,7 +1448,7 @@ import { esc as escAud } from "./core/utils.js";
         const perfil = normalizarPerfilAuditoria(d.data());
         _mapaUtilizadores[d.id] = { nome: perfil.nome || perfil.email || d.id, perfil: obterPerfilPrincipalAuditoria(perfil) };
       });
-    } catch(e) { console.error("Erro mapa utilizadores:", e); mostrarNotif("⚠️ Não foi possível carregar o mapa de utilizadores.", "notif-info"); }
+    } catch(e) { console.error("Erro mapa utilizadores:", e); mostrarNotif("Não foi possível carregar o mapa de utilizadores.", "notif-info"); }
   }
 
   // ── CARREGAR TUDO (com cache + paginação server-side) ──
@@ -1544,8 +1577,8 @@ import { esc as escAud } from "./core/utils.js";
       progresso("secretaria", "concluido", 100);
       mostrarNotif(
         usarCache
-          ? `💾 ${_todosEventos.length} eventos (cache local)`
-          : `✅ ${_todosEventos.length} eventos carregados do Firebase`,
+          ? `${_todosEventos.length} eventos (cache local)`
+          : `${_todosEventos.length} eventos carregados do Firebase`,
         "notif-sucesso"
       );
     } catch(e) {
@@ -1555,7 +1588,7 @@ import { esc as escAud } from "./core/utils.js";
         if (el && el.classList.contains("a-carregar")) el.className = "prog-item erro";
       });
       _actualizarIndicadorCache("erro", "Erro de ligação");
-      mostrarNotif("❌ Erro ao carregar dados. Verifique a conexão.", "notif-erro");
+      mostrarNotif("Erro ao carregar dados. Verifique a conexão.", "notif-erro");
     } finally {
       setTimeout(() => { if (prog) prog.classList.remove("visivel"); }, 2200);
     }
@@ -1616,7 +1649,7 @@ import { esc as escAud } from "./core/utils.js";
           });
         }
       });
-    } catch(e) { console.error("Erro documentos:", e); mostrarNotif("❌ Erro ao carregar documentos.", "notif-erro"); }
+    } catch(e) { console.error("Erro documentos:", e); mostrarNotif("Erro ao carregar documentos.", "notif-erro"); }
     return { eventos, hasMore: _cursores.documentos.hasMore };
   }
 
@@ -1649,7 +1682,7 @@ import { esc as escAud } from "./core/utils.js";
           modulo: "sessoes"
         });
       });
-    } catch(e) { console.error("Erro sessoes:", e); mostrarNotif("❌ Erro ao carregar sessões.", "notif-erro"); }
+    } catch(e) { console.error("Erro sessoes:", e); mostrarNotif("Erro ao carregar sessões.", "notif-erro"); }
     return { eventos, hasMore: _cursores.sessoes.hasMore };
   }
 
@@ -1824,34 +1857,34 @@ import { esc as escAud } from "./core/utils.js";
 
   function corAccao(accao) {
     return {
-      GERAR:"#3b82f6", APROVAR:"#10c886", REJEITAR:"#ef4444",
-      LOGIN:"#a78bfa", LOGOUT:"#6b7280",
-      VER_FICHA:"#f59e0b", VER_DOCUMENTO:"#d97706",
-      PEDIDO_NOVO:"#6366f1", PEDIDO_RESPOSTA:"#22d3ee", PEDIDO_FECHADO:"#94a3b8",
-      REUNIAO_PEDIDO:"#8b5cf6", REUNIAO_CONFIRMADA:"#10b981",
-      REUNIAO_RECUSADA:"#ef4444", REUNIAO_REMARCADA:"#f59e0b", REUNIAO_REALIZADA:"#6ee7b7"
-    }[accao] || "#888";
+      GERAR:"#1D4ED8", APROVAR:"#067647", REJEITAR:"#B42318",
+      LOGIN:"#6D28D9", LOGOUT:"#5B6660",
+      VER_FICHA:"#B45309", VER_DOCUMENTO:"#B45309",
+      PEDIDO_NOVO:"#4338CA", PEDIDO_RESPOSTA:"#0E7490", PEDIDO_FECHADO:"#5B6660",
+      REUNIAO_PEDIDO:"#6D28D9", REUNIAO_CONFIRMADA:"#067647",
+      REUNIAO_RECUSADA:"#B42318", REUNIAO_REMARCADA:"#B45309", REUNIAO_REALIZADA:"#067647"
+    }[accao] || "#5B6660";
   }
 
   function emojiAccao(accao) {
     return {
-      GERAR:"📄", APROVAR:"✅", REJEITAR:"❌",
-      LOGIN:"🔑", LOGOUT:"🚪",
-      VER_FICHA:"👁️", VER_DOCUMENTO:"📋",
-      PEDIDO_NOVO:"✉️", PEDIDO_RESPOSTA:"💬", PEDIDO_FECHADO:"🔒",
-      REUNIAO_PEDIDO:"📅", REUNIAO_CONFIRMADA:"✅",
-      REUNIAO_RECUSADA:"❌", REUNIAO_REMARCADA:"🔄", REUNIAO_REALIZADA:"🎯"
-    }[accao] || "📋";
+      GERAR:"", APROVAR:"", REJEITAR:"",
+      LOGIN:"", LOGOUT:"",
+      VER_FICHA:"", VER_DOCUMENTO:"",
+      PEDIDO_NOVO:"", PEDIDO_RESPOSTA:"", PEDIDO_FECHADO:"",
+      REUNIAO_PEDIDO:"", REUNIAO_CONFIRMADA:"",
+      REUNIAO_RECUSADA:"", REUNIAO_REMARCADA:"", REUNIAO_REALIZADA:""
+    }[accao] || "";
   }
 
   function labelAccao(accao) {
     return {
-      GERAR:"📄 Gerar", APROVAR:"✅ Aprovar", REJEITAR:"❌ Rejeitar",
-      LOGIN:"🔑 Login", LOGOUT:"🚪 Logout",
-      VER_FICHA:"👁️ Ver Ficha", VER_DOCUMENTO:"📋 Ver Documento",
-      PEDIDO_NOVO:"✉️ Pedido Aberto", PEDIDO_RESPOSTA:"💬 Resposta", PEDIDO_FECHADO:"🔒 Encerrado",
-      REUNIAO_PEDIDO:"📅 Reunião Solicitada", REUNIAO_CONFIRMADA:"✅ Confirmada",
-      REUNIAO_RECUSADA:"❌ Recusada", REUNIAO_REMARCADA:"🔄 Remarcada", REUNIAO_REALIZADA:"🎯 Realizada"
+      GERAR:"Gerar", APROVAR:"Aprovar", REJEITAR:"Rejeitar",
+      LOGIN:"Login", LOGOUT:"Logout",
+      VER_FICHA:"Ver Ficha", VER_DOCUMENTO:"Ver Documento",
+      PEDIDO_NOVO:"Pedido Aberto", PEDIDO_RESPOSTA:"Resposta", PEDIDO_FECHADO:"Encerrado",
+      REUNIAO_PEDIDO:"Reunião Solicitada", REUNIAO_CONFIRMADA:"Confirmada",
+      REUNIAO_RECUSADA:"Recusada", REUNIAO_REMARCADA:"Remarcada", REUNIAO_REALIZADA:"Realizada"
     }[accao] || accao;
   }
 
@@ -1902,12 +1935,12 @@ import { esc as escAud } from "./core/utils.js";
       </div>`;
 
     kpiEl.innerHTML =
-      kpi("✉️", totalPed,   "Total Pedidos",  "#a5b4fc") +
-      kpi("📬", abertos,    "Em Aberto",       "var(--amber)") +
-      kpi("🔒", fechados,   "Encerrados",      "var(--green)") +
-      kpi("📊", taxa + "%", "Taxa Resolução",  taxaCor) +
-      kpi("📅", totalReu,   "Reuniões",        "var(--purple)") +
-      kpi("🎯", realizadas, "Realizadas",      "#6ee7b7");
+      kpi("", totalPed,   "Total Pedidos",  "#4338CA") +
+      kpi("", abertos,    "Em Aberto",       "var(--amber)") +
+      kpi("", fechados,   "Encerrados",      "var(--green)") +
+      kpi("", taxa + "%", "Taxa Resolução",  taxaCor) +
+      kpi("", totalReu,   "Reuniões",        "var(--purple)") +
+      kpi("", realizadas, "Realizadas",      "#067647");
   }
 
   // ── PAGINAÇÃO ──
@@ -1932,7 +1965,7 @@ import { esc as escAud } from "./core/utils.js";
 
     const tbody = document.getElementById("tbody-log");
     if (total === 0) {
-      tbody.innerHTML = `<tr><td colspan="7"><div class="vazio"><div class="icone-vazio">🔍</div><p>Nenhum evento encontrado.</p><small>Ajuste os filtros e tente novamente.</small></div></td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7"><div class="vazio"><div class="icone-vazio"></div><p>Nenhum evento encontrado.</p><small>Ajuste os filtros e tente novamente.</small></div></td></tr>`;
     } else {
       tbody.innerHTML = fatia.map(e => {
         const cor  = corAccao(e.accao);
@@ -1943,13 +1976,13 @@ import { esc as escAud } from "./core/utils.js";
         const ePendente  = e.accao === "PEDIDO_NOVO" && (e.estado === "novo" || e.estado === "pendente");
         let classeLinha  = "linha-principal";
         let badgeAlerta  = "";
-        if (e.accao === "REJEITAR")          { classeLinha += " evento-critico-rejeitar"; badgeAlerta = `<span class="badge-critico-alerta">⚠ Rejeitado</span>`; }
-        if (e.accao === "REUNIAO_RECUSADA")  { classeLinha += " evento-critico-reuniao-recusada"; badgeAlerta = `<span class="badge-critico-alerta badge-alerta-amber">⚠ Recusada</span>`; }
+        if (e.accao === "REJEITAR")          { classeLinha += " evento-critico-rejeitar"; badgeAlerta = `<span class="badge-critico-alerta">Rejeitado</span>`; }
+        if (e.accao === "REUNIAO_RECUSADA")  { classeLinha += " evento-critico-reuniao-recusada"; badgeAlerta = `<span class="badge-critico-alerta badge-alerta-amber">Recusada</span>`; }
         if (ePendente)                       { classeLinha += " evento-critico-pendente"; badgeAlerta = `<span class="badge-critico-alerta badge-alerta-amber">● Pendente</span>`; }
 
         // ── Linha expand (detalhe inline) ──
         const motivoHtml = (e.accao === "REJEITAR" && e.motivoRejeicao)
-          ? `<div class="expand-obs obs-rejeicao">⚠️ <strong>Motivo da rejeição:</strong> ${escAud(e.motivoRejeicao)}</div>`
+          ? `<div class="expand-obs obs-rejeicao"><strong>Motivo da rejeição:</strong> ${escAud(e.motivoRejeicao)}</div>`
           : `<div class="expand-obs">${escAud(e.observacao || "—")}</div>`;
 
         const camposHtml = e.camposAcedidos && e.camposAcedidos.length
@@ -1993,7 +2026,7 @@ import { esc as escAud } from "./core/utils.js";
               </div>
               ${motivoHtml}
               <div class="expand-acoes">
-                <button class="btn-expand-detalhe" onclick="event.stopPropagation();abrirDetalhe('${e.id}')">📋 Ver detalhe completo</button>
+                <button class="btn-expand-detalhe" onclick="event.stopPropagation();abrirDetalhe('${e.id}')">Ver detalhe completo</button>
               </div>
             </div>
           </td>`;
@@ -2016,10 +2049,10 @@ import { esc as escAud } from "./core/utils.js";
           </td>
           <td><span class="badge badge-${String(e.accao).replace(/[^\w-]/g,"")}">${escAud(labelAccao(e.accao))}</span>${badgeAlerta}</td>
           <td>
-            <div class="doc-tipo">${e.tipoDocumento !== "—" ? escAud(e.tipoDocumento) : '<span style="color:rgba(255,255,255,.2)">—</span>'}</div>
+            <div class="doc-tipo">${e.tipoDocumento !== "—" ? escAud(e.tipoDocumento) : '<span style="color:rgba(23,32,27,0.55)">—</span>'}</div>
             ${e.funcionarioVisado !== "—" ? `<div class="doc-secundario">${escAud(e.funcionarioVisado)}${e.referencia ? " · " + e.referencia : ""}</div>` : ""}
           </td>
-          <td><div class="doc-tipo" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:rgba(255,255,255,.4);">${escAud(e.observacao)}</div></td>
+          <td><div class="doc-tipo" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:rgba(23,32,27,0.72);">${escAud(e.observacao)}</div></td>
           <td><button class="btn-detalhe" onclick="event.stopPropagation();abrirDetalhe('${e.id}')">Detalhes</button></td>
         </tr>
         <tr class="linha-expand" id="expand-${e.id}">
@@ -2091,7 +2124,7 @@ import { esc as escAud } from "./core/utils.js";
         <div class="barra-valor">${u.docs}</div>
       </div>`;
     }).join("");
-    document.getElementById("grafico-utilizadores").innerHTML = htmlGrafico || '<p style="color:rgba(255,255,255,.3);font-size:13px;">Sem documentos gerados.</p>';
+    document.getElementById("grafico-utilizadores").innerHTML = htmlGrafico || '<p style="color:rgba(23,32,27,0.72);font-size:13px;">Sem documentos gerados.</p>';
 
     // Cards
     const htmlCards = entries.map(([email, u]) => {
@@ -2110,10 +2143,10 @@ import { esc as escAud } from "./core/utils.js";
           <div class="stat-item"><div class="stat-num">${u.aprovacoes}</div><div class="stat-label">Aprovados</div></div>
           <div class="stat-item"><div class="stat-num">${u.logins}</div><div class="stat-label">Logins</div></div>
         </div>
-        <div class="card-util-ultima">⏱ Última actividade: ${fmtData(u.ultima)} ${fmtHora(u.ultima)}</div>
+        <div class="card-util-ultima">Última actividade: ${fmtData(u.ultima)} ${fmtHora(u.ultima)}</div>
       </div>`;
     }).join("");
-    document.getElementById("cards-utilizadores").innerHTML = htmlCards || '<p style="padding:20px;color:rgba(255,255,255,.3);">Sem dados.</p>';
+    document.getElementById("cards-utilizadores").innerHTML = htmlCards || '<p style="padding:20px;color:rgba(23,32,27,0.72);">Sem dados.</p>';
   }
 
   // ── RENDER RELATÓRIO DOCUMENTOS ──
@@ -2135,7 +2168,7 @@ import { esc as escAud } from "./core/utils.js";
         <div class="barra-valor">${qtd}</div>
       </div>`;
     }).join("");
-    document.getElementById("grafico-tipos").innerHTML = htmlTipos || '<p style="color:rgba(255,255,255,.3);font-size:13px;">Sem documentos gerados.</p>';
+    document.getElementById("grafico-tipos").innerHTML = htmlTipos || '<p style="color:rgba(23,32,27,0.72);font-size:13px;">Sem documentos gerados.</p>';
 
     // Estados
     const aprov = eventos.filter(e => e.accao === "APROVAR").length;
@@ -2143,13 +2176,13 @@ import { esc as escAud } from "./core/utils.js";
     const total = aprov + rejei || 1;
     document.getElementById("grafico-estados").innerHTML = `
       <div class="barra-item">
-        <div class="barra-label">✅ Aprovados</div>
+        <div class="barra-label">Aprovados</div>
         <div class="barra-track"><div class="barra-fill barra-verde" style="width:${Math.max(Math.round(aprov/total*100),2)}%">${aprov > 0 ? aprov : ""}</div></div>
         <div class="barra-valor">${aprov}</div>
       </div>
       <div class="barra-item">
-        <div class="barra-label">❌ Rejeitados</div>
-        <div class="barra-track"><div class="barra-fill" style="width:${Math.max(Math.round(rejei/total*100),2)}%;background:linear-gradient(90deg,#b91c1c,var(--red))">${rejei > 0 ? rejei : ""}</div></div>
+        <div class="barra-label">Rejeitados</div>
+        <div class="barra-track"><div class="barra-fill" style="width:${Math.max(Math.round(rejei/total*100),2)}%;background:linear-gradient(90deg,#B42318,var(--red))">${rejei > 0 ? rejei : ""}</div></div>
         <div class="barra-valor">${rejei}</div>
       </div>`;
   }
@@ -2170,7 +2203,7 @@ import { esc as escAud } from "./core/utils.js";
         </div>
       </div>`).join("");
 
-    document.getElementById("timeline-container").innerHTML = html || '<div class="vazio"><div class="icone-vazio">📋</div><p>Sem eventos registados.</p></div>';
+    document.getElementById("timeline-container").innerHTML = html || '<div class="vazio"><div class="icone-vazio"></div><p>Sem eventos registados.</p></div>';
   }
 
   // ── FILTROS ──
@@ -2215,43 +2248,43 @@ import { esc as escAud } from "./core/utils.js";
     let extraHtml = "";
     if (e.accao === "REJEITAR" && e.motivoRejeicao) {
       extraHtml = `<div class="detalhe-linha">
-        <div class="detalhe-icone">⚠️</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Motivo da Rejeição</div><div class="detalhe-valor" style="color:var(--red)">${escAud(e.motivoRejeicao)}</div></div>
       </div>`;
     }
 
     document.getElementById("modal-corpo").innerHTML = `
       <div class="detalhe-linha">
-        <div class="detalhe-icone">📅</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Data e Hora</div><div class="detalhe-valor mono">${fmtData(e.timestamp)} ${fmtHora(e.timestamp)}</div></div>
       </div>
       <div class="detalhe-linha">
-        <div class="detalhe-icone">👤</div>
-        <div><div class="detalhe-rotulo">Utilizador</div><div class="detalhe-valor">${escAud(e.nomeUtilizador)} <span style="color:rgba(255,255,255,.35);font-size:12px;">(${escAud(e.emailUtilizador)})</span></div></div>
+        <div class="detalhe-icone"></div>
+        <div><div class="detalhe-rotulo">Utilizador</div><div class="detalhe-valor">${escAud(e.nomeUtilizador)} <span style="color:rgba(23,32,27,0.72);font-size:12px;">(${escAud(e.emailUtilizador)})</span></div></div>
       </div>
       <div class="detalhe-linha">
-        <div class="detalhe-icone">🏷</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Perfil</div><div class="detalhe-valor">${escAud(e.perfilUtilizador)}</div></div>
       </div>
       <div class="detalhe-linha">
-        <div class="detalhe-icone">📄</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Tipo de Documento</div><div class="detalhe-valor">${escAud(e.tipoDocumento)}</div></div>
       </div>
       <div class="detalhe-linha">
-        <div class="detalhe-icone">🧑‍💼</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Funcionário Visado</div><div class="detalhe-valor">${escAud(e.funcionarioVisado)}${e.referencia ? " — " + e.referencia : ""}</div></div>
       </div>
       ${extraHtml}
       <div class="detalhe-linha">
-        <div class="detalhe-icone">📝</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">Descrição</div><div class="detalhe-valor">${escAud(e.observacao)}</div></div>
       </div>
       <div class="detalhe-linha">
-        <div class="detalhe-icone">🔑</div>
+        <div class="detalhe-icone"></div>
         <div><div class="detalhe-rotulo">ID do Evento</div><div class="detalhe-valor mono" style="font-size:11px">${e.id}</div></div>
       </div>
       <div class="imutavel-aviso">
-        🔒 <span>Este registo é <strong>imutável</strong>. Reflecte dados gravados em tempo real no Firebase — não pode ser alterado pelo sistema.</span>
+        <span>Este registo é <strong>imutável</strong>. Reflecte dados gravados em tempo real no Firebase — não pode ser alterado pelo sistema.</span>
       </div>`;
 
     document.getElementById("overlay-detalhe").classList.add("activo");
@@ -2275,7 +2308,7 @@ import { esc as escAud } from "./core/utils.js";
     const a = document.createElement("a"); a.href = url;
     a.download = "auditoria_sigdoc_" + new Date().toISOString().slice(0,10) + ".csv";
     a.click(); URL.revokeObjectURL(url);
-    mostrarNotif("✅ Ficheiro CSV exportado!", "notif-sucesso");
+    mostrarNotif("Ficheiro CSV exportado!", "notif-sucesso");
   };
 
   // ── MUDAR ABA ──
@@ -2303,14 +2336,14 @@ import { esc as escAud } from "./core/utils.js";
     'escalas':'Escalas','outro':'Outro'
   };
   const ESTADOS_AUD_COR = {
-    novo:'#6366f1', em_analise:'#f59e0b', respondido:'#22d3ee', fechado:'#94a3b8'
+    novo:'#4338CA', em_analise:'#B45309', respondido:'#0E7490', fechado:'#5B6660'
   };
   const ESTADOS_AUD_LABEL = {
     novo:'Novo', em_analise:'Em análise', respondido:'Respondido', fechado:'Fechado'
   };
   const ESTADOS_REU_COR = {
-    pendente:'#f59e0b', confirmada:'#10b981', recusada:'#ef4444',
-    remarcada:'#6366f1', realizada:'#8b5cf6'
+    pendente:'#B45309', confirmada:'#067647', recusada:'#B42318',
+    remarcada:'#4338CA', realizada:'#6D28D9'
   };
   const ESTADOS_REU_LABEL = {
     pendente:'Pendente', confirmada:'Confirmada', recusada:'Recusada',
@@ -2335,7 +2368,7 @@ import { esc as escAud } from "./core/utils.js";
     const el = document.getElementById("sec-pedidos-aud");
     if (!el) return;
     if (!_pedidosSecAud.length) {
-      el.innerHTML = '<div class="vazio"><div class="icone-vazio">✉️</div><p>Nenhum pedido registado.</p></div>';
+      el.innerHTML = '<div class="vazio"><div class="icone-vazio"></div><p>Nenhum pedido registado.</p></div>';
       return;
     }
 
@@ -2347,7 +2380,7 @@ import { esc as escAud } from "./core/utils.js";
     const linhas = sorted.map(p => {
       const assunto  = ASSUNTOS_AUD[p.assunto] || p.assunto || "—";
       const estado   = p.estado || "novo";
-      const cor      = ESTADOS_AUD_COR[estado] || "#888";
+      const cor      = ESTADOS_AUD_COR[estado] || "#5B6660";
       const lbl      = ESTADOS_AUD_LABEL[estado] || estado;
       const nMsg     = Array.isArray(p.mensagens) ? p.mensagens.length : 0;
       const func     = p.funcionarioNome || "—";
@@ -2361,7 +2394,7 @@ import { esc as escAud } from "./core/utils.js";
       const msgHtml = msgs.map(m => {
         const isPerfil = m.perfil && m.perfil !== "funcionario";
         return `<div class="msg-bubble ${isPerfil ? "msg-bubble-sec" : "msg-bubble-func"}">
-          <span class="msg-bubble-autor">${isPerfil ? "🏢 Secretaria" : "👤 " + escAud(m.nome||"—")}</span>
+          <span class="msg-bubble-autor">${isPerfil ? "Secretaria" : "" + escAud(m.nome||"—")}</span>
           <span class="msg-bubble-hora">${fmtTs(m.em)}</span>
           <div class="msg-bubble-texto">${escAud((m.texto||"").slice(0,140))}${(m.texto||"").length>140?"…":""}</div>
         </div>`;
@@ -2407,7 +2440,7 @@ import { esc as escAud } from "./core/utils.js";
     const el = document.getElementById("sec-reunioes-aud");
     if (!el) return;
     if (!_reunioesSecAud.length) {
-      el.innerHTML = '<div class="vazio"><div class="icone-vazio">📅</div><p>Nenhuma reunião registada.</p></div>';
+      el.innerHTML = '<div class="vazio"><div class="icone-vazio"></div><p>Nenhuma reunião registada.</p></div>';
       return;
     }
 
@@ -2418,7 +2451,7 @@ import { esc as escAud } from "./core/utils.js";
 
     const linhas = sorted.map(r => {
       const estado   = r.estado || "pendente";
-      const cor      = ESTADOS_REU_COR[estado] || "#888";
+      const cor      = ESTADOS_REU_COR[estado] || "#5B6660";
       const lbl      = ESTADOS_REU_LABEL[estado] || estado;
       const func     = r.funcionarioNome || "—";
       const num      = r.funcionarioNumero ? ` · Ag. ${r.funcionarioNumero}` : "";
@@ -2442,7 +2475,7 @@ import { esc as escAud } from "./core/utils.js";
         <td>
           <span class="badge-estado" style="background:${cor}22;border:1px solid ${cor}44;color:${cor}">${escAud(lbl)}</span>
         </td>
-        <td class="sec-td-motivo">${motivo ? "⚠️ " + escAud(motivo) : '<span class="sec-empty">—</span>'}</td>
+        <td class="sec-td-motivo">${motivo ? "" + escAud(motivo) : '<span class="sec-empty">—</span>'}</td>
       </tr>`;
     }).join("");
 
@@ -2502,7 +2535,7 @@ import { esc as escAud } from "./core/utils.js";
     const a = document.createElement("a"); a.href = url;
     a.download = "secretaria_auditoria_" + new Date().toISOString().slice(0,10) + ".csv";
     a.click(); URL.revokeObjectURL(url);
-    mostrarNotif("✅ CSV da Secretaria exportado!", "notif-sucesso");
+    mostrarNotif("CSV da Secretaria exportado!", "notif-sucesso");
   };
   // ════════════════════════════════════════════════════════
   //  FASE 1 — UX: PESQUISA GLOBAL + KPI CLICÁVEIS + PRESETS
@@ -2823,7 +2856,7 @@ import { esc as escAud } from "./core/utils.js";
       width:${sz}px;height:${sz}px;
       left:${ev.clientX - r.left - sz/2}px;
       top:${ev.clientY  - r.top  - sz/2}px;
-      background:rgba(255,255,255,.18);
+      background:rgba(23,32,27,0.14);
       transform:scale(0);animation:ripple .5s ease-out forwards;
     `;
     if (!btn.style.position || btn.style.position === "static") {
@@ -2914,7 +2947,7 @@ import { esc as escAud } from "./core/utils.js";
     // Só copiar se parecer um ID (sem espaços, mais de 10 chars)
     if (txt.length < 10 || txt.includes(" ")) return;
     navigator.clipboard?.writeText(txt).then(() => {
-      mostrarNotif("📋 ID copiado para a área de transferência", "notif-info");
+      mostrarNotif("ID copiado para a área de transferência", "notif-info");
     }).catch(() => {});
   });
 
@@ -2978,10 +3011,10 @@ import { esc as escAud } from "./core/utils.js";
       renderSecretariaAuditoria();
       _actualizarBotaoCarregarMais();
       _actualizarIndicadorCache("parcial", `Firebase · ${_todosEventos.length} eventos acumulados`);
-      mostrarNotif(`⚡ +${novosEventos.length} eventos carregados (total: ${_todosEventos.length})`, "notif-info");
+      mostrarNotif(`+${novosEventos.length} eventos carregados (total: ${_todosEventos.length})`, "notif-info");
     } catch(e) {
       console.error("Erro carregar mais:", e);
-      mostrarNotif("❌ Erro ao carregar página adicional.", "notif-erro");
+      mostrarNotif("Erro ao carregar página adicional.", "notif-erro");
     } finally {
       _carregarMaisActivo = false;
       _actualizarBotaoCarregarMais();
