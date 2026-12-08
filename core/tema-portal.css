@@ -1,0 +1,101 @@
+/* ══ SIGDOC-SUMBE · Portal do Funcionário no novo design (Fase 3n, 08/12/2026)
+   Carregado DEPOIS de portal.css. Só aparência: nenhum id ou comportamento muda.
+   Telemóvel primeiro: no ecrã pequeno o portal mostra, por esta ordem, o estado
+   dos pedidos, as 3 acções e a actividade recente. Valores base em core/tokens.css. ══ */
+
+:root {
+  --primary: #146C4E; --primary-d: #0E563E; --primary-l: #146C4E; --primary-xl: #E7F1EC;
+  --amber: #B45309; --amber-d: #92400E; --red: #B42318; --red-l: #FDECEA; --blue: #1D4ED8;
+  --accent: #146C4E; --accent-d: #0E563E; --accent-l: #E7F1EC;
+  --bg: #F4F5F2; --txt: #17201B; --txt-2: #3A4540; --txt-3: #5B6660; --txt-4: #6B756F; --border: #E3E6E1;
+}
+body { background: #F4F5F2; }
+
+/* ── Superfícies lisas: sem vidro, brilhos nem sombras grandes ── */
+.portal-header, .desk-sidebar, .perfil-card-verde, .home-action-card.primary {
+  background: #0B3B2C !important; box-shadow: none !important;
+}
+.portal-header::before, .portal-header::after, .perfil-card-verde::before, .perfil-card-verde::after,
+.home-action-card.primary::before, .home-action-card.primary::after, .portal-hero-card::before, .portal-hero-card::after { display: none !important; }
+.home-action-card.primary { background: #146C4E !important; }
+.portal-hero-card, .home-action-card, .kpi-total-card, .kpi-mini, .desk-kpi-card, .portal-docs-panel,
+.perfil-campo-card, .desk-topbar, .caixa, .card-enc {
+  box-shadow: none !important; backdrop-filter: none !important; border: 1px solid #E3E6E1 !important; border-radius: 14px !important;
+}
+.home-action-card.primary { border-color: #146C4E !important; }
+.desk-topbar { background: #fff !important; }
+.home-action-card:hover, .desk-kpi-card:hover, .perfil-campo-card:hover { transform: none !important; }
+.ds-nav-btn.activo { background: #16503D !important; color: #fff !important; box-shadow: none !important; border-color: transparent !important; }
+.ds-nav-btn { color: #C4D6CE; }
+.ds-nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+.ds-nav-grupo, .ds-marca-sub { color: rgba(196,214,206,.75) !important; }
+.portal-section-kicker, .home-action-eyebrow, .perfil-campo-rotulo { letter-spacing: .02em !important; text-transform: none !important; font-size: 12px !important; }
+.portal-hero-title { font-size: 26px !important; line-height: 1.25 !important; letter-spacing: -.4px !important; }
+.portal-hero-btn-prim, .btn-prim { background: #146C4E !important; box-shadow: none !important; }
+.portal-hero-btn-prim:hover, .btn-prim:hover { background: #0E563E !important; transform: none !important; }
+.desk-kpi-num, .kpi-total-num, .kpi-mini-num { font-weight: 500 !important; }
+.banner-perfil-inc { box-shadow: none !important; border: 1px solid #E8C48A !important; background: #FEF8EE !important; border-radius: 14px !important; }
+.banner-perfil-inc::before, .banner-perfil-inc::after { display: none !important; }
+.campo-inp { border-radius: 10px !important; min-height: 44px; }
+.campo-inp:focus { border-color: #146C4E !important; box-shadow: 0 0 0 3px rgba(20,108,78,.22) !important; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+
+/* ── Telemóvel e tablet: o essencial primeiro ── */
+@media (max-width: 1023px) {
+  .portal-header { padding: 20px 16px 24px !important; border-radius: 0 0 20px 20px !important; }
+  .ph-saudacao { font-size: 24px !important; line-height: 1.2 !important; letter-spacing: -.3px; }
+  .ph-status { background: rgba(255,255,255,.08) !important; border: 0 !important; }
+
+  /* o bloco de apresentação repete o que os botões já dizem */
+  .portal-hero-card { display: none !important; }
+
+  #aba-docs.activa { display: flex !important; flex-direction: column; gap: 12px; }
+  #aba-docs.activa > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+  /* estado dos pedidos: uma linha de 3 números, logo no topo */
+  .kpi-total-card, .kpi-grid { display: none !important; }
+  .desk-kpi-row { display: grid !important; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; order: -1; }
+  .desk-kpi-card { flex-direction: column; align-items: flex-start !important; gap: 8px !important; padding: 12px !important; }
+  .desk-kpi-icon { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+  .desk-kpi-icon .material-symbols-outlined { font-size: 18px !important; }
+  .desk-kpi-num { font-size: 22px !important; line-height: 1 !important; }
+  .desk-kpi-lbl { font-size: 11px !important; line-height: 1.3 !important; }
+
+  /* acções: linhas compactas, fáceis de tocar */
+  .portal-home-actions { display: flex !important; flex-direction: column; gap: 8px !important; }
+  .home-action-card {
+    display: grid !important; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center;
+    padding: 12px 14px !important; min-height: 64px; text-align: left;
+  }
+  .home-action-card > :first-child { grid-row: 1 / span 2; width: 40px !important; height: 40px !important; margin: 0 !important; }
+  .home-action-eyebrow { display: none !important; }
+  .home-action-title { font-size: 15px !important; margin: 0 !important; }
+  .home-action-desc { font-size: 12px !important; margin: 2px 0 0 !important; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* actividade recente: cabeçalho numa linha */
+  .portal-panel-sub { display: none !important; }
+  .portal-panel-head { align-items: center !important; }
+  .link-inline-btn { white-space: nowrap; border-radius: 999px !important; padding: 6px 12px !important; }
+
+  .bottom-nav { box-shadow: none !important; }
+}
+
+/* ── Restantes superfícies com gradiente: cor lisa ── */
+#ecra-portal.activo { background: #F4F5F2 !important; }
+.perfil-header-aba, .logout-modal-topo, .mu-header, .ru-header { background: #0B3B2C !important; box-shadow: none !important; }
+.perfil-header-aba::before, .perfil-header-aba::after, .portal-section-intro::after, .portal-inline-card::after { display: none !important; }
+.portal-section-intro, .portal-inline-card, .solicitar-info-card, .desk-docs-section, .item-doc-portal,
+.pedido-chat-item, .reuniao-item, .tipo-card, .portal-docs-panel, .kpi-mini, .kpi-total-card, .home-action-card:not(.primary) {
+  background: #fff !important; box-shadow: none !important;
+}
+.tipo-card.seleccionado { background: #F2F7F4 !important; border-color: #146C4E !important; }
+.btn-submeter, .chat-enviar, .bn-btn-destaque .bn-icon-wrap { background: #146C4E !important; box-shadow: none !important; }
+.btn-submeter:hover:not(:disabled) { background: #0E563E !important; }
+.chat-msg-row.enviada .chat-balao { background: #146C4E !important; }
+.chat-msgs { background: #F4F5F2 !important; }
+.dt-avatar, .chat-msg-av.func, .chat-msg-av.sec { background: #146C4E !important; box-shadow: none !important; }
+.entrada-esq { background: #0B3B2C !important; }
+/* elementos claros sobre fundo verde-escuro */
+.entrada-titulo em { color: #9CC7B3 !important; }
+.ph-status-dot, .ds-online-dot, .dt-live-dot { background: #6FCF97 !important; box-shadow: none !important; }
+.bn-btn-destaque .bn-icon-wrap { color: #fff !important; }
