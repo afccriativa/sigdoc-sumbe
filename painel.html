@@ -9,6 +9,7 @@
   <script src="sigdoc-config.js"></script>
   <script src="sigdoc-unidades.js"></script>
   <script src="sigdoc-nav.js"></script>
+  <script src="core/icones.js"></script>
   <script src="sigdoc-session.js"></script>
   <script>
   function mostrarNotif(msg, tipo="sucesso") {
@@ -1424,19 +1425,46 @@
       }
     }
     </style>
+  <link rel="stylesheet" href="core/tokens.css"/>
+  <style>
+    /* ══ Fase 3m · Painel RH no novo design (08/12/2026). Valores em core/tokens.css ══ */
+    :root{
+      --bg:#F4F5F2;--card2:#F7F8F5;--border:#E3E6E1;--border2:#D5DAD3;
+      --txt:#17201B;--muted:#5B6660;--dim:#6B756F;
+      --green:#067647;--green-d:#E7F4EC;--green-b:rgba(6,118,71,.25);
+      --blue:#146C4E;--blue-d:#E7F1EC;
+      --amber:#B45309;--red:#B42318;
+    }
+    body{background:#F4F5F2}
+    .barra-topo{background:transparent!important;border-bottom:0!important;box-shadow:none!important;position:static!important;height:auto!important;padding:32px 32px 8px!important;align-items:flex-end!important;flex-wrap:wrap;gap:16px}
+    .titulo-painel .pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+    .titulo-painel-simples h1.pag-titulo,.titulo-painel-simples p.pag-desc{display:block!important}
+    .titulo-painel .pag-titulo{font:var(--sd-t-titulo)!important;letter-spacing:-.4px;margin-top:4px;color:var(--sd-texto)!important}
+    .titulo-painel .pag-desc{color:var(--sd-texto-aux)!important;margin-top:6px;max-width:640px;font:var(--sd-t-corpo)!important}
+    .topo-btn{background:#146C4E!important;border-radius:10px!important;min-height:40px}
+    .topo-btn:hover{background:#0E563E!important}
+    .data-hora .hora{color:#17201B}
+    @media(max-width:768px){.barra-topo{padding:72px 16px 4px!important}}
+    .kpi-icone,.quick-icone,.prioridade-marca,.fila-marca,.feed-dot{display:inline-flex;align-items:center;justify-content:center}
+    .quick-icone{color:#146C4E;background:#E7F1EC}
+    .feed-dot{color:#3A4540}
+    .logo-carregando{color:#146C4E}
+    .kpi-icone{width:36px;height:36px;border-radius:10px;background:#EEF1EC;color:#146C4E}
+    .hero-subtitulo{font-size:20px!important;letter-spacing:-.2px}
+  </style>
 </head>
 <body>
 
 <!-- ── CARREGANDO ── -->
 <div id="ecra-carregando">
-  <div class="logo-carregando">📊</div>
+  <div class="logo-carregando"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
   <div class="texto-carregando">A carregar dados do sistema…</div>
   <div class="barra-progresso"><div class="barra-progresso-fill"></div></div>
 </div>
 
 <!-- ── ACESSO NEGADO ── -->
 <div id="ecra-negado">
-  <div style="font-size:56px">🔒</div>
+  <div style="font-size:56px"></div>
   <h2 style="color:var(--txt);font-size:22px">Acesso Restrito</h2>
   <p style="color:var(--muted);font-size:14px">Este painel é exclusivo para o Director Municipal e Administradores.</p>
   <a href="index.html" style="margin-top:14px;background:var(--blue);color:white;padding:10px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-family:var(--font)">← Voltar ao Painel</a>
@@ -1448,12 +1476,9 @@
   <!-- BARRA TOPO -->
   <div class="barra-topo">
     <div class="titulo-painel titulo-painel-simples">
-      <div class="titulo-simples">
-        <strong>Painel principal</strong>
-        <span>Veja rapidamente o que precisa de atenção hoje</span>
-      </div>
-      <h1>Painel de Gestão</h1>
-      <p>Módulo 6 — SIGDOC-SUMBE · Visão Executiva</p>
+      <div class="pag-migalha">Gestão · Painel RH</div>
+      <h1 class="pag-titulo">Painel RH</h1>
+      <p class="pag-desc">O que precisa de atenção hoje: aprovações, pedidos, cobertura das unidades e actividade recente.</p>
     </div>
     <div class="topo-direita">
       <button class="topo-btn" onclick="forcarSincronizacao()">Actualizar dados</button>
@@ -1515,31 +1540,31 @@
   <!-- KPI CARDS -->
   <div class="kpi-grid">
     <div class="kpi-card kpi-secundario">
-      <span class="kpi-icone">👥</span>
+      <span class="kpi-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
       <div class="kpi-num" id="kpi-funcionarios">—</div>
       <div class="kpi-label">Funcionários Activos</div>
       <div class="kpi-delta delta-neutro" id="kpi-func-delta">A carregar…</div>
     </div>
     <div class="kpi-card">
-      <span class="kpi-icone">📄</span>
+      <span class="kpi-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
       <div class="kpi-num" id="kpi-docs-mes">—</div>
       <div class="kpi-label">Documentos Este Mês</div>
       <div class="kpi-delta delta-neutro" id="kpi-docs-delta">A carregar…</div>
     </div>
     <div class="kpi-card">
-      <span class="kpi-icone">✅</span>
+      <span class="kpi-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
       <div class="kpi-num" id="kpi-taxa">—</div>
       <div class="kpi-label">Taxa de Aprovação</div>
       <div class="kpi-delta delta-neutro" id="kpi-taxa-delta">A carregar…</div>
     </div>
     <div class="kpi-card">
-      <span class="kpi-icone">🏥</span>
+      <span class="kpi-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/></svg></span>
       <div class="kpi-num" id="kpi-unidades">—</div>
       <div class="kpi-label">Unidades Sanitárias</div>
       <div class="kpi-delta delta-neutro" id="kpi-unid-delta">A carregar…</div>
     </div>
     <div class="kpi-card">
-      <span class="kpi-icone">⏳</span>
+      <span class="kpi-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <div class="kpi-num" id="kpi-pendentes">—</div>
       <div class="kpi-label">Pendentes de Aprovação</div>
       <div class="kpi-delta delta-neutro" id="kpi-pend-delta">A carregar…</div>
@@ -1607,28 +1632,28 @@
           </div>
           <div class="quick-actions">
             <a class="quick-action" href="aprovacao.html">
-              <div class="quick-icone">OK</div>
+              <div class="quick-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
               <div>
                 <span class="quick-label">Aprovar documentos</span>
                 <span class="quick-sub">Ver pedidos pendentes e decidir.</span>
               </div>
             </a>
             <a class="quick-action" href="cadastro.html">
-              <div class="quick-icone">RH</div>
+              <div class="quick-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
               <div>
                 <span class="quick-label">Actualizar cadastro</span>
                 <span class="quick-sub">Consultar e corrigir dados dos funcionários.</span>
               </div>
             </a>
             <a class="quick-action" href="ferias.html">
-              <div class="quick-icone">FX</div>
+              <div class="quick-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
               <div>
                 <span class="quick-label">Gerir férias</span>
                 <span class="quick-sub">Acompanhar ausências e pedidos.</span>
               </div>
             </a>
             <a class="quick-action" href="unidades.html">
-              <div class="quick-icone">UN</div>
+              <div class="quick-icone"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/></svg></div>
               <div>
                 <span class="quick-label">Ver unidades</span>
                 <span class="quick-sub">Comparar equipa registada por unidade.</span>
@@ -1693,7 +1718,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>📈 Documentos por Mês</h3>
+            <h3>Documentos por Mês</h3>
             <p>Últimos 6 meses — todos os tipos</p>
           </div>
           <span class="badge-live">● Ao vivo</span>
@@ -1707,7 +1732,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>🍩 Tipos de Documento</h3>
+            <h3>Tipos de Documento</h3>
             <p>Distribuição total acumulada</p>
           </div>
         </div>
@@ -1725,7 +1750,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>🏥 Cobertura por Unidade</h3>
+            <h3>Cobertura por Unidade</h3>
             <p>Cadastrados no portal vs efectivo esperado</p>
           </div>
         </div>
@@ -1745,7 +1770,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>👨‍⚕️ Por Categoria</h3>
+            <h3>Por Categoria</h3>
             <p>Corpo clínico e administrativo</p>
           </div>
         </div>
@@ -1755,7 +1780,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>📊 Resumo Geral</h3>
+            <h3>Resumo Geral</h3>
             <p>Indicadores consolidados</p>
           </div>
         </div>
@@ -1771,7 +1796,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>🗂 Unidades Sanitárias — Detalhe</h3>
+            <h3>Unidades Sanitárias — Detalhe</h3>
             <p>Funcionários e documentos por unidade</p>
           </div>
         </div>
@@ -1796,7 +1821,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>⚡ Actividade Recente</h3>
+            <h3>Actividade Recente</h3>
             <p>Últimas acções no sistema</p>
           </div>
           <span class="badge-live">● Ao vivo</span>
@@ -1816,7 +1841,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>✉️ Pedidos e Reuniões</h3>
+            <h3>Pedidos e Reuniões</h3>
             <p id="sec-kpi-sub">A calcular…</p>
           </div>
           <span class="badge-live">● Ao vivo</span>
@@ -1855,7 +1880,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>📋 Pedidos por Assunto</h3>
+            <h3>Pedidos por Assunto</h3>
             <p>Volume acumulado no período</p>
           </div>
         </div>
@@ -1866,7 +1891,7 @@
       <div class="card-grafico">
         <div class="card-cabecalho">
           <div>
-            <h3>📅 Reuniões por Estado</h3>
+            <h3>Reuniões por Estado</h3>
             <p>Distribuição acumulada no período</p>
           </div>
         </div>
@@ -2021,7 +2046,7 @@
         document.getElementById("ecra-negado").style.display = "flex";
       } else {
         document.getElementById("ecra-principal").style.display = "block";
-        mostrarNotif("❌ Erro ao carregar o perfil. Tente recarregar a página.", "erro");
+        mostrarNotif("Erro ao carregar o perfil. Tente recarregar a página.", "erro");
       }
     }
   });
@@ -2115,7 +2140,7 @@
   };
 
   async function carregarTudo(notificar = false) {
-    document.getElementById("hero-sub").innerHTML = `A carregar… <span class="hero-carregando">⏳</span>`;
+    document.getElementById("hero-sub").innerHTML = `A carregar… <span class="hero-carregando"></span>`;
     try {
       const unidadesPromise = window.SIGDOC_UNIDADES.garantirCatalogoMinimo(db, {
         collection, getDocs, doc, setDoc, writeBatch, serverTimestamp
@@ -2147,7 +2172,7 @@
       renderPainel({ mostrarNotif: notificar });
     } catch (e) {
       console.error(e);
-      mostrarNotif("❌ Erro ao carregar o painel. Verifique a ligação.", "erro");
+      mostrarNotif("Erro ao carregar o painel. Verifique a ligação.", "erro");
     }
   }
 
@@ -2168,7 +2193,7 @@
       return normalizarColeccaoPainel(nome, snap.docs.map(d => ({ id: d.id, ...d.data() })));
     } catch (e) {
       console.error("Erro " + nome, e);
-      mostrarNotif(`❌ Erro ao carregar "${nome}". Verifique a ligação.`, "erro");
+      mostrarNotif(`Erro ao carregar "${nome}". Verifique a ligação.`, "erro");
       return [];
     }
   }
@@ -2329,7 +2354,7 @@
         titulo: `${i.docsFila} documentos aguardam despacho`,
         sub: `${i.docsAprovados} aprovados e ${i.docsRejeitados} rejeitados no período seleccionado.`,
         valor: i.docsFila,
-        icone: "📄",
+        icone: SIGDOC_ICONE("documento"),
         href: "aprovacao.html",
         acao: "Abrir fila"
       });
@@ -2342,7 +2367,7 @@
         titulo: `${i.pedidosAbertos} pedidos abertos e ${i.reunioesPendentes} reuniões pendentes`,
         sub: `${i.pedidosNovos} conversas novas ou por responder exigem seguimento.`,
         valor: i.pedidosAbertos + i.reunioesPendentes,
-        icone: "✉️",
+        icone: SIGDOC_ICONE("mensagem"),
         href: "index.html",
         acao: "Ir para secretaria"
       });
@@ -2355,7 +2380,7 @@
         titulo: `${i.solicitacoesAtivas} solicitações activas no portal`,
         sub: `${i.solicitacoesNovas} novas e ${i.solicitacoesProc} em processamento.`,
         valor: i.solicitacoesAtivas,
-        icone: "🧾",
+        icone: SIGDOC_ICONE("recibo"),
         href: "portal.html",
         acao: "Abrir portal"
       });
@@ -2368,7 +2393,7 @@
         titulo: `${i.feriasPendentes} pedidos de férias ou ausências por decidir`,
         sub: `Avalie impacto no quadro antes de aprovar novas saídas.`,
         valor: i.feriasPendentes,
-        icone: "🗓️",
+        icone: SIGDOC_ICONE("calendario"),
         href: "ferias.html",
         acao: "Gerir férias"
       });
@@ -2381,7 +2406,7 @@
         titulo: `${i.formulariosPendentes} formulários aguardam validação`,
         sub: `Há colaboradores com integração incompleta no cadastro RH.`,
         valor: i.formulariosPendentes,
-        icone: "👥",
+        icone: SIGDOC_ICONE("pessoas"),
         href: "cadastro.html",
         acao: "Validar cadastro"
       });
@@ -2397,7 +2422,7 @@
           ? `${abrvU(unidadeCritica.nome)} está com ${unidadeCritica.cobertura}% de cobertura face ao esperado.`
           : `Reveja o equilíbrio entre efectivos esperados e colaboradores registados.`,
         valor: i.coberturaCritica.length,
-        icone: "🏥",
+        icone: SIGDOC_ICONE("unidade"),
         href: "unidades.html",
         acao: "Ver unidades"
       });
@@ -2668,7 +2693,7 @@
         titulo: "Fila de aprovação",
         sub: "Gerados e pendentes ainda sem despacho final.",
         valor: i.docsFila,
-        icone: "📄",
+        icone: SIGDOC_ICONE("documento"),
         href: "aprovacao.html",
         acao: "Ver fila"
       },
@@ -2677,7 +2702,7 @@
         titulo: "Pedidos em aberto",
         sub: `${i.pedidosNovos} entradas novas ou sem resposta.`,
         valor: i.pedidosAbertos,
-        icone: "✉️",
+        icone: SIGDOC_ICONE("mensagem"),
         href: "index.html",
         acao: "Abrir"
       },
@@ -2686,7 +2711,7 @@
         titulo: "Solicitações activas",
         sub: `${i.solicitacoesNovas} novas e ${i.solicitacoesProc} em processamento.`,
         valor: i.solicitacoesAtivas,
-        icone: "🧾",
+        icone: SIGDOC_ICONE("recibo"),
         href: "portal.html",
         acao: "Abrir"
       },
@@ -2695,7 +2720,7 @@
         titulo: "Pedidos por decidir",
         sub: "Ausências pendentes com impacto operacional.",
         valor: i.feriasPendentes,
-        icone: "🗓️",
+        icone: SIGDOC_ICONE("calendario"),
         href: "ferias.html",
         acao: "Gerir"
       },
@@ -2704,7 +2729,7 @@
         titulo: "Formulários por validar",
         sub: "Registos ainda não consolidados no RH.",
         valor: i.formulariosPendentes,
-        icone: "👥",
+        icone: SIGDOC_ICONE("pessoas"),
         href: "cadastro.html",
         acao: "Rever"
       }
@@ -2757,7 +2782,7 @@
     heroSub.textContent = `${contexto.documentos.length} docs · ${contexto.pedidos.length} pedidos sec. · ${contexto.solicitacoes.length} solicitações · ${contexto.janela.label}`;
 
     if (notificar) {
-      mostrarNotif(`✅ Painel actualizado — ${contexto.documentos.length} docs (${contexto.janela.label})`, "sucesso");
+      mostrarNotif(`Painel actualizado — ${contexto.documentos.length} docs (${contexto.janela.label})`, "sucesso");
     }
   }
 
@@ -3034,7 +3059,7 @@
       let cobHTML;
       if(cob === null)    cobHTML = '<span class="pill-cob pill-cob-vazio">Sem meta</span>';
       else if(cob >= 90)  cobHTML = `<span class="pill-cob pill-cob-verde">✓ ${cob}%</span>`;
-      else if(cob >= 60)  cobHTML = `<span class="pill-cob pill-cob-amarelo">⚠ ${cob}%</span>`;
+      else if(cob >= 60)  cobHTML = `<span class="pill-cob pill-cob-amarelo">${cob}%</span>`;
       else                cobHTML = `<span class="pill-cob pill-cob-vermelho">↓ ${cob}%</span>`;
 
       return `<tr>
@@ -3109,15 +3134,15 @@
     eventos.sort((a,b) => b.ts - a.ts);
 
     const cfg = {
-      GERAR:   { bg:"rgba(59,130,246,.15)",  emoji:"📄" },
-      APROVAR: { bg:"rgba(16,200,134,.15)",  emoji:"✅" },
-      REJEITAR:{ bg:"rgba(239,68,68,.15)",   emoji:"❌" },
-      LOGIN:   { bg:"rgba(167,139,250,.15)", emoji:"🔑" },
-      LOGOUT:  { bg:"rgba(0,0,0,.05)",       emoji:"🚪" },
-      PEDIDO:  { bg:"rgba(14,165,233,.14)",  emoji:"✉️" },
-      REUNIAO: { bg:"rgba(245,158,11,.16)",  emoji:"📅" },
-      SOLICITACAO:{ bg:"rgba(15,118,110,.14)", emoji:"🧾" },
-      FERIAS:  { bg:"rgba(239,68,68,.12)",   emoji:"🗓️" }
+      GERAR:   { bg:"rgba(59,130,246,.15)",  emoji:SIGDOC_ICONE("documento",16) },
+      APROVAR: { bg:"rgba(16,200,134,.15)",  emoji:SIGDOC_ICONE("verificar",16) },
+      REJEITAR:{ bg:"rgba(239,68,68,.15)",   emoji:SIGDOC_ICONE("rejeitar",16) },
+      LOGIN:   { bg:"rgba(167,139,250,.15)", emoji:SIGDOC_ICONE("entrar",16) },
+      LOGOUT:  { bg:"rgba(0,0,0,.05)",       emoji:SIGDOC_ICONE("sair",16) },
+      PEDIDO:  { bg:"rgba(14,165,233,.14)",  emoji:SIGDOC_ICONE("mensagem",16) },
+      REUNIAO: { bg:"rgba(245,158,11,.16)",  emoji:SIGDOC_ICONE("calendario",16) },
+      SOLICITACAO:{ bg:"rgba(15,118,110,.14)", emoji:SIGDOC_ICONE("recibo",16) },
+      FERIAS:  { bg:"rgba(239,68,68,.12)",   emoji:SIGDOC_ICONE("calendario",16) }
     };
 
     document.getElementById("feed-actividade").innerHTML = eventos.slice(0,10).map(e => {
