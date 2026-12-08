@@ -1,0 +1,20 @@
+/* ══ SIGDOC-SUMBE · Barra do visor de documentos (partilhado, Fase 3k) ══ */
+.visor-barra {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  padding: 8px 12px; background: #fff; border-bottom: 1px solid #E3E6E1;
+  font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #3A4540;
+}
+.visor-barra[hidden] { display: none; }
+.visor-barra button {
+  min-height: 32px; min-width: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: #26302B; font: inherit; cursor: pointer;
+}
+.visor-barra button:hover { background: #EEF1EC; }
+.visor-barra button:focus-visible { outline: 2px solid #146C4E; outline-offset: 1px; }
+.visor-barra button[aria-pressed="true"] { background: #E7F1EC; border-color: #CFE3D8; color: #0B3B2C; }
+.visor-barra button:disabled { opacity: .4; cursor: default; background: transparent; }
+.visor-barra .visor-icone { font-size: 18px; line-height: 1; padding: 0; }
+.visor-pct { min-width: 48px; text-align: center; font-family: 'DM Mono', monospace; font-weight: 500; color: #17201B; }
+.visor-sep { width: 1px; height: 20px; background: #E3E6E1; margin: 0 6px; }
+.visor-info { margin-left: auto; color: #5B6660; font-weight: 500; }
+@media (max-width: 480px) { .visor-barra [data-accao="real"], .visor-sep { display: none; } .visor-info { width: 100%; margin-left: 0; } }

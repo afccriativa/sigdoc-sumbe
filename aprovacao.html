@@ -8,11 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="core/tokens.css"/>
+  <link rel="stylesheet" href="core/visor-documento.css"/>
   <script src="sigdoc-config.js"></script>
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
   <script src="sigdoc-builder-utils.js"></script>
   <script src="declaracao-servico-builder.js"></script>
+  <script src="guia-ferias-builder.js"></script>
+  <script src="core/visor-documento.js"></script>
   <style>
     :root {
       --c-900:#052e1c;--c-800:#0b4f3a;--c-700:#0d6e4f;--c-600:#12a372;--c-500:#10c886;
@@ -296,18 +299,92 @@
       .doc-wrapper{transform:scale(.30);margin-bottom:-780px}
       .doc-wrapper-centro{width:337px}
     }
+
+    /* ══ Fase 3k · Aprovações no novo design (08/12/2026). Só aparência; valores em core/tokens.css ══ */
+    :root{
+      --c-900:#0B3B2C;--c-800:#0E563E;--c-700:#146C4E;--c-600:#146C4E;--c-500:#146C4E;--c-100:#E7F1EC;--c-50:#F2F7F4;
+      --b-800:#1D4ED8;--b-600:#1D4ED8;--b-100:#EEF3FE;--r-600:#B42318;--r-100:#FDECEA;--p-600:#6D28D9;--p-100:#F1EBFD;
+      --a-500:#B45309;--a-100:#FEF5E7;
+      --neu-900:#17201B;--neu-700:#3A4540;--neu-600:#4A554F;--neu-500:#5B6660;--neu-400:#5B6660;--neu-300:#9AA39E;
+      --neu-200:#D5DAD3;--neu-100:#E3E6E1;--neu-50:#F4F5F2;
+      --sh-sm:none;--sh-md:0 2px 8px rgba(23,32,27,.06);--glow:0 0 0 3px rgba(20,108,78,.22);
+    }
+    body{background:#F4F5F2}
+    .pag-cab{width:100%;max-width:1344px;min-width:0;box-sizing:border-box;padding:32px 32px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+    .pag-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px;margin-top:4px;color:var(--sd-texto)}
+    .pag-desc{color:var(--sd-texto-aux);margin-top:6px;max-width:640px;font:var(--sd-t-corpo)}
+    .badge-pend{animation:none;background:#FEF5E7;color:#B45309;border:1px solid #E8C48A;padding:6px 12px;font-size:13px}
+    /* #sigdoc-page-content é coluna flex: sem largura explícita o layout encolhia ao centro */
+    .layout{width:100%;max-width:1344px;min-width:0;box-sizing:border-box;margin:0;padding:20px 32px 40px;gap:20px;grid-template-columns:340px minmax(0,1fr)}
+    .painel-esq,.painel-dir{min-width:0}
+    .abas-card,.filtros-card,.lista-card,.placeholder,.detalhe-card,.preview-card,.accao-card,.sol-card{border-radius:14px;border-color:#E3E6E1;box-shadow:none}
+    .aba-btn{font-size:14px;min-height:48px;color:#5B6660}
+    .aba-btn.activa{color:#0B3B2C;border-bottom-color:#146C4E;background:#F2F7F4}
+    .filtros-header{font-size:12px;letter-spacing:0;text-transform:none;color:#3A4540;font-weight:700}
+    .filtro-btn{min-height:40px;font-size:13px;border-width:1px;border-radius:10px;background:#fff;color:#3A4540}
+    .filtro-btn.activo{border-color:#146C4E;background:#F2F7F4;color:#0B3B2C}
+    .filtro-btn.activo .filtro-conta{background:#146C4E}
+    .item-nome{font-size:14px}
+    .item-meta{font-size:12px;color:#5B6660}
+    .item-badge{font-size:11px;padding:3px 10px}
+    .item-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .b-pend{color:#B45309}.b-aprov,.b-conc{color:#067647;background:#E7F4EC}.b-rej{color:#B42318}
+    .vazio-lista,.placeholder{color:#5B6660}
+    .vazio-lista .icone,.placeholder .icone{width:44px;height:44px;margin:0 auto 10px;border-radius:12px;background:#EEF1EC;font-size:0;
+      -webkit-mask:none;position:relative}
+    .vazio-lista .icone::after,.placeholder .icone::after{content:"";position:absolute;inset:11px;background:#5B6660;
+      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M9 13h6M9 17h6'/%3E%3C/svg%3E") center/contain no-repeat;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 2v6h6M9 13h6M9 17h6'/%3E%3C/svg%3E") center/contain no-repeat}
+    .placeholder{min-height:360px}
+    .placeholder p{max-width:320px;line-height:1.5;color:#5B6660}
+    .detalhe-head{background:#0B3B2C}
+    .detalhe-head-meta{color:#C4D6CE}
+    .dados-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+    .dado-label,.sol-dado .lbl,.campo-rejeicao label{font-size:11px;letter-spacing:0;text-transform:none;color:#5B6660;font-weight:600}
+    .dado-item,.sol-dado,.sol-motivo{background:#F7F8F5;border-color:#E3E6E1;border-radius:10px}
+    /* Pré-visualização: o visor partilhado calcula a escala (antes era scale fixo + margem negativa) */
+    .preview-scroll{background:#E3E6E1;min-height:0}
+    .preview-scroll.tem-documento{display:block;overflow:auto;padding:20px;max-height:calc(100vh - 160px)}
+    .doc-wrapper{transform:none;margin-bottom:0}
+    .doc-wrapper-centro{width:auto;margin:0 auto}
+    .doc-wrapper > .documento-oficial,.doc-wrapper .gm-pagina{box-shadow:0 1px 3px rgba(23,32,27,.12),0 8px 24px rgba(23,32,27,.08)}
+    .btn-imprimir{min-height:36px;border-radius:10px;background:#146C4E}
+    .btn-imprimir:hover{background:#0E563E}
+    #btn-segunda-via{background:#fff!important;color:#0B3B2C;border:1px solid #D5DAD3}
+    #btn-segunda-via:hover{background:#EEF1EC!important}
+    #badge-arquivo{background:#E7F4EC!important;color:#067647!important;border-color:transparent!important}
+    .accao-titulo::before{background:#146C4E}
+    .btn-aprovar,.btn-concluir{background:#146C4E;box-shadow:none;border-radius:10px;min-height:44px}
+    .btn-aprovar:hover{background:#0E563E;transform:none;box-shadow:none}
+    .btn-rejeitar,.btn-rejeitar-sol{background:#fff;color:#B42318;border:1px solid #E4A9A3;border-radius:10px;min-height:44px}
+    .btn-rejeitar:hover{background:#FDECEA}
+    .btn-processar{background:#fff;color:#1D4ED8;border:1px solid #B8C9F4;border-radius:10px;min-height:44px}
+    .btn-confirmar-rej,.sol-rej-campo button{background:#B42318;border-radius:10px;min-height:40px}
+    .campo-rejeicao textarea,.sol-rej-campo textarea{border:1px solid #D5DAD3;border-radius:10px}
+    .campo-rejeicao textarea:focus,.sol-rej-campo textarea:focus{border-color:#B42318;box-shadow:0 0 0 3px rgba(180,35,24,.15);outline:none}
+    .toast-ok{background:#0B3B2C;border-left-color:#F5C451}
+    .toast-err{background:#3B0F0B;color:#FDECEA}
+    .aba-btn:focus-visible,.filtro-btn:focus-visible,.item-doc:focus-visible,.btn-aprovar:focus-visible,.btn-rejeitar:focus-visible,.btn-imprimir:focus-visible{outline:2px solid #146C4E;outline-offset:2px}
+    @media(max-width:900px){
+      .layout{grid-template-columns:minmax(0,1fr);padding:16px}
+      .doc-wrapper{transform:none;margin-bottom:0}.doc-wrapper-centro{width:auto}
+      .placeholder{min-height:200px}
+    }
+    @media(max-width:768px){.pag-cab{padding:72px 16px 4px}}
   </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="topbar-titulo">
-    Aprovação e Solicitações
-    <span>Módulo de Chefe de Secção — SIGDOC-SUMBE</span>
+<!-- CABEÇALHO (Fase 3k) -->
+<header class="pag-cab">
+  <div>
+    <div class="pag-migalha">Principal · Aprovações</div>
+    <h1 class="pag-titulo">Aprovações e solicitações</h1>
+    <p class="pag-desc">Reveja os documentos emitidos e responda aos pedidos enviados pelos funcionários no portal.</p>
   </div>
   <div class="badge-pend" id="badge-pend">0 pendentes</div>
-</div>
+</header>
 
 <div class="layout">
 
@@ -316,9 +393,9 @@
 
     <!-- Abas -->
     <div class="abas-card">
-      <button class="aba-btn activa" id="aba-btn-docs" onclick="mudarAba('docs')">📋 Documentos</button>
+      <button class="aba-btn activa" id="aba-btn-docs" onclick="mudarAba('docs')">Documentos</button>
       <button class="aba-btn" id="aba-btn-sol" onclick="mudarAba('sol')">
-        📩 Solicitações
+        Solicitações
         <span class="badge-aba" id="badge-sol">0</span>
       </button>
     </div>
@@ -329,19 +406,19 @@
         <div class="filtros-header">Filtrar por estado</div>
         <div class="filtros-body">
           <button class="filtro-btn activo" id="filtro-pendente" onclick="filtrar('pendente')">
-            ⏳ Pendentes <span class="filtro-conta" id="conta-pendente">0</span>
+            Pendentes <span class="filtro-conta" id="conta-pendente">0</span>
           </button>
           <button class="filtro-btn" id="filtro-aprovado" onclick="filtrar('aprovado')">
-            ✅ Aprovados <span class="filtro-conta" id="conta-aprovado">0</span>
+            Aprovados <span class="filtro-conta" id="conta-aprovado">0</span>
           </button>
           <button class="filtro-btn" id="filtro-rejeitado" onclick="filtrar('rejeitado')">
-            ❌ Rejeitados <span class="filtro-conta" id="conta-rejeitado">0</span>
+            Rejeitados <span class="filtro-conta" id="conta-rejeitado">0</span>
           </button>
         </div>
       </div>
       <div class="lista-card">
         <div class="lista-scroll" id="lista-documentos">
-          <div class="vazio-lista"><div class="icone">⏳</div><p>A carregar documentos...</p></div>
+          <div class="vazio-lista"><div class="icone"></div><p>A carregar documentos...</p></div>
         </div>
       </div>
     </div>
@@ -351,15 +428,15 @@
       <div class="filtros-card">
         <div class="filtros-header">Filtrar solicitações</div>
         <div class="filtros-body">
-          <button class="filtro-btn activo" id="fsol-nova" onclick="filtrarSol('nova')">🆕 Novas <span class="filtro-conta" id="conta-sol-nova">0</span></button>
-          <button class="filtro-btn" id="fsol-processando" onclick="filtrarSol('processando')">🔄 A processar <span class="filtro-conta" id="conta-sol-proc">0</span></button>
-          <button class="filtro-btn" id="fsol-concluida" onclick="filtrarSol('concluida')">✅ Concluídas <span class="filtro-conta" id="conta-sol-conc">0</span></button>
-          <button class="filtro-btn" id="fsol-rejeitada" onclick="filtrarSol('rejeitada')">❌ Rejeitadas <span class="filtro-conta" id="conta-sol-rej">0</span></button>
+          <button class="filtro-btn activo" id="fsol-nova" onclick="filtrarSol('nova')">Novas <span class="filtro-conta" id="conta-sol-nova">0</span></button>
+          <button class="filtro-btn" id="fsol-processando" onclick="filtrarSol('processando')">A processar <span class="filtro-conta" id="conta-sol-proc">0</span></button>
+          <button class="filtro-btn" id="fsol-concluida" onclick="filtrarSol('concluida')">Concluídas <span class="filtro-conta" id="conta-sol-conc">0</span></button>
+          <button class="filtro-btn" id="fsol-rejeitada" onclick="filtrarSol('rejeitada')">Rejeitadas <span class="filtro-conta" id="conta-sol-rej">0</span></button>
         </div>
       </div>
       <div class="lista-card">
         <div class="lista-scroll" id="lista-solicitacoes">
-          <div class="vazio-lista"><div class="icone">⏳</div><p>A carregar solicitações...</p></div>
+          <div class="vazio-lista"><div class="icone"></div><p>A carregar solicitações...</p></div>
         </div>
       </div>
     </div>
@@ -371,7 +448,7 @@
 
     <!-- Placeholder -->
     <div class="placeholder" id="placeholder-detalhe">
-      <div class="icone">📋</div>
+      <div class="icone"></div>
       <p>Seleccione um documento ou solicitação para ver os detalhes</p>
     </div>
 
@@ -388,17 +465,17 @@
     <div class="preview-card" id="preview-card">
       <div class="preview-header">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="preview-header-titulo">📄 Pré-visualização do Documento</div>
+          <div class="preview-header-titulo">Pré-visualização do Documento</div>
           <span id="badge-arquivo" style="display:none;font-size:10px;font-weight:700;
             background:#d1fae5;color:#065f46;padding:3px 8px;border-radius:20px;
-            border:1px solid #6ee7b7">✅ Arquivado</span>
+            border:1px solid #6ee7b7">Arquivado</span>
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-imprimir" id="btn-segunda-via" onclick="imprimirSegundaVia()"
             style="display:none;background:#4f46e5">
-            📋 Segunda Via
+            Segunda Via
           </button>
-          <button class="btn-imprimir" onclick="imprimirDocumento()">🖨 Imprimir</button>
+          <button class="btn-imprimir" onclick="imprimirDocumento()">Imprimir</button>
         </div>
       </div>
       <div class="preview-scroll">
@@ -412,13 +489,13 @@
     <div class="accao-card" id="accao-card">
       <div class="accao-titulo">Decisão de Aprovação</div>
       <div class="accao-botoes" id="accao-botoes">
-        <button class="btn-aprovar" id="btn-aprovar" onclick="aprovarDocumento()">✅ Aprovar</button>
-        <button class="btn-rejeitar" id="btn-rejeitar" onclick="mostrarCampoRejeicao()">❌ Rejeitar</button>
+        <button class="btn-aprovar" id="btn-aprovar" onclick="aprovarDocumento()">Aprovar</button>
+        <button class="btn-rejeitar" id="btn-rejeitar" onclick="mostrarCampoRejeicao()">Rejeitar</button>
       </div>
       <div class="campo-rejeicao" id="campo-rejeicao">
         <label>Motivo da rejeição (obrigatório)</label>
         <textarea id="obs-rejeicao" placeholder="Descreva o motivo para informar o técnico..."></textarea>
-        <button class="btn-confirmar-rej" onclick="rejeitarDocumento()">❌ Confirmar Rejeição</button>
+        <button class="btn-confirmar-rej" onclick="rejeitarDocumento()">Confirmar Rejeição</button>
       </div>
       <div class="estado-final" id="estado-final"></div>
     </div>
@@ -437,7 +514,7 @@
       <div class="sol-accoes" id="sol-accoes"></div>
       <div class="sol-rej-campo" id="sol-campo-rej">
         <textarea id="sol-obs-rej" rows="3" placeholder="Motivo da rejeição (obrigatório)..."></textarea>
-        <button onclick="confirmarRejeitarSol()">❌ Confirmar Rejeição</button>
+        <button onclick="confirmarRejeitarSol()">Confirmar Rejeição</button>
       </div>
       <div class="sol-estado-final" id="sol-estado-final"></div>
     </div>
@@ -446,10 +523,21 @@
 </div>
 
 <div id="area-impressao"></div>
+<script>
+  /* Fase 3k: visor partilhado (core/visor-documento.js) na pré-visualização */
+  (function(){
+    const area=document.querySelector(".preview-scroll"), doc=document.getElementById("preview-doc-html");
+    if(!area||!doc||!window.SIGDOC_Visor) return;
+    SIGDOC_Visor.ligar({
+      area, observar:[doc],
+      alvo:()=> doc.firstElementChild ? { fora: doc.parentElement, dentro: doc } : null
+    });
+  })();
+</script>
 <div class="toast" id="toast"></div>
 
 <div id="ecrã-negado">
-  <div style="font-size:56px">🔒</div>
+  <div style="font-size:56px"></div>
   <h2 style="color:var(--c-800);font-size:20px;font-family:var(--font)">Acesso Restrito</h2>
   <p style="color:var(--neu-500);font-size:14px">Este módulo requer perfil de Chefe, Director, Técnico ou Administrador.</p>
   <a href="index.html" style="margin-top:8px;background:var(--c-700);color:#fff;padding:10px 24px;border-radius:var(--r-sm);font-size:13px;font-weight:700;text-decoration:none;font-family:var(--font)">← Voltar ao Painel</a>
@@ -515,8 +603,8 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
 
   let todasSolicitacoes=[],filtroSolActual="nova",solSel=null;
 
-  const TIPOS_SOL={"guia-ferias":{nome:"Guia de Férias",icone:"🏖️"},"declaracao-servico":{nome:"Declaração de Adiantamento Salarial",icone:"📜"},"guia-medica":{nome:"Guia Médica",icone:"🏥"},"oficio":{nome:"Ofício / Nota",icone:"📋"}};
-  const ESTADOS_SOL={nova:{txt:"🆕 Nova",cls:"b-nova"},processando:{txt:"🔄 A processar",cls:"b-proc"},concluida:{txt:"✅ Concluída",cls:"b-conc"},rejeitada:{txt:"❌ Rejeitada",cls:"b-rej"}};
+  const TIPOS_SOL={"guia-ferias":{nome:"Guia de Férias",icone:""},"declaracao-servico":{nome:"Declaração de Adiantamento Salarial",icone:""},"guia-medica":{nome:"Guia Médica",icone:""},"oficio":{nome:"Ofício / Nota",icone:""}};
+  const ESTADOS_SOL={nova:{txt:"Nova",cls:"b-nova"},processando:{txt:"A processar",cls:"b-proc"},concluida:{txt:"Concluída",cls:"b-conc"},rejeitada:{txt:"Rejeitada",cls:"b-rej"}};
 
   function formatarMoedaKzAprovacao(valor){
     const numero = Number(valor);
@@ -676,7 +764,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     const filtrados=todosDocumentos.filter(d=>d.estado===filtroActual);
     if(filtrados.length===0){
       const msgs={pendente:"Nenhum documento pendente",aprovado:"Nenhum documento aprovado",rejeitado:"Nenhum documento rejeitado"};
-      const icons={pendente:"⏳",aprovado:"✅",rejeitado:"❌"};
+      const icons={pendente:"",aprovado:"",rejeitado:""};
       lista.innerHTML=`<div class="vazio-lista"><div class="icone">${icons[filtroActual]}</div><p>${msgs[filtroActual]}</p></div>`;
       return;
     }
@@ -687,7 +775,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
       const dataFmt=d.geradoEm?fmtTs(d.geradoEm):"—";
       const selCls=docSel&&docSel.id===d.id?" sel":"";
       const bCls={pendente:"b-pend",aprovado:"b-aprov",rejeitado:"b-rej"}[d.estado];
-      const bTxt={pendente:"⏳ Pendente",aprovado:"✅ Aprovado",rejeitado:"❌ Rejeitado"}[d.estado];
+      const bTxt={pendente:"Pendente",aprovado:"Aprovado",rejeitado:"Rejeitado"}[d.estado];
       return `<div class="item-doc${selCls}" onclick="selDoc(window._docs['${d.id}'])">
         <div class="item-nome">${escA(d.funcionarioNome||"—")}</div>
         <div class="item-meta">${escA(numDoc)} · ${escA(dataFmt)}</div>
@@ -712,7 +800,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
       estadoDocumento:   d.estado          || "—"
     });
     document.getElementById("detalhe-titulo").textContent=numDoc+" — "+(d.funcionarioNome||"—");
-    document.getElementById("detalhe-meta").innerHTML=`<span>📅 Gerado em: <strong>${fmtTs(d.geradoEm)}</strong></span><span>👤 Por: <strong>${escA(d.geradoPorEmail||"—")}</strong></span>`;
+    document.getElementById("detalhe-meta").innerHTML=`<span>Gerado em: <strong>${fmtTs(d.geradoEm)}</strong></span><span>Por: <strong>${escA(d.geradoPorEmail||"—")}</strong></span>`;
     document.getElementById("dados-grid").innerHTML=dadosDocumentoDetalheAprovacao(d)
       .map(x=>`<div class="dado-item"><div class="dado-label">${x.l}</div><div class="dado-valor">${escA(x.v)}</div></div>`)
       .join("");
@@ -749,12 +837,12 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     }else if(d.estado==="aprovado"){
       accBt.style.display="none";
       estadoF.className="estado-final aprovado";
-      estadoF.innerHTML=`✅ Aprovado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}`;
+      estadoF.innerHTML=`Aprovado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}`;
       estadoF.style.display="block";
     }else if(d.estado==="rejeitado"){
       accBt.style.display="none";
       estadoF.className="estado-final rejeitado";
-      estadoF.innerHTML=`❌ Rejeitado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}<br><small>Motivo: ${escA(d.observacao||"—")}</small>`;
+      estadoF.innerHTML=`Rejeitado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}<br><small>Motivo: ${escA(d.observacao||"—")}</small>`;
       estadoF.style.display="block";
     }
     // mostrar painéis, esconder sol e placeholder
@@ -769,7 +857,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
   window.imprimirSegundaVia = function() {
     if (!docSel) return;
     const html = document.getElementById("area-impressao").innerHTML;
-    if (!html) { notif("❌ Documento não disponível.","err"); return; }
+    if (!html) { notif("Documento não disponível.","err"); return; }
     const pageSize = (docSel.tipo === "guia-medica" || docSel.tipo === "declaracao-servico")
       ? "A4 portrait"
       : "A4 landscape";
@@ -823,7 +911,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     bA.innerHTML='<span class="spinner"></span> A aprovar...';
     try{
       await updateDoc(doc(db,"documentos",docSel.id),{estado:"aprovado",aprovadoPor:utilizadorActual.uid,aprovadoPorEmail:utilizadorActual.email,aprovadoEm:serverTimestamp(),observacao:""});
-      notif("✅ Documento aprovado com sucesso!");
+      notif("Documento aprovado com sucesso!");
       // ── Notificar funcionário ────────────────────────────────────
       if (docSel.funcionarioUid || docSel.funcionarioId) {
         const _uid = docSel.funcionarioUid || docSel.funcionarioId;
@@ -832,25 +920,25 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         await criarNotificacao(
           _uid,
           'doc_aprovado',
-          '✅ Documento aprovado',
+          'Documento aprovado',
           _tipo + _nome + ' foi aprovado e está disponível para consulta.',
           { docId: docSel.id, tipoDoc: _tipo }
         );
       }
-    }catch(e){console.error(e);notif("❌ Erro ao aprovar.","err");bA.disabled=false;bR.disabled=false;bA.innerHTML="✅ Aprovar";}
+    }catch(e){console.error(e);notif("Erro ao aprovar.","err");bA.disabled=false;bR.disabled=false;bA.innerHTML="Aprovar";}
   };
 
   window.rejeitarDocumento=async function(){
     if(!docSel||!utilizadorActual)return;
     const obs=document.getElementById("obs-rejeicao").value.trim();
-    if(!obs){notif("⚠️ Indique o motivo da rejeição.","err");return;}
+    if(!obs){notif("Indique o motivo da rejeição.","err");return;}
     const btn=document.querySelector(".btn-confirmar-rej");
     btn.textContent="A rejeitar..."; btn.disabled=true;
     document.getElementById("btn-aprovar").disabled=true;
     try{
       await updateDoc(doc(db,"documentos",docSel.id),{estado:"rejeitado",aprovadoPor:utilizadorActual.uid,aprovadoPorEmail:utilizadorActual.email,aprovadoEm:serverTimestamp(),observacao:obs});
       document.getElementById("obs-rejeicao").value="";
-      notif("❌ Documento rejeitado.");
+      notif("Documento rejeitado.");
       // ── Notificar funcionário ────────────────────────────────────
       if (docSel.funcionarioUid || docSel.funcionarioId) {
         const _uid = docSel.funcionarioUid || docSel.funcionarioId;
@@ -859,12 +947,12 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         await criarNotificacao(
           _uid,
           'doc_rejeitado',
-          '❌ Documento rejeitado',
+          'Documento rejeitado',
           _tipo + _nome + ' foi rejeitado. Motivo: ' + obs,
           { docId: docSel.id, tipoDoc: _tipo, motivo: obs }
         );
       }
-    }catch(e){console.error(e);notif("❌ Erro ao rejeitar.","err");btn.disabled=false;btn.textContent="❌ Confirmar Rejeição";}
+    }catch(e){console.error(e);notif("Erro ao rejeitar.","err");btn.disabled=false;btn.textContent="Confirmar Rejeição";}
   };
 
   window.imprimirDocumento=()=>window.print();
@@ -876,7 +964,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
       todasSolicitacoes=snap.docs.map(d=>({id:d.id,...d.data()}));
       todasSolicitacoes.sort((a,b)=>(b.criadaEm?.toDate?.()?.getTime()||0)-(a.criadaEm?.toDate?.()?.getTime()||0));
       actualizarContadoresSol(); renderizarSolicitacoes();
-    }catch(e){console.error(e);document.getElementById("lista-solicitacoes").innerHTML='<div class="vazio-lista"><div class="icone">⚠️</div><p>Erro ao carregar.</p></div>';}
+    }catch(e){console.error(e);document.getElementById("lista-solicitacoes").innerHTML='<div class="vazio-lista"><div class="icone"></div><p>Erro ao carregar.</p></div>';}
   }
 
   function actualizarContadoresSol(){
@@ -895,21 +983,21 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     const filtradas=todasSolicitacoes.filter(s=>s.estado===filtroSolActual);
     if(filtradas.length===0){
       const msgs={nova:"Nenhuma solicitação nova",processando:"Nenhuma em processamento",concluida:"Nenhuma concluída",rejeitada:"Nenhuma rejeitada"};
-      lista.innerHTML=`<div class="vazio-lista"><div class="icone">📩</div><p>${msgs[filtroSolActual]}</p></div>`;
+      lista.innerHTML=`<div class="vazio-lista"><div class="icone"></div><p>${msgs[filtroSolActual]}</p></div>`;
       return;
     }
     window._sols={};
     lista.innerHTML=filtradas.map(s=>{
       window._sols[s.id]=s;
-      const tipo=TIPOS_SOL[s.tipo]||{nome:s.tipo||"Documento",icone:"📄"};
+      const tipo=TIPOS_SOL[s.tipo]||{nome:s.tipo||"Documento",icone:""};
       const est=ESTADOS_SOL[s.estado]||{txt:s.estado,cls:""};
       const ts=s.criadaEm?.toDate?.();
       const data=ts?ts.toLocaleDateString("pt-AO",{day:"2-digit",month:"short",year:"numeric"}):"—";
       const selCls=solSel&&solSel.id===s.id?" sel":"";
       return `<div class="item-doc${selCls}" onclick="selSol(window._sols['${s.id}'])">
         <div class="item-nome">${tipo.icone} ${escA(tipo.nome)}</div>
-        <div class="item-meta">👤 ${escA(s.funcionarioNome||"—")} · ${escA(s.unidade||"—")}</div>
-        <div class="item-meta">📅 ${data}</div>
+        <div class="item-meta">${escA(s.funcionarioNome||"—")} · ${escA(s.unidade||"—")}</div>
+        <div class="item-meta">${data}</div>
         <span class="item-badge ${escA(est.cls)}">${escA(est.txt)}</span>
       </div>`;
     }).join("");
@@ -923,7 +1011,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
 
   window.selSol=function(s){
     solSel=s; renderizarSolicitacoes();
-    const tipo=TIPOS_SOL[s.tipo]||{nome:s.tipo||"Documento",icone:"📄"};
+    const tipo=TIPOS_SOL[s.tipo]||{nome:s.tipo||"Documento",icone:""};
     const est=ESTADOS_SOL[s.estado]||{txt:s.estado,cls:""};
     const ts=s.criadaEm?.toDate?.();
     const data=ts?ts.toLocaleDateString("pt-AO",{day:"2-digit",month:"long",year:"numeric"}):"—";
@@ -934,7 +1022,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     document.getElementById("sol-dados-grid").innerHTML=[
       {l:"Funcionário",v:s.funcionarioNome||"—"},{l:"Unidade",v:s.unidade||"—"},
       {l:"Categoria",v:s.categoria||"—"},{l:"E-mail",v:s.funcionarioEmail||"—"},
-      ...(s.dataInicioFerias?[{l:"📅 Início das Férias",v:fmtData(s.dataInicioFerias)}]:[]),
+      ...(s.dataInicioFerias?[{l:"Início das Férias",v:fmtData(s.dataInicioFerias)}]:[]),
     ].map(d=>`<div class="sol-dado"><div class="lbl">${escA(d.l)}</div><div class="val">${escA(d.v)}</div></div>`).join("");
     const mBox=document.getElementById("sol-motivo-box");
     if(s.tipo === "declaracao-servico"){
@@ -943,7 +1031,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         { l:"Salário líquido", v:formatarMoedaKzAprovacao(s.salarioLiquido) },
         { l:"Número de conta", v:normalizarNumeroContaAprovacao(s.numeroConta) }
       ];
-      mBox.innerHTML = `📜 <strong>Dados da declaração:</strong>
+      mBox.innerHTML = `<strong>Dados da declaração:</strong>
         <div style="display:grid;gap:8px;margin-top:10px">
           ${linhasDeclaracao.map(item => `<div style="display:flex;justify-content:space-between;gap:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px"><span style="font-size:12px;color:#64748b">${escA(item.l)}</span><span style="font-size:12px;font-weight:700;color:#0f172a;text-align:right">${escA(item.v)}</span></div>`).join("")}
         </div>`;
@@ -954,7 +1042,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         : (s.motivo || "");
       if(detalheSolicitacao){
         const rotuloDetalhe = s.tipo === "guia-medica" ? "Unidade Sanitária" : "Motivo";
-        mBox.innerHTML="💬 <strong>"+rotuloDetalhe+":</strong> "+escA(detalheSolicitacao);
+        mBox.innerHTML="<strong>"+rotuloDetalhe+":</strong> "+escA(detalheSolicitacao);
         mBox.style.display="block";
       }
       else mBox.style.display="none";
@@ -964,15 +1052,15 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     const srej=document.getElementById("sol-campo-rej");
     srej.style.display="none"; sfinal.style.display="none"; sfinal.className="sol-estado-final";
     if(s.estado==="nova"){
-      accoes.innerHTML=`<button class="btn-processar" onclick="processarSol()">🔄 Tomar a cargo</button><button class="btn-rejeitar-sol" onclick="mostrarRejeitarSol()">❌ Rejeitar</button>`;
+      accoes.innerHTML=`<button class="btn-processar" onclick="processarSol()">Tomar a cargo</button><button class="btn-rejeitar-sol" onclick="mostrarRejeitarSol()">Rejeitar</button>`;
     }else if(s.estado==="processando"){
-      accoes.innerHTML=`<button class="btn-concluir" onclick="concluirSol()">✅ Marcar como Concluída</button><button class="btn-rejeitar-sol" onclick="mostrarRejeitarSol()">❌ Rejeitar</button>`;
+      accoes.innerHTML=`<button class="btn-concluir" onclick="concluirSol()">Marcar como Concluída</button><button class="btn-rejeitar-sol" onclick="mostrarRejeitarSol()">Rejeitar</button>`;
     }else if(s.estado==="concluida"){
       accoes.innerHTML=""; sfinal.className="sol-estado-final concluida";
-      sfinal.innerHTML="✅ Solicitação concluída."; sfinal.style.display="block";
+      sfinal.innerHTML="Solicitação concluída."; sfinal.style.display="block";
     }else if(s.estado==="rejeitada"){
       accoes.innerHTML=""; sfinal.className="sol-estado-final rejeitada";
-      sfinal.innerHTML="❌ Rejeitada."+(s.motivoRejeicao?" Motivo: "+escA(s.motivoRejeicao):""); sfinal.style.display="block";
+      sfinal.innerHTML="Rejeitada."+(s.motivoRejeicao?" Motivo: "+escA(s.motivoRejeicao):""); sfinal.style.display="block";
     }
     document.getElementById("placeholder-detalhe").style.display="none";
     document.getElementById("detalhe-card").style.display="none";
@@ -997,12 +1085,12 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         await criarNotificacao(
           solSel.funcionarioUid,
           "sistema",
-          "🔄 " + nomeTipo + " em processamento",
+          "" + nomeTipo + " em processamento",
           "A Secção de RH tomou o seu pedido a cargo e está a preparar o documento.",
           { solicitacaoId: solSel.id, tipoDoc: solSel.tipo }
         );
       }
-      notif("🔄 Marcada como 'A Processar'.");
+      notif("Marcada como 'A Processar'.");
       if(solSel.tipo==="guia-ferias" || solSel.tipo==="guia-medica" || solSel.tipo==="declaracao-servico"){
         const p=new URLSearchParams({
           sol: solSel.id,
@@ -1030,10 +1118,10 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
           p.set("numeroConta", solSel.numeroConta || "");
         }
         setTimeout(()=>{window.location.href="documentos.html?"+p.toString();},800);
-        notif("📄 A abrir geração do documento...");return;
+        notif("A abrir geração do documento...");return;
       }
       await carregarSolicitacoes(); esconderSol();
-    }catch(e){console.error(e);notif("❌ Erro ao actualizar.","err");}
+    }catch(e){console.error(e);notif("Erro ao actualizar.","err");}
   };
 
   window.concluirSol=async function(){
@@ -1041,9 +1129,9 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     if(!solSel)return;
     try{
       await updateDoc(doc(db,"solicitacoes",solSel.id),{estado:"concluida",concluidoPor:utilizadorActual.uid,concluidoPorEmail:utilizadorActual.email,concluidoEm:serverTimestamp()});
-      notif("✅ Solicitação marcada como Concluída!");
+      notif("Solicitação marcada como Concluída!");
       await carregarSolicitacoes(); esconderSol();
-    }catch(e){console.error(e);notif("❌ Erro ao actualizar.","err");}
+    }catch(e){console.error(e);notif("Erro ao actualizar.","err");}
   };
 
   window.mostrarRejeitarSol=function(){
@@ -1057,9 +1145,9 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     if(!motivo){alert("Por favor, indique o motivo da rejeição.");return;}
     try{
       await updateDoc(doc(db,"solicitacoes",solSel.id),{estado:"rejeitada",motivoRejeicao:motivo,rejeitadoPor:utilizadorActual.uid,rejeitadoPorEmail:utilizadorActual.email,rejeitadoEm:serverTimestamp()});
-      notif("❌ Solicitação rejeitada.");
+      notif("Solicitação rejeitada.");
       await carregarSolicitacoes(); esconderSol();
-    }catch(e){console.error(e);notif("❌ Erro ao rejeitar.","err");}
+    }catch(e){console.error(e);notif("Erro ao rejeitar.","err");}
   };
 
   window.mudarAba=function(aba){
@@ -1096,6 +1184,17 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         numeroConta: d.numeroConta || "________________",
         dataEmissao: d.dataEmissao || "",
         nomeDirector: d.nomeChefe || "António Fernando Afonso"
+      });
+    }
+    // Fase 3k: a Guia de Férias reconstruída usa o mesmo construtor de Documentos,
+    // para a 2.ª via sair com o cabeçalho e o texto oficiais actuais.
+    if(((d.tipo || d.tipoDocumento || "guia-ferias") === "guia-ferias") && window.construirGuiaFerias){
+      return construirGuiaFerias({
+        numGuia: d.numGuia, anoGuia: d.anoGuia,
+        nomeFuncionario: d.funcionarioNome, categoria: d.categoria,
+        localColocacao: d.localColocacao || d.unidade,
+        numDias: d.numDias, dataInicio: d.dataInicio, dataEmissao: d.dataEmissao,
+        dataApresentacao: d.dataApresentacao, nomeChefe: d.nomeChefe, sexo: d.sexo
       });
     }
     const dataFmt=escA(fmtData(d.dataInicio)||"—"),numGuia=escA(d.numGuia||"___"),anoGuia=escA(d.anoGuia||"____");
