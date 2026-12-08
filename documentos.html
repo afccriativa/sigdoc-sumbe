@@ -2004,6 +2004,8 @@ body { background: #F4F5F2; }
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="core/icones.css">
+  <script defer src="core/vendor/qrcode-generator.js"></script>
+  <script defer src="core/verificacao.js"></script>
 </head>
 <body>
 
@@ -2559,7 +2561,7 @@ body { background: #F4F5F2; }
 // ── Segurança: sanitização e escape vêm do núcleo comum (core/utils.js) ──
 import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-  import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, onSnapshot, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, setDoc, onSnapshot, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
@@ -2679,6 +2681,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   let utilizadorActual = null;     // utilizador autenticado
   let nomeUtilizadorActual = "";   // nome do utilizador (assinatura do aviso WhatsApp)
   let documentoSubmetido = false;  // evita dupla submissão
+  let _codigoVerifActual = null;   // Fase 5: código QR do documento guardado agora
   let guiasEmitidasCache = [];
   let unsubGuiasEmitidas = null;
 
@@ -4184,7 +4187,18 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       };
     }
 
-    document.getElementById("btn-imprimir").disabled = false;
+    // Fase 5: imprimir só depois de guardar — é ao guardar que nasce o código QR.
+    // Se o documento for alterado depois de guardado, passa a ser um documento novo.
+    const _btnImp = document.getElementById("btn-imprimir");
+    if (documentoSubmetido) {
+      documentoSubmetido = false;
+      _codigoVerifActual = null;
+      
+      const _bEst = document.getElementById("badge-estado");
+      if (_bEst) { _bEst.className = "badge-estado"; _bEst.style.cssText = ""; _bEst.textContent = "Alterou o documento depois de o guardar: guarde de novo para imprimir com um código novo."; }
+    }
+    _btnImp.disabled = true;
+    _btnImp.title = "Guarde o documento primeiro: o código QR de verificação é criado ao guardar.";
     actualizarMetadadosImpressao(
       dadosUltimoDocumento?.tipo || tipoDoc,
       dadosUltimoDocumento?.funcionarioNome || nomeFuncionario
@@ -4202,7 +4216,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       _ultimoDocGuardadoId = null;
     }
 
-    if (!silencioso) mostrarNotificacao(_icon("check-circle") + " Documento preparado! Clique em 'Guardar Documento' para arquivar e enviar para validação.");
+    if (!silencioso) mostrarNotificacao(_icon("check-circle") + " Documento preparado! Clique em 'Guardar Documento' para o arquivar, criar o código de verificação e poder imprimir.");
 
     // UX v2: actualizar cabeçalho e indicar que o documento está gerado
     if (!silencioso) _actualizarCabecalhoPreviewGerado();
@@ -4306,9 +4320,22 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     btnSub.disabled = true;
     // F1-F: spinner visual para que o utilizador saiba que a operação está em curso
     btnSub.innerHTML = '<span class="sigdoc-spinner"></span> A guardar...';
+    // Fase 5: código de verificação + QR, colocados no documento antes de o arquivar
+    let codigoVerif = null;
+    try {
+      if (window.SIGDOC_VERIF && typeof window.qrcode === "function") {
+        codigoVerif = window.SIGDOC_VERIF.novoCodigo();
+        const postos = window.SIGDOC_VERIF.inserirNoDocumento(document.getElementById("area-impressao"), codigoVerif);
+        window.SIGDOC_VERIF.inserirNoDocumento(document.getElementById("area-preview"), codigoVerif);
+        if (!postos) codigoVerif = null;
+      }
+    } catch (eQr) { console.warn("QR de verificação:", eQr); codigoVerif = null; }
+    const _tirarQr = () => document.querySelectorAll("#area-impressao .sigdoc-verif, #area-preview .sigdoc-verif").forEach(n => n.remove());
+    if (!codigoVerif) _tirarQr();
     try {
       const docRef = await addDoc(collection(db, "documentos"), {
         ...dadosUltimoDocumento,
+        codigoVerificacao: codigoVerif,
         estado: "gerado",
         geradoPor: utilizadorActual.uid,
         geradoPorEmail: utilizadorActual.email,
@@ -4318,6 +4345,33 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         aprovadoEm: null,
         observacao: ""
       });
+
+      // ── Fase 5: registo público de verificação (dados mínimos, nome abreviado) ──
+      if (codigoVerif) {
+        try {
+          const _d = dadosUltimoDocumento || {};
+          const _tipos = { 'guia-ferias':'Guia de Férias', 'guia-medica':'Guia Médica', 'declaracao-servico':'Declaração de Adiantamento Salarial', 'oficio':'Ofício' };
+          await setDoc(doc(db, "verificacoes", codigoVerif), {
+            tipo: _d.tipo || null,
+            tipoNome: _tipos[_d.tipo] || "Documento",
+            numero: (_d.numGuia && _d.anoGuia) ? (_d.numGuia + "/" + _d.anoGuia) : null,
+            funcionario: window.SIGDOC_VERIF.abreviarNome(_d.funcionarioNome),
+            local: (_d.tipo === "guia-medica" ? _d.unidadeSanitaria : _d.localColocacao) || null,
+            localRotulo: _d.tipo === "guia-medica" ? "Apresenta-se em" : "Local de colocação",
+            dataEmissao: _d.dataEmissao || null,
+            entidade: "Direcção Municipal de Saúde do Sumbe",
+            estado: "emitido",
+            emitidoEm: serverTimestamp()
+          });
+          _codigoVerifActual = codigoVerif;
+        } catch (eVer) {
+          // Sem registo público o QR não serviria: tira-se do documento antes de arquivar
+          console.warn("Registo de verificação falhou (regras do Firestore?):", eVer);
+          _tirarQr();
+          try { await updateDoc(doc(db, "documentos", docRef.id), { codigoVerificacao: null }); } catch (_) {}
+          mostrarNotificacao(_icon("alert") + " Documento guardado, mas sem código de verificação (registo indisponível).");
+        }
+      }
 
       // ── ARQUIVO: guardar HTML completo no Firestore ──
       try {
@@ -4332,6 +4386,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
       documentoSubmetido = true;
       btnSub.style.display = "none";
+      const _btnImpOk = document.getElementById("btn-imprimir");
+      _btnImpOk.disabled = false; _btnImpOk.title = "";
 
       // Aviso WhatsApp: mostrar botão para o documento acabado de guardar
       _ultimoDocGuardadoId = docRef.id;
@@ -4406,6 +4462,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
     } catch(e) {
       console.error("Erro ao submeter:", e);
+      _tirarQr();
       mostrarNotificacao(_icon("x-circle") + " Erro ao submeter. Tente novamente.");
       btnSub.disabled = false;
       btnSub.innerHTML = _icon("save") + " Guardar Documento";

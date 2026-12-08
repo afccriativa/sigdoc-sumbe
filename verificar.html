@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Verificar documento — Direcção Municipal de Saúde do Sumbe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="core/tokens.css">
+<link rel="stylesheet" href="core/icones.css">
+<script src="sigdoc-config.js"></script>
+<script defer src="core/verificacao.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--sd-texto, #17201B);
+    background: var(--sd-fundo, #F4F5F2); font-size: 15px; line-height: 1.5;
+    display: flex; flex-direction: column;
+  }
+  .cab { background: var(--sd-autoridade, #0B3B2C); color: #fff; }
+  .cab-in { max-width: 640px; margin: 0 auto; padding: 20px 20px 72px; display: flex; align-items: center; gap: 14px; }
+  .cab img { width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; flex: none; }
+  .cab-ent { font-size: 13px; color: var(--sd-autoridade-txt, #C4D6CE); }
+  .cab h1 { font-size: 20px; line-height: 26px; font-weight: 700; }
+
+  main { flex: 1; width: 100%; max-width: 640px; margin: -52px auto 0; padding: 0 20px 32px; }
+  .cartao { background: #fff; border: 1px solid var(--sd-linha, #E3E6E1); border-radius: 14px; overflow: hidden; }
+  .cartao + .cartao { margin-top: 16px; }
+
+  .res-topo { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-bottom: 1px solid var(--sd-linha, #E3E6E1); }
+  .res-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; flex: none; }
+  .res-titulo { font-size: 18px; line-height: 24px; font-weight: 700; }
+  .res-sub { font-size: 14px; color: var(--sd-texto-aux, #5B6660); margin-top: 2px; }
+  .ok   .res-ic { background: var(--sd-ok-bg, #D7E5DD); color: var(--sd-ok, #067647); }
+  .ok   .res-titulo { color: var(--sd-ok-txt, #065F46); }
+  .mau  .res-ic { background: var(--sd-critico-bg, #FEE4E2); color: var(--sd-critico, #B42318); }
+  .mau  .res-titulo { color: var(--sd-critico-txt, #912018); }
+  .aviso .res-ic { background: var(--sd-atencao-bg, #FEF3C7); color: var(--sd-atencao, #B45309); }
+  .aviso .res-titulo { color: var(--sd-atencao-txt, #92400E); }
+  .neutro .res-ic { background: var(--sd-superficie-alt, #EEF0EC); color: var(--sd-texto-aux, #5B6660); }
+
+  dl { padding: 4px 20px 8px; }
+  .lin { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--sd-linha, #E3E6E1); }
+  .lin:first-child { border-top: 0; }
+  dt { font-size: 13px; color: var(--sd-texto-aux, #5B6660); flex: none; }
+  dd { font-size: 14px; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+  .mono { font-family: 'DM Mono', monospace; font-weight: 500; letter-spacing: .02em; }
+
+  .nota { padding: 14px 20px; background: var(--sd-fundo, #F4F5F2); font-size: 13px; color: var(--sd-texto-aux, #5B6660); }
+
+  form { padding: 20px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .campo { display: flex; gap: 8px; }
+  input {
+    flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--sd-linha-forte, #D5DAD3);
+    font: 500 16px/1 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: inherit; background: #fff;
+  }
+  input:focus { outline: none; border-color: var(--sd-primaria, #146C4E); box-shadow: 0 0 0 3px rgba(20,108,78,.18); }
+  button {
+    height: 48px; padding: 0 20px; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--sd-primaria, #146C4E); color: #fff; font: 600 15px/1 'Plus Jakarta Sans', sans-serif;
+  }
+  button:hover { background: var(--sd-primaria-hover, #0E563E); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--sd-primaria, #146C4E); outline-offset: 2px; }
+  .ajuda { font-size: 13px; color: var(--sd-texto-aux, #5B6660); margin-top: 8px; }
+
+  .a-carregar { padding: 28px 20px; display: flex; align-items: center; gap: 12px; color: var(--sd-texto-aux, #5B6660); }
+  .roda { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sd-linha-forte, #D5DAD3); border-top-color: var(--sd-primaria, #146C4E); animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .roda { animation: none; } }
+
+  footer { text-align: center; font-size: 12px; color: var(--sd-texto-aux, #5B6660); padding: 0 20px 28px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <header class="cab">
+    <div class="cab-in">
+      <img src="insignia.jpeg" alt="Insígnia da República de Angola"/>
+      <div>
+        <p class="cab-ent">Direcção Municipal de Saúde do Sumbe</p>
+        <h1>Verificação de documentos</h1>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao" id="resultado" aria-live="polite">
+      <div class="a-carregar" id="carregar" hidden><span class="roda" aria-hidden="true"></span> A consultar o registo…</div>
+      <div id="res" hidden></div>
+    </section>
+
+    <section class="cartao">
+      <form id="form" novalidate>
+        <label for="codigo">Código de verificação</label>
+        <div class="campo">
+          <input id="codigo" name="c" autocomplete="off" inputmode="text" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX" aria-describedby="codigo-ajuda"/>
+          <button type="submit">Verificar</button>
+        </div>
+        <p class="ajuda" id="codigo-ajuda">Está impresso por baixo do código QR do documento: 10 letras e números.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Esta página confirma se um documento foi emitido pelo sistema SIGDOC-SUMBE.<br>Por privacidade, o nome do funcionário aparece abreviado.</footer>
+
+<script type="module">
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { db } from "./core/firebase.js";
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  function data(v) {
+    if (!v) return null;
+    let d = typeof v.toDate === "function" ? v.toDate() : null;
+    if (!d && typeof v === "string") { const m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) d = new Date(+m[1], +m[2] - 1, +m[3]); }
+    return d && !isNaN(d) ? `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}` : esc(v);
+  }
+  const ic = (n) => `<i class=sgi-${n} aria-hidden=true></i>`;
+
+  function mostrar(classe, icone, titulo, sub, linhas, nota) {
+    const dl = (linhas || []).filter(l => l[1]).map(l => `<div class="lin"><dt>${esc(l[0])}</dt><dd${l[2] ? ' class="mono"' : ""}>${l[1]}</dd></div>`).join("");
+    $("res").className = classe;
+    $("res").innerHTML =
+      `<div class="res-topo"><div class="res-ic">${ic(icone)}</div><div><h2 class="res-titulo">${titulo}</h2>${sub ? `<p class="res-sub">${sub}</p>` : ""}</div></div>` +
+      (dl ? `<dl>${dl}</dl>` : "") + (nota ? `<p class="nota">${nota}</p>` : "");
+    $("carregar").hidden = true; $("res").hidden = false;
+  }
+
+  async function verificar(bruto) {
+    const V = window.SIGDOC_VERIF;
+    const c = V.normalizarCodigo(bruto);
+    $("codigo").value = V.formatarCodigo(c);
+    if (!V.codigoValido(c)) {
+      mostrar("aviso", "aviso", "Código incompleto ou inválido",
+        "O código tem 10 caracteres. Não usa as letras I, L e O nem os números 0 e 1.");
+      return;
+    }
+    const url = new URL(location.href); url.searchParams.set("c", c); history.replaceState(null, "", url);
+    $("res").hidden = true; $("carregar").hidden = false;
+    try {
+      const s = await getDoc(doc(db, "verificacoes", c));
+      if (!s.exists()) {
+        mostrar("mau", "rejeitar", "Documento não encontrado",
+          `Não existe nenhum documento com o código <span class="mono">${esc(V.formatarCodigo(c))}</span>.`, null,
+          "Confirme o código. Se estiver correcto, o documento não foi emitido por este sistema: contacte a Secção de Recursos Humanos da Direcção Municipal de Saúde do Sumbe.");
+        return;
+      }
+      const d = s.data();
+      const linhas = [
+        ["Documento", esc(d.tipoNome)],
+        ["Número", d.numero ? esc(d.numero) : "", true],
+        ["Funcionário", esc(d.funcionario)],
+        [d.localRotulo || "Local", esc(d.local)],
+        ["Data de emissão", data(d.dataEmissao) || data(d.emitidoEm)],
+        ["Emitido por", esc(d.entidade)],
+        ["Código", esc(V.formatarCodigo(c)), true]
+      ];
+      if (d.estado === "anulado") {
+        mostrar("mau", "rejeitar", "Documento anulado",
+          "Este documento foi emitido, mas depois anulado pela Direcção. Não tem validade.", linhas);
+      } else {
+        mostrar("ok", "verificar", "Documento autêntico",
+          d.estado === "aprovado" ? "Emitido e aprovado pela Direcção Municipal de Saúde do Sumbe." : "Emitido pela Direcção Municipal de Saúde do Sumbe.",
+          linhas, "Confira se o nome, o número e a data coincidem com o papel que tem na mão.");
+      }
+    } catch (e) {
+      console.warn("Verificação:", e);
+      mostrar("neutro", "aviso", "Não foi possível consultar agora",
+        "Verifique a ligação à internet e tente de novo dentro de momentos.");
+    }
+  }
+
+  $("form").addEventListener("submit", (ev) => { ev.preventDefault(); verificar($("codigo").value); });
+  const inicial = new URLSearchParams(location.search).get("c");
+  if (inicial) verificar(inicial);
+  else $("codigo").focus();
+</script>
+</body>
+</html>

@@ -912,6 +912,11 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     bA.innerHTML='<span class="spinner"></span> A aprovar...';
     try{
       await updateDoc(doc(db,"documentos",docSel.id),{estado:"aprovado",aprovadoPor:utilizadorActual.uid,aprovadoPorEmail:utilizadorActual.email,aprovadoEm:serverTimestamp(),observacao:""});
+      // Fase 5: a página pública de verificação passa a dizer "aprovado"
+      if (docSel.codigoVerificacao) {
+        try { await updateDoc(doc(db,"verificacoes",docSel.codigoVerificacao),{estado:"aprovado",alteradoEm:serverTimestamp()}); }
+        catch(eV){ console.warn("Verificação (aprovar):", eV); }
+      }
       notif("Documento aprovado com sucesso!");
       // ── Notificar funcionário ────────────────────────────────────
       if (docSel.funcionarioUid || docSel.funcionarioId) {
@@ -938,6 +943,11 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     document.getElementById("btn-aprovar").disabled=true;
     try{
       await updateDoc(doc(db,"documentos",docSel.id),{estado:"rejeitado",aprovadoPor:utilizadorActual.uid,aprovadoPorEmail:utilizadorActual.email,aprovadoEm:serverTimestamp(),observacao:obs});
+      // Fase 5: o QR do documento passa a mostrar "anulado" (o motivo não é público)
+      if (docSel.codigoVerificacao) {
+        try { await updateDoc(doc(db,"verificacoes",docSel.codigoVerificacao),{estado:"anulado",alteradoEm:serverTimestamp()}); }
+        catch(eV){ console.warn("Verificação (rejeitar):", eV); }
+      }
       document.getElementById("obs-rejeicao").value="";
       notif("Documento rejeitado.");
       // ── Notificar funcionário ────────────────────────────────────
