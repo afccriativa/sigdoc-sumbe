@@ -739,6 +739,8 @@
       <!-- ══ SECÇÃO SECRETARIA — Layout Master-Detail Z-Pattern ══ -->
       <div id="secção-secretaria" class="secção-restrita" style="display:none;">
 
+        <div class="secção-titulo" style="margin-bottom:20px">Secretaria e atendimento</div>
+
         <!-- ── Barra de status: KPIs de urgência (topo) ── -->
         <div class="sec-status-bar">
           <!-- KPI 1: Novos (urgência máxima — vermelho) -->
@@ -765,7 +767,7 @@
           <div class="sec-kpi-pill sec-kpi-pill-info">
             <div>
               <div class="sec-kpi-num-big" id="sec-sb-total">—</div>
-              <div class="sec-kpi-pill-label">∑ Total</div>
+              <div class="sec-kpi-pill-label"><i class=sgi-prancheta aria-hidden=true></i> Total</div>
               <div class="sec-kpi-pill-sub">Itens em aberto</div>
             </div>
           </div>
@@ -778,15 +780,8 @@
           <div class="sec-md-list">
             <!-- Header: título + tabs ── -->
             <div class="sec-md-list-header">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-                <div style="font-size:13px;font-weight:800;color:var(--txt-1);display:flex;align-items:center;gap:7px">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  Secretaria
-                  <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(217,119,6,.12);color:#d97706;border:1px solid rgba(217,119,6,.22)">Atendimento</span>
-                </div>
-              </div>
               <!-- Tabs de navegação ── -->
-              <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div class="sec-tabs" role="group" aria-label="Tipo de pedido" style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn-filtro-sec activo" id="tab-sec-pedidos" onclick="filtrarSecretaria('pedidos',this)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Pedidos de Informação</button>
                 <button class="btn-filtro-sec" id="tab-sec-reunioes" onclick="filtrarSecretaria('reunioes',this)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Agendamentos de Reunião</button>
               </div>

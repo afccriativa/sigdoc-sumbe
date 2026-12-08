@@ -433,6 +433,7 @@ window.mostrarSecção = function(id) {
   }
   if(id === "secretaria") {
     carregarPedidosSecretaria();
+    actualizarKpisSecretariaPontual();
     // Se o chat inline estava aberto por outro item, fechar ao navegar para a secretaria de novo
     const overlay = document.getElementById('chat-sec-overlay');
     if (overlay && overlay.classList.contains('aberto') && window.innerWidth > 768) {
@@ -1723,7 +1724,7 @@ window.carregarReunioesSecretaria = async function() {
       return;
     }
 
-    const corEstado = { pendente:'#f59e0b', confirmada:'#10b981', recusada:'#ef4444', remarcada:'#6366f1', realizada:'#8b5cf6' };
+    const corEstado = { pendente:'#B45309', confirmada:'#067647', recusada:'#B42318', remarcada:'#1D4ED8', realizada:'#5B6660' };
     const labelEstado = { pendente:'Pendente', confirmada:'Confirmado', recusada:'Recusado', remarcada:'Remarcado', realizada:'Realizado' };
     const labelPeriodo = { manha:'Manhã', tarde:'Tarde', qualquer:'Qualquer hora' };
 
@@ -1780,7 +1781,7 @@ window.carregarReunioesSecretaria = async function() {
         </div>`;
       }
 
-      return `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh-xs)">
+      return `<div class="reu-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
           <div>
             <div style="font-size:14px;font-weight:700;color:var(--txt-1)">${escaparHtml(r.funcionarioNome||'—')}</div>
@@ -1789,9 +1790,9 @@ window.carregarReunioesSecretaria = async function() {
           <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:${cor}22;color:${cor};border:1px solid ${cor}33;white-space:nowrap">${escaparHtml(labelEstado[estado]||estado)}</span>
         </div>
         <div style="margin-top:8px;font-size:13px;color:var(--txt-2)">
-          <div style="display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/></svg> <strong style="color:var(--txt-1)">${escaparHtml(r.assunto||'—')}</strong></div>
-          <div style="margin-top:3px;display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg> Destinatário: ${escaparHtml(dest)}</div>
-          <div style="margin-top:3px;display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/></svg> Preferência: ${escaparHtml(data)} · ${escaparHtml(periodo)}</div>
+          <div style="display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/></svg> <strong style="color:var(--txt-1)">${escaparHtml(r.assunto||'—')}</strong></div>
+          <div style="margin-top:3px;display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg> Destinatário: ${escaparHtml(dest)}</div>
+          <div style="margin-top:3px;display:flex;align-items:center;gap:4px"><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/></svg> Preferência: ${escaparHtml(data)} · ${escaparHtml(periodo)}</div>
           <div style="margin-top:3px;font-size:11px;color:var(--txt-3)">Submetido em ${criado}</div>
         </div>
         ${acoes}
@@ -2586,6 +2587,20 @@ window.verHistoricoPedido = async function(id) {
 // ── WATCHER SECRETARIA — pedidos novos + reuniões pendentes ──
 let _unsubPedidosSec = null, _unsubReunioesSec = null, _unsubReunioesConf = null;
 let _pedidosNovos = [], _reunioesPend = [], _reunioesConfirmadas = [];
+
+// Para perfis sem o watcher da secretaria (admin, chefe…), os cartões do topo
+// da Secretaria eram deixados em "—". Conta uma vez ao abrir a secção.
+async function actualizarKpisSecretariaPontual() {
+  if (_unsubPedidosSec) return; // a secretaria já recebe estes números em tempo real
+  try {
+    const [ped, reu] = await Promise.all([
+      getDocs(query(collection(db,'pedidos_secretaria'), where('naoLidasSecretaria','>',0))),
+      getDocs(query(collection(db,'reunioes'), where('estado','==','pendente')))
+    ]);
+    const pôr = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    pôr('sec-sb-novos', ped.size); pôr('sec-sb-pend', reu.size); pôr('sec-sb-total', ped.size + reu.size);
+  } catch (e) { console.error('KPIs secretaria:', e); }
+}
 
 function iniciarWatcherSecretaria() {
   if (_unsubPedidosSec) _unsubPedidosSec();

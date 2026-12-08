@@ -61,3 +61,122 @@
 /* Foco visível para teclado em todo o index */
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
 .kpi-top { flex-wrap: wrap; gap: 4px 8px; }
+
+/* ══════════ Fase 6e · Secretaria alinhada com as outras páginas ══════════
+   Cartões brancos como os do Dashboard, separadores em forma de chip e o painel
+   de conversa claro (antes era escuro, ao estilo WhatsApp). Só aparência. */
+
+/* Cartões do topo */
+.sec-status-bar { gap: 16px; margin-bottom: 20px; }
+.sec-kpi-pill {
+  background: var(--surface) !important; border: 1px solid var(--border) !important;
+  border-radius: 14px; box-shadow: none; padding: 18px 20px; overflow: visible;
+}
+.sec-kpi-pill::before { display: none; }
+.sec-kpi-pill[style*="cursor:pointer"]:hover { transform: none; border-color: var(--border-f) !important; box-shadow: var(--sh-sm); }
+.sec-kpi-pill[style*="cursor:pointer"]:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.sec-kpi-num-big {
+  font-family: 'DM Mono', monospace; font-size: 30px; font-weight: 500; letter-spacing: -.02em;
+  color: var(--txt-1) !important; order: 2;
+}
+.sec-kpi-pill > div { display: flex; flex-direction: column; }
+.sec-kpi-pill-label {
+  order: 1; display: flex; align-items: center; gap: 6px; margin: 0 0 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--txt-2) !important;
+}
+.sec-kpi-pill-label [class^="sgi-"] { font-size: 14px; }
+.sec-kpi-pill-urgente .sec-kpi-pill-label [class^="sgi-"] { color: var(--err); }
+.sec-kpi-pill-aviso   .sec-kpi-pill-label [class^="sgi-"] { color: var(--warn); }
+.sec-kpi-pill-sub { order: 3; font-size: 12px; color: var(--txt-2); margin-top: 4px; }
+
+/* Caixa principal e separadores */
+.sec-md-layout { border: 1px solid var(--border); border-radius: 14px; box-shadow: none; }
+.sec-md-list-header { padding-top: 16px; }
+.btn-filtro-sec {
+  border: 1px solid var(--border); border-radius: 999px; padding: 0 16px; min-height: 40px;
+  font-size: 13px; color: var(--txt-1); background: var(--surface);
+}
+.btn-filtro-sec:hover { border-color: var(--border-f); }
+.btn-filtro-sec.activo { background: #0B3B2C; border-color: #0B3B2C; color: #fff; }
+.btn-filtro-sec:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+
+/* Cartões de reunião (gerados em index-app.js) */
+.reu-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+.reu-card svg { flex: none; }
+
+/* Painel da direita: claro, com cabeçalho verde institucional */
+.sec-md-detail, .sec-detail-placeholder-inner { background: var(--surface-2); }
+.sec-md-detail #sec-detail-placeholder .plc-ic { color: var(--txt-2); opacity: .7; }
+.sec-detail-placeholder-inner .plc-titulo { color: var(--txt-1); }
+.sec-detail-placeholder-inner .plc-sub { color: var(--txt-2); }
+.chat-sec-box, .chat-sec-box[class] { background: var(--surface); }
+.chat-sec-header { background: #0B3B2C; border-bottom: 0; }
+.chat-sec-av { background: rgba(255,255,255,.14); }
+.chat-sec-titulo { color: #fff; }
+.chat-sec-sub, .chat-sec-fechar { color: #C4D6CE; }
+.chat-sec-fechar:hover { background: rgba(255,255,255,.10); color: #fff; }
+.chat-estado-dot.aberto { background: #F5C451; box-shadow: none; }
+.chat-estado-txt.aberto { color: #F5C451; }
+.chat-estado-dot.fechado { background: #C4D6CE; }
+.chat-estado-txt.fechado { color: #C4D6CE; }
+.chat-sec-btn-encerrar { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); color: #fff; }
+.chat-sec-btn-encerrar:hover { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.35); }
+.chat-btn-ver-pedido { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); color: #fff; }
+
+.sec-nav-seq { background: var(--surface); border-bottom: 1px solid var(--border); }
+.sec-nav-seq-btn { color: var(--pri); }
+.sec-nav-seq-btn:hover:not(:disabled) { background: var(--pri-10); color: var(--pri-h); }
+.sec-nav-seq-pos { color: var(--txt-2); }
+.chat-estado-bar-sec.aberto  { background: var(--ok-bg); color: var(--ok); border-bottom: 1px solid var(--border); }
+.chat-estado-bar-sec.fechado { background: var(--surface-2); color: var(--txt-2); border-bottom: 1px solid var(--border); }
+
+.chat-sec-msgs { background-color: var(--bg); }
+.chat-sec-msgs::-webkit-scrollbar-thumb { background: #C9CFC7; }
+.chat-data-sep span { background: var(--surface); color: var(--txt-2); border: 1px solid var(--border); }
+.chat-msg-row.recebida .chat-sec-balao { background: var(--surface); color: var(--txt-1); border: 1px solid var(--border); }
+.chat-msg-row.enviada  .chat-sec-balao { background: #DCEFE5; color: var(--txt-1); }
+.chat-msg-row.recebida .chat-sec-balao::before { border-top-color: var(--surface); }
+.chat-msg-row.enviada  .chat-sec-balao::before { border-top-color: #DCEFE5; }
+.chat-msg-av.sec { background: var(--pri); }
+.chat-msg-av.func { background: #5B6660; }
+.chat-sec-hora, .chat-sec-tick.enviado { color: var(--txt-2); }
+.chat-sec-tick.lido { color: var(--info); }
+
+.chat-pedido-detalhes { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.chat-ped-detalhe-row { color: var(--txt-2); }
+.chat-ped-detalhe-txt strong { color: var(--txt-1); }
+.chat-typing-indicator, .chat-respostas-rapidas, .chat-sec-input-row { background: var(--surface); border-top: 1px solid var(--border); }
+.typing-dots span { background: var(--txt-2); }
+.chip-resposta { background: var(--surface); border: 1px solid var(--border); color: var(--txt-1); }
+.chip-resposta:hover { background: var(--pri-10); border-color: var(--border-f); color: var(--pri-h); }
+.chat-sec-input { background: var(--surface); color: var(--txt-1); border: 1px solid var(--border); border-radius: 10px; }
+.chat-sec-input:focus { border-color: var(--pri); box-shadow: var(--glow); }
+.chat-sec-input::placeholder { color: var(--txt-2); }
+.chat-sec-enviar { background: var(--pri); }
+.chat-sec-enviar:hover { background: var(--pri-h); }
+.chat-sec-enviar:disabled { background: #C9CFC7; }
+.chat-sec-fechar-conv { border-color: rgba(180,35,24,.3); color: var(--err); }
+.chat-sec-fechar-conv:hover { background: var(--err-bg); color: var(--err); }
+
+@media (min-width: 769px) {
+  .chat-sec-box { background: var(--surface); }
+}
+.sec-md-detail #chat-sec-overlay:not(.aberto) .chat-sec-box { background: var(--surface-2); }
+#lista-reunioes-secretaria { padding: 12px 16px 4px; }
+.sec-kpi-pill-info .sec-kpi-pill-label [class^="sgi-"] { color: var(--pri); }
+
+@media (max-width: 768px) {
+  .sec-status-bar { flex-wrap: nowrap; gap: 8px; }
+  .sec-kpi-pill { min-width: 0 !important; flex: 1 1 0; padding: 12px; }
+  .sec-kpi-num-big { font-size: 22px; }
+  .sec-kpi-pill-label { font-size: 10px; letter-spacing: .04em; }
+  .sec-kpi-pill-sub { display: none; }
+  .btn-filtro-sec { flex: none; white-space: nowrap; }
+}
+@media (max-width: 768px) {
+  .btn-filtro-sec { padding: 0 12px; font-size: 12px; min-height: 36px; }
+  .btn-filtro-sec svg { display: none; }
+}
