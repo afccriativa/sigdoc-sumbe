@@ -504,6 +504,7 @@
     #filtros-wrap{top:0;border-top:1px solid var(--sd-linha)}
     @media(max-width:768px){.topbar.pag-cab{padding:72px 16px 16px}}
   </style>
+  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 
@@ -1111,9 +1112,9 @@ import { esc as escHtml } from "./core/utils.js";
         _periodoSec = diffDays;
         window._fecharDatepicker();
         carregarEstatisticas(_perfilActual);
-        notif(`✅ Período alterado: ${diffDays} dias`);
+        notif(`Período alterado: ${diffDays} dias`);
       } else {
-        notif('⚠️ Data final deve ser posterior à data inicial');
+        notif('Data final deve ser posterior à data inicial');
       }
     }
   };
@@ -1122,7 +1123,7 @@ import { esc as escHtml } from "./core/utils.js";
     _periodoDocs = dias;
     _periodoSec  = dias;
     carregarEstatisticas(_perfilActual);
-    notif(`✅ Período alterado para ${dias || 'todo o histórico'}`);
+    notif(`Período alterado para ${dias || 'todo o histórico'}`);
   };
 
   window._aplicarFiltros = function() {
@@ -1809,7 +1810,7 @@ import { esc as escHtml } from "./core/utils.js";
   //  EXPORTAÇÃO MULTI-FORMATO (EXCEL & PDF)
   // ════════════════════════════════════════════════════════
   window._exportarExcel = function() {
-    if (typeof XLSX === 'undefined') { notif('⚠ Erro: Biblioteca Excel não carregada'); return; }
+    if (typeof XLSX === 'undefined') { notif('Erro: Biblioteca Excel não carregada'); return; }
     
     const wb = XLSX.utils.book_new();
     const dataStr = new Date().toISOString().slice(0,10);
@@ -1886,13 +1887,13 @@ import { esc as escHtml } from "./core/utils.js";
     }
 
     XLSX.writeFile(wb, `SIGDOC_Relatorio_Completo_${dataStr}.xlsx`);
-    notif('✅ Excel exportado com sucesso!');
+    notif('Excel exportado com sucesso!');
   };
 
   window._exportarPDF = function() {
-    if (typeof html2pdf === 'undefined') { notif('⚠ Erro: Biblioteca PDF não carregada'); return; }
+    if (typeof html2pdf === 'undefined') { notif('Erro: Biblioteca PDF não carregada'); return; }
     
-    notif('⏳ A gerar PDF... aguarde.');
+    notif('A gerar PDF... aguarde.');
     const element = document.getElementById('ecra-principal');
     const opt = {
       margin:       [10, 10],
@@ -1908,11 +1909,11 @@ import { esc as escHtml } from "./core/utils.js";
     
     html2pdf().set(opt).from(element).save().then(() => {
       if (actions) actions.style.display = 'flex';
-      notif('✅ Relatório PDF gerado!');
+      notif('Relatório PDF gerado!');
     }).catch(err => {
       console.error('PDF Error:', err);
       if (actions) actions.style.display = 'flex';
-      notif('❌ Erro ao gerar PDF');
+      notif('Erro ao gerar PDF');
     });
   };
 

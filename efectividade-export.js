@@ -206,7 +206,7 @@ function construirHtmlMapa(mapa, unidade) {
 <body>
 
   <div class="acoes-no-print" style="text-align:center;padding:14px;background:#f1f5f9;margin-bottom:10px">
-    <button onclick="window.print()" style="font-size:14px;font-weight:700;padding:10px 22px;background:#1241a1;color:#fff;border:none;border-radius:8px;cursor:pointer">🖨️ Imprimir / Guardar como PDF</button>
+    <button onclick="window.print()" style="font-size:14px;font-weight:700;padding:10px 22px;background:#1241a1;color:#fff;border:none;border-radius:8px;cursor:pointer">Imprimir / Guardar como PDF</button>
     <p style="margin-top:8px;font-size:12px;color:#475569">Na janela de impressão, escolha "Guardar como PDF" como destino.</p>
   </div>
 

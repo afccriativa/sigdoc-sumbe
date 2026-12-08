@@ -280,7 +280,7 @@ async function carregarPainelChefeUnidade(u, d) {
   if (listaEl) {
     if (!equipa.length) {
       listaEl.innerHTML = `<div class="chefia-vazio">
-        <div class="chefia-vazio-ic">👥</div>
+        <div class="chefia-vazio-ic"><i class=sgi-pessoas aria-hidden=true></i></div>
         <div class="chefia-vazio-txt">Nenhum funcionário encontrado</div>
         <div class="chefia-vazio-sub">Nenhum funcionário desta unidade foi encontrado no cadastro.</div>
       </div>`;
@@ -891,7 +891,7 @@ window.dispensarTodasNotif = function(e) {
   lista.querySelectorAll(".notif-item[data-notif-id]").forEach(el => {
     _notifDispensadas.add(el.dataset.notifId);
   });
-  lista.innerHTML = '<div class="notif-drop-vazio">✅ Todas as notificações lidas</div>';
+  lista.innerHTML = '<div class="notif-drop-vazio"><i class=sgi-verificar aria-hidden=true></i> Todas as notificações lidas</div>';
   actualizarBadgeSino(0, 0);
   document.getElementById("notif-dot")?.classList.remove("visivel");
 };
@@ -912,13 +912,13 @@ function _categoriaTemporalNotif(ts) {
 // items: [{ id, icon, classe, titulo, sub, href, onclick, ts, tipo:"urgente"|"info" }]
 function _renderNotifAgrupada(items) {
   if (!items || items.length === 0) {
-    return '<div class="notif-drop-vazio">✅ Sem pendentes</div>';
+    return '<div class="notif-drop-vazio"><i class=sgi-verificar aria-hidden=true></i> Sem pendentes</div>';
   }
 
   // Filtrar dispensadas
   const visiveis = items.filter(it => !_notifDispensadas.has(it.id));
   if (visiveis.length === 0) {
-    return '<div class="notif-drop-vazio">✅ Todas as notificações lidas</div>';
+    return '<div class="notif-drop-vazio"><i class=sgi-verificar aria-hidden=true></i> Todas as notificações lidas</div>';
   }
 
   // Separar urgentes / informativas
@@ -1024,7 +1024,7 @@ async function carregarIndicadores() {
     _kpiTendencia("kpi-tend-activos", total ? `${pct}%` : "", pct >= 80 ? "trend-up" : "trend-stable");
     _kpiTexto("kpi-sub-activos", total ? `de ${total} contas estão activas` : "Sem contas registadas");
     _kpiProporcao("kpi-graf-activos", activos, total, "var(--ok)");
-  } catch(e) { console.error(e); mostrarNotif("⚠️ Erro ao carregar indicadores.","aviso"); }
+  } catch(e) { console.error(e); mostrarNotif("Erro ao carregar indicadores.","aviso"); }
   try {
     const snapF = await getDocs(collection(db,"funcionarios"));
     const uns = new Set(); const datas = []; let emServico = 0;
@@ -1050,7 +1050,7 @@ async function carregarUtilizadores() {
   tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><p>A carregar...</p></div></td></tr>`;
   try {
     const snap = await getDocs(collection(db,"utilizadores"));
-    if(snap.empty){ tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><div class="icone">👥</div><p>Nenhum utilizador.</p></div></td></tr>`; return; }
+    if(snap.empty){ tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p>Nenhum utilizador.</p></div></td></tr>`; return; }
     let html="";
     snap.forEach(d=>{
       const u=normalizarPerfilDocLocal(d.data()), uid=d.id;
@@ -1078,9 +1078,9 @@ window.toggleUser = async function(uid, actual) {
   if(!confirm(actual?"Desactivar?":"Activar?")) return;
   try{
     await updateDoc(doc(db,"utilizadores",uid),{activo:!actual});
-    mostrarNotif(!actual?"✅ Utilizador activado!":"🔴 Utilizador desactivado.");
+    mostrarNotif(!actual?"Utilizador activado!":"Utilizador desactivado.");
     carregarUtilizadores(); carregarIndicadores();
-  }catch(e){ console.error(e); mostrarNotif("❌ Erro ao actualizar o utilizador.","erro"); }
+  }catch(e){ console.error(e); mostrarNotif("Erro ao actualizar o utilizador.","erro"); }
 };
 
 // ── Edição de roles de um utilizador existente (admin) ──────────────────
@@ -1090,7 +1090,7 @@ window.abrirModalEditarRoles = async function(uid) {
   if(!_exigirPerfil(["admin"])){console.warn("Acesso negado: abrirModalEditarRoles");return;}
   try {
     const snap = await getDoc(doc(db,"utilizadores",uid));
-    if (!snap.exists()) { mostrarNotif("❌ Utilizador não encontrado.","erro"); return; }
+    if (!snap.exists()) { mostrarNotif("Utilizador não encontrado.","erro"); return; }
     const u = normalizarPerfilDocLocal(snap.data());
     _uidEditandoRoles = uid;
     document.getElementById("editar-roles-nome").textContent = u.nome || u.email || uid;
@@ -1100,7 +1100,7 @@ window.abrirModalEditarRoles = async function(uid) {
     document.getElementById("overlay-editar-roles").classList.add("activo");
   } catch(e) {
     console.error("abrirModalEditarRoles:",e);
-    mostrarNotif("❌ Erro ao carregar utilizador.","erro");
+    mostrarNotif("Erro ao carregar utilizador.","erro");
   }
 };
 
@@ -1119,12 +1119,12 @@ window.guardarRolesEditados = async function() {
       ...payloadPerfilLocal({ roles: rolesSelecionados }),
       actualizadoEm: serverTimestamp()
     });
-    mostrarNotif("✅ Roles actualizados com sucesso!");
+    mostrarNotif("Roles actualizados com sucesso!");
     fecharModalEditarRoles();
     carregarUtilizadores();
   } catch(e) {
     console.error("guardarRolesEditados:",e);
-    mostrarNotif("❌ Erro ao actualizar roles: " + (e.code||e.message),"erro");
+    mostrarNotif("Erro ao actualizar roles: " + (e.code||e.message),"erro");
   }
 };
 
@@ -1196,7 +1196,7 @@ function mostrarSenhaUnicaAdmin(nome, email, senhaTemp, resetEnviado) {
   overlay.style.cssText = "display:flex;align-items:center;justify-content:center;z-index:10000;";
   overlay.innerHTML = `
     <div class="modal-card" style="max-width:440px;">
-      <div class="modal-titulo">🔑 Credenciais Temporárias (Exibição Única)</div>
+      <div class="modal-titulo"><i class=sgi-chave aria-hidden=true></i> Credenciais Temporárias (Exibição Única)</div>
       <p style="font-size:13px;color:var(--txt-2);line-height:1.5;margin-bottom:14px;">
         O utilizador <strong>${escaparHtml(nome)}</strong> (<code>${escaparHtml(email)}</code>) foi criado.
         ${resetEnviado ? "Foi também enviado um e-mail automático de redefinição de senha." : "Não foi possível enviar o e-mail de redefinição; entregue a senha abaixo."}
@@ -1206,14 +1206,14 @@ function mostrarSenhaUnicaAdmin(nome, email, senhaTemp, resetEnviado) {
         <div id="texto-senha-unica-admin" style="font-family:var(--mono,monospace);font-size:16px;font-weight:800;letter-spacing:1px;color:var(--txt-1);user-select:all;">${escaparHtml(senhaTemp)}</div>
       </div>
       <div class="modal-footer" style="display:flex;gap:10px;">
-        <button type="button" class="btn-cancelar" id="btn-copiar-senha-unica" style="flex:1;">📋 Copiar Senha</button>
+        <button type="button" class="btn-cancelar" id="btn-copiar-senha-unica" style="flex:1;"><i class=sgi-copiar aria-hidden=true></i> Copiar Senha</button>
         <button type="button" class="btn-guardar" id="btn-fechar-senha-unica" style="flex:1;">Entendi e Guardei</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
   overlay.querySelector("#btn-copiar-senha-unica")?.addEventListener("click", () => {
     navigator.clipboard?.writeText(senhaTemp).catch(() => {});
-    mostrarNotif("📋 Senha temporária copiada para a área de transferência.");
+    mostrarNotif("Senha temporária copiada para a área de transferência.");
   });
   overlay.querySelector("#btn-fechar-senha-unica")?.addEventListener("click", () => {
     overlay.remove();
@@ -1257,10 +1257,10 @@ window.criarNovoUtilizador = async function() {
   const perfilPrincipal=obterEtiquetaPerfilPrincipalLocal({ roles:["funcionario"].concat(roles), perfilBase:"funcionario" });
   const perfil=perfilPrincipal;
   const unidade=document.getElementById("novo-unidade").value;
-  if(!nome||!email){mostrarNotif("⚠️ Preencha o nome e o e-mail obrigatórios.","aviso");return;}
-  if(senha.length<8){mostrarNotif("⚠️ A senha deve ter pelo menos 8 caracteres.","aviso");return;}
+  if(!nome||!email){mostrarNotif("Preencha o nome e o e-mail obrigatórios.","aviso");return;}
+  if(senha.length<8){mostrarNotif("A senha deve ter pelo menos 8 caracteres.","aviso");return;}
   const erroPolitica = senhaFraca(senha, { email });
-  if(erroPolitica){mostrarNotif(`⚠️ ${erroPolitica}`,"aviso");return;}
+  if(erroPolitica){mostrarNotif(`${erroPolitica}`,"aviso");return;}
   try{
     // Usar app secundária para NÃO substituir a sessão do admin
     const appSec = initializeApp(firebaseConfig, `criar-user-${Date.now()}`);
@@ -1284,7 +1284,7 @@ window.criarNovoUtilizador = async function() {
       ...payloadPerfilLocal({ roles })
     });
     fecharModal();
-    mostrarNotif(`✅ Utilizador "${nome}" (${perfil}) criado com sucesso!`);
+    mostrarNotif(`Utilizador "${nome}" (${perfil}) criado com sucesso!`);
     mostrarSenhaUnicaAdmin(nome, email, senha, resetEnviado);
     carregarUtilizadores(); carregarIndicadores();
     document.getElementById("novo-nome").value="";
@@ -1293,8 +1293,8 @@ window.criarNovoUtilizador = async function() {
     limparRolesNovoUtilizador();
   }catch(e){
     console.error("criarNovoUtilizador:",e);
-    const m={"auth/email-already-in-use":"❌ E-mail já está registado.","auth/invalid-email":"❌ E-mail inválido.","auth/weak-password":"❌ Senha fraca (mínimo 8 caracteres)."};
-    mostrarNotif(m[e.code]||`❌ Erro: ${e.message}`,"erro");
+    const m={"auth/email-already-in-use":"E-mail já está registado.","auth/invalid-email":"E-mail inválido.","auth/weak-password":"Senha fraca (mínimo 8 caracteres)."};
+    mostrarNotif(m[e.code]||`Erro: ${e.message}`,"erro");
   }
 };
 
@@ -1307,7 +1307,7 @@ async function carregarSessoes(){
   try{
     const q=query(collection(db,"sessoes"),orderBy("timestamp","desc"),limit(15));
     const snap=await getDocs(q);
-    if(snap.empty){lista.innerHTML=`<div class="vazio-estado"><div class="icone">📋</div><p>Nenhum registo.</p></div>`;return;}
+    if(snap.empty){lista.innerHTML=`<div class="vazio-estado"><div class="icone"><i class=sgi-prancheta aria-hidden=true></i></div><p>Nenhum registo.</p></div>`;return;}
     let html="", htmlMini=""; let mini=0;
     snap.forEach(d=>{
       const s=d.data(), ent=s.tipo==="entrada";
@@ -1326,7 +1326,7 @@ async function carregarSessoes(){
     lista.innerHTML=html;
     const mini_el=document.getElementById("lista-sessoes-mini");
     if(mini_el) mini_el.innerHTML=htmlMini;
-  }catch(e){ console.error(e); lista.innerHTML=`<div class="vazio-estado"><p>⚠️ Erro ao carregar sessões.</p></div>`; mostrarNotif("❌ Não foi possível carregar os acessos recentes.","erro"); }
+  }catch(e){ console.error(e); lista.innerHTML=`<div class="vazio-estado"><p><i class=sgi-aviso aria-hidden=true></i> Erro ao carregar sessões.</p></div>`; mostrarNotif("Não foi possível carregar os acessos recentes.","erro"); }
 }
 
 window.abrirModalPerfil=function(){
@@ -1362,7 +1362,7 @@ window.fecharToast = function() {
 };
 
 function mostrarNotif(msg, tipo="sucesso", accao=null) {
-  const icones = { sucesso:"✅", aviso:"⚠️", erro:"❌", info:"ℹ️" };
+  const icones = { sucesso:"<i class=sgi-verificar aria-hidden=true></i>", aviso:"<i class=sgi-aviso aria-hidden=true></i>", erro:"<i class=sgi-rejeitar aria-hidden=true></i>", info:"<i class=sgi-info aria-hidden=true></i>" };
   const e      = document.getElementById("notificacao");
   const icEl   = document.getElementById("toast-ic");
   const txtEl  = document.getElementById("toast-txt");
@@ -1372,7 +1372,7 @@ function mostrarNotif(msg, tipo="sucesso", accao=null) {
   if (!e) return;
 
   // Texto e ícone
-  icEl.textContent  = icones[tipo] || "ℹ️";
+  icEl.innerHTML   = icones[tipo] || icones.info;
   txtEl.textContent = msg;
 
   // Botão de acção opcional
@@ -1434,7 +1434,7 @@ window.fecharPesquisa = function() {
 function mostrarEstadoInicial() {
   document.getElementById('sp-resultados').innerHTML =
     `<div class="sp-vazio" id="sp-estado-inicial">
-      <div style="font-size:32px;margin-bottom:8px">🔍</div>
+      <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
       Escreva para pesquisar em <strong style="color:var(--pri)">funcionários</strong>,
       <strong style="color:var(--pri)">documentos</strong> e
       <strong style="color:var(--pri)">solicitações</strong>
@@ -1447,7 +1447,7 @@ window.pesquisarGlobal = function(termo) {
   if (!t) { mostrarEstadoInicial(); return; }
   if (t.length < 2) return;
   document.getElementById('sp-resultados').innerHTML =
-    '<div class="sp-carregando">⏳ A pesquisar…</div>';
+    '<div class="sp-carregando"><i class=sgi-pendente aria-hidden=true></i> A pesquisar…</div>';
   _spTimer = setTimeout(() => executarPesquisa(t), 280);
 };
 
@@ -1502,7 +1502,7 @@ function renderResultados(res, termo) {
 
   if (total === 0) {
     el.innerHTML = `<div class="sp-vazio">
-      <div style="font-size:32px;margin-bottom:8px">😶</div>
+      <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
       Sem resultados para <strong style="color:var(--pri)">"${escaparHtml(termo)}"</strong>
     </div>`;
     return;
@@ -1608,12 +1608,12 @@ window.abrirFicha = async function(id, tipo) {
         const nome   = escaparHtml(f.nomeCompleto || f.nome || '—');
         const cargo  = escaparHtml(f.categoria || f.cargo || '—');
         const unidade = escaparHtml(f.unidade || '—');
-        mostrarNotif(`👤 ${nome} · ${cargo} · ${unidade}`, 'info');
+        mostrarNotif(`${nome} · ${cargo} · ${unidade}`, 'info');
       } else {
-        mostrarNotif('📌 Funcionário encontrado — sem dados adicionais.', 'info');
+        mostrarNotif('Funcionário encontrado — sem dados adicionais.', 'info');
       }
     } catch(e) {
-      mostrarNotif('❌ Erro ao carregar dados do funcionário.', 'erro');
+      mostrarNotif('Erro ao carregar dados do funcionário.', 'erro');
     }
   } else if (tipo === 'documento' || tipo === 'solicitacao') {
     const col = tipo === 'documento' ? 'documentos' : 'solicitacoes';
@@ -1625,9 +1625,9 @@ window.abrirFicha = async function(id, tipo) {
         const label = tipo === 'documento'
           ? (d.tipo || 'Documento') + (d.referencia ? ' — Ref: ' + d.referencia : '')
           : (d.tipo || 'Solicitação') + ' — ' + (d.nomeFuncionario || '');
-        mostrarNotif('📌 ' + label + ' → estado: ' + (d.estado || '—'), 'info');
+        mostrarNotif('' + label + ' → estado: ' + (d.estado || '—'), 'info');
       }
-    } catch(e) { mostrarNotif('❌ Erro ao abrir registo.', 'erro'); }
+    } catch(e) { mostrarNotif('Erro ao abrir registo.', 'erro'); }
   }
 };
 
@@ -1637,16 +1637,16 @@ window.abrirFicha = async function(id, tipo) {
 // ══════════════════════════════════════════════════════════
 
 const BADGE_PEDIDO = {
-  novo:       '<span class="badge-sec-novo">🔵 Novo</span>',
-  em_analise: '<span class="badge-sec-analise">🟡 Em análise</span>',
-  respondido: '<span class="badge-sec-resp">🟢 Respondido</span>',
-  fechado:    '<span class="badge-sec-fechado">⚫ Fechado</span>'
+  novo:       '<span class="badge-sec-novo">Novo</span>',
+  em_analise: '<span class="badge-sec-analise">Em análise</span>',
+  respondido: '<span class="badge-sec-resp">Respondido</span>',
+  fechado:    '<span class="badge-sec-fechado">Fechado</span>'
 };
 const BADGE_REUNIAO = {
-  pendente:   '<span class="badge-sec-pend">⏳ Pendente</span>',
-  confirmada: '<span class="badge-sec-conf">✅ Confirmada</span>',
-  recusada:   '<span class="badge-sec-rec">❌ Recusada</span>',
-  remarcada:  '<span class="badge-sec-remapc">🔄 Remarcada</span>',
+  pendente:   '<span class="badge-sec-pend">Pendente</span>',
+  confirmada: '<span class="badge-sec-conf">Confirmada</span>',
+  recusada:   '<span class="badge-sec-rec">Recusada</span>',
+  remarcada:  '<span class="badge-sec-remapc">Remarcada</span>',
   realizada:  '<span class="badge-sec-fechado">✔ Realizada</span>'
 };
 const ASSUNTOS_SEC = {
@@ -1689,7 +1689,7 @@ window.carregarReunioesSecretaria = async function() {
   const el = document.getElementById('lista-reunioes-secretaria');
   const ctr = document.getElementById('sec-reunioes-contador');
   if (!el) return;
-  el.innerHTML = '<div class="vazio-estado"><div class="icone">📅</div><p>⏳ A carregar…</p></div>';
+  el.innerHTML = '<div class="vazio-estado"><div class="icone"><i class=sgi-calendario aria-hidden=true></i></div><p><i class=sgi-pendente aria-hidden=true></i> A carregar…</p></div>';
 
   try {
     const filtroEstado = document.getElementById('filtro-estado-reunioes')?.value || '';
@@ -1709,13 +1709,13 @@ window.carregarReunioesSecretaria = async function() {
       const temFiltros = filtroEstado || filtroDe || filtroAte;
       if (temFiltros) {
         el.innerHTML = `<div class="vazio-estado-filtros">
-          <div class="icone">📅</div>
+          <div class="icone"><i class=sgi-calendario aria-hidden=true></i></div>
           <p>Nenhum agendamento com este estado ou período.</p>
           <button class="btn-limpar-filtros" onclick="limparFiltrosReunioes()">✕ Limpar filtros</button>
         </div>`;
       } else {
         el.innerHTML = `<div class="vazio-estado-verde">
-          <div class="icone">🗓️</div>
+          <div class="icone"><i class=sgi-calendario aria-hidden=true></i></div>
           <p>Tudo em dia!</p>
           <div class="sub">Sem reuniões pendentes por agora.</div>
         </div>`;
@@ -1754,7 +1754,7 @@ window.carregarReunioesSecretaria = async function() {
         </div>`;
       } else if (estado === 'confirmada') {
         acoes = `<div style="margin-top:8px">
-          ${r.local ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:8px">📍 Local: <strong style="color:var(--txt-1)">${escaparHtml(r.local)}</strong></div>` : ''}
+          ${r.local ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:8px"><i class=sgi-local aria-hidden=true></i> Local: <strong style="color:var(--txt-1)">${escaparHtml(r.local)}</strong></div>` : ''}
           <div class="reu-acoes-rapidas">
             <button class="btn-reu-acao btn-reu-real"
               onclick="event.stopPropagation();abrirModalReuniaoAcao('${r.id}','realizada')">${icCheck} Realizada</button>
@@ -1764,8 +1764,8 @@ window.carregarReunioesSecretaria = async function() {
         </div>`;
       } else if (estado === 'remarcada') {
         acoes = `<div style="margin-top:8px">
-          ${r.dataSugerida ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:6px">📌 Nova data sugerida: <strong style="color:var(--txt-1)">${r.dataSugerida}</strong></div>` : ''}
-          ${r.observacoes  ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:8px">💬 ${escaparHtml(r.observacoes)}</div>` : ''}
+          ${r.dataSugerida ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:6px"><i class=sgi-marcador aria-hidden=true></i> Nova data sugerida: <strong style="color:var(--txt-1)">${r.dataSugerida}</strong></div>` : ''}
+          ${r.observacoes  ? `<div style="font-size:12px;color:var(--txt-2);margin-bottom:8px"><i class=sgi-conversa aria-hidden=true></i> ${escaparHtml(r.observacoes)}</div>` : ''}
           <div class="reu-acoes-rapidas">
             <button class="btn-reu-acao btn-reu-conf"
               onclick="event.stopPropagation();confirmarReuniaoRapido('${r.id}',this)">${icCheck} Confirmar nova data</button>
@@ -1776,7 +1776,7 @@ window.carregarReunioesSecretaria = async function() {
       } else {
         acoes = `<div style="margin-top:6px">
           ${r.motivoRecusa ? `<div style="font-size:12px;color:#f87171;margin-top:4px">✕ Motivo: ${escaparHtml(r.motivoRecusa)}</div>` : ''}
-          ${r.observacoes && estado === 'realizada' ? `<div style="font-size:12px;color:var(--txt-2);margin-top:4px">📝 ${escaparHtml(r.observacoes)}</div>` : ''}
+          ${r.observacoes && estado === 'realizada' ? `<div style="font-size:12px;color:var(--txt-2);margin-top:4px"><i class=sgi-editar aria-hidden=true></i> ${escaparHtml(r.observacoes)}</div>` : ''}
         </div>`;
       }
 
@@ -1799,7 +1799,7 @@ window.carregarReunioesSecretaria = async function() {
     }).join('');
   } catch(e) {
     console.error('carregarReunioesSecretaria:', e);
-    el.innerHTML = '<div class="vazio-estado"><p>⚠️ Erro ao carregar.</p></div>';
+    el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-aviso aria-hidden=true></i> Erro ao carregar.</p></div>';
   }
 };
 
@@ -1871,7 +1871,7 @@ window.submeterModalReuniaoAcao = async function() {
   const id   = _reuniaoModalId;
   const modo = _reuniaoModalModo;
   const btn  = document.querySelector(`#mra-${modo} button:last-child`);
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ A guardar…'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'A guardar…'; }
 
   try {
     if (modo === 'confirmar') {
@@ -1880,18 +1880,18 @@ window.submeterModalReuniaoAcao = async function() {
         estado:'confirmada', local,
         geridoPor:utilizadorActual?.uid, actualizadoEm:serverTimestamp()
       });
-      mostrarNotif('✅ Reunião confirmada!');
+      mostrarNotif('Reunião confirmada!');
 
     } else if (modo === 'remarcar') {
       const dataNova = document.getElementById('mra-data-nova').value;
       const erroEl   = document.getElementById('mra-remarcar-erro');
       if (!dataNova) {
-        erroEl.textContent = '⚠️ Indique a nova data.';
+        erroEl.textContent = 'Indique a nova data.';
         if (btn) { btn.disabled=false; btn.textContent='↷ Sugerir nova data'; }
         return;
       }
       if (dataNova <= new Date().toISOString().slice(0,10)) {
-        erroEl.textContent = '⚠️ A data tem de ser futura.';
+        erroEl.textContent = 'A data tem de ser futura.';
         if (btn) { btn.disabled=false; btn.textContent='↷ Sugerir nova data'; }
         return;
       }
@@ -1902,13 +1902,13 @@ window.submeterModalReuniaoAcao = async function() {
         estado:'remarcada', dataSugerida:dataNova, periodo, observacoes:obs,
         geridoPor:utilizadorActual?.uid, actualizadoEm:serverTimestamp()
       });
-      mostrarNotif('✅ Nova data sugerida!');
+      mostrarNotif('Nova data sugerida!');
 
     } else if (modo === 'recusar') {
       const motivo = document.getElementById('mra-motivo').value.trim();
       const erroEl = document.getElementById('mra-recusar-erro');
       if (!motivo) {
-        erroEl.textContent = '⚠️ O motivo é obrigatório.';
+        erroEl.textContent = 'O motivo é obrigatório.';
         if (btn) { btn.disabled=false; btn.textContent='✕ Recusar reunião'; }
         return;
       }
@@ -1925,7 +1925,7 @@ window.submeterModalReuniaoAcao = async function() {
             await updateDoc(doc(db,'reunioes',id), { estado:'pendente', motivoRecusa:null, geridoPor:null, actualizadoEm:serverTimestamp() });
             mostrarNotif('↩ Acção revertida com sucesso.', 'sucesso');
             carregarReunioesSecretaria();
-          } catch(e) { mostrarNotif('❌ Erro ao desfazer.', 'erro'); }
+          } catch(e) { mostrarNotif('Erro ao desfazer.', 'erro'); }
         }
       });
 
@@ -1947,7 +1947,7 @@ window.submeterModalReuniaoAcao = async function() {
     carregarReunioesSecretaria();
 
   } catch(e) {
-    mostrarNotif('❌ Erro: '+e.message, 'erro');
+    mostrarNotif('Erro: '+e.message, 'erro');
     if (btn) { btn.disabled=false; }
   }
 };
@@ -1998,7 +1998,7 @@ window.toggleCtxMenu = function(event, menuId) {
 async function carregarPedidosSecretaria() {
   const el = document.getElementById('lista-pedidos-secretaria');
   if (!el) return;
-  el.innerHTML = '<div class="vazio-estado"><p>⏳ A carregar…</p></div>';
+  el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-pendente aria-hidden=true></i> A carregar…</p></div>';
   try {
     const filtroEstado = document.getElementById('filtro-estado-pedidos')?.value || '';
     const filtroDe  = document.getElementById('filtro-data-de-pedidos')?.value  || '';
@@ -2020,13 +2020,13 @@ async function carregarPedidosSecretaria() {
       const temFiltros = filtroEstado || filtroDe || filtroAte;
       if (temFiltros) {
         el.innerHTML = `<div class="vazio-estado-filtros">
-          <div class="icone">🔍</div>
+          <div class="icone"><i class=sgi-pesquisa aria-hidden=true></i></div>
           <p>Nenhum pedido com este estado ou período.</p>
           <button class="btn-limpar-filtros" onclick="limparFiltrosPedidos()">✕ Limpar filtros</button>
         </div>`;
       } else {
         el.innerHTML = `<div class="vazio-estado-verde">
-          <div class="icone">✅</div>
+          <div class="icone"><i class=sgi-verificar aria-hidden=true></i></div>
           <p>Tudo em dia!</p>
           <div class="sub">Sem pedidos pendentes por agora.</div>
         </div>`;
@@ -2111,16 +2111,16 @@ async function carregarPedidosSecretaria() {
                   onclick="toggleCtxMenu(event,'${menuId}')">⋯</button>
                 <div class="ped-ctx-menu" id="${menuId}">
                   ${estado === 'novo' ? `<button class="ped-ctx-item" onclick="event.stopPropagation();marcarEmAnalise('${p.id}',this)">
-                    <span class="ctx-ic">🔍</span> Marcar Em Análise
+                    <span class="ctx-ic"><i class=sgi-pesquisa aria-hidden=true></i></span> Marcar Em Análise
                   </button>` : ''}
                   ${estado !== 'respondido' && estado !== 'fechado' ? `<button class="ped-ctx-item" onclick="event.stopPropagation();abrirChatSecretaria('${p.id}', ${idx})">
-                    <span class="ctx-ic">💬</span> Abrir Conversa
+                    <span class="ctx-ic"><i class=sgi-conversa aria-hidden=true></i></span> Abrir Conversa
                   </button>` : ''}
                   <button class="ped-ctx-item" onclick="event.stopPropagation();verHistoricoPedido('${p.id}')">
-                    <span class="ctx-ic">🕑</span> Ver Histórico
+                    <span class="ctx-ic"><i class=sgi-pendente aria-hidden=true></i></span> Ver Histórico
                   </button>
                   ${aberto ? `<button class="ped-ctx-item danger" onclick="event.stopPropagation();fecharPedidoDirecto('${p.id}',this)">
-                    <span class="ctx-ic">✖</span> Fechar Pedido
+                    <span class="ctx-ic"><i class=sgi-fechar aria-hidden=true></i></span> Fechar Pedido
                   </button>` : ''}
                 </div>
               </div>
@@ -2130,7 +2130,7 @@ async function carregarPedidosSecretaria() {
         <span class="ped-item-hover-arrow" aria-hidden="true">→</span>
       </div>`;
     }).join('');
-  } catch(e) { console.error(e); el.innerHTML = '<div class="vazio-estado"><p>⚠️ Erro ao carregar.</p></div>'; }
+  } catch(e) { console.error(e); el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-aviso aria-hidden=true></i> Erro ao carregar.</p></div>'; }
 }
 
 // ── Acções rápidas do menu contextual ───────────────────────
@@ -2145,11 +2145,11 @@ window.marcarEmAnalise = async function(id, btnEl) {
     const p = snap.data();
     const hist = [...(p.historico||[]), { acao:'Em análise', detalhe:'Marcado em análise pela secretaria', por:nome, em:new Date().toISOString() }];
     await updateDoc(doc(db,'pedidos_secretaria',id), { estado:'em_analise', historico:hist, actualizadoEm:serverTimestamp() });
-    mostrarNotif('🔍 Marcado em análise.');
+    mostrarNotif('Marcado em análise.');
     carregarPedidosSecretaria();
   } catch(e) {
-    console.error(e); mostrarNotif('❌ Erro ao actualizar estado.', 'erro');
-    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<span class="ctx-ic">🔍</span> Marcar Em Análise'; }
+    console.error(e); mostrarNotif('Erro ao actualizar estado.', 'erro');
+    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<span class="ctx-ic"><i class=sgi-pesquisa aria-hidden=true></i></span> Marcar Em Análise'; }
   }
 };
 
@@ -2167,20 +2167,20 @@ window.fecharPedidoDirecto = async function(id, btnEl) {
     await updateDoc(doc(db,'pedidos_secretaria',id),{estado:'fechado',fechadoEm:serverTimestamp()});
     addDoc(collection(db,'auditoria'),{coleccao:'pedidos_secretaria',docId:id,acao:'Fechado',detalhe:'Pedido encerrado pela secretaria',por:utilizadorActual?.uid,em:serverTimestamp()}).catch(()=>{});
     // Toast com botão Desfazer — janela de 5 segundos
-    mostrarNotif('✖ Pedido fechado.', 'aviso', {
+    mostrarNotif('Pedido fechado.', 'aviso', {
       label: '↩ Desfazer', timeout: 5000,
       fn: async () => {
         try {
           await updateDoc(doc(db,'pedidos_secretaria',id), { estado: estadoAnterior, fechadoEm: null, actualizadoEm: serverTimestamp() });
           mostrarNotif('↩ Acção revertida com sucesso.', 'sucesso');
           carregarPedidosSecretaria();
-        } catch(e) { mostrarNotif('❌ Erro ao desfazer.', 'erro'); }
+        } catch(e) { mostrarNotif('Erro ao desfazer.', 'erro'); }
       }
     });
     carregarPedidosSecretaria();
   } catch(e){
-    console.error(e); mostrarNotif('❌ Erro ao fechar.', 'erro');
-    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<span class="ctx-ic">✖</span> Fechar Pedido'; }
+    console.error(e); mostrarNotif('Erro ao fechar.', 'erro');
+    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<span class="ctx-ic"><i class=sgi-fechar aria-hidden=true></i></span> Fechar Pedido'; }
   }
 };
 
@@ -2213,7 +2213,7 @@ window.abrirChatSecretaria = async function(pedidoId, idx) {
   if (_unsubChatSec) _unsubChatSec();
   document.getElementById('chat-sec-overlay').classList.add('aberto');
   const msgsEl = document.getElementById('chat-sec-msgs');
-  msgsEl.innerHTML = '<div style="text-align:center;padding:24px;opacity:.5">⏳ A carregar…</div>';
+  msgsEl.innerHTML = '<div style="text-align:center;padding:24px;opacity:.5"><i class=sgi-pendente aria-hidden=true></i> A carregar…</div>';
   // v4: injectar/actualizar barra de navegação sequencial
   _actualizarNavSeq();
   _unsubChatSec = onSnapshot(doc(db,'pedidos_secretaria',pedidoId), snap => {
@@ -2294,7 +2294,7 @@ window.abrirChatSecretaria = async function(pedidoId, idx) {
           <div class="chat-ped-detalhe-txt">${escaparHtml(ASSUNTOS_SEC[p.assunto]||p.assunto||'—')}</div>
         </div>
         ${p.mensagem ? `<div class="chat-ped-detalhe-row">
-          <span class="chat-ped-detalhe-ic">💬</span>
+          <span class="chat-ped-detalhe-ic"><i class=sgi-conversa aria-hidden=true></i></span>
           <div class="chat-ped-detalhe-txt" style="opacity:.75;font-style:italic">${escaparHtml(p.mensagem.substring(0,120))}</div>
         </div>` : ''}
       `;
@@ -2342,7 +2342,7 @@ window.abrirChatSecretaria = async function(pedidoId, idx) {
     setTimeout(()=>{ msgsEl.scrollTop=msgsEl.scrollHeight; },50);
     // Marcar como lidas
     if ((p.naoLidasSecretaria||0)>0) updateDoc(doc(db,'pedidos_secretaria',pedidoId),{naoLidasSecretaria:0}).catch(()=>{});
-  }, err=>{ console.error(err); msgsEl.innerHTML='<div style="padding:16px;color:#f87171">⚠️ Erro</div>'; });
+  }, err=>{ console.error(err); msgsEl.innerHTML='<div style="padding:16px;color:#f87171"><i class=sgi-aviso aria-hidden=true></i> Erro</div>'; });
 };
 
 // ── v4: Navegação sequencial entre pedidos ──────────────────
@@ -2399,10 +2399,10 @@ window.confirmarReuniaoRapido = async function(id, btnEl) {
       coleccao:'reunioes', docId:id, acao:'confirmar',
       por:utilizadorActual?.uid, em:serverTimestamp()
     }).catch(()=>{});
-    mostrarNotif('✅ Reunião confirmada!');
+    mostrarNotif('Reunião confirmada!');
     carregarReunioesSecretaria();
   } catch(e) {
-    mostrarNotif('❌ Erro ao confirmar: ' + e.message, 'erro');
+    mostrarNotif('Erro ao confirmar: ' + e.message, 'erro');
     if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✔ Confirmar'; }
   }
 };
@@ -2474,10 +2474,10 @@ window.enviarMensagemSecretaria = async function() {
     input.value = '';
     // Auditoria separada — não crítica
     addDoc(collection(db,'auditoria'),{coleccao:'pedidos_secretaria',docId:_chatSecId,acao:'Respondido',detalhe:texto.substring(0,80),por:utilizadorActual?.uid,em:serverTimestamp()}).catch(()=>{});
-    mostrarNotif('✅ Mensagem enviada!');
+    mostrarNotif('Mensagem enviada!');
   } catch(e) {
     console.error('enviarMensagemSecretaria:', e);
-    mostrarNotif('❌ Erro ao enviar: ' + e.message, 'erro');
+    mostrarNotif('Erro ao enviar: ' + e.message, 'erro');
   }
   if (btn) btn.disabled = false;
 };
@@ -2485,14 +2485,14 @@ window.enviarMensagemSecretaria = async function() {
 window.abrirDocumentosParaFuncionario = async function() {
   if (!_chatSecFuncUid) return;
   const btn = document.getElementById('chat-sec-btn-doc');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class=sgi-pendente aria-hidden=true></i>'; }
   try {
     // Resolver Auth UID → Firestore doc ID via portalUid
     const snap = await getDocs(
       query(collection(db,'funcionarios'), where('portalUid','==',_chatSecFuncUid))
     );
     if (snap.empty) {
-      mostrarNotif('⚠️ Funcionário sem registo activo no sistema.', 'aviso');
+      mostrarNotif('Funcionário sem registo activo no sistema.', 'aviso');
       if (btn) { btn.disabled=false; btn.innerHTML=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/><line x1='16' x2='8' y1='13' y2='13'/><line x1='16' x2='8' y1='17' y2='17'/><line x1='10' x2='8' y1='9' y2='9'/></svg> Gerar doc`; }
       return;
     }
@@ -2500,7 +2500,7 @@ window.abrirDocumentosParaFuncionario = async function() {
     const nome  = encodeURIComponent(_chatSecFuncNome || '');
     window.open(`documentos.html?func=${docId}&origem=secretaria&nome=${nome}`, '_blank');
   } catch(e) {
-    mostrarNotif('❌ Erro ao abrir documentos: ' + e.message, 'erro');
+    mostrarNotif('Erro ao abrir documentos: ' + e.message, 'erro');
   }
   if (btn) { btn.disabled=false; btn.innerHTML=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/><line x1='16' x2='8' y1='13' y2='13'/><line x1='16' x2='8' y1='17' y2='17'/><line x1='10' x2='8' y1='9' y2='9'/></svg> Gerar doc`; }
 };
@@ -2511,7 +2511,7 @@ window.fecharConversaSecretaria = async function() {
   try {
     await updateDoc(doc(db,'pedidos_secretaria',_chatSecId),{estado:'fechado',fechadoEm:serverTimestamp()});
     addDoc(collection(db,'auditoria'),{coleccao:'pedidos_secretaria',docId:_chatSecId,acao:'Fechado',detalhe:'Conversa encerrada pela secretaria',por:utilizadorActual?.uid,em:serverTimestamp()}).catch(()=>{});
-    mostrarNotif('✖ Conversa fechada.');
+    mostrarNotif('Conversa fechada.');
     fecharChatSecretaria();
   } catch(e){ console.error(e); }
 };
@@ -2548,7 +2548,7 @@ window.verHistoricoPedido = async function(id) {
   const modal = document.getElementById('modal-historico-sec');
   const info  = document.getElementById('modal-historico-sec-info');
   const lista = document.getElementById('modal-historico-sec-lista');
-  info.textContent = '⏳ A carregar…';
+  info.textContent = 'A carregar…';
   lista.innerHTML  = '';
   modal.style.display = 'flex';
   try {
@@ -2558,7 +2558,7 @@ window.verHistoricoPedido = async function(id) {
     info.innerHTML = `<strong>${escaparHtml(p.funcionarioNome||'—')}</strong> · ${escaparHtml(assunto)}<br>
       <span style="opacity:.7;font-size:12px">${escaparHtml(p.unidade||'—')} · ${p.criadoEm?.toDate?p.criadoEm.toDate().toLocaleDateString('pt-AO',{day:'2-digit',month:'short',year:'numeric'}):''}</span>`;
     const hist = p.historico || [];
-    const ICONES = {'Em análise':'🔍','Respondido':'💬','Fechado':'✖','Confirmada':'✅','Recusada':'❌','Remarcada':'🔄'};
+    const ICONES = {'Em análise':'<i class=sgi-pesquisa aria-hidden=true></i>','Respondido':'<i class=sgi-conversa aria-hidden=true></i>','Fechado':'<i class=sgi-fechar aria-hidden=true></i>','Confirmada':'<i class=sgi-verificar aria-hidden=true></i>','Recusada':'<i class=sgi-rejeitar aria-hidden=true></i>','Remarcada':'<i class=sgi-actualizar aria-hidden=true></i>'};
     lista.innerHTML = (hist.length === 0
       ? '<div style="text-align:center;padding:24px;opacity:.5;font-size:13px">Sem registos de alterações ainda</div>'
       : hist.slice().reverse().map(h => {
@@ -2573,14 +2573,14 @@ window.verHistoricoPedido = async function(id) {
           </div>`;
         }).join('')
     ) + `<div style="display:flex;gap:12px;padding:12px 0">
-      <div style="font-size:18px;line-height:1.2">📬</div>
+      <div style="font-size:18px;line-height:1.2"><i class=sgi-caixa aria-hidden=true></i></div>
       <div>
         <div style="font-size:13px;font-weight:700;color:var(--txt-pri)">Pedido criado</div>
         <div style="font-size:12px;color:var(--txt-sec);margin-top:3px">${escaparHtml((p.mensagem||'').substring(0,80))}</div>
         <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px">${escaparHtml(p.funcionarioNome||'—')} · ${p.criadoEm?.toDate?p.criadoEm.toDate().toLocaleDateString('pt-AO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</div>
       </div>
     </div>`;
-  } catch(e){ console.error(e); info.textContent='⚠️ Erro ao carregar histórico.'; }
+  } catch(e){ console.error(e); info.textContent='Erro ao carregar histórico.'; }
 };
 
 // ── WATCHER SECRETARIA — pedidos novos + reuniões pendentes ──
@@ -2715,7 +2715,7 @@ function actualizarDashHomeSecretaria() {
   const listaPed = document.getElementById('sh-fila-pedidos-lista');
   if (listaPed) {
     if (nPed === 0) {
-      listaPed.innerHTML = '<div class="sec-home-fila-vazio">✅ Sem pedidos novos</div>';
+      listaPed.innerHTML = '<div class="sec-home-fila-vazio"><i class=sgi-verificar aria-hidden=true></i> Sem pedidos novos</div>';
     } else {
       listaPed.innerHTML = _pedidosNovos.slice(0, 5).map(p => {
         const assunto = ASSUNTOS_SEC[p.assunto] || p.assunto || '—';
@@ -2743,7 +2743,7 @@ function actualizarDashHomeSecretaria() {
   const listaReu = document.getElementById('sh-fila-reunioes-lista');
   if (listaReu) {
     if (nReu === 0) {
-      listaReu.innerHTML = '<div class="sec-home-fila-vazio">✅ Sem reuniões pendentes</div>';
+      listaReu.innerHTML = '<div class="sec-home-fila-vazio"><i class=sgi-verificar aria-hidden=true></i> Sem reuniões pendentes</div>';
     } else {
       listaReu.innerHTML = _reunioesPend.slice(0, 4).map(r => {
         const dest = DEST_REUNIAO[r.destinatario] || r.destinatario || '—';
@@ -2770,7 +2770,7 @@ function actualizarDashHomeSecretaria() {
 window.carregarSessoesActivas = async function() {
   if (!_exigirPerfil(['admin','chefe','director'])) return;
   const el = document.getElementById('lista-sessoes-activas');
-  el.innerHTML = '<div class="vazio-estado"><p>⏳ A carregar…</p></div>';
+  el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-pendente aria-hidden=true></i> A carregar…</p></div>';
   try {
     // Utilizadores com sessaoToken definido (não null) = sessão activa
     const snap = await getDocs(query(
@@ -2778,7 +2778,7 @@ window.carregarSessoesActivas = async function() {
       where('sessaoToken','!=',null)
     ));
     if (snap.empty) {
-      el.innerHTML = '<div class="vazio-estado"><div class="icone">🟢</div><p>Nenhuma sessão activa.</p></div>';
+      el.innerHTML = '<div class="vazio-estado"><div class="icone"><i class=sgi-ponto aria-hidden=true></i></div><p>Nenhuma sessão activa.</p></div>';
       return;
     }
     let html = '';
@@ -2808,7 +2808,7 @@ window.carregarSessoesActivas = async function() {
     el.innerHTML = html;
   } catch(e) {
     console.error(e);
-    el.innerHTML = '<div class="vazio-estado"><p>⚠️ Erro ao carregar sessões activas.</p></div>';
+    el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-aviso aria-hidden=true></i> Erro ao carregar sessões activas.</p></div>';
   }
 };
 
@@ -2822,7 +2822,7 @@ window.expulsarSessao = async function(uid, nome) {
     setTimeout(carregarSessoesActivas, 1500);
   } catch(e) {
     console.error(e);
-    mostrarNotif('❌ Erro ao expulsar sessão.', 'erro');
+    mostrarNotif('Erro ao expulsar sessão.', 'erro');
   }
 };
 

@@ -155,7 +155,7 @@ window.SIGDOC_NOTIF = (function () {
     const btn = document.createElement('div');
     btn.id = 'sn-btn';
     btn.title = 'Notificações';
-    btn.innerHTML = '🔔<span id="sn-badge"></span>';
+    btn.innerHTML = '<i class=sgi-sino aria-hidden=true></i><span id="sn-badge"></span>';
     btn.addEventListener('click', togglePainel);
     document.body.appendChild(btn);
 
@@ -171,7 +171,7 @@ window.SIGDOC_NOTIF = (function () {
     painel.innerHTML = `
       <div id="sn-header">
         <div>
-          <div id="sn-header-titulo">🔔 Notificações</div>
+          <div id="sn-header-titulo"><i class=sgi-sino aria-hidden=true></i> Notificações</div>
           <div id="sn-header-sub">Mensagens do sistema</div>
         </div>
         <button id="sn-fechar" onclick="SIGDOC_NOTIF._fechar()">✕</button>
@@ -182,7 +182,7 @@ window.SIGDOC_NOTIF = (function () {
       </div>
       <div id="sn-lista">
         <div class="sn-vazio">
-          <div class="sn-vazio-ic">🔔</div>
+          <div class="sn-vazio-ic"><i class=sgi-sino aria-hidden=true></i></div>
           <div class="sn-vazio-txt">A carregar…</div>
         </div>
       </div>`;
@@ -214,7 +214,7 @@ window.SIGDOC_NOTIF = (function () {
   function mostrarToast(msg) {
     const el = document.getElementById('sn-toast');
     if (!el) return;
-    el.textContent = '🔔 ' + msg;
+    el.textContent = '' + msg;
     el.classList.add('vis');
     clearTimeout(_toastTimer);
     _toastTimer = setTimeout(() => el.classList.remove('vis'), 4000);
@@ -234,15 +234,15 @@ window.SIGDOC_NOTIF = (function () {
 
   // ── Render lista ──
   const TIPO_ICONE = {
-    info:    { ic:'ℹ️',  cls:'sn-icone-info'    },
-    sucesso: { ic:'✅',  cls:'sn-icone-sucesso'  },
-    aviso:   { ic:'⚠️',  cls:'sn-icone-aviso'   },
-    erro:    { ic:'❌',  cls:'sn-icone-erro'     },
-    documento:{ ic:'📄', cls:'sn-icone-info'     },
-    ferias:  { ic:'🌴',  cls:'sn-icone-sucesso'  },
-    aprovacao:{ ic:'✅', cls:'sn-icone-sucesso'  },
-    rejeicao: { ic:'❌', cls:'sn-icone-erro'     },
-    pedido:  { ic:'📨',  cls:'sn-icone-aviso'   },
+    info:    { ic:'<i class=sgi-info aria-hidden=true></i>',  cls:'sn-icone-info'    },
+    sucesso: { ic:'<i class=sgi-verificar aria-hidden=true></i>',  cls:'sn-icone-sucesso'  },
+    aviso:   { ic:'<i class=sgi-aviso aria-hidden=true></i>',  cls:'sn-icone-aviso'   },
+    erro:    { ic:'<i class=sgi-rejeitar aria-hidden=true></i>',  cls:'sn-icone-erro'     },
+    documento:{ ic:'<i class=sgi-documento aria-hidden=true></i>', cls:'sn-icone-info'     },
+    ferias:  { ic:'<i class=sgi-ferias aria-hidden=true></i>',  cls:'sn-icone-sucesso'  },
+    aprovacao:{ ic:'<i class=sgi-verificar aria-hidden=true></i>', cls:'sn-icone-sucesso'  },
+    rejeicao: { ic:'<i class=sgi-rejeitar aria-hidden=true></i>', cls:'sn-icone-erro'     },
+    pedido:  { ic:'<i class=sgi-enviar aria-hidden=true></i>',  cls:'sn-icone-aviso'   },
   };
 
   function esc(v) {
@@ -271,7 +271,7 @@ window.SIGDOC_NOTIF = (function () {
 
     if (!_todas.length) {
       el.innerHTML = `<div class="sn-vazio">
-        <div class="sn-vazio-ic">🔕</div>
+        <div class="sn-vazio-ic"><i class=sgi-sino-off aria-hidden=true></i></div>
         <div class="sn-vazio-txt">Sem notificações</div>
         <div class="sn-vazio-sub">Está tudo em dia por aqui.</div>
       </div>`;

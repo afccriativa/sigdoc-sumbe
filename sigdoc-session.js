@@ -129,13 +129,13 @@ window.SIGDOC_SESSION = (function () {
     overlay.id    = 'ss-overlay';
     overlay.innerHTML = `
       <div id="ss-caixa">
-        <span id="ss-icone">⚠️</span>
+        <span id="ss-icone"><i class=sgi-aviso aria-hidden=true></i></span>
         <div id="ss-titulo">Sessão terminada</div>
         <div id="ss-msg">
           Foi iniciada uma nova sessão com a sua conta noutro dispositivo ou browser.
           Por segurança, esta sessão foi encerrada.
         </div>
-        <div id="ss-dispositivo">🖥 Nova sessão: ${esc(dispositivoNovo || '—')}</div>
+        <div id="ss-dispositivo"><i class=sgi-ecra aria-hidden=true></i> Nova sessão: ${esc(dispositivoNovo || '—')}</div>
         <button id="ss-btn" onclick="document.getElementById('ss-overlay').remove(); (${onConfirm.toString()})()">
           Ir para o login
         </button>

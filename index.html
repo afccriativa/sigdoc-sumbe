@@ -14,12 +14,13 @@
   <link rel="stylesheet" href="core/tokens.css"/>
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="core/tema-index.css"/>
+  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 
 <!-- ECRÃ DE CARREGAMENTO -->
 <div id="ecrã-loading" style="position:fixed;inset:0;background:#052e1c;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
-  <div style="font-size:48px;margin-bottom:16px">🏥</div>
+  <div style="font-size:48px;margin-bottom:16px"><i class=sgi-unidade aria-hidden=true></i></div>
   <div style="color:white;font-size:16px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif">SIGDOC-SUMBE</div>
   <div style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif">A verificar sessão…</div>
   <div style="margin-top:24px;width:48px;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden">
@@ -37,7 +38,7 @@
       <div class="login-panel-esq">
         <div class="login-panel-esq-inner">
           <div class="login-panel-brand">
-            <div class="login-emblema">🏥</div>
+            <div class="login-emblema"><i class=sgi-unidade aria-hidden=true></i></div>
             <div>
               <h1>SIGDOC-SUMBE</h1>
               <p>Direcção Municipal da Saúde do Sumbe<br>Cuanza Sul, Angola</p>
@@ -312,7 +313,7 @@
               </span>
             </div>
             <div id="sh-fila-pedidos-lista">
-              <div class="sec-home-fila-vazio">⏳ A carregar pedidos…</div>
+              <div class="sec-home-fila-vazio"><i class=sgi-pendente aria-hidden=true></i> A carregar pedidos…</div>
             </div>
           </div>
 
@@ -330,7 +331,7 @@
               </span>
             </div>
             <div id="sh-fila-reunioes-lista">
-              <div class="sec-home-fila-vazio">⏳ A carregar reuniões…</div>
+              <div class="sec-home-fila-vazio"><i class=sgi-pendente aria-hidden=true></i> A carregar reuniões…</div>
             </div>
           </div>
         </div><!-- /#dash-home-secretaria -->
@@ -588,7 +589,7 @@
           <div id="secção-sessoes-mini">
             <div id="lista-sessoes-mini" class="sessoes-rodape-grid">
               <div class="vazio-estado" style="padding:24px 18px">
-                <div class="icone" style="color:var(--pri)">📋</div><p style="color:var(--txt-2)">A carregar…</p>
+                <div class="icone" style="color:var(--pri)"><i class=sgi-prancheta aria-hidden=true></i></div><p style="color:var(--txt-2)">A carregar…</p>
               </div>
             </div>
           </div>
@@ -645,7 +646,7 @@
                 </div>
                 <div class="chefia-lista" id="chefia-lista-funcionarios">
                   <div class="chefia-vazio">
-                    <div class="chefia-vazio-ic">⏳</div>
+                    <div class="chefia-vazio-ic"><i class=sgi-pendente aria-hidden=true></i></div>
                     <div class="chefia-vazio-txt">A carregar a equipa…</div>
                   </div>
                 </div>
@@ -667,7 +668,7 @@
 
                 <div class="efmensal-body" id="efmensal-body">
                   <div class="vazio-estado" style="padding:32px 18px">
-                    <div class="icone">⏳</div>
+                    <div class="icone"><i class=sgi-pendente aria-hidden=true></i></div>
                     <p style="color:var(--txt-2)">A carregar mapa de efectividade…</p>
                   </div>
                 </div>
@@ -685,7 +686,7 @@
               </div>
             </div>
             <div class="vazio-estado" style="padding:48px 20px">
-              <div class="icone">📱</div>
+              <div class="icone"><i class=sgi-telemovel aria-hidden=true></i></div>
               <p>Para solicitar documentos aceda ao <strong><a href="portal.html" style="color:var(--pri)">Portal do Funcionário</a></strong></p>
             </div>
           </div>
@@ -706,7 +707,7 @@
             <table class="tabela-modern">
               <thead><tr><th>Nome</th><th>E-mail</th><th>Roles</th><th>Estado</th><th>Último Acesso</th><th>Acções</th></tr></thead>
               <tbody id="corpo-tabela-utilizadores">
-                <tr><td colspan="6"><div class="vazio-estado"><div class="icone">👥</div><p>A carregar...</p></div></td></tr>
+                <tr><td colspan="6"><div class="vazio-estado"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p>A carregar...</p></div></td></tr>
               </tbody>
             </table>
           </div>
@@ -724,14 +725,14 @@
             <button class="btn-primario" style="font-size:12px;padding:7px 14px" onclick="carregarSessoesActivas()">↺ Actualizar</button>
           </div>
           <div id="lista-sessoes-activas">
-            <div class="vazio-estado"><div class="icone">🟢</div><p>A carregar…</p></div>
+            <div class="vazio-estado"><div class="icone"><i class=sgi-ponto aria-hidden=true></i></div><p>A carregar…</p></div>
           </div>
         </div>
 
         <!-- Registo histórico -->
         <div class="painel-card">
           <div class="painel-card-header"><div class="painel-card-titulo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Registo de Acessos</div></div>
-          <div id="lista-sessoes"><div class="vazio-estado"><div class="icone">📋</div><p>A carregar...</p></div></div>
+          <div id="lista-sessoes"><div class="vazio-estado"><div class="icone"><i class=sgi-prancheta aria-hidden=true></i></div><p>A carregar...</p></div></div>
         </div>
       </div>
 
@@ -746,7 +747,7 @@
                style="cursor:pointer" title="Ver pedidos novos">
             <div>
               <div class="sec-kpi-num-big" id="sec-sb-novos">—</div>
-              <div class="sec-kpi-pill-label">⚠ Novos</div>
+              <div class="sec-kpi-pill-label"><i class=sgi-aviso aria-hidden=true></i> Novos</div>
               <div class="sec-kpi-pill-sub">Aguardam resposta</div>
             </div>
           </div>
@@ -756,7 +757,7 @@
                style="cursor:pointer" title="Ver reuniões pendentes">
             <div>
               <div class="sec-kpi-num-big" id="sec-sb-pend">—</div>
-              <div class="sec-kpi-pill-label">⏳ Pendentes</div>
+              <div class="sec-kpi-pill-label"><i class=sgi-pendente aria-hidden=true></i> Pendentes</div>
               <div class="sec-kpi-pill-sub">Reuniões por gerir</div>
             </div>
           </div>
@@ -828,7 +829,7 @@
                 </div>
                 <!-- Lista ── -->
                 <div id="lista-pedidos-secretaria">
-                  <div class="vazio-estado"><div class="icone">✉️</div><p>A carregar...</p></div>
+                  <div class="vazio-estado"><div class="icone"><i class=sgi-mensagem aria-hidden=true></i></div><p>A carregar...</p></div>
                 </div>
               </div>
 
@@ -866,7 +867,7 @@
                 </div>
                 <!-- Lista ── -->
                 <div id="lista-reunioes-secretaria">
-                  <div class="vazio-estado"><div class="icone">📅</div><p>A carregar...</p></div>
+                  <div class="vazio-estado"><div class="icone"><i class=sgi-calendario aria-hidden=true></i></div><p>A carregar...</p></div>
                 </div>
               </div>
 
@@ -883,7 +884,7 @@
 
               <!-- Estado vazio: mostrado quando nenhum pedido está seleccionado ── -->
               <div id="sec-detail-placeholder" class="sec-detail-placeholder-inner">
-                <div class="plc-ic">💬</div>
+                <div class="plc-ic"><i class=sgi-conversa aria-hidden=true></i></div>
                 <div class="plc-titulo">Nenhum item seleccionado</div>
                 <div class="plc-sub">Clique num pedido ou agendamento para ver os detalhes e responder diretamente aqui</div>
               </div>
@@ -892,7 +893,7 @@
               <div class="chat-sec-box">
                 <div class="chat-sec-content">
                   <div class="chat-sec-header">
-                    <div class="chat-sec-av" id="chat-sec-av-ic">💬</div>
+                    <div class="chat-sec-av" id="chat-sec-av-ic"><i class=sgi-conversa aria-hidden=true></i></div>
                     <div class="chat-sec-header-info">
                       <div class="chat-sec-titulo" id="chat-sec-titulo">Conversa</div>
                       <!-- Estado integrado inline no header (dot + texto) ── -->
@@ -1166,7 +1167,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
-      <button class="btn-guardar" onclick="criarNovoUtilizador()">💾 Registar Utilizador</button>
+      <button class="btn-guardar" onclick="criarNovoUtilizador()"><i class=sgi-guardar aria-hidden=true></i> Registar Utilizador</button>
     </div>
   </div>
 </div>
@@ -1199,7 +1200,7 @@
     </div>
     <div class="sp-resultados" id="sp-resultados">
       <div class="sp-vazio" id="sp-estado-inicial">
-        <div style="font-size:32px;margin-bottom:8px">🔍</div>
+        <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
         Escreva para pesquisar em <strong style="color:var(--pri)">funcionários</strong>,
         <strong style="color:var(--pri)">documentos</strong> e
         <strong style="color:var(--pri)">solicitações</strong>

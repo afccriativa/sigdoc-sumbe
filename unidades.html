@@ -1389,6 +1389,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
 .batch-bar{background:var(--sd-autoridade)}
 @media(max-width:768px){.page{padding:72px 16px 100px}}
 </style>
+  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 
@@ -1414,7 +1415,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
 <!-- TOPBAR -->
 <header class="topbar" id="topbar" style="display:none">
   <a href="index.html" class="topbar-marca">
-    <div class="topbar-logo">🏥</div>
+    <div class="topbar-logo"><i class=sgi-unidade aria-hidden=true></i></div>
     <div class="topbar-nome">SIGDOC-SUMBE <span>Direcção Municipal da Saúde</span></div>
   </a>
   <div class="topbar-sep"></div>
@@ -1670,7 +1671,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         </div>
         <!-- Aviso: funcionário colocado noutra unidade -->
         <div class="resp-aviso-wrap" id="resp-aviso-wrap">
-          <span style="font-size:16px;flex-shrink:0">⚠️</span>
+          <span style="font-size:16px;flex-shrink:0"><i class=sgi-aviso aria-hidden=true></i></span>
           <span id="resp-aviso-txt"></span>
         </div>
         <!-- Pesquisa -->
@@ -1695,7 +1696,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-resp" onclick="guardarSeccao('resp')">💾 Guardar Responsável</button>
+          <button class="tab-save-btn" id="save-btn-resp" onclick="guardarSeccao('resp')"><i class=sgi-guardar aria-hidden=true></i> Guardar Responsável</button>
           <span class="tab-save-status" id="status-resp"></span>
         </div>
       </div>
@@ -1758,7 +1759,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-contactos" onclick="guardarSeccao('contactos')">💾 Guardar Localização</button>
+          <button class="tab-save-btn" id="save-btn-contactos" onclick="guardarSeccao('contactos')"><i class=sgi-guardar aria-hidden=true></i> Guardar Localização</button>
           <span class="tab-save-status" id="status-contactos"></span>
         </div>
       </div>
@@ -1789,24 +1790,24 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
 
         <!-- Toggles -->
         <div class="mef-toggle-row">
-          <span class="mef-toggle-label">💧 Água potável</span>
+          <span class="mef-toggle-label"><i class=sgi-agua aria-hidden=true></i> Água potável</span>
           <button class="mef-toggle" id="toggle-agua" onclick="this.classList.toggle('on');marcarSecaoDirty('infraestrutura')" type="button"></button>
         </div>
         <div class="mef-toggle-row">
-          <span class="mef-toggle-label">⚡ Energia eléctrica</span>
+          <span class="mef-toggle-label"><i class=sgi-energia aria-hidden=true></i> Energia eléctrica</span>
           <button class="mef-toggle" id="toggle-energia" onclick="this.classList.toggle('on');marcarSecaoDirty('infraestrutura')" type="button"></button>
         </div>
         <div class="mef-toggle-row">
-          <span class="mef-toggle-label">🔬 Laboratório funcional</span>
+          <span class="mef-toggle-label"><i class=sgi-laboratorio aria-hidden=true></i> Laboratório funcional</span>
           <button class="mef-toggle" id="toggle-laboratorio" onclick="this.classList.toggle('on');marcarSecaoDirty('infraestrutura')" type="button"></button>
         </div>
         <div class="mef-toggle-row">
-          <span class="mef-toggle-label">💉 Posto fixo de vacinação (PAV)</span>
+          <span class="mef-toggle-label"><i class=sgi-vacina aria-hidden=true></i> Posto fixo de vacinação (PAV)</span>
           <button class="mef-toggle" id="toggle-vacinacao" onclick="this.classList.toggle('on');marcarSecaoDirty('infraestrutura')" type="button"></button>
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-infraestrutura" onclick="guardarSeccao('infraestrutura')">💾 Guardar Infra</button>
+          <button class="tab-save-btn" id="save-btn-infraestrutura" onclick="guardarSeccao('infraestrutura')"><i class=sgi-guardar aria-hidden=true></i> Guardar Infra</button>
           <span class="tab-save-status" id="status-infraestrutura"></span>
         </div>
       </div>
@@ -1829,13 +1830,13 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
             oninput="marcarSecaoDirty('horario')"/>
         </div>
         <div class="mef-toggle-row">
-          <span class="mef-toggle-label">🔴 Urgência 24 horas</span>
+          <span class="mef-toggle-label"><i class=sgi-pendente aria-hidden=true></i> Urgência 24 horas</span>
           <button class="mef-toggle" id="toggle-urgencia"
             onclick="toggleUrgencia(this);marcarSecaoDirty('horario')"></button>
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-horario" onclick="guardarSeccao('horario')">💾 Guardar Horário</button>
+          <button class="tab-save-btn" id="save-btn-horario" onclick="guardarSeccao('horario')"><i class=sgi-guardar aria-hidden=true></i> Guardar Horário</button>
           <span class="tab-save-status" id="status-horario"></span>
         </div>
       </div>
@@ -1853,7 +1854,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-servicos" onclick="guardarSeccao('servicos')">💾 Guardar Serviços</button>
+          <button class="tab-save-btn" id="save-btn-servicos" onclick="guardarSeccao('servicos')"><i class=sgi-guardar aria-hidden=true></i> Guardar Serviços</button>
           <span class="tab-save-status" id="status-servicos"></span>
         </div>
       </div>
@@ -1885,7 +1886,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         </div>
         <!-- Barra de guardar secção -->
         <div class="tab-save-bar">
-          <button class="tab-save-btn" id="save-btn-historial" onclick="guardarSeccao('historial')">💾 Guardar Historial</button>
+          <button class="tab-save-btn" id="save-btn-historial" onclick="guardarSeccao('historial')"><i class=sgi-guardar aria-hidden=true></i> Guardar Historial</button>
           <span class="tab-save-status" id="status-historial"></span>
         </div>
       </div>
@@ -1898,7 +1899,7 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
         Use os botões de cada secção para guardar alterações individualmente.
       </div>
       <button class="btn-guardar" id="mf-btn-guardar" onclick="guardarFicha()" title="Guardar todas as secções de uma vez">
-        💾 Guardar tudo
+        <i class=sgi-guardar aria-hidden=true></i> Guardar tudo
       </button>
     </div>
   </div>
@@ -2097,11 +2098,11 @@ let SELECCIONADAS = new Set(); // IDs das unidades seleccionadas
 
 // ── Estado operacional das unidades ─────────────────────────
 const ESTADO_CONFIG = {
-  operacional:          { label:'Operacional',           cls:'est-operacional', ic:'🟢' },
-  temporariamente_suspensa: { label:'Temporariamente Suspensa', cls:'est-suspensa',   ic:'🟡' },
-  em_construcao:        { label:'Em Construção/Reabilitação', cls:'est-construcao', ic:'🔵' },
-  interditada:          { label:'Interditada',           cls:'est-interditada', ic:'🔴' },
-  desactivada:          { label:'Desactivada',           cls:'est-desactivada', ic:'⚫' },
+  operacional:          { label:'Operacional',           cls:'est-operacional', ic:'<i class=sgi-ponto aria-hidden=true></i>' },
+  temporariamente_suspensa: { label:'Temporariamente Suspensa', cls:'est-suspensa',   ic:'<i class=sgi-ponto aria-hidden=true></i>' },
+  em_construcao:        { label:'Em Construção/Reabilitação', cls:'est-construcao', ic:'<i class=sgi-ponto aria-hidden=true></i>' },
+  interditada:          { label:'Interditada',           cls:'est-interditada', ic:'<i class=sgi-ponto aria-hidden=true></i>' },
+  desactivada:          { label:'Desactivada',           cls:'est-desactivada', ic:'<i class=sgi-ponto aria-hidden=true></i>' },
 };
 // Valor por omissão para documentos legados (campo activa:true era o padrão)
 const ESTADO_DEFAULT = 'operacional';
@@ -2307,7 +2308,7 @@ function actualizarKPIs(){
     if(valorAnterior === null || valorAnterior === undefined || isNaN(valorAnterior)){
       // Sem dado anterior: mostrar "Sem histórico"
       el.classList.add('neutro');
-      el.innerHTML = '<span class="kpi-trend-ic">📊</span><span class="kpi-trend-label">primeiro registo</span>';
+      el.innerHTML = '<span class="kpi-trend-ic"><i class=sgi-grafico aria-hidden=true></i></span><span class="kpi-trend-label">primeiro registo</span>';
       return;
     }
 
@@ -2360,10 +2361,10 @@ let ULTIMA_LISTA_FILTRADA = [];
 // Labels legíveis para os chips
 const CHIP_LABELS = {
   todos:          null, // não é um filtro activo
-  incompleto:     '⚠️ Cobertura <80%',
+  incompleto:     'Cobertura <80%',
   sem_chefe:      'Sem Chefia',
   distante:       'Distância ≥25km',
-  nao_operacional:'🔴 Não Operacionais',
+  nao_operacional:'Não Operacionais',
   prioridade_alta:'Prioridade Alta',
 };
 
@@ -2537,7 +2538,7 @@ function render(){
 
   const grid = document.getElementById('grid');
   if(!lista.length){
-    grid.innerHTML='<div class="vazio"><div class="vazio-ic">🔍</div><p>Nenhuma unidade encontrada com os filtros actuais.</p></div>';
+    grid.innerHTML='<div class="vazio"><div class="vazio-ic"><i class=sgi-pesquisa aria-hidden=true></i></div><p>Nenhuma unidade encontrada com os filtros actuais.</p></div>';
     return;
   }
   renderTabela(lista);
@@ -2548,7 +2549,7 @@ function tipoNome(tipo){
 }
 
 function tipoLabel(tipo){
-  return {dms:'🏢 DMS',centro:'🏥 Centro de Saúde',posto:'🏠 Posto de Saúde',seccao:'📋 Secção'}[tipo]||tipo;
+  return {dms:'DMS',centro:'Centro de Saúde',posto:'Posto de Saúde',seccao:'Secção'}[tipo]||tipo;
 }
 function tipoClasse(tipo){
   return {dms:'tipo-dms',centro:'tipo-centro',posto:'tipo-posto',seccao:'tipo-seccao'}[tipo]||'tipo-posto';
@@ -2741,7 +2742,7 @@ function matchHintHTML(u, termo){
   // Se o match já é visível noutra coluna E não há hints ocultos, não mostrar
   if(visivelMatch && !hints.length) return '';
 
-  return `<div class="match-hint"><span class="match-hint-ic">🔍</span>${hints.slice(0,2).join(' · ')}</div>`;
+  return `<div class="match-hint"><span class="match-hint-ic"><i class=sgi-pesquisa aria-hidden=true></i></span>${hints.slice(0,2).join(' · ')}</div>`;
 }
 
 function chefeResumoHTML(u, termo = ''){
@@ -3062,7 +3063,7 @@ function linhaTabelaHTML(u){
       </td>
       <td><span class="cell-distancia">${escapeHTMLUnidades(distanciaUnidadeTexto(u))}</span></td>
       <td>${coberturaHTML(u)}</td>
-      <td><span class="u-estado-badge ${estado.cls}">${escapeHTMLUnidades(estado.ic)} ${hl(estado.label, t)}</span></td>
+      <td><span class="u-estado-badge ${estado.cls}">${estado.ic} ${hl(estado.label, t)}</span></td>
       <td>${chefeResumoHTML(u, t)}</td>
     </tr>
   `;
@@ -3199,7 +3200,7 @@ function renderTabela(lista){
 
 window.exportarListaExcel = function(){
   if(!ULTIMA_LISTA_FILTRADA.length){
-    mostrarToast('⚠️ Não há resultados filtrados para exportar.','#d97706');
+    mostrarToast('Não há resultados filtrados para exportar.','#d97706');
     return;
   }
   downloadExcelLista(
@@ -3207,12 +3208,12 @@ window.exportarListaExcel = function(){
     linhasListaExport(ULTIMA_LISTA_FILTRADA),
     `Lista_Unidades_${slugArquivo(rotuloFocoActual())}_${dataArquivoHoje()}`
   );
-  mostrarToast(`✅ Lista exportada com ${ULTIMA_LISTA_FILTRADA.length} unidade(s)`);
+  mostrarToast(`Lista exportada com ${ULTIMA_LISTA_FILTRADA.length} unidade(s)`);
 };
 
 window.exportarListaPDF = function(){
   if(!ULTIMA_LISTA_FILTRADA.length){
-    mostrarToast('⚠️ Não há resultados filtrados para exportar.','#d97706');
+    mostrarToast('Não há resultados filtrados para exportar.','#d97706');
     return;
   }
   const linhas = linhasListaExport(ULTIMA_LISTA_FILTRADA)
@@ -3226,7 +3227,7 @@ window.exportarListaPDF = function(){
       <tbody>${linhas}</tbody>
     </table>
   `, 'Lista Consolidada de Unidades');
-  mostrarToast('✅ Pré-visualização PDF aberta');
+  mostrarToast('Pré-visualização PDF aberta');
 }
 
 function cardHTML(u){
@@ -3351,7 +3352,7 @@ function renderDrawerDMS(u){
                   margin-bottom:8px;cursor:pointer"
            onclick="toggleSeccao(this)">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--amber)">⚠️ Sem Secção Definida</div>
+          <div style="font-size:13px;font-weight:700;color:var(--amber)"><i class=sgi-aviso aria-hidden=true></i> Sem Secção Definida</div>
           <div style="font-size:11px;color:var(--txt-3);margin-top:2px">
             ${semSeccao.length} funcionário${semSeccao.length!==1?'s':''} sem secção atribuída
           </div>
@@ -3379,7 +3380,7 @@ function renderDrawerDMS(u){
         <span>Identificação</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-ver" onclick="window.abrirFichaPagina('${u.id}')">Abrir ficha</button>
-          ${podeEd?`<button class="btn-ver" onclick="abrirModalFicha('${u.id}')">✏️ Editar ficha</button>`:''}
+          ${podeEd?`<button class="btn-ver" onclick="abrirModalFicha('${u.id}')"><i class=sgi-editar aria-hidden=true></i> Editar ficha</button>`:''}
         </div>
       </div>
       <div class="ds-row"><span class="ds-key">Tipo</span><span class="ds-val">Direcção Municipal de Saúde</span></div>
@@ -3397,7 +3398,7 @@ function renderDrawerDMS(u){
     <div class="ds">
       <div class="ds-titulo" style="display:flex;align-items:center;justify-content:space-between">
         <span>Efectivo Total da DMS</span>
-        ${podeEd?`<button class="btn-ver" onclick="abrirModalEf('${u.id}')">✏️ Editar meta</button>`:''}
+        ${podeEd?`<button class="btn-ver" onclick="abrirModalEf('${u.id}')"><i class=sgi-editar aria-hidden=true></i> Editar meta</button>`:''}
       </div>
       <div class="ef-bar-wrap">
         <div class="ef-bar-header">
@@ -3463,7 +3464,7 @@ function renderDrawer(u){
         <span>Identificação</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-ver" onclick="window.abrirFichaPagina('${u.id}')">Abrir ficha</button>
-          ${podeEd?`<button class="btn-ver" onclick="abrirModalFicha('${u.id}')">✏️ Editar ficha</button>`:''}
+          ${podeEd?`<button class="btn-ver" onclick="abrirModalFicha('${u.id}')"><i class=sgi-editar aria-hidden=true></i> Editar ficha</button>`:''}
         </div>
       </div>
       <div class="ds-row"><span class="ds-key">Localização</span><span class="ds-val">${escapeHTMLUnidades(localizacaoCurta(u))}</span></div>
@@ -3478,15 +3479,15 @@ function renderDrawer(u){
           </span></div>
       ` : `<div class="ds-row"><span class="ds-key">Responsável</span><span class="ds-val" style="color:var(--txt-3)">Não definido</span></div>`}
       ${u.contactos?.telefone ? `<div class="ds-row"><span class="ds-key">Telefone</span><span class="ds-val">${escapeHTMLUnidades(u.contactos.telefone)}</span></div>` : ''}
-      ${u.contactos?.emergencia ? `<div class="ds-row"><span class="ds-key">Emergência</span><span class="ds-val">📞 ${escapeHTMLUnidades(u.contactos.emergencia)}</span></div>` : ''}
-      ${u.horario?.semana ? `<div class="ds-row"><span class="ds-key">Horário</span><span class="ds-val">${escapeHTMLUnidades(u.horario.semana)}${u.horario.urgencia24h?' · 🔴 Urgência 24h':''}</span></div>` : ''}
+      ${u.contactos?.emergencia ? `<div class="ds-row"><span class="ds-key">Emergência</span><span class="ds-val"><i class=sgi-telefone aria-hidden=true></i> ${escapeHTMLUnidades(u.contactos.emergencia)}</span></div>` : ''}
+      ${u.horario?.semana ? `<div class="ds-row"><span class="ds-key">Horário</span><span class="ds-val">${escapeHTMLUnidades(u.horario.semana)}${u.horario.urgencia24h?' · <i class=sgi-ponto aria-hidden=true></i> Urgência 24h':''}</span></div>` : ''}
     </div>
 
     <!-- Efectivo RH -->
     <div class="ds">
       <div class="ds-titulo" style="display:flex;align-items:center;justify-content:space-between">
         <span>Efectivo de Recursos Humanos</span>
-        ${podeEd ? `<button class="btn-ver" onclick="abrirModalEf('${u.id}')">✏️ Editar meta</button>` : ''}
+        ${podeEd ? `<button class="btn-ver" onclick="abrirModalEf('${u.id}')"><i class=sgi-editar aria-hidden=true></i> Editar meta</button>` : ''}
       </div>
       <div class="ef-bar-wrap">
         <div class="ef-bar-header">
@@ -3536,22 +3537,22 @@ function renderDrawer(u){
         || inf.postoVacinacao !== undefined;
       if(!temDados) return '';
       const yn = v => v
-        ? '<span style="color:#047857;font-weight:700">✅ Sim</span>'
-        : '<span style="color:#b91c1c;font-weight:700">❌ Não</span>';
+        ? '<span style="color:#047857;font-weight:700"><i class=sgi-verificar aria-hidden=true></i> Sim</span>'
+        : '<span style="color:#b91c1c;font-weight:700"><i class=sgi-rejeitar aria-hidden=true></i> Não</span>';
       return `
         <div class="ds">
           <div class="ds-titulo">Infraestrutura física</div>
           ${inf.camas !== null && inf.camas !== undefined
-            ? `<div class="ds-row"><span class="ds-key">💊 Camas</span><span class="ds-val" style="font-family:var(--mono);font-weight:700">${inf.camas}</span></div>`
+            ? `<div class="ds-row"><span class="ds-key"><i class=sgi-cama aria-hidden=true></i> Camas</span><span class="ds-val" style="font-family:var(--mono);font-weight:700">${inf.camas}</span></div>`
             : ''}
           ${inf.aguaPotavel !== undefined
-            ? `<div class="ds-row"><span class="ds-key">💧 Água potável</span><span class="ds-val">${yn(inf.aguaPotavel)}</span></div>` : ''}
+            ? `<div class="ds-row"><span class="ds-key"><i class=sgi-agua aria-hidden=true></i> Água potável</span><span class="ds-val">${yn(inf.aguaPotavel)}</span></div>` : ''}
           ${inf.energiaElectrica !== undefined
-            ? `<div class="ds-row"><span class="ds-key">⚡ Energia eléctrica</span><span class="ds-val">${yn(inf.energiaElectrica)}</span></div>` : ''}
+            ? `<div class="ds-row"><span class="ds-key"><i class=sgi-energia aria-hidden=true></i> Energia eléctrica</span><span class="ds-val">${yn(inf.energiaElectrica)}</span></div>` : ''}
           ${inf.laboratorio !== undefined
-            ? `<div class="ds-row"><span class="ds-key">🔬 Laboratório</span><span class="ds-val">${yn(inf.laboratorio)}</span></div>` : ''}
+            ? `<div class="ds-row"><span class="ds-key"><i class=sgi-laboratorio aria-hidden=true></i> Laboratório</span><span class="ds-val">${yn(inf.laboratorio)}</span></div>` : ''}
           ${inf.postoVacinacao !== undefined
-            ? `<div class="ds-row"><span class="ds-key">💉 Vacinação (PAV)</span><span class="ds-val">${yn(inf.postoVacinacao)}</span></div>` : ''}
+            ? `<div class="ds-row"><span class="ds-key"><i class=sgi-vacina aria-hidden=true></i> Vacinação (PAV)</span><span class="ds-val">${yn(inf.postoVacinacao)}</span></div>` : ''}
           ${inf.resumo
             ? `<div class="ds-row" style="flex-direction:column;gap:4px"><span class="ds-key">Observações</span><span class="ds-val" style="color:var(--txt-2)">${escapeHTMLUnidades(inf.resumo)}</span></div>` : ''}
         </div>`;
@@ -3617,9 +3618,9 @@ window.guardarEfectivo = async function(){
       const uActual = TODAS_UNIDADES.find(x=>x.id===DRAWER_ID);
       if(uActual) renderDrawer(uActual);
     }
-    mostrarToast(`✅ Efectivo actualizado para ${val} funcionários`);
+    mostrarToast(`Efectivo actualizado para ${val} funcionários`);
   } catch(e){
-    mostrarToast('❌ Erro ao guardar. Tente novamente.','#dc2626');
+    mostrarToast('Erro ao guardar. Tente novamente.','#dc2626');
   } finally{
     btn.disabled=false; btn.textContent='Guardar';
   }
@@ -3785,7 +3786,7 @@ window.pesquisarResponsavel = function(){
     const outra = f.unidade && f.unidade !== nomU2;
     const abrevU = n => window.SIGDOC_CONFIG.abrvUnidade(n);
     const badge = outra
-      ? `<span class="resp-outra-unidade">📍 ${abrevU(f.unidade)}</span>`
+      ? `<span class="resp-outra-unidade"><i class=sgi-local aria-hidden=true></i> ${abrevU(f.unidade)}</span>`
       : '';
     const payload = JSON.stringify({
       id:        f.id,
@@ -3819,7 +3820,7 @@ window.selecionarResponsavel = function(fObj){
     const avisoWrap = document.getElementById('resp-aviso-wrap');
     const avisoTxt  = document.getElementById('resp-aviso-txt');
     avisoTxt.innerHTML =
-      '🚫 <strong>' + escapeHTMLUnidades(fObj.nome.split(' ')[0]) + '</strong>'
+      '<i class=sgi-proibido aria-hidden=true></i> <strong>' + escapeHTMLUnidades(fObj.nome.split(' ')[0]) + '</strong>'
       + ' já é responsável de <strong>' + escapeHTMLUnidades(jaResponsavelEm.nome || 'outra unidade') + '</strong>.'
       + ' Um funcionário não pode ser responsável de duas unidades em simultâneo.'
       + ' Remova primeiro o responsável nessa unidade.';
@@ -3848,7 +3849,7 @@ window.selecionarResponsavel = function(fObj){
   const avisoWrap = document.getElementById('resp-aviso-wrap');
   const avisoTxt  = document.getElementById('resp-aviso-txt');
   if(fObj.unidade && fObj.unidade !== nomU){
-    avisoTxt.innerHTML = '⚠️ <strong>' + fObj.nome.split(' ')[0] + '</strong>'
+    avisoTxt.innerHTML = '<i class=sgi-aviso aria-hidden=true></i> <strong>' + fObj.nome.split(' ')[0] + '</strong>'
       + ' está actualmente colocado(a) em <strong>' + fObj.unidade + '</strong>.'
       + ' Confirme a nomeação — a colocação no cadastro não é alterada automaticamente.';
     avisoWrap.style.display = 'flex';
@@ -3936,12 +3937,12 @@ function _mostrarStatusSeccao(seccao, tipo, hora){
   const el = document.getElementById(`status-${seccao}`);
   if(!el) return;
   el.className = `tab-save-status visivel ${tipo}`;
-  const icones = { ok: '✅', err: '❌', saving: '⏳' };
+  const icones = { ok: '<i class=sgi-verificar aria-hidden=true></i>', err: '<i class=sgi-rejeitar aria-hidden=true></i>', saving: '<i class=sgi-pendente aria-hidden=true></i>' };
   el.innerHTML = tipo === 'saving'
-    ? `<span class="tab-save-status-ic">⏳</span> A guardar…`
+    ? `<span class="tab-save-status-ic"><i class=sgi-pendente aria-hidden=true></i></span> A guardar…`
     : tipo === 'ok'
-      ? `<span class="tab-save-status-ic">✅</span> Guardado às ${hora}`
-      : `<span class="tab-save-status-ic">❌</span> Erro — tente novamente`;
+      ? `<span class="tab-save-status-ic"><i class=sgi-verificar aria-hidden=true></i></span> Guardado às ${hora}`
+      : `<span class="tab-save-status-ic"><i class=sgi-rejeitar aria-hidden=true></i></span> Erro — tente novamente`;
 }
 
 // Actualiza dot do tab e SECAO_STATUS após save
@@ -3983,7 +3984,7 @@ function _actualizarFooterHint(){
     hint.textContent = 'Todas as secções estão guardadas.';
     hint.style.color = 'var(--green)';
   } else {
-    hint.innerHTML = `⚠️ Alterações por guardar: <strong>${sujas.join(', ')}</strong>`;
+    hint.innerHTML = `<i class=sgi-aviso aria-hidden=true></i> Alterações por guardar: <strong>${sujas.join(', ')}</strong>`;
     hint.style.color = 'var(--amber)';
   }
 }
@@ -4108,7 +4109,7 @@ window.guardarSeccao = async function(seccao){
       );
       if (conflito) {
         mostrarToast(
-          `🚫 ${RESP_SELECIONADO.nome.split(' ')[0]} já é responsável de "${conflito.nome || 'outra unidade'}". Operação cancelada.`,
+          `${RESP_SELECIONADO.nome.split(' ')[0]} já é responsável de "${conflito.nome || 'outra unidade'}". Operação cancelada.`,
           '#dc2626'
         );
         return;
@@ -4201,7 +4202,7 @@ window.guardarSeccao = async function(seccao){
     console.error('guardarSeccao erro:', seccao, e);
     _marcarSeccaoErro(seccao);
     _mostrarStatusSeccao(seccao, 'err');
-    mostrarToast(`❌ Erro ao guardar ${seccao}. Verifique as permissões.`, '#dc2626');
+    mostrarToast(`Erro ao guardar ${seccao}. Verifique as permissões.`, '#dc2626');
   }finally{
     if(activoBtn){ activoBtn.disabled = false; }
     if(btn && seccao==='estado'){
@@ -4285,13 +4286,13 @@ window.guardarFicha = async function(){
       if(uActual) renderDrawer(uActual);
     }
     actualizarKPIs();
-    mostrarToast('✅ Todas as secções guardadas com sucesso');
+    mostrarToast('Todas as secções guardadas com sucesso');
 
   }catch(e){
     console.error(e);
-    mostrarToast('❌ Erro ao guardar. Verifique as permissões.','#dc2626');
+    mostrarToast('Erro ao guardar. Verifique as permissões.','#dc2626');
   }finally{
-    btn.disabled=false; btn.textContent='💾 Guardar tudo';
+    btn.disabled=false; btn.innerHTML='<i class=sgi-guardar aria-hidden=true></i> Guardar tudo';
   }
 };
 
@@ -4339,7 +4340,7 @@ window.actualizarPreviewNovaUnidade = function(){
   // Verificar colisão em tempo real
   const colide = TODAS_UNIDADES.some(u => u.id === id);
   if(colide){
-    prev.innerHTML = `<span style="color:var(--red)">⚠ ID já existe: ${id}</span>`;
+    prev.innerHTML = `<span style="color:var(--red)"><i class=sgi-aviso aria-hidden=true></i> ID já existe: ${id}</span>`;
     erroEl.style.display = 'block';
     erroEl.textContent   = 'Já existe uma unidade com um nome muito semelhante. Escolha um nome distinto.';
   } else {
@@ -4428,7 +4429,7 @@ window.criarNovaUnidade = async function(){
     fecharModalNovaUnidade();
     actualizarKPIs();
     render();
-    mostrarToast(`✅ "${nome}" criada com sucesso`);
+    mostrarToast(`"${nome}" criada com sucesso`);
 
     // Abrir drawer da unidade recém-criada após o re-render
     setTimeout(() => window.abrirDrawer(id), 280);
@@ -4617,16 +4618,16 @@ window.confirmarBatchEstado = async function(){
   actualizarKPIs();
 
   if(erros === 0){
-    mostrarToast(`✅ Estado actualizado em ${ok} unidade${ok!==1?'s':''}`);
+    mostrarToast(`Estado actualizado em ${ok} unidade${ok!==1?'s':''}`);
   } else {
-    mostrarToast(`⚠️ ${ok} actualizadas, ${erros} com erro`, '#d97706');
+    mostrarToast(`${ok} actualizadas, ${erros} com erro`, '#d97706');
   }
 };
 
 // ── Exportar só a selecção (Excel) ────────────────────────────
 window.batchExportarExcel = function(){
   if(!SELECCIONADAS.size){
-    mostrarToast('⚠️ Nenhuma unidade seleccionada.','#d97706');
+    mostrarToast('Nenhuma unidade seleccionada.','#d97706');
     return;
   }
   const seleccao = TODAS_UNIDADES.filter(u => SELECCIONADAS.has(u.id));
@@ -4635,7 +4636,7 @@ window.batchExportarExcel = function(){
     linhasListaExport(seleccao),
     `Seleccao_Unidades_${seleccao.length}_${dataArquivoHoje()}`
   );
-  mostrarToast(`✅ ${seleccao.length} unidade${seleccao.length!==1?'s':''} exportadas`);
+  mostrarToast(`${seleccao.length} unidade${seleccao.length!==1?'s':''} exportadas`);
 };
 
 // ── Fechar modal batch com ESC (integrado na cadeia existente) ─

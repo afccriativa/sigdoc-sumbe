@@ -341,6 +341,7 @@
       .span-2, .span-3 { grid-column: span 1; }
     }
   </style>
+  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 
@@ -355,7 +356,7 @@
 
 <!-- HERO -->
 <div class="hero">
-  <h1>📋 Formulário de Dados Profissionais</h1>
+  <h1><i class=sgi-prancheta aria-hidden=true></i> Formulário de Dados Profissionais</h1>
   <p>Preencha os seus dados com rigor e precisão. Estas informações serão usadas para o processamento de todos os documentos e actos administrativos que lhe digam respeito na Direcção Municipal da Saúde do Sumbe.</p>
 </div>
 
@@ -391,7 +392,7 @@
   <!-- ══ SECÇÃO 1 — IDENTIFICAÇÃO PESSOAL ══ -->
   <div class="secção-form activa" id="secção-1">
     <div class="secção-topo">
-      <div class="secção-icone" style="background:#e8f4f8;">🪪</div>
+      <div class="secção-icone" style="background:#e8f4f8;"><i class=sgi-cartao aria-hidden=true></i></div>
       <div>
         <div class="secção-titulo">Identificação Pessoal</div>
         <div class="secção-sub">Dados pessoais e de identidade civil</div>
@@ -542,7 +543,7 @@
   <!-- ══ SECÇÃO 2 — DADOS PROFISSIONAIS ══ -->
   <div class="secção-form" id="secção-2">
     <div class="secção-topo">
-      <div class="secção-icone" style="background:#e8f8f0;">💼</div>
+      <div class="secção-icone" style="background:#e8f8f0;"><i class=sgi-maleta aria-hidden=true></i></div>
       <div>
         <div class="secção-titulo">Dados Profissionais</div>
         <div class="secção-sub">Informações de vínculo, colocação e serviço</div>
@@ -720,7 +721,7 @@
   <!-- ══ SECÇÃO 3 — FORMAÇÃO ACADÉMICA ══ -->
   <div class="secção-form" id="secção-3">
     <div class="secção-topo">
-      <div class="secção-icone" style="background:#fef9e7;">🎓</div>
+      <div class="secção-icone" style="background:#fef9e7;"><i class=sgi-formacao aria-hidden=true></i></div>
       <div>
         <div class="secção-titulo">Formação Académica</div>
         <div class="secção-sub">Habilitações literárias e situação académica actual</div>
@@ -764,7 +765,7 @@
       <div class="campo-condicional" id="campo-curso-wrap">
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="alerta alerta-aviso">
-            📚 Indique os dados do curso que está a frequentar. Esta informação pode ser relevante para futuros processos de progressão na carreira.
+            <i class=sgi-livro aria-hidden=true></i> Indique os dados do curso que está a frequentar. Esta informação pode ser relevante para futuros processos de progressão na carreira.
           </div>
           <div class="grelha-2">
             <div class="campo-grupo">
@@ -818,7 +819,7 @@
   <!-- ══ SECÇÃO 4 — DOCUMENTOS / UPLOADS ══ -->
   <div class="secção-form" id="secção-4">
     <div class="secção-topo">
-      <div class="secção-icone" style="background:#fdecea;">📎</div>
+      <div class="secção-icone" style="background:#fdecea;"><i class=sgi-anexo aria-hidden=true></i></div>
       <div>
         <div class="secção-titulo">Documentos de Identificação</div>
         <div class="secção-sub">Carregue cópias digitais dos seus documentos</div>
@@ -836,7 +837,7 @@
         <div class="upload-area" id="upload-bi-area">
           <input type="file" id="upload-bi" accept=".pdf,.jpg,.jpeg,.png"
             onchange="tratarUpload(this, 'upload-bi-area', 'upload-bi-nome', 'upload-bi-aviso', 700)"/>
-          <div class="upload-icone">🪪</div>
+          <div class="upload-icone"><i class=sgi-cartao aria-hidden=true></i></div>
           <div class="upload-titulo">Carregar Bilhete de Identidade</div>
           <div class="upload-sub">Clique aqui ou arraste o ficheiro · PDF, JPG ou PNG · até 700 KB</div>
           <div class="upload-nome" id="upload-bi-nome"></div>
@@ -853,10 +854,10 @@
         <div class="bloco-opcional-corpo">
           <!-- Upload Fotografia tipo passe -->
           <div class="campo-grupo">
-            <label>📷 Fotografia tipo passe</label>
+            <label><i class=sgi-camera aria-hidden=true></i> Fotografia tipo passe</label>
             <div style="display:flex;align-items:center;gap:16px;padding:14px;background:#f8fafc;border:1.5px dashed #bbf7d0;border-radius:10px;">
               <div id="foto-preview-form" style="width:72px;height:72px;border-radius:50%;background:#dcfce7;border:3px solid #bbf7d0;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;overflow:hidden;cursor:pointer;" onclick="document.getElementById('upload-foto').click()">
-                🧑
+                <i class=sgi-utilizador aria-hidden=true></i>
               </div>
               <input type="file" id="upload-foto" accept="image/jpeg,image/png,image/webp" style="display:none"
                 onchange="previewFotoForm(this)"/>
@@ -879,7 +880,7 @@
             <div class="upload-area" id="upload-cert-area">
               <input type="file" id="upload-cert" accept=".pdf,.jpg,.jpeg,.png"
                 onchange="tratarUpload(this, 'upload-cert-area', 'upload-cert-nome', 'upload-cert-aviso', 700)"/>
-              <div class="upload-icone">🎓</div>
+              <div class="upload-icone"><i class=sgi-formacao aria-hidden=true></i></div>
               <div class="upload-titulo">Carregar Certificado ou Diploma</div>
               <div class="upload-sub">Clique aqui ou arraste o ficheiro · PDF, JPG ou PNG · até 700 KB</div>
               <div class="upload-nome" id="upload-cert-nome"></div>
@@ -896,7 +897,7 @@
   <!-- ══ SECÇÃO 5 — REVISÃO E CONFIRMAÇÃO ══ -->
   <div class="secção-form" id="secção-5">
     <div class="secção-topo">
-      <div class="secção-icone" style="background:#f4edf9;">✅</div>
+      <div class="secção-icone" style="background:#f4edf9;"><i class=sgi-verificar aria-hidden=true></i></div>
       <div>
         <div class="secção-titulo">Revisão Final</div>
         <div class="secção-sub">Confirme os seus dados antes de submeter</div>
@@ -905,11 +906,11 @@
     <div class="secção-corpo">
       <div id="resumo-dados"></div>
       <div class="alerta alerta-info">
-        ℹ️ Ao submeter, os seus dados ficam guardados no sistema da Direcção Municipal da Saúde do Sumbe e serão acedidos apenas pela equipa de RH autorizada. Pode actualizar as suas informações sempre que necessário.
+        <i class=sgi-info aria-hidden=true></i> Ao submeter, os seus dados ficam guardados no sistema da Direcção Municipal da Saúde do Sumbe e serão acedidos apenas pela equipa de RH autorizada. Pode actualizar as suas informações sempre que necessário.
       </div>
       <div id="msg-submissao"></div>
       <button class="btn-submeter-final" id="btn-final" onclick="submeterFormulario()">
-        📤 Confirmar e Submeter Formulário
+        <i class=sgi-enviar aria-hidden=true></i> Confirmar e Submeter Formulário
       </button>
     </div>
   </div>
@@ -925,7 +926,7 @@
 
 <!-- CONFIRMAÇÃO FINAL -->
 <div class="pagina-confirmacao" id="pagina-conf">
-  <div class="conf-circulo">✅</div>
+  <div class="conf-circulo"><i class=sgi-verificar aria-hidden=true></i></div>
   <h2 class="conf-titulo">Formulário Submetido!</h2>
   <p class="conf-sub" id="conf-texto">
     Os seus dados profissionais foram guardados com sucesso no sistema da Direcção Municipal da Saúde do Sumbe.<br><br>
@@ -1295,7 +1296,7 @@ import { esc as escF } from "./core/utils.js";
     }
     const errosUnicos = [...new Set(erros)];
     if (errosUnicos.length > 0) {
-      mostrarNotif('⚠️ Corrija os campos assinalados a vermelho.', 'notif-erro');
+      mostrarNotif('Corrija os campos assinalados a vermelho.', 'notif-erro');
       focarPrimeiroErro(errosUnicos);
       return false;
     }
@@ -1487,7 +1488,7 @@ import { esc as escF } from "./core/utils.js";
        (hoje.getMonth() === d.getMonth() && hoje.getDate() < d.getDate())) anos--;
     if (anos >= 0) {
       document.getElementById('info-tempo-servico').textContent =
-        `✅ ${anos} ${anos === 1 ? 'ano' : 'anos'} de serviço`;
+        `${anos} ${anos === 1 ? 'ano' : 'anos'} de serviço`;
     }
   };
 
@@ -1594,10 +1595,10 @@ import { esc as escF } from "./core/utils.js";
 
   window.previewFotoForm = function(input) {
     var file = input.files[0]; if(!file) return;
-    if(file.size > 2*1024*1024){ mostrarNotif('❌ Foto demasiado grande. O máximo permitido é 2MB.', 'notif-erro'); input.value=''; return; }
-    if(!file.type.match(/^image\/(jpeg|png|webp)$/)){ mostrarNotif('❌ Formato não suportado. Use JPG, PNG ou WEBP.', 'notif-erro'); input.value=''; return; }
+    if(file.size > 2*1024*1024){ mostrarNotif('Foto demasiado grande. O máximo permitido é 2MB.', 'notif-erro'); input.value=''; return; }
+    if(!file.type.match(/^image\/(jpeg|png|webp)$/)){ mostrarNotif('Formato não suportado. Use JPG, PNG ou WEBP.', 'notif-erro'); input.value=''; return; }
     var est = document.getElementById('foto-form-estado');
-    if(est){ est.textContent='⏳ A processar…'; est.style.color='#6b7280'; }
+    if(est){ est.textContent='A processar…'; est.style.color='#6b7280'; }
     _comprimirImagem(file).then(function(base64) {
       _fotoBase64 = base64;
       var prev = document.getElementById('foto-preview-form');
@@ -1606,10 +1607,10 @@ import { esc as escF } from "./core/utils.js";
       var img=document.createElement('img'); img.src=base64;
       img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';
       prev.appendChild(img);
-      if(est){ est.textContent='✅ Foto pronta'; est.style.color='#16a34a'; }
+      if(est){ est.textContent='Foto pronta'; est.style.color='#16a34a'; }
     }).catch(function(e){
       if(est){ est.textContent='Sem fotografia'; est.style.color='#9ca3af'; }
-      mostrarNotif('❌ Erro ao processar foto: ' + e.message, 'notif-erro');
+      mostrarNotif('Erro ao processar foto: ' + e.message, 'notif-erro');
     });
   };
 
@@ -1626,7 +1627,7 @@ import { esc as escF } from "./core/utils.js";
     if (tamanhoKB > limiteKB) {
       area.classList.remove('tem-ficheiro');
       nomeEl.style.display = 'none';
-      avisoEl.textContent = `⚠️ Ficheiro demasiado grande (${(tamanhoKB/1024).toFixed(1)}MB). Máximo: ${limiteLabel}. Comprima o ficheiro antes de carregar.`;
+      avisoEl.textContent = `Ficheiro demasiado grande (${(tamanhoKB/1024).toFixed(1)}MB). Máximo: ${limiteLabel}. Comprima o ficheiro antes de carregar.`;
       avisoEl.style.display = 'block';
       input.value = '';
       return;
@@ -1637,11 +1638,11 @@ import { esc as escF } from "./core/utils.js";
       if (areaId === 'upload-bi-area')   { _biBase64   = base64; _biNome   = ficheiro.name; }
       if (areaId === 'upload-cert-area') { _certBase64 = base64; _certNome = ficheiro.name; }
       area.classList.add('tem-ficheiro');
-      nomeEl.textContent   = `✅ ${ficheiro.name} (${(tamanhoKB/1024).toFixed(2)}MB)`;
+      nomeEl.textContent   = `${ficheiro.name} (${(tamanhoKB/1024).toFixed(2)}MB)`;
       nomeEl.style.display = 'block';
       avisoEl.style.display = 'none';
     }).catch(function(e) {
-      avisoEl.textContent  = '⚠️ Erro ao processar ficheiro: ' + e.message;
+      avisoEl.textContent  = 'Erro ao processar ficheiro: ' + e.message;
       avisoEl.style.display = 'block';
     });
   };
@@ -1677,10 +1678,10 @@ import { esc as escF } from "./core/utils.js";
       ? `<div class="rev-linha"><span>Observações</span><strong>${observacoesResumo}</strong></div>`
       : '';
     const estadoBI = biFile
-      ? '✅ ' + escF(biFile.name)
+      ? '<i class=sgi-verificar aria-hidden=true></i> ' + escF(biFile.name)
       : (_funcDoc?.urlBI ? 'Já guardado no sistema' : 'Não carregado');
     const estadoCert = certFile
-      ? '✅ ' + escF(certFile.name)
+      ? '<i class=sgi-verificar aria-hidden=true></i> ' + escF(certFile.name)
       : (_funcDoc?.urlCert ? 'Já guardado no sistema' : 'Não carregado');
     const estadoFoto = _fotoBase64 || _funcDoc?.fotoUrl ? 'Disponível' : 'Não carregada';
 
@@ -1693,7 +1694,7 @@ import { esc as escF } from "./core/utils.js";
         .rev-linha strong { color: var(--texto); text-align: right; max-width: 60%; }
       </style>
       <div class="rev-bloco">
-        <div class="rev-titulo">🪪 Identificação Pessoal</div>
+        <div class="rev-titulo"><i class=sgi-cartao aria-hidden=true></i> Identificação Pessoal</div>
         <div class="rev-linha"><span>Nome completo</span><strong>${g('f-nome')}</strong></div>
         <div class="rev-linha"><span>Bilhete de Identidade</span><strong>${g('f-bi')}</strong></div>
         <div class="rev-linha"><span>Data de nascimento</span><strong>${fmtData(g('f-nascimento'))}</strong></div>
@@ -1706,7 +1707,7 @@ import { esc as escF } from "./core/utils.js";
         ${emailLinha}
       </div>
       <div class="rev-bloco">
-        <div class="rev-titulo">💼 Dados Profissionais</div>
+        <div class="rev-titulo"><i class=sgi-maleta aria-hidden=true></i> Dados Profissionais</div>
         <div class="rev-linha"><span>Nº de Agente</span><strong>${g('f-numero')}</strong></div>
         <div class="rev-linha"><span>Data de início</span><strong>${fmtData(g('f-admissao'))}</strong></div>
         <div class="rev-linha"><span>Categoria</span><strong>${g('f-categoria')}</strong></div>
@@ -1716,14 +1717,14 @@ import { esc as escF } from "./core/utils.js";
         <div class="rev-linha"><span>Estado</span><strong>${gTxt('f-estado')}</strong></div>
       </div>
       <div class="rev-bloco">
-        <div class="rev-titulo">🎓 Formação Académica</div>
+        <div class="rev-titulo"><i class=sgi-formacao aria-hidden=true></i> Formação Académica</div>
         <div class="rev-linha"><span>Habilitações</span><strong>${g('f-escolaridade')}</strong></div>
         <div class="rev-linha"><span>A estudar?</span><strong>${estudando === 'true' ? 'Sim' : 'Não'}</strong></div>
         ${cursoInfo}
         ${observacoesLinha}
       </div>
       <div class="rev-bloco">
-        <div class="rev-titulo">📎 Documentos</div>
+        <div class="rev-titulo"><i class=sgi-anexo aria-hidden=true></i> Documentos</div>
         <div class="rev-linha"><span>Fotografia</span><strong>${estadoFoto}</strong></div>
         <div class="rev-linha"><span>Bilhete de Identidade</span><strong>${estadoBI}</strong></div>
         <div class="rev-linha"><span>Certificado</span><strong>${estadoCert}</strong></div>
@@ -1832,7 +1833,7 @@ import { esc as escF } from "./core/utils.js";
 
   window.submeterFormulario = async function() {
     if (!_utilizador || !_funcDocId) {
-      mostrarNotif('❌ Sessão expirada. Por favor, entre novamente no portal.', 'notif-erro');
+      mostrarNotif('Sessão expirada. Por favor, entre novamente no portal.', 'notif-erro');
       return;
     }
 
@@ -1937,7 +1938,7 @@ import { esc as escF } from "./core/utils.js";
 
       // Repor botão (embora o formulário já não seja visível)
       btn.disabled = false;
-      btn.innerHTML = '📤 Confirmar e Submeter Formulário';
+      btn.innerHTML = '<i class=sgi-enviar aria-hidden=true></i> Confirmar e Submeter Formulário';
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
     } catch(e) {
@@ -1945,14 +1946,14 @@ import { esc as escF } from "./core/utils.js";
       const msgErro = (
         e?.message === "NUMERO_DUPLICADO_BACKEND" || e?.message === "BI_DUPLICADO_BACKEND"
       )
-        ? '❌ Conflito detectado no sistema. O número de agente ou BI já foi associado a outro registo.'
+        ? 'Conflito detectado no sistema. O número de agente ou BI já foi associado a outro registo.'
         : e?.code === "permission-denied"
-          ? '❌ O sistema recusou a gravação por permissões insuficientes. Verifique se as regras do Firestore já permitem actualizar a unidade do funcionário.'
-        : '❌ Erro ao guardar os dados. Verifique a ligação e tente novamente.';
+          ? 'O sistema recusou a gravação por permissões insuficientes. Verifique se as regras do Firestore já permitem actualizar a unidade do funcionário.'
+        : 'Erro ao guardar os dados. Verifique a ligação e tente novamente.';
       document.getElementById('msg-submissao').innerHTML =
         `<div class="alerta alerta-erro">${msgErro}</div>`;
       btn.disabled = false;
-      btn.innerHTML = '📤 Confirmar e Submeter Formulário';
+      btn.innerHTML = '<i class=sgi-enviar aria-hidden=true></i> Confirmar e Submeter Formulário';
     }
   };
 

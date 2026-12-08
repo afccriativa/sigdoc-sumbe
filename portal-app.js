@@ -1867,7 +1867,7 @@ function _abrirBase64(base64) {
 }
 
 async function _abrirDocSubcoleccao(funcDocId, tipo, nomeEl) {
-  if (nomeEl) { var orig = nomeEl.innerHTML; nomeEl.innerHTML = '⏳ A carregar…'; }
+  if (nomeEl) { var orig = nomeEl.innerHTML; nomeEl.innerHTML = '<i class=sgi-pendente aria-hidden=true></i> A carregar…'; }
   try {
     var snap = await getDoc(doc(db, 'funcionarios', funcDocId, 'ficheiros', tipo));
     if (!snap.exists()) { notif('Documento não encontrado.', 'notif-erro'); return; }
@@ -1947,7 +1947,7 @@ window.previewFotoPerfil = function(input) {
     notif('Formato não suportado. Use JPG, PNG ou WEBP.', 'notif-erro');
     input.value = ''; return;
   }
-  notif('⏳ A processar foto…', 'notif-ok');
+  notif('A processar foto…', 'notif-ok');
   _comprimirFotoPerfil(file).then(function(base64) {
     _perfilFotoNovaBase64 = base64;
     // Actualizar todos os avatares visíveis na página (inclui card verde do Início no desktop)
@@ -2231,7 +2231,7 @@ window.abrirChatPortal = async function(pedidoId) {
   const chatInput = document.getElementById('chat-input');
   if (chatInput) { chatInput.value = ''; chatInput.style.height = '42px'; }
   overlay.classList.add('aberto');
-  msgsEl.innerHTML = '<div class="chat-vazio">⏳ A carregar…</div>';
+  msgsEl.innerHTML = '<div class="chat-vazio"><i class=sgi-pendente aria-hidden=true></i> A carregar…</div>';
   // Focar com pequeno delay para animação de abertura completar
   setTimeout(() => { if (chatInput) chatInput.focus(); }, 320);
   // Subscrever em tempo real
@@ -2602,7 +2602,7 @@ function renderizarSino() {
     reuniao_confirmada:   { ic: '<svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>', cls: 'conf'   },
     reuniao_recusada:     { ic: '<svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>', cls: 'recus'  },
     mensagem_secretaria:  { ic: '<svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>', cls: 'resp'   },
-    sistema:              { ic: 'ℹ️', cls: 'remarc' },
+    sistema:              { ic: '<i class=sgi-info aria-hidden=true></i>', cls: 'remarc' },
   };
 
   body.innerHTML = _notifCache.map(n => {

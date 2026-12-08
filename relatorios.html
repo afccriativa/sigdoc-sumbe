@@ -171,6 +171,7 @@
     #notif .notif-icon{flex-shrink:0;display:inline-flex}
     @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
   </style>
+  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 
@@ -1260,7 +1261,7 @@
     const cols   = ["Unidade Sanitária","Est. Operacional","Cadastrados","Efectivo Esperado","Cobertura (%)","Nível"];
     const linhas = lista.map(u => {
       const cob = u.esp>0?Math.round(u.cad/u.esp*100):null;
-      const est = cob===null?"Sem meta":cob>=90?"✓ Adequada":cob>=60?"⚠ Parcial":"✗ Crítica";
+      const est = cob===null?"Sem meta":cob>=90?"Adequada":cob>=60?"Parcial":"Crítica";
       return [u.nome, u.estOp, u.cad, u.esp||"—", cob!==null?cob+"%":"—", est];
     });
     if (fmt==="excel") { downloadExcel(cols, linhas, "Relatorio_Cobertura_"+hoje()); notif(I.barChart + " Excel de cobertura gerado"); }
@@ -1902,7 +1903,7 @@
         const periodoLabel = _pLabels[periodoSel] || 'Últimos '+periodoSel+' dias';
         const periodoBadge = periodoSel === '0'
           ? `<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:4px;font-weight:700">▸ ${periodoLabel}</span>`
-          : `<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-weight:700">⚠ ${periodoLabel}</span>`;
+          : `<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-weight:700">${periodoLabel}</span>`;
         const rows = linhasParaHTML(linhas);
         abrirPDF(`
           <h1>${titulo}</h1>
@@ -2003,7 +2004,7 @@
         const periodoLabel = _pLabels[periodoSel] || 'Últimos '+periodoSel+' dias';
         const periodoBadge = periodoSel === '0'
           ? `<span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:4px;font-weight:700">▸ ${periodoLabel}</span>`
-          : `<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-weight:700">⚠ ${periodoLabel}</span>`;
+          : `<span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:4px;font-weight:700">${periodoLabel}</span>`;
         const rows = linhasParaHTML(linhas);
         abrirPDF(`
           <h1>${titulo}</h1>

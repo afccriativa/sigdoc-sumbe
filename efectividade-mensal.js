@@ -165,12 +165,12 @@ function sincronizarLinhas(linhasExistentes) {
 // ── Render principal ────────────────────────────────────────────────────
 function renderCarregando() {
   const body = document.getElementById("efmensal-body");
-  if (body) body.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone">⏳</div><p style="color:var(--txt-2)">A carregar mapa de efectividade…</p></div>`;
+  if (body) body.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone"><i class=sgi-pendente aria-hidden=true></i></div><p style="color:var(--txt-2)">A carregar mapa de efectividade…</p></div>`;
 }
 
 function renderErro(msg) {
   const body = document.getElementById("efmensal-body");
-  if (body) body.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone">⚠️</div><p style="color:var(--txt-2)">${escaparHtml(msg)}</p></div>`;
+  if (body) body.innerHTML = `<div class="vazio-estado" style="padding:32px 18px"><div class="icone"><i class=sgi-aviso aria-hidden=true></i></div><p style="color:var(--txt-2)">${escaparHtml(msg)}</p></div>`;
 }
 
 function render() {
@@ -185,7 +185,7 @@ function render() {
   const linhas = _mapaActual.funcionarios.map((f, i) => linhaHtml(f, i + 1, bloqueado)).join("");
 
   const semFuncionarios = _mapaActual.funcionarios.length === 0
-    ? `<tr><td colspan="6"><div class="vazio-estado" style="padding:24px"><div class="icone">👥</div><p style="color:var(--txt-2)">Sem funcionários nesta unidade.</p></div></td></tr>`
+    ? `<tr><td colspan="6"><div class="vazio-estado" style="padding:24px"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p style="color:var(--txt-2)">Sem funcionários nesta unidade.</p></div></td></tr>`
     : linhas;
 
   body.innerHTML = `
