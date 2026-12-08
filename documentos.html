@@ -4361,7 +4361,12 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
             dataEmissao: _d.dataEmissao || null,
             entidade: "Direcção Municipal de Saúde do Sumbe",
             estado: "emitido",
-            emitidoEm: serverTimestamp()
+            emitidoEm: serverTimestamp(),
+            // Declaração para o banco: o que importa confirmar são os valores
+            ...(_d.tipo === "declaracao-servico" ? {
+              salarioLiquido: Number(_d.salarioLiquido) || null,
+              mesesAdiantamento: Number(_d.mesesAdiantamento) || null
+            } : {})
           });
           _codigoVerifActual = codigoVerif;
         } catch (eVer) {

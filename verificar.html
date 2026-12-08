@@ -121,6 +121,9 @@
     return d && !isNaN(d) ? `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}` : esc(v);
   }
   const ic = (n) => `<i class=sgi-${n} aria-hidden=true></i>`;
+  const kz = (n) => (typeof n === "number" && isFinite(n))
+    ? "AKZ " + n.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\u202f|\u00a0/g, " ") : "";
+  const mesesTxt = (n) => (typeof n === "number" && n > 0) ? (n === 1 ? "1 mês" : n + " meses") : "";
 
   function mostrar(classe, icone, titulo, sub, linhas, nota) {
     const dl = (linhas || []).filter(l => l[1]).map(l => `<div class="lin"><dt>${esc(l[0])}</dt><dd${l[2] ? ' class="mono"' : ""}>${l[1]}</dd></div>`).join("");
@@ -156,6 +159,8 @@
         ["Número", d.numero ? esc(d.numero) : "", true],
         ["Funcionário", esc(d.funcionario)],
         [d.localRotulo || "Local", esc(d.local)],
+        ["Salário líquido declarado", kz(d.salarioLiquido), true],
+        ["Meses de adiantamento", mesesTxt(d.mesesAdiantamento)],
         ["Data de emissão", data(d.dataEmissao) || data(d.emitidoEm)],
         ["Emitido por", esc(d.entidade)],
         ["Código", esc(V.formatarCodigo(c)), true]
@@ -166,7 +171,9 @@
       } else {
         mostrar("ok", "verificar", "Documento autêntico",
           d.estado === "aprovado" ? "Emitido e aprovado pela Direcção Municipal de Saúde do Sumbe." : "Emitido pela Direcção Municipal de Saúde do Sumbe.",
-          linhas, "Confira se o nome, o número e a data coincidem com o papel que tem na mão.");
+          linhas, d.tipo === "declaracao-servico"
+            ? "Confira se o nome, o salário líquido, os meses e a data coincidem com a declaração que tem na mão. Se algum valor for diferente, o papel foi alterado: não o aceite e contacte a Secção de Recursos Humanos."
+            : "Confira se o nome, o número e a data coincidem com o papel que tem na mão.");
       }
     } catch (e) {
       console.warn("Verificação:", e);
