@@ -1,0 +1,134 @@
+/* ══ SIGDOC-SUMBE · Ecrã de entrada (Fase 10 · Dez/2026) ══
+   Costa do Sumbe ilustrada em SVG (sem fotografia: leve e sem direitos de autor)
+   + cartão de vidro fosco com fundo opaco o suficiente para contraste AA.
+   Mantém os ids usados por index-app.js: email-login, senha-login, btn-entrar, msg-erro. */
+
+#ecrã-login {
+  position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 16px 16px; background: #0B3B2C;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B;
+}
+#ecrã-login::after { display: none; } /* grelha antiga */
+
+.lg-cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lg-veu {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 520px 560px at 50% 50%, rgba(6,42,31,.45), rgba(6,42,31,0) 70%),
+    linear-gradient(180deg, rgba(11,59,44,0) 0%, rgba(11,59,44,.18) 55%, rgba(6,42,31,.62) 100%);
+}
+
+/* Um só momento de movimento: o sol a assentar no horizonte ao abrir */
+.lg-sol    { transform-box: fill-box; transform-origin: center; animation: lg-sol 1.6s cubic-bezier(.2,0,0,1) both; }
+.lg-brilho { animation: lg-brilho 1.6s ease-out both; }
+@keyframes lg-sol    { from { transform: translateY(40px); } to { transform: none; } }
+@keyframes lg-brilho { from { opacity: 0; } to { opacity: 1; } }
+
+.lg-centro { position: relative; z-index: 1; width: 100%; display: flex; justify-content: center; flex: 1; align-items: center; }
+
+.lg-cartao {
+  width: 100%; max-width: 440px; padding: 32px;
+  background: rgba(255,255,255,.88);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255,255,255,.65); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(6,42,31,.38), 0 2px 6px rgba(6,42,31,.12);
+  animation: lg-cartao .5s cubic-bezier(.2,0,0,1) .15s both;
+}
+@keyframes lg-cartao { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-cartao { background: rgba(255,255,255,.97); }
+}
+
+.lg-cab { text-align: center; margin-bottom: 24px; }
+.lg-insignia { width: 52px; height: 52px; border-radius: 50%; object-fit: contain; background: #fff; padding: 3px; border: 1px solid #E3E6E1; display: block; margin: 0 auto 10px; }
+.lg-ent-1, .lg-ent-2, .lg-sub { text-wrap: balance; }
+.lg-ent-1 { font-size: 12px; line-height: 16px; color: #5B6660; margin: 0; }
+.lg-ent-2 { font-size: 13px; line-height: 18px; font-weight: 600; color: #0B3B2C; margin: 2px 0 0; }
+.lg-traco { display: block; width: 44px; height: 3px; border-radius: 3px; background: #F5C451; margin: 16px auto; }
+.lg-titulo { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.02em; color: #17201B; margin: 0; }
+.lg-sub { font-size: 14px; line-height: 20px; color: #5B6660; margin: 4px 0 0; }
+
+.lg-campo { margin-bottom: 16px; }
+.lg-campo > label { display: block; font-size: 13px; font-weight: 600; color: #17201B; margin-bottom: 6px; }
+.lg-input { position: relative; }
+.lg-input input {
+  width: 100%; height: 48px; padding: 0 14px 0 42px; box-sizing: border-box;
+  font: 500 15px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B;
+  background: #fff; border: 1px solid #D5DAD3; border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.lg-input input[type="password"], .lg-input input#senha-login { padding-right: 46px; }
+.lg-input input::placeholder { color: #8A938E; font-weight: 400; }
+.lg-input input:focus { outline: none; border-color: #146C4E; box-shadow: 0 0 0 3px rgba(20,108,78,.20); }
+.lg-ic { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: #5B6660; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+#ecrã-login .toggle-senha {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  background: none; border: 0; border-radius: 8px; cursor: pointer; color: #5B6660;
+}
+#ecrã-login .toggle-senha:hover { background: #F4F5F2; color: #17201B; }
+#ecrã-login .toggle-senha svg { width: 18px; height: 18px; }
+#ecrã-login .toggle-senha:focus-visible { outline: 2px solid #146C4E; outline-offset: 0; }
+
+.lg-caps {
+  display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 4px 10px;
+  font-size: 12px; font-weight: 600; color: #92400E; background: #FEF3C7; border-radius: 999px;
+}
+.lg-caps[hidden] { display: none; }
+.lg-caps svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.lg-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 20px; flex-wrap: wrap; }
+.lg-lembrar { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #17201B; cursor: pointer; min-height: 32px; }
+.lg-lembrar input { width: 18px; height: 18px; margin: 0; accent-color: #146C4E; cursor: pointer; }
+.lg-link {
+  background: none; border: 0; padding: 4px 0; cursor: pointer; min-height: 32px;
+  font: 600 13px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; color: #146C4E; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(20,108,78,.35);
+}
+.lg-link:hover { color: #0E563E; text-decoration-color: currentColor; }
+.lg-link:focus-visible, .lg-atalhos a:focus-visible, .lg-lembrar input:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; border-radius: 4px; }
+
+#ecrã-login .btn-entrar {
+  width: 100%; height: 52px; margin: 0; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #146C4E; color: #fff; border: 0; border-radius: 10px; cursor: pointer;
+  font: 700 16px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .01em;
+  box-shadow: 0 6px 16px rgba(20,108,78,.28); transition: background .15s, box-shadow .15s;
+}
+#ecrã-login .btn-entrar:hover { background: #0E563E; transform: none; }
+#ecrã-login .btn-entrar:focus-visible { outline: 3px solid #F5C451; outline-offset: 2px; }
+#ecrã-login .btn-entrar:disabled { opacity: .85; cursor: progress; box-shadow: none; }
+#ecrã-login .btn-entrar .spinner { width: 18px; height: 18px; border-color: rgba(255,255,255,.35); border-top-color: #fff; }
+
+#ecrã-login .msg-erro-login {
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  font-size: 13px; line-height: 18px; font-weight: 500;
+  color: #912018; background: #FEF3F2; border: 1px solid #FECDCA;
+}
+#ecrã-login .msg-erro-login.lg-ok { color: #065F46; background: #ECFDF5; border-color: #A7F3D0; }
+
+.lg-atalhos {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-top: 22px; padding-top: 18px; border-top: 1px solid #E3E6E1;
+}
+.lg-atalhos a { font-size: 13px; font-weight: 600; color: #0B3B2C; text-decoration: none; padding: 6px 2px; }
+.lg-atalhos a:hover { color: #146C4E; text-decoration: underline; text-underline-offset: 3px; }
+.lg-atalhos span { width: 4px; height: 4px; border-radius: 50%; background: #B8C0BA; }
+
+.lg-rodape {
+  position: relative; z-index: 1; margin-top: 20px; text-align: center;
+  font-size: 12px; line-height: 16px; color: rgba(255,255,255,.82); text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+@media (max-width: 480px) {
+  #ecrã-login { justify-content: flex-start; padding: 28px 16px 16px; }
+  .lg-centro { align-items: flex-start; }
+  .lg-cartao { padding: 24px 20px; border-radius: 18px; }
+  .lg-titulo { font-size: 23px; line-height: 28px; }
+  .lg-cab { margin-bottom: 20px; }
+  .lg-atalhos { flex-direction: column; gap: 2px; }
+  .lg-atalhos span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-sol, .lg-brilho, .lg-cartao { animation: none; }
+}

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="core/tema-index.css"/>
   <link rel="stylesheet" href="core/icones.css">
+  <link rel="stylesheet" href="core/login.css">
 </head>
 <body>
 
@@ -28,65 +29,142 @@
   </div>
 </div>
 
-<!-- LOGIN -->
+<!-- LOGIN (Fase 10: costa do Sumbe ilustrada + cartão de vidro fosco) -->
 <div id="ecrã-login">
-  <div class="login-shell">
+  <svg class="lg-cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lg-ceu" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#062A1F"/>
+        <stop offset=".34" stop-color="#0B3B2C"/>
+        <stop offset=".55" stop-color="#2F5A47"/>
+        <stop offset=".63" stop-color="#9C7A4A"/>
+        <stop offset=".67" stop-color="#E7AE5B"/>
+      </linearGradient>
+      <radialGradient id="lg-brilho" cx="1030" cy="600" r="520" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#FFD987" stop-opacity=".85"/>
+        <stop offset=".25" stop-color="#F5C451" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#F5C451" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lg-mar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3D6058"/>
+        <stop offset=".25" stop-color="#1B4A45"/>
+        <stop offset="1" stop-color="#06261C"/>
+      </linearGradient>
+      <linearGradient id="lg-falesia" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8A3B22"/>
+        <stop offset=".55" stop-color="#5A2717"/>
+        <stop offset="1" stop-color="#2A130C"/>
+      </linearGradient>
+      <linearGradient id="lg-falesia2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4A1E12"/>
+        <stop offset="1" stop-color="#150A06"/>
+      </linearGradient>
+      <g id="lg-palmeira">
+        <path d="M0 0 C 6 -60, 4 -120, -10 -190" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+        <g transform="translate(-10 -190)" fill="currentColor">
+          <path d="M0 0 C 30 -22, 74 -20, 118 6 C 76 -6, 36 -4, 0 0 Z"/>
+          <path d="M0 0 C 26 -34, 62 -52, 104 -50 C 66 -38, 32 -24, 0 0 Z"/>
+          <path d="M0 0 C 4 -38, 22 -66, 50 -84 C 32 -58, 14 -30, 0 0 Z"/>
+          <path d="M0 0 C -28 -22, -72 -22, -114 4 C -72 -8, -34 -6, 0 0 Z"/>
+          <path d="M0 0 C -24 -34, -58 -50, -98 -46 C -62 -36, -30 -22, 0 0 Z"/>
+          <path d="M0 0 C 22 6, 50 30, 66 66 C 44 34, 20 14, 0 0 Z"/>
+          <path d="M0 0 C -22 8, -46 34, -58 70 C -40 38, -20 16, 0 0 Z"/>
+        </g>
+      </g>
+      <filter id="lg-grao" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/>
+      </filter>
+    </defs>
+  
+    <rect width="1440" height="900" fill="url(#lg-ceu)"/>
+    <rect class="lg-brilho" width="1440" height="900" fill="url(#lg-brilho)"/>
+    <circle class="lg-sol" cx="1030" cy="604" r="64" fill="#FFE3A3"/>
+  
+    <!-- Atlântico -->
+    <rect y="600" width="1440" height="300" fill="url(#lg-mar)"/>
+    <g stroke="#FFD987" stroke-linecap="round" fill="none">
+      <path d="M930 616 H1130" stroke-width="3" opacity=".55"/>
+      <path d="M960 632 H1100" stroke-width="2.5" opacity=".45"/>
+      <path d="M900 652 H1160" stroke-width="2" opacity=".3"/>
+      <path d="M985 676 H1075" stroke-width="2" opacity=".3"/>
+      <path d="M860 706 H1200" stroke-width="1.5" opacity=".16"/>
+      <path d="M940 744 H1120" stroke-width="1.5" opacity=".12"/>
+    </g>
+  
+    <!-- Sumbe ao longe, na linha do horizonte -->
+    <g fill="#0E2E26" opacity=".75">
+      <path d="M760 600 v-6 h12 v-5 h9 v8 h15 v-11 h10 v11 h16 v-6 h13 v6 h22 v-9 h8 v9 h20 v-4 h30 v4 h40 V600 Z"/>
+    </g>
+  
+    <!-- Falésias vermelhas -->
+    <path d="M0 470 C 60 455, 120 462, 170 448 C 230 432, 270 452, 320 470 C 380 492, 430 520, 470 560 C 510 590, 560 606, 620 632 C 680 660, 720 760, 760 900 L0 900 Z" fill="url(#lg-falesia)"/>
+    <path d="M0 560 C 90 540, 170 552, 250 584 C 330 616, 400 640, 470 690 C 530 740, 570 800, 600 900 L0 900 Z" fill="url(#lg-falesia2)"/>
+    <path d="M170 448 C 190 500, 200 560, 236 600 M320 470 C 330 520, 350 560, 390 600" stroke="#2A130C" stroke-width="3" fill="none" opacity=".35"/>
+  
+    <path d="M612 630 C 660 650, 700 700, 730 790" stroke="#E8D9B8" stroke-width="2" fill="none" opacity=".18"/>
+    <!-- Praia e primeiro plano à direita -->
+    <path d="M1440 760 C 1330 742, 1230 752, 1140 790 C 1080 816, 1030 850, 980 900 L1440 900 Z" fill="#071D15"/>
+  
+    <!-- Palmeiras -->
+    <g color="#071D15">
+      <use href="#lg-palmeira" transform="translate(212 470) scale(1.05)"/>
+      <use href="#lg-palmeira" transform="translate(286 492) scale(.72) rotate(6)"/>
+      <use href="#lg-palmeira" transform="translate(1300 776) scale(1.5) rotate(-4)"/>
+      <use href="#lg-palmeira" transform="translate(1196 800) scale(1.1) rotate(5)"/>
+    </g>
+  
+    <rect width="1440" height="900" filter="url(#lg-grao)"/>
+  </svg>
+  
+  <div class="lg-veu" aria-hidden="true"></div>
 
-    <div class="login-card">
+  <main class="lg-centro">
+    <form class="lg-cartao" id="form-login" novalidate onsubmit="event.preventDefault(); fazerLogin();">
+      <header class="lg-cab">
+        <img class="lg-insignia" src="insignia.jpeg" alt="Insígnia da República de Angola" width="52" height="52"/>
+        <p class="lg-ent-1">República de Angola · Governo Provincial do Cuanza Sul</p>
+        <p class="lg-ent-2">Direcção Municipal da Saúde do Sumbe</p>
+        <span class="lg-traco" aria-hidden="true"></span>
+        <h1 class="lg-titulo">Entrar no SIGDOC</h1>
+        <p class="lg-sub">Gestão documental e de recursos humanos</p>
+      </header>
 
-      <!-- PAINEL ESQUERDO — IDENTIDADE INSTITUCIONAL -->
-      <div class="login-panel-esq">
-        <div class="login-panel-esq-inner">
-          <div class="login-panel-brand">
-            <div class="login-emblema"><i class=sgi-unidade aria-hidden=true></i></div>
-            <div>
-              <h1>SIGDOC-SUMBE</h1>
-              <p>Direcção Municipal da Saúde do Sumbe<br>Cuanza Sul, Angola</p>
-            </div>
-          </div>
-          <div class="login-panel-info">
-            <span>Acesso Seguro</span>
-            <span>Acesso reservado a perfis autorizados da plataforma SIGDOC.</span>
-            <span>Em caso de falha de acesso, contacte a equipa administrativa.</span>
-          </div>
+      <div class="lg-campo">
+        <label for="email-login">E-mail</label>
+        <div class="lg-input">
+          <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input type="email" id="email-login" name="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="nome@saude.gov.ao" required/>
         </div>
       </div>
 
-      <!-- PAINEL DIREITO — FORMULÁRIO -->
-      <div class="login-panel-dir">
-        <div class="login-welcome">
-          <h2>Bem-vindo</h2>
-          <p>Insira as suas credenciais para aceder ao sistema</p>
+      <div class="lg-campo">
+        <label for="senha-login">Senha</label>
+        <div class="lg-input">
+          <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input type="password" id="senha-login" name="senha" autocomplete="current-password" placeholder="A sua senha" required aria-describedby="lg-caps"/>
+          <button class="toggle-senha" type="button" onclick="toggleSenha()" aria-label="Mostrar senha"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
-
-        <div class="login-form">
-          <div class="campo-login">
-            <label for="email-login">Endereço de e-mail</label>
-            <div class="input-wrap">
-              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-              <input type="email" id="email-login" placeholder="utilizador@saude.gov.ao" autocomplete="email"/>
-            </div>
-          </div>
-          <div class="campo-login">
-            <label for="senha-login">Senha</label>
-            <div class="input-wrap">
-              <span class="input-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <input type="password" id="senha-login" placeholder="••••••••" autocomplete="current-password"/>
-              <button class="toggle-senha" type="button" onclick="toggleSenha()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-            </div>
-          </div>
-          <button class="btn-entrar" id="btn-entrar" onclick="fazerLogin()">Entrar no Sistema →</button>
-          <div class="msg-erro-login" id="msg-erro"></div>
-        </div>
-
-        <div class="rodape-login">
-          Sistema Integrado de Gestão Documental e Recursos Humanos<br>
-          © 2026 · Governo Provincial do Cuanza Sul ©afccriativa
-        </div>
+        <p class="lg-caps" id="lg-caps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Caps Lock está activado</p>
       </div>
 
-    </div>
-  </div>
+      <div class="lg-linha">
+        <label class="lg-lembrar"><input type="checkbox" id="lg-lembrar"/> Lembrar o meu e-mail</label>
+        <button type="button" class="lg-link" onclick="recuperarSenhaLogin()">Esqueci-me da senha</button>
+      </div>
+
+      <button class="btn-entrar" id="btn-entrar" type="submit">Entrar</button>
+      <div class="msg-erro-login" id="msg-erro" role="alert"></div>
+
+      <nav class="lg-atalhos" aria-label="Outros acessos">
+        <a href="portal.html">Portal do Funcionário</a>
+        <span aria-hidden="true"></span>
+        <a href="verificar.html">Verificar um documento</a>
+      </nav>
+    </form>
+  </main>
+
+  <footer class="lg-rodape">© 2026 Direcção Municipal da Saúde do Sumbe · Desenvolvido por AFC CRIATIVA</footer>
 </div>
 
 <!-- PAINEL -->

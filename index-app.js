@@ -323,7 +323,7 @@ window.toggleSenha = function() {
   const btn = document.querySelector(".toggle-senha");
   const mostrar = i.type === "password";
   i.type = mostrar ? "text" : "password";
-  if (btn) btn.innerHTML = mostrar ? _SVG_OLHO_FECHADO : _SVG_OLHO_ABERTO;
+  if (btn) { btn.innerHTML = mostrar ? _SVG_OLHO_FECHADO : _SVG_OLHO_ABERTO; btn.setAttribute("aria-label", mostrar ? "Esconder senha" : "Mostrar senha"); }
 };
 
 onAuthStateChanged(auth, async u => {
@@ -342,11 +342,16 @@ window.fazerLogin = async function() {
   if (!email || !senha) { mostrarErro("Preencha o e-mail e a senha."); return; }
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> A entrar...';
-  err.style.display = "none";
+  err.style.display = "none"; err.classList.remove("lg-ok");
   try {
     await signInWithEmailAndPassword(auth, email, senha);
+    // Fase 10: "Lembrar o meu e-mail" (só o e-mail; a senha nunca é guardada)
+    try {
+      if (document.getElementById("lg-lembrar")?.checked) localStorage.setItem("sigdoc.login.email", email);
+      else localStorage.removeItem("sigdoc.login.email");
+    } catch (_) {}
   } catch(e) {
-    btn.disabled = false; btn.innerHTML = "Entrar no Sistema →";
+    btn.disabled = false; btn.innerHTML = "Entrar";
     const m = { "auth/user-not-found":"E-mail ou senha incorrectos.",
                 "auth/wrong-password":"E-mail ou senha incorrectos.",
                 "auth/invalid-credential":"E-mail ou senha incorrectos.",
@@ -356,8 +361,50 @@ window.fazerLogin = async function() {
   }
 };
 
-document.getElementById("senha-login").addEventListener("keydown", e => { if(e.key==="Enter") window.fazerLogin(); });
-document.getElementById("email-login").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("senha-login").focus(); });
+// Fase 10: o formulário trata do Enter na senha (submit); no e-mail, Enter passa à senha.
+document.getElementById("email-login").addEventListener("keydown", e => { if(e.key==="Enter") { e.preventDefault(); document.getElementById("senha-login").focus(); } });
+
+// Aviso de Caps Lock (causa comum de "a senha não entra")
+(function () {
+  const senha = document.getElementById("senha-login"), aviso = document.getElementById("lg-caps");
+  if (!senha || !aviso) return;
+  const ver = (e) => { if (e.getModifierState) aviso.hidden = !e.getModifierState("CapsLock"); };
+  senha.addEventListener("keydown", ver); senha.addEventListener("keyup", ver);
+  senha.addEventListener("blur", () => { aviso.hidden = true; });
+})();
+
+// "Lembrar o meu e-mail": repõe o e-mail guardado neste computador
+(function () {
+  try {
+    const guardado = localStorage.getItem("sigdoc.login.email");
+    if (guardado) {
+      document.getElementById("email-login").value = guardado;
+      const c = document.getElementById("lg-lembrar"); if (c) c.checked = true;
+    }
+  } catch (_) {}
+})();
+
+// "Esqueci-me da senha": envia o link de redefinição do Firebase para o e-mail escrito.
+// A resposta é sempre a mesma, exista ou não a conta (não revela quem está registado).
+window.recuperarSenhaLogin = async function () {
+  const email = document.getElementById("email-login").value.trim();
+  const err = document.getElementById("msg-erro");
+  err.classList.remove("lg-ok");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    mostrarErro("Escreva primeiro o seu e-mail no campo acima e volte a carregar em «Esqueci-me da senha».");
+    document.getElementById("email-login").focus();
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+  } catch (e) {
+    if (e?.code === "auth/network-request-failed") { mostrarErro("Sem ligação à Internet."); return; }
+    if (e?.code === "auth/too-many-requests") { mostrarErro("Muitos pedidos seguidos. Aguarde alguns minutos."); return; }
+    // outros erros (ex.: conta inexistente) recebem a mesma resposta neutra
+  }
+  err.textContent = "Se este e-mail tiver conta no SIGDOC, vai receber dentro de minutos um link para definir uma nova senha. Veja também a pasta de spam.";
+  err.classList.add("lg-ok"); err.style.display = "block";
+};
 
 window.fazerLogout = function() {
   mostrarNotif(
@@ -971,7 +1018,7 @@ function mostrarLogin() {
   document.getElementById("ecrã-painel").style.display="none";
   document.getElementById("ecrã-login").style.display="flex";
   const b = document.getElementById("btn-entrar");
-  b.disabled=false; b.innerHTML="Entrar no Sistema →";
+  b.disabled=false; b.innerHTML="Entrar";
   utilizadorActual=null; perfilActual=null;
   limparPainelChefeUnidade();
 }
