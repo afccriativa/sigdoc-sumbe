@@ -1,5 +1,6 @@
 /* ══ SIGDOC-SUMBE · Ecrã de entrada (Fase 10 · Dez/2026) ══
-   Costa do Sumbe ilustrada em SVG (sem fotografia: leve e sem direitos de autor)
+   Ilustração original em SVG: processos clínicos, linha de ECG que se transforma num
+   indicador a subir (saúde + gestão). Sem fotografia: leve e sem direitos de autor.
    + cartão de vidro fosco com fundo opaco o suficiente para contraste AA.
    Mantém os ids usados por index-app.js: email-login, senha-login, btn-entrar, msg-erro. */
 
@@ -15,15 +16,15 @@
 .lg-veu {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 520px 560px at 50% 50%, rgba(6,42,31,.45), rgba(6,42,31,0) 70%),
+    radial-gradient(ellipse 520px 560px at 50% 50%, rgba(6,42,31,.35), rgba(6,42,31,0) 70%),
     linear-gradient(180deg, rgba(11,59,44,0) 0%, rgba(11,59,44,.18) 55%, rgba(6,42,31,.62) 100%);
 }
 
-/* Um só momento de movimento: o sol a assentar no horizonte ao abrir */
-.lg-sol    { transform-box: fill-box; transform-origin: center; animation: lg-sol 1.6s cubic-bezier(.2,0,0,1) both; }
-.lg-brilho { animation: lg-brilho 1.6s ease-out both; }
-@keyframes lg-sol    { from { transform: translateY(40px); } to { transform: none; } }
-@keyframes lg-brilho { from { opacity: 0; } to { opacity: 1; } }
+/* Um só momento de movimento: a linha de ECG desenha-se ao abrir e termina na seta */
+.lg-ecg path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: lg-ecg 2.2s cubic-bezier(.45,0,.2,1) .2s forwards; }
+.lg-seta { opacity: 0; animation: lg-seta .3s ease-out 2.3s forwards; }
+@keyframes lg-ecg  { to { stroke-dashoffset: 0; } }
+@keyframes lg-seta { to { opacity: 1; } }
 
 .lg-centro { position: relative; z-index: 1; width: 100%; display: flex; justify-content: center; flex: 1; align-items: center; }
 
@@ -120,6 +121,8 @@
   font-size: 12px; line-height: 16px; color: rgba(255,255,255,.82); text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
 
+/* No telemóvel o cartão ocupa o centro: só fica a linha de ECG e o fundo */
+@media (max-width: 760px) { .lg-esq, .lg-dir { display: none; } }
 @media (max-width: 480px) {
   #ecrã-login { justify-content: flex-start; padding: 28px 16px 16px; }
   .lg-centro { align-items: flex-start; }
@@ -130,5 +133,6 @@
   .lg-atalhos span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lg-sol, .lg-brilho, .lg-cartao { animation: none; }
+  .lg-cartao, .lg-seta { animation: none; opacity: 1; }
+  .lg-ecg path[pathLength] { animation: none; stroke-dashoffset: 0; }
 }
