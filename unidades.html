@@ -2830,6 +2830,16 @@ function dataArquivoHoje(){
   return `${yyyy}-${mm}-${dd}`;
 }
 
+// ── Fase 5d: registo dos relatórios gerados nesta página (auditoria) ──
+function registarRelUnidades(relatorio, formato, registos){
+  const pills = (document.getElementById('filtros-activos-pills')?.textContent || '').replace(/\s+/g,' ').trim();
+  const filtros = { 'Foco': (typeof rotuloFocoActual === 'function' ? rotuloFocoActual() : '') };
+  if (pills) filtros['Filtros activos'] = pills;
+  import('./core/registo-relatorios.js')
+    .then(m => m.registarRelatorio({ relatorio, formato, registos, filtros, pagina: 'unidades' }))
+    .catch(() => {});
+}
+
 function downloadExcelLista(colunas, linhas, nomeArquivo){
   const bom = "\uFEFF";
   const sep = "\t";
@@ -3203,6 +3213,7 @@ window.exportarListaExcel = function(){
     mostrarToast('Não há resultados filtrados para exportar.','#d97706');
     return;
   }
+  registarRelUnidades('Lista Consolidada de Unidades', 'Excel', ULTIMA_LISTA_FILTRADA.length);
   downloadExcelLista(
     colunasListaExport(),
     linhasListaExport(ULTIMA_LISTA_FILTRADA),
@@ -3216,6 +3227,7 @@ window.exportarListaPDF = function(){
     mostrarToast('Não há resultados filtrados para exportar.','#d97706');
     return;
   }
+  registarRelUnidades('Lista Consolidada de Unidades', 'PDF', ULTIMA_LISTA_FILTRADA.length);
   const linhas = linhasListaExport(ULTIMA_LISTA_FILTRADA)
     .map(l => `<tr>${l.map(c => `<td>${escapeHTMLUnidades(c)}</td>`).join('')}</tr>`)
     .join('');
@@ -4631,6 +4643,7 @@ window.batchExportarExcel = function(){
     return;
   }
   const seleccao = TODAS_UNIDADES.filter(u => SELECCIONADAS.has(u.id));
+  registarRelUnidades('Selecção de Unidades', 'Excel', seleccao.length);
   downloadExcelLista(
     colunasListaExport(),
     linhasListaExport(seleccao),

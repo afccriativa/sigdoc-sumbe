@@ -542,7 +542,7 @@
     <div class="topbar-actions">
       <button class="btn-exp btn-xls pronto" id="btn-xls" onclick="window._exportarExcel()"><i data-lucide="file-spreadsheet"></i> Exportar Excel</button>
       <button class="btn-exp btn-pdf pronto" id="btn-pdf" onclick="window._exportarPDF()"><i data-lucide="file-text"></i> Relatório PDF</button>
-      <button class="btn-exp btn-prn pronto" id="btn-prn" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
+      <button class="btn-exp btn-prn pronto" id="btn-prn" onclick="window._imprimirEstatisticas ? window._imprimirEstatisticas() : window.print()"><i data-lucide="printer"></i> Imprimir</button>
       <span class="badge-perfil" id="badge-perfil">—</span>
     </div>
   </header>
@@ -1809,8 +1809,20 @@ import { esc as escHtml } from "./core/utils.js";
   // ════════════════════════════════════════════════════════
   //  EXPORTAÇÃO MULTI-FORMATO (EXCEL & PDF)
   // ════════════════════════════════════════════════════════
+  // ── Fase 5d: registo dos relatórios gerados nesta página (auditoria) ──
+  function _registarRelEst(formato) {
+    const periodo = document.querySelector('#periodo-global-wrap .pg-range-display')?.textContent.replace(/\s+/g,' ').trim() || '';
+    import('./core/registo-relatorios.js').then(m => {
+      const filtros = m.lerFiltros(document.getElementById('filtros-wrap'));
+      if (periodo) filtros['Período'] = periodo;
+      return m.registarRelatorio({ relatorio: 'Estatísticas avançadas', formato, registos: (_funcsFiltrados || []).length, filtros, pagina: 'estatisticas' });
+    }).catch(() => {});
+  }
+  window._imprimirEstatisticas = function() { _registarRelEst('Impressão'); window.print(); };
+
   window._exportarExcel = function() {
     if (typeof XLSX === 'undefined') { notif('Erro: Biblioteca Excel não carregada'); return; }
+    _registarRelEst('Excel');
     
     const wb = XLSX.utils.book_new();
     const dataStr = new Date().toISOString().slice(0,10);
@@ -1892,6 +1904,7 @@ import { esc as escHtml } from "./core/utils.js";
 
   window._exportarPDF = function() {
     if (typeof html2pdf === 'undefined') { notif('Erro: Biblioteca PDF não carregada'); return; }
+    _registarRelEst('PDF');
     
     notif('A gerar PDF... aguarde.');
     const element = document.getElementById('ecra-principal');

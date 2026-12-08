@@ -237,6 +237,7 @@
     .badge-LOGIN{background:var(--purple-dim);color:var(--purple)}
     .badge-LOGOUT{background:rgba(23,32,27,0.118);color:var(--txt-muted)}
     .badge-VER_FICHA{background:rgba(245,158,11,.15);color:#B45309;border:1px solid rgba(245,158,11,.3)}
+    .badge-RELATORIO{background:rgba(14,116,144,.10);color:#0E7490;border:1px solid rgba(14,116,144,.25)}
     .badge-VER_DOCUMENTO{background:rgba(245,158,11,.12);color:#B45309;border:1px solid rgba(245,158,11,.25)}
 
     .doc-tipo{font-size:12px;color:var(--txt)}
@@ -1057,6 +1058,9 @@
               <option value="VER_FICHA">Consulta de Ficha</option>
               <option value="VER_DOCUMENTO">Consulta de Documento</option>
             </optgroup>
+            <optgroup label="Relatórios">
+              <option value="RELATORIO">Relatório gerado</option>
+            </optgroup>
             <optgroup label="Secretaria — Pedidos">
               <option value="PEDIDO_NOVO">Pedido Aberto</option>
               <option value="PEDIDO_RESPOSTA">Resposta no Pedido</option>
@@ -1860,7 +1864,7 @@ import { esc as escAud } from "./core/utils.js";
     return {
       GERAR:"#1D4ED8", APROVAR:"#067647", REJEITAR:"#B42318",
       LOGIN:"#6D28D9", LOGOUT:"#5B6660",
-      VER_FICHA:"#B45309", VER_DOCUMENTO:"#B45309",
+      VER_FICHA:"#B45309", VER_DOCUMENTO:"#B45309", RELATORIO:"#0E7490",
       PEDIDO_NOVO:"#4338CA", PEDIDO_RESPOSTA:"#0E7490", PEDIDO_FECHADO:"#5B6660",
       REUNIAO_PEDIDO:"#6D28D9", REUNIAO_CONFIRMADA:"#067647",
       REUNIAO_RECUSADA:"#B42318", REUNIAO_REMARCADA:"#B45309", REUNIAO_REALIZADA:"#067647"
@@ -1882,7 +1886,7 @@ import { esc as escAud } from "./core/utils.js";
     return {
       GERAR:"Gerar", APROVAR:"Aprovar", REJEITAR:"Rejeitar",
       LOGIN:"Login", LOGOUT:"Logout",
-      VER_FICHA:"Ver Ficha", VER_DOCUMENTO:"Ver Documento",
+      VER_FICHA:"Ver Ficha", VER_DOCUMENTO:"Ver Documento", RELATORIO:"Relatório",
       PEDIDO_NOVO:"Pedido Aberto", PEDIDO_RESPOSTA:"Resposta", PEDIDO_FECHADO:"Encerrado",
       REUNIAO_PEDIDO:"Reunião Solicitada", REUNIAO_CONFIRMADA:"Confirmada",
       REUNIAO_RECUSADA:"Recusada", REUNIAO_REMARCADA:"Remarcada", REUNIAO_REALIZADA:"Realizada"
@@ -2919,6 +2923,7 @@ import { esc as escAud } from "./core/utils.js";
     LOGOUT:             "Sessão terminada",
     VER_FICHA:          "Consulta de ficha de funcionário",
     VER_DOCUMENTO:      "Consulta de documento",
+    RELATORIO:          "Relatório exportado ou impresso (formato, filtros e nº de registos na observação)",
     PEDIDO_NOVO:        "Novo pedido aberto na secretaria",
     PEDIDO_RESPOSTA:    "Resposta adicionada ao pedido",
     PEDIDO_FECHADO:     "Pedido encerrado",

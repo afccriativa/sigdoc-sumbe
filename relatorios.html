@@ -950,7 +950,26 @@
   // ════════════════════════════════════════════════════════
   //  EXPORTAR EXCEL (TSV abre directamente no Excel)
   // ════════════════════════════════════════════════════════
+  // ── Fase 5d: registo de cada relatório exportado (auditoria) ──
+  // O cartão é guardado no clique: alguns relatórios carregam dados antes de exportar
+  // e desactivam o botão, o que faz perder o foco.
+  let _relCtx = null;
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest(".btn-exp");
+    if (!b) return;
+    let c = b; while (c && !(c.querySelector && c.querySelector(".rel-titulo"))) c = c.parentElement;
+    _relCtx = { card: c, t: Date.now() };
+  }, true);
+  function _registarRel(formato, registos, nomeAlt) {
+    const card = (_relCtx && Date.now() - _relCtx.t < 120000) ? _relCtx.card : null;
+    const titulo = card?.querySelector(".rel-titulo")?.textContent.trim() || nomeAlt || "Relatório";
+    import("./core/registo-relatorios.js")
+      .then(m => m.registarRelatorio({ relatorio: titulo, formato, registos, filtros: m.lerFiltros(card), pagina: "relatorios" }))
+      .catch(() => {});
+  }
+
   function downloadExcel(colunas, linhas, nomeArquivo) {
+    _registarRel("Excel", linhas.length, nomeArquivo);
     const bom   = "\uFEFF"; // BOM UTF-8 para Excel reconhecer acentos
     const sep   = "\t";
     const header = colunas.join(sep);
@@ -965,6 +984,7 @@
   }
 
   function downloadCSV(colunas, linhas, nomeArquivo) {
+    _registarRel("CSV", linhas.length, nomeArquivo);
     const bom  = "\uFEFF";
     const esc  = v => { const s = String(v ?? ""); return s.includes(",") || s.includes('"') || s.includes("\n") ? `"${s.replace(/"/g,'""')}"` : s; };
     const rows = [colunas, ...linhas].map(l => l.map(esc).join(","));
@@ -1009,6 +1029,7 @@
   });
 
   function abrirPDF(html, titulo) {
+    _registarRel("PDF", ((String(html).match(/<tbody[\s\S]*?<\/tbody>/g) || []).join("").match(/<tr[\s>]/g) || []).length || null, titulo);
     const tituloSeguro = escapeHTML(titulo);
     const fullHTML = `<!DOCTYPE html><html lang="pt"><head>
       <meta charset="UTF-8"/>
