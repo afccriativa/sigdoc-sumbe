@@ -90,7 +90,7 @@
 
   // Onde fica o QR em cada modelo (sítio que não toca em texto nem assinaturas).
   var POSICOES = [
-    { sel: ".gm-pagina",  primeira: true,  css: "right:12mm;bottom:6mm;", lado: 18 }, // Guia Médica: só a 1.ª página
+    { sel: ".gm-pagina",  primeira: true,  css: "right:12mm;top:10mm;",   lado: 18 }, // Guia Médica: canto superior direito da 1.ª página, longe da assinatura e do carimbo do médico
     { sel: ".ds-pagina",  primeira: true,  css: "right:12mm;bottom:8mm;", lado: 18 }, // Declaração
     { sel: ".doc-metade .doc-ass-col.esquerda", primeira: false, emLinha: true, lado: 14 } // Guia de Férias: por baixo da data de apresentação, nas duas vias
   ];
