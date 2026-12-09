@@ -345,10 +345,10 @@ window.fazerLogin = async function() {
   err.style.display = "none"; err.classList.remove("lg-ok");
   try {
     await signInWithEmailAndPassword(auth, email, senha);
-    // Fase 10: "Lembrar o meu e-mail" (só o e-mail; a senha nunca é guardada)
+    // Fase 10c: "Lembrar-me neste computador" (e-mail e nome abreviado; a senha nunca é guardada)
     try {
       if (document.getElementById("lg-lembrar")?.checked) localStorage.setItem("sigdoc.login.email", email);
-      else localStorage.removeItem("sigdoc.login.email");
+      else { localStorage.removeItem("sigdoc.login.email"); localStorage.removeItem("sigdoc.login.nome"); }
     } catch (_) {}
   } catch(e) {
     btn.disabled = false; btn.innerHTML = "Entrar";
@@ -373,16 +373,52 @@ document.getElementById("email-login").addEventListener("keydown", e => { if(e.k
   senha.addEventListener("blur", () => { aviso.hidden = true; });
 })();
 
-// "Lembrar o meu e-mail": repõe o e-mail guardado neste computador
-(function () {
-  try {
-    const guardado = localStorage.getItem("sigdoc.login.email");
-    if (guardado) {
-      document.getElementById("email-login").value = guardado;
-      const c = document.getElementById("lg-lembrar"); if (c) c.checked = true;
-    }
-  } catch (_) {}
-})();
+// Fase 10c: conta lembrada neste computador (cartão com nome abreviado e e-mail mascarado)
+function _lgNomeAbreviado(nome) {
+  const p = String(nome || "").trim().split(/\s+/).filter(Boolean);
+  return p.length > 1 ? p[0] + " " + p[p.length - 1] : (p[0] || "");
+}
+function _lgIniciais(txt) {
+  const p = String(txt || "").trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return "?";
+  return ((p[0][0] || "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+}
+function _lgMascararEmail(email) {
+  const [loc, dom] = String(email || "").split("@");
+  if (!dom) return email || "";
+  const ver = Math.max(1, Math.min(7, Math.ceil(loc.length / 2)));
+  return loc.slice(0, ver) + "•••@" + dom;
+}
+function aplicarContaLembrada() {
+  let email = "", nome = "";
+  try { email = localStorage.getItem("sigdoc.login.email") || ""; nome = localStorage.getItem("sigdoc.login.nome") || ""; } catch (_) {}
+  const cartao = document.getElementById("lg-conta"), campo = document.getElementById("lg-campo-email");
+  const outra = document.getElementById("lg-outra"), lembrar = document.getElementById("lg-lembrar");
+  const inp = document.getElementById("email-login"), senha = document.getElementById("senha-login");
+  if (!cartao || !campo || !inp) return;
+  if (senha) senha.value = "";
+  if (email) {
+    inp.value = email;
+    if (lembrar) lembrar.checked = true;
+    document.getElementById("lg-conta-nome").textContent = nome || email.split("@")[0];
+    document.getElementById("lg-conta-mail").textContent = _lgMascararEmail(email);
+    document.getElementById("lg-conta-av").textContent = _lgIniciais(nome || email);
+    cartao.hidden = false; campo.hidden = true; if (outra) outra.hidden = false;
+  } else {
+    cartao.hidden = true; campo.hidden = false; if (outra) outra.hidden = true;
+  }
+}
+window.usarOutraConta = function () {
+  try { localStorage.removeItem("sigdoc.login.email"); localStorage.removeItem("sigdoc.login.nome"); } catch (_) {}
+  const inp = document.getElementById("email-login"), lembrar = document.getElementById("lg-lembrar");
+  const err = document.getElementById("msg-erro");
+  if (inp) inp.value = "";
+  if (lembrar) lembrar.checked = false;
+  if (err) { err.style.display = "none"; err.classList.remove("lg-ok"); }
+  aplicarContaLembrada();
+  inp?.focus();
+};
+aplicarContaLembrada();
 
 // "Esqueci-me da senha": envia o link de redefinição do Firebase para o e-mail escrito.
 // A resposta é sempre a mesma, exista ou não a conta (não revela quem está registado).
@@ -509,6 +545,11 @@ async function mostrarPainel(u, d) {
   const roles = perfilDoc.roles || [];
   document.getElementById("ecrã-login").style.display = "none";
   document.getElementById("ecrã-painel").style.display = "flex";
+  try {
+    const _lem = localStorage.getItem("sigdoc.login.email");
+    if (_lem && u.email && _lem.toLowerCase() === u.email.toLowerCase() && perfilDoc.nome)
+      localStorage.setItem("sigdoc.login.nome", _lgNomeAbreviado(perfilDoc.nome));
+  } catch (_) {}
   const _avatarInic = (perfilDoc.nome||u.email)[0].toUpperCase();
   document.getElementById("avatar-utilizador").textContent = _avatarInic;
   document.getElementById("avatar-sb").textContent = _avatarInic;
@@ -1019,6 +1060,7 @@ function mostrarLogin() {
   document.getElementById("ecrã-login").style.display="flex";
   const b = document.getElementById("btn-entrar");
   b.disabled=false; b.innerHTML="Entrar";
+  aplicarContaLembrada();
   utilizadorActual=null; perfilActual=null;
   limparPainelChefeUnidade();
 }

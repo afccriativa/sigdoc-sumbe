@@ -29,165 +29,124 @@
   </div>
 </div>
 
-<!-- LOGIN (Fase 10: ilustração saúde + gestão — processos, ECG que sobe como indicador — e cartão de vidro fosco) -->
+<!-- LOGIN (Fase 10c: painel do formulário + ilustração de saúde e gestão; conta lembrada neste computador) -->
 <div id="ecrã-login">
-  <svg class="lg-cena" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="lg-fundo" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0E4433"/>
-        <stop offset=".6" stop-color="#0B3B2C"/>
-        <stop offset="1" stop-color="#05251B"/>
-      </linearGradient>
-      <radialGradient id="lg-luz" cx="720" cy="430" r="620" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#1F8A63" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#1F8A63" stop-opacity="0"/>
-      </radialGradient>
-      <pattern id="lg-pontos" width="28" height="28" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1.3" fill="#FFFFFF" opacity=".07"/>
-      </pattern>
-      <linearGradient id="lg-pasta" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1E8A62"/><stop offset="1" stop-color="#0F5A40"/>
-      </linearGradient>
-      <linearGradient id="lg-pasta-tras" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#166F50"/><stop offset="1" stop-color="#0B4A34"/>
-      </linearGradient>
-      <linearGradient id="lg-livro" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#DCE9E2"/><stop offset="1" stop-color="#B9D0C4"/>
-      </linearGradient>
-      <linearGradient id="lg-barra" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3FAE84"/><stop offset="1" stop-color="#146C4E"/>
-      </linearGradient>
-      <linearGradient id="lg-barra-ouro" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#F8D57E"/><stop offset="1" stop-color="#D9A132"/>
-      </linearGradient>
-      <filter id="lg-brilho-f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-      <filter id="lg-sombra" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-    </defs>
-  
-    <rect width="1440" height="900" fill="url(#lg-fundo)"/>
-    <rect width="1440" height="900" fill="url(#lg-pontos)"/>
-    <rect width="1440" height="900" fill="url(#lg-luz)"/>
-    <!-- chão -->
-    <ellipse cx="720" cy="860" rx="900" ry="120" fill="#04201A" opacity=".55"/>
-  
-    <!-- Linha de ECG que passa a gráfico ascendente: saúde + gestão -->
-    <g class="lg-ecg" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path id="lg-ecg-linha" d="M0 470 H170 L195 470 L212 430 L232 500 L256 368 L282 522 L300 470 H460 L480 462 L500 470 H980 L1040 430 L1080 448 L1140 360 L1180 392 L1260 250 L1300 280 L1372 160"
-            pathLength="1" stroke="#F5C451" stroke-width="10" opacity=".35" filter="url(#lg-brilho-f)"/>
-      <path d="M0 470 H170 L195 470 L212 430 L232 500 L256 368 L282 522 L300 470 H460 L480 462 L500 470 H980 L1040 430 L1080 448 L1140 360 L1180 392 L1260 250 L1300 280 L1372 160"
-            pathLength="1" stroke="#FFE3A3" stroke-width="3.5"/>
-      <path class="lg-seta" d="M1338 166 L1376 156 L1368 196" stroke="#FFE3A3" stroke-width="3.5"/>
-    </g>
-  
-    <!-- ESQUERDA: arquivo, pasta com cruz e estetoscópio -->
-    <g class="lg-esq" transform="translate(70 0)">
-      <ellipse cx="230" cy="842" rx="230" ry="26" fill="#000" opacity=".35" filter="url(#lg-sombra)"/>
-      <!-- pilha de processos -->
-      <g>
-        <rect x="250" y="566" width="200" height="40" rx="6" fill="url(#lg-livro)"/>
-        <rect x="244" y="610" width="206" height="40" rx="6" fill="url(#lg-livro)"/>
-        <rect x="254" y="654" width="196" height="40" rx="6" fill="url(#lg-livro)"/>
-        <rect x="246" y="698" width="204" height="40" rx="6" fill="url(#lg-livro)"/>
-        <rect x="252" y="742" width="198" height="40" rx="6" fill="url(#lg-livro)"/>
-        <rect x="244" y="786" width="206" height="44" rx="6" fill="url(#lg-livro)"/>
-        <g stroke="#8FB3A2" stroke-width="2" opacity=".8">
-          <path d="M262 586 H440 M256 630 H440 M266 674 H440 M258 718 H440 M264 762 H440 M256 808 H440"/>
-        </g>
-      </g>
-      <!-- pasta de trás -->
-      <path d="M40 600 h110 l18 22 h170 a10 10 0 0 1 10 10 v190 a10 10 0 0 1 -10 10 H50 a10 10 0 0 1 -10 -10 Z" fill="url(#lg-pasta-tras)"/>
-      <!-- documentos a sair da pasta -->
-      <g>
-        <rect x="70" y="566" width="220" height="150" rx="6" fill="#EAF2EE" transform="rotate(-4 180 640)"/>
-        <rect x="84" y="580" width="220" height="150" rx="6" fill="#FFFFFF"/>
-        <rect x="102" y="600" width="44" height="44" rx="8" fill="none" stroke="#146C4E" stroke-width="3"/>
-        <path d="M124 610 v24 M112 622 h24" stroke="#146C4E" stroke-width="4" stroke-linecap="round"/>
-        <path d="M160 608 H284 M160 624 H262 M160 640 H276 M102 664 H284 M102 680 H250" stroke="#B9CCC2" stroke-width="5" stroke-linecap="round"/>
-      </g>
-      <!-- pasta da frente -->
-      <path d="M28 660 h332 a12 12 0 0 1 12 12 l-10 150 a12 12 0 0 1 -12 11 H46 a12 12 0 0 1 -12 -11 l-16 -150 a12 12 0 0 1 10 -12 Z" fill="url(#lg-pasta)"/>
-      <path d="M28 660 h332" stroke="#3FAE84" stroke-width="2" opacity=".6"/>
-      <!-- emblema de saúde -->
-      <circle cx="282" cy="748" r="44" fill="#EAF2EE"/>
-      <path d="M282 722 v52 M256 748 h52" stroke="#146C4E" stroke-width="14" stroke-linecap="round"/>
-      <!-- estetoscópio -->
-      <g fill="none" stroke-linecap="round">
-        <path d="M150 856 C 200 880, 320 884, 420 860 C 470 848, 500 820, 492 790" stroke="#0A2E22" stroke-width="11"/>
-        <path d="M150 856 C 200 880, 320 884, 420 860 C 470 848, 500 820, 492 790" stroke="#1E8A62" stroke-width="7"/>
-        <path d="M492 790 C 486 760, 470 744, 452 740 M492 790 C 500 760, 518 746, 536 744" stroke="#C9D6CF" stroke-width="4"/>
-      </g>
-      <circle cx="452" cy="740" r="6" fill="#C9D6CF"/><circle cx="536" cy="744" r="6" fill="#C9D6CF"/>
-      <circle cx="140" cy="852" r="24" fill="#AFC1B8"/><circle cx="140" cy="852" r="15" fill="#E6EEEA"/><circle cx="140" cy="852" r="6" fill="#8FA69A"/>
-    </g>
-  
-    <!-- DIREITA: indicadores a crescer -->
-    <g class="lg-dir" transform="translate(1010 0)">
-      <ellipse cx="200" cy="842" rx="220" ry="24" fill="#000" opacity=".35" filter="url(#lg-sombra)"/>
-      <rect x="40"  y="700" width="62" height="134" rx="8" fill="url(#lg-barra)" opacity=".85"/>
-      <rect x="122" y="640" width="62" height="194" rx="8" fill="url(#lg-barra)" opacity=".9"/>
-      <rect x="204" y="576" width="62" height="258" rx="8" fill="url(#lg-barra)"/>
-      <rect x="286" y="504" width="62" height="330" rx="8" fill="url(#lg-barra-ouro)"/>
-      <path d="M40 700 h62 M122 640 h62 M204 576 h62 M286 504 h62" stroke="#FFFFFF" stroke-width="3" opacity=".35"/>
-      <!-- prancheta com visto -->
-      <g transform="translate(-6 560) rotate(-6)">
-        <rect x="0" y="0" width="118" height="150" rx="10" fill="#FFFFFF"/>
-        <rect x="34" y="-10" width="50" height="20" rx="6" fill="#AFC1B8"/>
-        <path d="M18 38 l8 8 l14 -16 M18 76 l8 8 l14 -16 M18 114 l8 8 l14 -16" stroke="#146C4E" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M52 40 H100 M52 78 H96 M52 116 H100" stroke="#B9CCC2" stroke-width="5" stroke-linecap="round"/>
-      </g>
-    </g>
-  </svg>
-  
-  <div class="lg-veu" aria-hidden="true"></div>
+  <div class="lg-grelha">
 
-  <main class="lg-centro">
-    <form class="lg-cartao" id="form-login" novalidate onsubmit="event.preventDefault(); fazerLogin();">
-      <header class="lg-cab">
-        <img class="lg-insignia" src="insignia.jpeg" alt="Insígnia da República de Angola" width="52" height="52"/>
-        <p class="lg-ent-1">República de Angola · Governo Provincial do Cuanza Sul</p>
-        <p class="lg-ent-2">Direcção Municipal da Saúde do Sumbe</p>
-        <span class="lg-traco" aria-hidden="true"></span>
-        <h1 class="lg-titulo">Entrar no SIGDOC</h1>
-        <p class="lg-sub">Gestão documental e de recursos humanos</p>
-      </header>
+    <header class="lg-marca">
+      <img class="lg-insignia" src="insignia.jpeg" alt="Insígnia da República de Angola" width="44" height="44"/>
+      <div class="lg-marca-txt">
+        <span class="lg-marca-nome">SIGDOC</span>
+        <span class="lg-marca-ent">Direcção Municipal da Saúde do Sumbe</span>
+      </div>
+    </header>
 
-      <div class="lg-campo">
-        <label for="email-login">E-mail</label>
-        <div class="lg-input">
-          <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <input type="email" id="email-login" name="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="nome@saude.gov.ao" required/>
+    <main class="lg-form">
+      <form class="lg-cartao" id="form-login" novalidate onsubmit="event.preventDefault(); fazerLogin();">
+        <h1 class="lg-titulo">Entrar</h1>
+        <p class="lg-sub" id="lg-sub">Gestão documental e de recursos humanos</p>
+
+        <!-- Conta lembrada (só aparece se o utilizador marcou «Lembrar-me neste computador») -->
+        <div class="lg-conta" id="lg-conta" hidden>
+          <span class="lg-conta-av" id="lg-conta-av" aria-hidden="true"></span>
+          <span class="lg-conta-txt">
+            <span class="lg-conta-nome" id="lg-conta-nome"></span>
+            <span class="lg-conta-mail" id="lg-conta-mail"></span>
+          </span>
+          <span class="lg-conta-selo">Usada da última vez</span>
         </div>
-      </div>
 
-      <div class="lg-campo">
-        <label for="senha-login">Senha</label>
-        <div class="lg-input">
-          <svg class="lg-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <input type="password" id="senha-login" name="senha" autocomplete="current-password" placeholder="A sua senha" required aria-describedby="lg-caps"/>
-          <button class="toggle-senha" type="button" onclick="toggleSenha()" aria-label="Mostrar senha"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <div class="lg-campo" id="lg-campo-email">
+          <label for="email-login">E-mail</label>
+          <input type="email" id="email-login" name="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="nome@exemplo.com" required/>
         </div>
-        <p class="lg-caps" id="lg-caps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Caps Lock está activado</p>
-      </div>
 
-      <div class="lg-linha">
-        <label class="lg-lembrar"><input type="checkbox" id="lg-lembrar"/> Lembrar o meu e-mail</label>
-        <button type="button" class="lg-link" onclick="recuperarSenhaLogin()">Esqueci-me da senha</button>
-      </div>
+        <div class="lg-campo">
+          <label for="senha-login">Senha</label>
+          <div class="lg-input">
+            <input type="password" id="senha-login" name="senha" autocomplete="current-password" required aria-describedby="lg-caps"/>
+            <button class="toggle-senha" type="button" onclick="toggleSenha()" aria-label="Mostrar senha"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <p class="lg-caps" id="lg-caps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Caps Lock está activado</p>
+        </div>
 
-      <button class="btn-entrar" id="btn-entrar" type="submit">Entrar</button>
-      <div class="msg-erro-login" id="msg-erro" role="alert"></div>
+        <div class="lg-linha">
+          <label class="lg-lembrar"><input type="checkbox" id="lg-lembrar"/> Lembrar-me neste computador</label>
+          <button type="button" class="lg-link" onclick="recuperarSenhaLogin()">Esqueci-me da senha</button>
+        </div>
 
-      <nav class="lg-atalhos" aria-label="Outros acessos">
-        <a href="portal.html">Portal do Funcionário</a>
-        <span aria-hidden="true"></span>
-        <a href="verificar.html">Verificar um documento</a>
+        <button class="btn-entrar" id="btn-entrar" type="submit">Entrar</button>
+        <div class="msg-erro-login" id="msg-erro" role="alert"></div>
+
+        <button type="button" class="lg-outra" id="lg-outra" onclick="usarOutraConta()" hidden>Usar outra conta</button>
+
+        <div class="lg-ou" aria-hidden="true"><span>ou</span></div>
+
+        <nav class="lg-atalhos" aria-label="Outros acessos">
+          <a class="lg-atalho" href="verificar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Verificar documento</a>
+          <a class="lg-atalho" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Portal do Funcionário</a>
+        </nav>
+      </form>
+    </main>
+
+    <footer class="lg-rodape">
+      <nav class="lg-legal" aria-label="Informação legal">
+        <a href="privacidade.html">Política de privacidade</a>
+        <a href="termos.html">Termos de utilização</a>
       </nav>
-    </form>
-  </main>
+      <span>© 2026 Direcção Municipal da Saúde do Sumbe · Desenvolvido por AFC CRIATIVA</span>
+    </footer>
 
-  <footer class="lg-rodape">© 2026 Direcção Municipal da Saúde do Sumbe · Desenvolvido por AFC CRIATIVA</footer>
+    <aside class="lg-arte" aria-hidden="true">
+      <svg class="lg-ilustra" viewBox="0 0 640 640" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="320" cy="330" r="292" fill="#0F4A37"/>
+        <circle cx="320" cy="330" r="214" fill="none" stroke="#1E6B52" stroke-width="2" stroke-dasharray="4 10"/>
+        <!-- pasta: fundo com aba -->
+        <path d="M132 566 V300 q0-14 14-14 h104 l22 24 h224 q14 0 14 14 V566 z" fill="#072A1F"/>
+        <!-- documento de trás -->
+        <g class="lg-doc-tras" transform="rotate(-8 300 320)">
+          <rect x="180" y="140" width="230" height="300" rx="16" fill="#CFE3D8"/>
+          <rect x="210" y="180" width="120" height="10" rx="5" fill="#9CC2AE"/>
+          <rect x="210" y="206" width="160" height="8" rx="4" fill="#B2D1C1"/>
+          <rect x="210" y="226" width="140" height="8" rx="4" fill="#B2D1C1"/>
+        </g>
+        <!-- documento principal: texto, indicador, assinatura e QR -->
+        <g class="lg-doc" transform="rotate(5 360 320)">
+          <rect x="250" y="118" width="250" height="330" rx="18" fill="#FBFAF6"/>
+          <circle cx="290" cy="160" r="16" fill="#E3EFE8"/>
+          <rect x="316" y="150" width="110" height="9" rx="4.5" fill="#0B3B2C"/>
+          <rect x="316" y="166" width="70" height="7" rx="3.5" fill="#A9B8B0"/>
+          <rect x="278" y="202" width="194" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="278" y="220" width="176" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="278" y="238" width="186" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="278" y="256" width="120" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="278" y="296" width="14" height="36" rx="3" fill="#9CC2AE"/>
+          <rect x="300" y="280" width="14" height="52" rx="3" fill="#146C4E"/>
+          <rect x="322" y="304" width="14" height="28" rx="3" fill="#9CC2AE"/>
+          <rect x="344" y="286" width="14" height="46" rx="3" fill="#146C4E"/>
+          <path d="M282 392 c14-22 26 10 38-6 s18-16 30 4" fill="none" stroke="#0B3B2C" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="392" y="352" width="64" height="64" rx="6" fill="#FFFFFF" stroke="#D3DBD6"/>
+          <g fill="#0B3B2C">
+            <rect x="400" y="360" width="16" height="16" rx="2"/><rect x="432" y="360" width="16" height="16" rx="2"/><rect x="400" y="392" width="16" height="16" rx="2"/>
+            <rect x="424" y="384" width="7" height="7"/><rect x="436" y="394" width="7" height="7"/><rect x="424" y="400" width="7" height="7"/><rect x="442" y="382" width="6" height="6"/>
+          </g>
+        </g>
+        <!-- pasta: frente -->
+        <path d="M92 446 h456 a10 10 0 0 1 10 11 l-18 120 a16 16 0 0 1 -16 14 H116 a16 16 0 0 1 -16 -14 l-18 -120 a10 10 0 0 1 10 -11 z" fill="#146C4E"/>
+        <path d="M92 446 h456 a10 10 0 0 1 10 11 l-1 6 H83 l-1 -6 a10 10 0 0 1 10 -11 z" fill="#1E7D5C"/>
+        <!-- cruz de saúde e validação -->
+        <circle cx="506" cy="150" r="46" fill="#F5C451"/>
+        <path d="M498 128 h16 v14 h14 v16 h-14 v14 h-16 v-14 h-14 v-16 h14 z" fill="#0B3B2C"/>
+        <circle cx="168" cy="236" r="32" fill="#146C4E"/>
+        <path class="lg-visto" d="M154 236 l10 10 l20 -22" pathLength="1" fill="none" stroke="#FBFAF6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="574" cy="404" r="6" fill="#F5C451"/>
+        <circle cx="70" cy="380" r="5" fill="#2F8A6C"/>
+        <circle cx="560" cy="250" r="4" fill="#2F8A6C"/>
+      </svg>
+    </aside>
+
+  </div>
 </div>
-
 <!-- PAINEL -->
 <div id="ecrã-painel">
 
