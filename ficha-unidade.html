@@ -5,35 +5,168 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <title>Ficha da Unidade — SIGDOC-SUMBE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="sigdoc-config.js"></script>
 <script src="sigdoc-unidades.js"></script>
+<script src="sigdoc-nav.js"></script>
 <script src="sigdoc-session.js"></script>
+<link rel="stylesheet" href="core/tokens.css"/>
+<link rel="stylesheet" href="core/icones.css"/>
 <style>
-:root{--pri:#0b4f3a;--pri-10:rgba(11,79,58,.10);--pri-18:rgba(11,79,58,.18);--bg:#f3f4f6;--bg-soft:#eef5f1;--card:#fff;--border:rgba(11,79,58,.12);--txt-1:#0f172a;--txt-2:#516072;--txt-3:#7c8a9a;--ok:#047857;--warn:#b45309;--info:#1d4ed8;--bad:#b91c1c;--muted:#475569;--shadow:0 10px 30px rgba(15,23,42,.08),0 0 0 1px rgba(11,79,58,.05);--r:18px;--r-sm:12px;--r-full:999px;--font:'Plus Jakarta Sans',sans-serif;--mono:'DM Mono',monospace}
+/* ══ SIGDOC-SUMBE · Ficha da Unidade — Fase 13 (09/12/2026) ══
+   Mesmo desenho das restantes páginas (menu lateral, core/tokens.css).
+   Leitura de cima para baixo: identidade → situação em 4 números → chefia
+   → pessoal → serviços e infraestrutura → localização e contactos. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;font-family:var(--font);background:linear-gradient(180deg,var(--bg-soft) 0,var(--bg) 260px,var(--bg) 100%);color:var(--txt-1)}
-a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:12px 24px}
-.topbar-marca{display:flex;align-items:center;gap:10px}.topbar-logo{width:38px;height:38px;border-radius:12px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}.topbar-nome{font-size:13px;font-weight:800;color:var(--pri);text-transform:uppercase;letter-spacing:.5px;line-height:1.2}.topbar-nome span{display:block;font-size:10px;font-weight:500;color:var(--txt-3);text-transform:none;letter-spacing:0}.topbar-sep{flex:1}.topbar-back,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;transition:all .15s ease}.topbar-back{background:var(--pri-10);color:var(--pri)}.topbar-back:hover{background:var(--pri-18)}.topbar-user{display:flex;align-items:center;gap:10px}.topbar-avatar{width:36px;height:36px;border-radius:50%;background:var(--pri-10);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}.topbar-uinfo{display:flex;flex-direction:column}.topbar-uinfo b{font-size:13px;font-weight:700}.topbar-uinfo small{font-size:11px;color:var(--txt-3)}
-.page{max-width:1200px;margin:0 auto;padding:28px 24px 96px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}.page-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--pri)}.page-title{font-size:30px;font-weight:800;letter-spacing:-.04em}.page-sub{margin-top:6px;font-size:14px;color:var(--txt-2)}
-.btn-primary{background:var(--pri);color:#fff;border:1px solid transparent}.btn-primary:hover{background:#083a2b}.btn-secondary{background:#fff;color:var(--txt-1);border:1px solid var(--border)}.btn-secondary:hover{color:var(--pri)}.btn[disabled]{opacity:.5;cursor:not-allowed}
-.hero,.panel,.state-card,.loading-card,.login-card{background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
-.hero{position:relative;overflow:hidden;padding:28px;margin-bottom:18px}.hero::before{content:"";position:absolute;inset:auto -80px -80px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(11,79,58,.18) 0,rgba(11,79,58,0) 68%)}.hero-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}.hero-eyebrow{display:inline-flex;align-items:center;padding:6px 10px;border-radius:var(--r-full);background:var(--pri-10);color:var(--pri);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.hero-title{margin-top:14px;font-size:32px;font-weight:800;letter-spacing:-.05em;max-width:760px}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:var(--r-full);font-size:11px;font-weight:800;border:1px solid transparent}.badge-neutral{background:#f8fafc;color:var(--txt-2);border-color:#e2e8f0}.badge-ok{background:rgba(4,120,87,.10);color:var(--ok);border-color:rgba(4,120,87,.20)}.badge-warn{background:rgba(180,83,9,.10);color:var(--warn);border-color:rgba(180,83,9,.20)}.badge-info{background:rgba(29,78,216,.10);color:var(--info);border-color:rgba(29,78,216,.18)}.badge-bad{background:rgba(185,28,28,.10);color:var(--bad);border-color:rgba(185,28,28,.18)}.badge-muted{background:rgba(71,85,105,.08);color:var(--muted);border-color:rgba(71,85,105,.14)}
-.summary-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.summary-card{background:#fff;border:1px solid rgba(11,79,58,.10);border-radius:20px;padding:18px;min-height:118px}.summary-label,.rh-stat-label,.info-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--txt-3)}.summary-value{margin-top:10px;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.15}.summary-value.small{font-size:18px}.summary-sub{margin-top:8px;font-size:12px;line-height:1.5;color:var(--txt-2)}
-.hero-chefe{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;background:#fff;border:1px solid rgba(11,79,58,.10);border-radius:20px}.hero-chefe-av{width:42px;height:42px;border-radius:50%;background:var(--pri-10);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;border:1.5px solid var(--pri-18)}.hero-chefe-info{flex:1;min-width:0}.hero-chefe-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--txt-3)}.hero-chefe-nome{font-size:15px;font-weight:800;color:var(--txt-1);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-chefe-cargo{font-size:12px;color:var(--txt-2);margin-top:1px}.hero-chefe-vazio{font-size:13px;color:var(--txt-3);font-style:italic}
-.sections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{padding:22px}.panel-full{grid-column:1/-1}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.panel-title{font-size:18px;font-weight:800;letter-spacing:-.03em}.panel-sub{font-size:13px;line-height:1.6;color:var(--txt-2)}
-.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.info-item,.rh-stat{padding:14px 16px;border-radius:18px;background:#f8fafc;border:1px solid #e8edf3}.info-value{margin-top:8px;font-size:14px;line-height:1.6;color:var(--txt-1);word-break:break-word}.rh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.rh-stat-value{margin-top:10px;font-family:var(--mono);font-size:26px;font-weight:800}.rh-stat-sub{margin-top:6px;font-size:12px;color:var(--txt-2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--r-full);background:rgba(11,79,58,.08);color:var(--pri);border:1px solid rgba(11,79,58,.12);font-size:12px;font-weight:700}.chip-muted{background:#f8fafc;color:var(--txt-2);border-color:#e2e8f0}.muted-box{padding:16px 18px;border-radius:18px;background:#f8fafc;border:1px dashed #d6dde6;font-size:13px;line-height:1.7;color:var(--txt-2)}.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.loading-card,.state-card{padding:28px}.loading-card h2,.state-card h2{font-size:22px;font-weight:800;letter-spacing:-.03em}.loading-card p,.state-card p{margin-top:10px;font-size:14px;line-height:1.7;color:var(--txt-2)}.spinner{width:34px;height:34px;border-radius:50%;border:3px solid rgba(11,79,58,.12);border-top-color:var(--pri);animation:spin .7s linear infinite;margin-bottom:14px}@keyframes spin{to{transform:rotate(360deg)}}
-.login-screen{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}.login-card{width:100%;max-width:380px;padding:34px}.login-logo{width:56px;height:56px;border-radius:18px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:18px}.login-title{font-size:24px;font-weight:800;color:var(--pri)}.login-sub{margin-top:6px;font-size:13px;color:var(--txt-2);line-height:1.6}.login-field{margin-top:16px}.login-field label{display:block;margin-bottom:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--txt-3)}.login-field input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;color:var(--txt-1);outline:none}.login-field input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(11,79,58,.10)}.login-error{display:none;margin-top:12px;font-size:13px;color:var(--bad)}.login-btn{width:100%;margin-top:18px}
-@media(max-width:980px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sections-grid{grid-template-columns:1fr}}
-@media(max-width:720px){.page{padding:20px 16px 80px}.topbar{padding:12px 16px}.topbar-uinfo{display:none}.page-title{font-size:26px}.hero{padding:22px}.hero-title{font-size:28px}}
-@media(max-width:560px){.summary-grid,.info-grid,.rh-stats{grid-template-columns:1fr}.topbar-back span{display:none}}
-.cat-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:2px}.cat-item{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #f0f2f5}.cat-item:nth-child(odd){padding-right:16px;border-right:1px solid #f0f2f5}.cat-item:nth-child(even){padding-left:16px;border-right:none}.cat-num{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--pri);min-width:22px;text-align:right;flex-shrink:0}.cat-nome{font-size:12px;color:var(--txt-2);line-height:1.4}
-@media(max-width:560px){.cat-lista{grid-template-columns:1fr}.cat-item:nth-child(odd){padding-right:0;border-right:none}}
-@media print{@page{size:A4;margin:12mm}html,body{background:#fff}.login-screen,.topbar,.page-head .btn,.action-row .btn{display:none!important}.page{max-width:none;padding:0}.hero,.panel,.state-card,.loading-card{box-shadow:none}.hero,.panel,.summary-card,.info-item,.rh-stat{break-inside:avoid}.sections-grid{grid-template-columns:1fr}}
+body{font:var(--sd-t-corpo);background:var(--sd-fundo);color:var(--sd-texto);min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+/* Cabeçalho */
+.fu-cab{max-width:1280px;padding:28px 32px 0}
+.fu-migalha{display:flex;align-items:center;gap:6px;font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+.fu-migalha a{color:var(--sd-primaria);text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.fu-migalha a:hover{text-decoration:underline;text-underline-offset:3px}
+.fu-cab-linha{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:4px}
+.fu-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px}
+.fu-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px;color:var(--sd-texto-aux)}
+.fu-sub .sep{width:4px;height:4px;border-radius:50%;background:var(--sd-linha-forte)}
+.fu-accoes{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:var(--sd-alvo-min);padding:0 16px;border-radius:var(--sd-raio-controlo);font:var(--sd-t-rotulo);font-size:13px;text-decoration:none;border:1px solid var(--sd-linha-forte);background:var(--sd-superficie);color:var(--sd-texto);transition:background var(--sd-transicao,.15s)}
+.btn:hover{background:var(--sd-superficie-hover)}
+.btn-pri{background:var(--sd-primaria);border-color:var(--sd-primaria);color:#fff}
+.btn-pri:hover{background:var(--sd-primaria-hover);border-color:var(--sd-primaria-hover)}
+.btn:focus-visible,.fu-migalha a:focus-visible{outline:2px solid var(--sd-primaria);outline-offset:2px}
+.btn i{font-size:16px}
+
+/* Estado (pílula) */
+.pil{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:var(--sd-raio-pilula);font:var(--sd-t-rotulo)}
+.pil::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pil-ok{background:var(--sd-ok-bg);color:var(--sd-ok-txt)}
+.pil-atencao{background:var(--sd-atencao-bg);color:var(--sd-atencao-txt)}
+.pil-critico{background:var(--sd-critico-bg);color:var(--sd-critico-txt)}
+.pil-info{background:var(--sd-info-bg);color:var(--sd-info-txt)}
+.pil-neutro{background:var(--sd-neutro-bg);color:var(--sd-neutro-txt)}
+
+/* Corpo */
+.fu-corpo{max-width:1280px;padding:20px 32px 48px}
+.cartao{background:var(--sd-superficie);border:1px solid var(--sd-linha);border-radius:var(--sd-raio-cartao);min-width:0}
+.cartao-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 0}
+.cartao-tit{display:flex;align-items:center;gap:10px;font:var(--sd-t-seccao);font-size:16px}
+.tit-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--sd-primaria-suave);color:var(--sd-autoridade);font-size:17px}
+.cartao-nota{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.cartao-corpo{padding:16px 20px 20px}
+
+/* Faixa de situação: 4 números */
+.faixa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.faixa-item{padding:18px 20px;min-width:0}
+.faixa-item+.faixa-item{border-left:1px solid var(--sd-linha)}
+.faixa-rot{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+.faixa-val{margin-top:6px;font:var(--sd-t-num-lg);letter-spacing:-.02em;color:var(--sd-texto)}
+.faixa-val small{font:var(--sd-t-num-md);color:var(--sd-texto-aux)}
+.faixa-val.txt{font:700 22px/30px var(--sd-fonte)}
+.faixa-det{margin-top:4px;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.barra{height:8px;border-radius:99px;background:var(--sd-superficie-alt);overflow:hidden;margin-top:10px}
+.barra>span{display:block;height:100%;border-radius:99px;background:var(--sd-primaria)}
+.barra.atencao>span{background:var(--sd-atencao)}
+.barra.critico>span{background:var(--sd-critico)}
+
+/* Grelha principal */
+.grelha{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* Chefia */
+.chefe{display:flex;align-items:center;gap:14px}
+.chefe-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sd-autoridade);color:#fff;font:700 16px/1 var(--sd-fonte)}
+.chefe-av.vazio{background:var(--sd-superficie-alt);color:var(--sd-texto-aux)}
+.chefe-nome{font:var(--sd-t-cartao)}
+.chefe-cargo{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux);margin-top:2px}
+.chefe-vazio{font:var(--sd-t-corpo-sm);color:var(--sd-atencao-txt)}
+.chefe+.btn{margin-top:14px}
+
+/* Pessoal por categoria */
+.rh-resumo{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.rh-resumo b{font:var(--sd-t-num-sm);font-weight:500;color:var(--sd-texto)}
+.cats{list-style:none;display:flex;flex-direction:column;gap:10px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;gap:6px 12px}
+.cat-nome{font:var(--sd-t-corpo-sm);color:var(--sd-texto);overflow-wrap:anywhere}
+.cat-num{font:var(--sd-t-num-sm);font-weight:500;text-align:right}
+.cat .barra{grid-column:1/-1;margin-top:0;height:6px}
+.vazio{padding:14px 16px;border-radius:var(--sd-raio-controlo);background:var(--sd-fundo);font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+
+/* Serviços */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:var(--sd-raio-pilula);background:var(--sd-primaria-suave);color:var(--sd-autoridade);font:var(--sd-t-rotulo)}
+
+/* Infraestrutura */
+.infra{list-style:none;display:flex;flex-direction:column}
+.infra li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--sd-linha)}
+.infra li:first-child{border-top:0;padding-top:0}
+.infra i{font-size:18px;color:var(--sd-texto-aux)}
+.infra-rot{flex:1;font:var(--sd-t-corpo-sm)}
+.infra b{font:var(--sd-t-num-md)}
+
+/* Listas de dados */
+.dados{display:flex;flex-direction:column}
+.dados>div{display:grid;grid-template-columns:minmax(120px,40%) minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--sd-linha)}
+.dados>div:first-child{border-top:0;padding-top:0}
+.dados dt{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.dados dd{font:var(--sd-t-corpo-sm);font-weight:600;color:var(--sd-texto);overflow-wrap:anywhere;white-space:pre-line}
+.dados dd.falta{font-weight:400;color:var(--sd-texto-aux);font-style:italic}
+.dados dd.mono{font-family:var(--sd-fonte-num);font-weight:500}
+
+/* Completude da ficha */
+.compl{display:flex;align-items:center;gap:14px}
+.compl-num{font:var(--sd-t-num-md)}
+.compl-txt{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.compl .barra{flex:1;margin-top:0}
+.compl-falta{margin-top:10px;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+
+/* Carregamento e estados */
+.estado{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.estado h2{font:var(--sd-t-seccao)}
+.estado p{color:var(--sd-texto-aux);max-width:460px}
+.roda{width:26px;height:26px;border-radius:50%;border:3px solid var(--sd-linha-forte);border-top-color:var(--sd-primaria);animation:roda .8s linear infinite}
+@keyframes roda{to{transform:rotate(360deg)}}
+.rodape-ficha{margin-top:20px;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.so-print{display:none;font:var(--sd-t-rotulo);color:var(--sd-texto-aux);margin-bottom:6px}
+
+/* Numa só coluna (ecrã estreito e impressão): chefia logo a seguir à situação, depois pessoal, infraestrutura, serviços… */
+@media(max-width:1080px),print{
+  .grelha{display:flex;flex-direction:column;align-items:stretch}
+  .col{display:contents}
+  .ord-1{order:1}.ord-2{order:2}.ord-3{order:3}.ord-4{order:4}.ord-5{order:5}.ord-6{order:6}.ord-7{order:7}
+}
+@media(max-width:900px){
+  .faixa{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faixa-item:nth-child(3){border-left:0}
+  .faixa-item:nth-child(n+3){border-top:1px solid var(--sd-linha)}
+}
+@media(max-width:768px){.fu-cab{padding:72px 16px 0}.fu-corpo{padding:16px 16px 40px}}
+@media(max-width:480px){
+  .faixa-item{padding:14px 16px}
+  .faixa-val{font:var(--sd-t-num-md)}
+  .faixa-val.txt{font:700 18px/26px var(--sd-fonte)}
+  .dados>div{grid-template-columns:1fr;gap:2px}
+  .fu-accoes{width:100%}.fu-accoes .btn{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.roda{animation:none}}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  .fu-accoes,.fu-migalha,.no-print{display:none!important}
+  .fu-cab,.fu-corpo{padding-left:0;padding-right:0;max-width:none}
+  .fu-cab{padding-top:0}
+  .cartao{break-inside:avoid}
+  .so-print{display:block!important}
+  .faixa{grid-template-columns:repeat(4,1fr)}
+  .faixa-item:nth-child(3){border-left:1px solid var(--sd-linha)}
+  .faixa-item:nth-child(n+3){border-top:0}
+  .barra,.barra>span,.pil,.chip,.chefe-av{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 /* Fase 12: enquanto o acesso é confirmado mostra-se só um indicador; sem sessão vai para a entrada */
 .acesso-ecra{position:fixed;inset:0;z-index:500;background:#F4F5F2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#5B6660;font-size:14px}
 .acesso-roda{width:28px;height:28px;border-radius:50%;border:3px solid #D5DAD3;border-top-color:#146C4E;animation:acesso-gira .8s linear infinite}
@@ -45,7 +178,6 @@ a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:poi
 .acesso-ecra.negado .acesso-roda,.acesso-ecra.negado .acesso-txt{display:none}
 .acesso-ecra.negado .acesso-negado{display:flex}
 </style>
-  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
 <div id="login-screen" class="acesso-ecra" role="status" aria-live="polite">
@@ -58,38 +190,31 @@ a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:poi
     <a href="index.html">Voltar ao SIGDOC</a>
   </div>
 </div>
-<header class="topbar" id="topbar" style="display:none">
-  <a href="index.html" class="topbar-marca">
-    <div class="topbar-logo">US</div>
-    <div class="topbar-nome">SIGDOC-SUMBE <span>Direcção Municipal da Saúde</span></div>
-  </a>
-  <div class="topbar-sep"></div>
-  <a href="unidades.html" class="topbar-back">← <span>Voltar para Unidades</span></a>
-  <div class="topbar-user">
-    <div class="topbar-avatar" id="topbar-avatar">?</div>
-    <div class="topbar-uinfo">
-      <b id="topbar-name">—</b>
-      <small id="topbar-role">—</small>
+
+<main id="page" style="display:none">
+  <header class="fu-cab">
+    <p class="so-print">Direcção Municipal da Saúde do Sumbe · Ficha da unidade sanitária</p>
+    <nav class="fu-migalha" aria-label="Localização">
+      <a href="unidades.html"><span aria-hidden="true">←</span> Unidades</a>
+      <span aria-hidden="true">/</span>
+      <span>Ficha da unidade</span>
+    </nav>
+    <div class="fu-cab-linha">
+      <div>
+        <h1 class="fu-titulo" id="fu-nome">Ficha da unidade</h1>
+        <p class="fu-sub" id="fu-sub"></p>
+      </div>
+      <div class="fu-accoes" id="fu-accoes">
+        <a class="btn" id="btn-editar" href="#" hidden><i class=sgi-editar aria-hidden=true></i>Editar ficha</a>
+        <button class="btn btn-pri" type="button" onclick="exportarFichaPDF()"><i class=sgi-documento aria-hidden=true></i>Exportar PDF</button>
+      </div>
     </div>
-  </div>
-</header>
-<main class="page" id="page" style="display:none">
-  <div class="page-head">
-    <div>
-      <div class="page-label">Módulo de Unidades</div>
-      <h1 class="page-title">Ficha da Unidade</h1>
-      <p class="page-sub" id="page-sub">Documento sintético para resposta institucional e exportação.</p>
-    </div>
-    <button class="btn btn-primary" onclick="exportarFichaPDF()">Exportar PDF</button>
-  </div>
-  <div id="content">
-    <div class="loading-card">
-      <div class="spinner"></div>
-      <h2>A carregar ficha...</h2>
-      <p>Aguarde enquanto reunimos os dados da unidade, chefia, recursos humanos e serviços.</p>
-    </div>
+  </header>
+  <div class="fu-corpo" id="content">
+    <div class="cartao estado"><div class="roda" aria-hidden="true"></div><p>A carregar a ficha da unidade…</p></div>
   </div>
 </main>
+
 <script type="module">
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocs, collection, setDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -234,188 +359,219 @@ function resumoCategorias(funcionarios){
   return Object.entries(mapa).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0],'pt'));
 }
 
-function infoItem(rotulo, valor){
-  return `<div class="info-item"><span class="info-label">${esc(rotulo)}</span><div class="info-value">${valor}</div></div>`;
+// ── Fase 13: desenho da ficha ───────────────────────────────
+const PODE_EDITAR = ['admin','chefe','tecnico']; // igual a unidades.html
+
+function cartao(icone, titulo, corpo, nota, ordem){
+  return `<section class="cartao${ordem ? ' ord-' + ordem : ''}">
+    <div class="cartao-cab"><h2 class="cartao-tit"><span class="tit-ic"><i class=sgi-${icone} aria-hidden=true></i></span>${esc(titulo)}</h2>${nota ? `<span class="cartao-nota">${nota}</span>` : ''}</div>
+    <div class="cartao-corpo">${corpo}</div>
+  </section>`;
 }
 
-function summaryCard(rotulo, valor, detalhe, pequeno){
-  return `
-    <div class="summary-card">
-      <div class="summary-label">${esc(rotulo)}</div>
-      <div class="summary-value${pequeno ? ' small' : ''}">${esc(valor)}</div>
-      <div class="summary-sub">${esc(detalhe)}</div>
-    </div>
-  `;
+function dado(rotulo, valor, opcoes){
+  const o = opcoes || {};
+  const texto = String(valor ?? '').trim();
+  if(!texto) return `<div><dt>${esc(rotulo)}</dt><dd class="falta">${esc(o.falta || 'Não registado')}</dd></div>`;
+  return `<div><dt>${esc(rotulo)}</dt><dd${o.mono ? ' class="mono"' : ''}>${o.html ? valor : esc(texto)}</dd></div>`;
+}
+
+function pilulaEstado(u){
+  const estado = u?.estado || (u?.activa === false ? 'desactivada' : ESTADO_DEFAULT);
+  const classe = { operacional:'pil-ok', temporariamente_suspensa:'pil-atencao', em_construcao:'pil-info', interditada:'pil-critico', desactivada:'pil-neutro' }[estado] || 'pil-neutro';
+  return `<span class="pil ${classe}">${esc(estadoConfig(u).label)}</span>`;
+}
+
+function iniciais(nome){
+  const p = String(nome || '').trim().split(/\s+/).filter(Boolean);
+  if(!p.length) return '?';
+  return ((p[0][0] || '') + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+}
+
+// Campos que uma ficha completa deve ter (para a barra de completude)
+function completude(u){
+  const loc = u?.localizacao || {}, ch = u?.responsavel || {}, ct = u?.contactos || {}, h = u?.horario || {}, inf = u?.infraestrutura || {};
+  const temValor = v => v !== undefined && v !== null && String(v).trim() !== '';
+  const campos = [
+    ['bairro', loc.bairro], ['comuna', loc.comuna], ['ponto de referência', loc.referencia], ['distância da sede', loc.distanciaSedeKm],
+    ['chefia', ch.nome], ['data de início da chefia', ch.dataInicio],
+    ['telefone', ct.telefone], ['contacto de emergência', ct.emergencia], ['e-mail', ct.email],
+    ['horário de segunda a sexta', h.semana],
+    ['efectivo esperado', u?.efectivo?.esperado],
+    ['serviços', Array.isArray(u?.servicos) && u.servicos.length ? 'x' : ''],
+    ['água potável', inf.aguaPotavel], ['energia eléctrica', inf.energiaElectrica], ['laboratório', inf.laboratorio], ['posto de vacinação', inf.postoVacinacao]
+  ];
+  const falta = campos.filter(c => !temValor(c[1])).map(c => c[0]);
+  return { pct: Math.round((campos.length - falta.length) / campos.length * 100), falta };
 }
 
 function renderLoading(){
-  document.getElementById('content').innerHTML = `
-    <div class="loading-card">
-      <div class="spinner"></div>
-      <h2>A carregar ficha...</h2>
-      <p>Aguarde enquanto reunimos os dados da unidade, chefia, recursos humanos e serviços.</p>
-    </div>
-  `;
+  document.getElementById('content').innerHTML =
+    `<div class="cartao estado"><div class="roda" aria-hidden="true"></div><p>A carregar a ficha da unidade…</p></div>`;
 }
 
 function renderEstado(titulo, detalhe){
   document.getElementById('content').innerHTML = `
-    <div class="state-card">
+    <div class="cartao estado">
       <h2>${esc(titulo)}</h2>
       <p>${esc(detalhe)}</p>
-      <div class="action-row">
-        <a class="btn btn-secondary" href="unidades.html">Voltar para unidades</a>
-      </div>
-    </div>
-  `;
+      <a class="btn" href="unidades.html">← Voltar às unidades</a>
+    </div>`;
 }
 
 function renderFicha(){
-  const unidade = STATE.unidade;
+  const u = STATE.unidade;
   const funcionarios = STATE.funcionarios;
-  const estado = estadoConfig(unidade);
-  const funcionamento = resumoFuncionamento(unidade);
-  const abreviado = window.SIGDOC_CONFIG.abrvUnidade(unidade?.nome || '', unidade?.nomeAbreviado || '');
-  const local = unidade?.localizacao || {};
-  const chefe = unidade?.responsavel || {};
-  const totalFuncionarios = funcionarios.length;
-  const efectivoEsperado = unidade?.efectivo?.esperado || 0;
-  const cobertura = resumoCobertura(totalFuncionarios, efectivoEsperado);
+  const funcionamento = resumoFuncionamento(u);
+  const abreviado = window.SIGDOC_CONFIG.abrvUnidade(u?.nome || '', u?.nomeAbreviado || '');
+  const loc = u?.localizacao || {};
+  const chefe = u?.responsavel || {};
+  const ct = u?.contactos || {};
+  const hor = u?.horario || {};
+  const inf = u?.infraestrutura || {};
+  const total = funcionarios.length;
+  const esperado = Number(u?.efectivo?.esperado) || 0;
+  const pct = esperado ? Math.round(total / esperado * 100) : null;
+  const nivel = pct === null ? '' : pct < 50 ? 'critico' : pct < 80 ? 'atencao' : '';
+  const faltam = esperado ? Math.max(0, esperado - total) : 0;
   const categorias = resumoCategorias(funcionarios);
-  const servicos = Array.isArray(unidade?.servicos) ? unidade.servicos : [];
-  const infraestruturaResumo = valorOuFallback(unidade?.infraestrutura?.resumo, 'Sem detalhe logístico registado.');
-  const linkChefia = chefe?.funcionarioId
-    ? `<div class="action-row"><a class="btn btn-secondary" href="cadastro.html?abrir=${encodeURIComponent(chefe.funcionarioId)}">Abrir cadastro do chefe</a></div>`
-    : '';
+  const maxCat = categorias.length ? categorias[0][1] : 1;
+  const servicos = Array.isArray(u?.servicos) ? u.servicos : [];
+  const comp = completude(u);
+  const podeEditar = temAlgumRoleUnidades(STATE.perfil, PODE_EDITAR);
 
-  document.title = `${unidade?.nome || 'Ficha da Unidade'} — SIGDOC-SUMBE`;
-  document.getElementById('page-sub').textContent = `${localizacaoCurta(unidade)} · ${tipoLabel(unidade?.tipo)}`;
-  document.getElementById('content').innerHTML = `
-    <section class="hero">
-      <div class="hero-head">
-        <div>
-          <div class="hero-eyebrow">Ficha institucional</div>
-          <h2 class="hero-title">${esc(unidade?.nome || 'Unidade sanitária')}</h2>
-          <div class="hero-meta">
-            <span class="badge ${estado.badgeClass}">${esc(estado.label)}</span>
-            <span class="badge badge-neutral">${esc(tipoLabel(unidade?.tipo))}</span>
-            <span class="badge badge-neutral">${esc(abreviado)}</span>
-          </div>
-        </div>
+  // Cabeçalho
+  document.title = `${u?.nome || 'Ficha da Unidade'} — SIGDOC-SUMBE`;
+  document.getElementById('fu-nome').textContent = u?.nome || 'Unidade sanitária';
+  const local = [loc.bairro, loc.comuna && loc.comuna !== loc.bairro ? `Comuna ${loc.comuna}` : '', loc.municipio || 'Sumbe'].filter(Boolean).join(', ');
+  document.getElementById('fu-sub').innerHTML =
+    `${pilulaEstado(u)}<span>${esc(tipoLabel(u?.tipo))}</span><span class="sep" aria-hidden="true"></span><span>${esc(abreviado)}</span><span class="sep" aria-hidden="true"></span><span>${esc(local)}</span>`;
+  const btnEd = document.getElementById('btn-editar');
+  if(podeEditar && u?.id){
+    btnEd.href = `unidades.html?editar=${encodeURIComponent(u.id)}`;
+    btnEd.hidden = false;
+  }
+
+  const temDist = loc.distanciaSedeKm !== undefined && loc.distanciaSedeKm !== null && loc.distanciaSedeKm !== '';
+
+  // 1. Situação em quatro números
+  const faixa = `
+    <section class="cartao faixa" aria-label="Situação da unidade">
+      <div class="faixa-item">
+        <div class="faixa-rot">Em funcionamento</div>
+        <div class="faixa-val txt">${esc(funcionamento.curto)}</div>
+        <div class="faixa-det">${esc(funcionamento.detalhe)}</div>
       </div>
-      <div class="summary-grid">
-        ${summaryCard('Em funcionamento', funcionamento.curto, funcionamento.detalhe, false)}
-        ${summaryCard('Distância da sede', formatarDistancia(local.distanciaSedeKm), valorOuFallback(local.referencia, 'Sem referência adicional.'), false)}
-        ${summaryCard('Funcionários', String(totalFuncionarios), cobertura.detalhe, false)}
+      <div class="faixa-item">
+        <div class="faixa-rot">Pessoal</div>
+        <div class="faixa-val">${total}${esperado ? ` <small>/ ${esperado}</small>` : ''}</div>
+        ${esperado
+          ? `<div class="barra ${nivel}" role="img" aria-label="${pct}% do efectivo esperado"><span style="width:${Math.min(100, pct)}%"></span></div>
+             <div class="faixa-det">${pct}% do efectivo${faltam ? ` · faltam ${faltam}` : ' · completo'}</div>`
+          : `<div class="faixa-det">Efectivo esperado por definir</div>`}
       </div>
-      ${chefe?.nome
-        ? `<div class="hero-chefe">
-            <div class="hero-chefe-av">${esc(chefe.nome.trim().charAt(0).toUpperCase())}</div>
-            <div class="hero-chefe-info">
-              <div class="hero-chefe-label">Chefia da unidade</div>
-              <div class="hero-chefe-nome">${esc(chefe.nome)}</div>
-              <div class="hero-chefe-cargo">${esc(chefe.cargo || 'Sem cargo registado')}${chefe.dataInicio ? ` · Em funções desde ${esc(formatarDataHumana(chefe.dataInicio))}` : ''}</div>
-            </div>
-          </div>`
-        : `<div class="hero-chefe">
-            <div class="hero-chefe-av">?</div>
-            <div class="hero-chefe-info">
-              <div class="hero-chefe-label">Chefia da unidade</div>
-              <div class="hero-chefe-vazio">Nenhuma chefia formalmente registada nesta unidade.</div>
-            </div>
-          </div>`
-      }
-    </section>
-    <div class="sections-grid">
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Localização e referências</h3><p class="panel-sub">Dados territoriais e identificadores de referência da unidade.</p></div></div>
-        <div class="info-grid">
-          ${infoItem('Nome abreviado', esc(abreviado))}
-          ${infoItem('Código interno', esc(valorOuFallback(unidade?.codigo)))}
-          ${infoItem('Município / Província', esc(`${valorOuFallback(local.municipio || 'Sumbe')}, ${valorOuFallback(local.provincia || 'Cuanza Sul')}`))}
-          ${infoItem('Comuna', esc(valorOuFallback(local.comuna)))}
-          ${infoItem('Bairro', esc(valorOuFallback(local.bairro)))}
-          ${infoItem('Ponto de referência', esc(valorOuFallback(local.referencia)))}
-          ${infoItem('Distância da sede', `<strong>${esc(formatarDistancia(local.distanciaSedeKm))}</strong>`)}
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Chefia</h3><p class="panel-sub">Responsável actual da unidade e enquadramento funcional.</p></div></div>
-        <div class="info-grid">
-          ${infoItem('Chefe / Director', `<strong>${esc(chefe?.nome || 'Não definido')}</strong>`)}
-          ${infoItem('Cargo', esc(valorOuFallback(chefe?.cargo)))}
-          ${infoItem('Em funções desde', esc(formatarDataHumana(chefe?.dataInicio)))}
-          ${infoItem('Situação da chefia', esc(chefe?.nome ? 'Chefia registada no sistema.' : 'Sem chefia formalmente registada.'))}
-        </div>
-        ${linkChefia}
-      </section>
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Recursos humanos</h3><p class="panel-sub">Contagem actual, meta definida e distribuição resumida por categoria.</p></div></div>
-        <div class="rh-stats">
-          <div class="rh-stat"><div class="rh-stat-label">Funcionários actuais</div><div class="rh-stat-value">${esc(String(totalFuncionarios))}</div><div class="rh-stat-sub">Cadastrados no portal SIGDOC RH.</div></div>
-          <div class="rh-stat"><div class="rh-stat-label">Efectivo esperado</div><div class="rh-stat-value">${esc(efectivoEsperado ? String(efectivoEsperado) : '—')}</div><div class="rh-stat-sub">Meta definida para cobertura da unidade.</div></div>
-          <div class="rh-stat"><div class="rh-stat-label">Cobertura</div><div class="rh-stat-value">${esc(cobertura.valor)}</div><div class="rh-stat-sub">${esc(cobertura.detalhe)}</div></div>
-        </div>
-        ${categorias.length
-          ? `<div class="cat-lista">${categorias.slice(0,10).map(([nome,total]) =>
-              `<div class="cat-item">
-                <span class="cat-num">${esc(String(total))}</span>
-                <span class="cat-nome">${esc(nome)}</span>
-              </div>`
-            ).join('')}</div>`
-          : `<div class="muted-box">Nenhuma categoria profissional foi identificada para esta unidade.</div>`
-        }
-      </section>
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Serviços</h3><p class="panel-sub">Serviços actualmente registados para a unidade sanitária.</p></div></div>
-        ${servicos.length ? `<div class="chips">${servicos.map(servico => `<span class="chip">${esc(servico)}</span>`).join('')}</div>` : `<div class="muted-box">Nenhum serviço foi registado ainda nesta unidade.</div>`}
-      </section>
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Logística e contactos</h3><p class="panel-sub">Contactos, horário de funcionamento e observações operacionais.</p></div></div>
-        <div class="info-grid">
-          ${infoItem('Telefone geral', esc(valorOuFallback(unidade?.contactos?.telefone)))}
-          ${infoItem('Contacto de emergência', esc(valorOuFallback(unidade?.contactos?.emergencia)))}
-          ${infoItem('Email', esc(valorOuFallback(unidade?.contactos?.email)))}
-          ${infoItem('Urgência 24 horas', esc(unidade?.horario?.urgencia24h ? 'Sim' : 'Não'))}
-          ${infoItem('Segunda a sexta', esc(valorOuFallback(unidade?.horario?.semana)))}
-          ${infoItem('Sábado', esc(valorOuFallback(unidade?.horario?.sabado)))}
-          ${infoItem('Domingo e feriados', esc(valorOuFallback(unidade?.horario?.domingo)))}
-          ${infoItem('Observação logística', escMultiline(infraestruturaResumo))}
-        </div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><div><h3 class="panel-title">Infraestrutura física</h3><p class="panel-sub">Condições físicas e recursos instalados na unidade.</p></div></div>
-        ${(function(){
-          const inf = unidade?.infraestrutura || {};
-          const temDados = inf.camas !== null && inf.camas !== undefined
-            || inf.aguaPotavel !== undefined
-            || inf.energiaElectrica !== undefined
-            || inf.laboratorio !== undefined
-            || inf.postoVacinacao !== undefined;
-          if(!temDados){
-            return '<div class="muted-box">Dados de infraestrutura física ainda não registados para esta unidade. Actualize a ficha no módulo de unidades.</div>';
-          }
-          function simNao(v){
-            if(v === undefined || v === null)
-              return '<span class="badge badge-muted">Não registado</span>';
-            return v
-              ? '<span class="badge badge-ok">Sim</span>'
-              : '<span class="badge badge-bad">Não</span>';
-          }
-          const itens = [
-            inf.camas !== null && inf.camas !== undefined
-              ? infoItem('Camas de internamento', `<strong style="font-size:22px;font-family:var(--mono)">${esc(String(inf.camas))}</strong>`)
-              : '',
-            infoItem('Água potável', simNao(inf.aguaPotavel)),
-            infoItem('Energia eléctrica', simNao(inf.energiaElectrica)),
-            infoItem('Laboratório funcional', simNao(inf.laboratorio)),
-            infoItem('Posto fixo de vacinação', simNao(inf.postoVacinacao)),
-          ].filter(Boolean).join('');
-          return '<div class="info-grid">' + itens + '</div>';
-        })()}
-      </section>
+      <div class="faixa-item">
+        <div class="faixa-rot">Distância da sede</div>
+        ${temDist
+          ? `<div class="faixa-val">${esc(formatarDistancia(loc.distanciaSedeKm).replace(' km', ''))} <small>km</small></div><div class="faixa-det">Até à Direcção Municipal</div>`
+          : `<div class="faixa-val">—</div><div class="faixa-det">Distância não registada</div>`}
+      </div>
+      <div class="faixa-item">
+        <div class="faixa-rot">Urgência 24 horas</div>
+        <div class="faixa-val txt">${hor.urgencia24h ? 'Sim' : 'Não'}</div>
+        <div class="faixa-det">${hor.urgencia24h ? 'Atende a qualquer hora' : 'Só no horário de funcionamento'}</div>
+      </div>
+    </section>`;
+
+  // 2. Chefia
+  const corpoChefe = chefe?.nome
+    ? `<div class="chefe">
+         <div class="chefe-av" aria-hidden="true">${esc(iniciais(chefe.nome))}</div>
+         <div><div class="chefe-nome">${esc(chefe.nome)}</div>
+         <div class="chefe-cargo">${esc(chefe.cargo || 'Cargo não registado')}${chefe.dataInicio ? ` · desde ${esc(formatarDataHumana(chefe.dataInicio))}` : ''}</div></div>
+       </div>
+       ${chefe.funcionarioId ? `<a class="btn no-print" href="cadastro.html?abrir=${encodeURIComponent(chefe.funcionarioId)}"><i class=sgi-utilizador aria-hidden=true></i>Ver cadastro</a>` : ''}`
+    : `<div class="chefe"><div class="chefe-av vazio" aria-hidden="true">?</div><div class="chefe-vazio">Sem chefia registada nesta unidade.</div></div>`;
+
+  // 3. Pessoal por categoria
+  const corpoRH = `
+    <div class="rh-resumo">
+      <span><b>${total}</b> cadastrados</span>
+      <span><b>${esperado || '—'}</b> esperados</span>
+      <span><b>${pct === null ? '—' : pct + '%'}</b> de cobertura</span>
     </div>
-  `;
+    ${categorias.length
+      ? `<ul class="cats">${categorias.map(([nome, n]) => `
+          <li class="cat"><span class="cat-nome">${esc(nome)}</span><span class="cat-num">${n}</span>
+            <div class="barra" aria-hidden="true"><span style="width:${Math.max(4, Math.round(n / maxCat * 100))}%"></span></div></li>`).join('')}</ul>`
+      : `<div class="vazio">Ainda não há funcionários cadastrados nesta unidade.</div>`}`;
+
+  // 4. Serviços
+  const corpoServ = servicos.length
+    ? `<div class="chips">${servicos.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>`
+    : `<div class="vazio">Nenhum serviço registado.</div>`;
+
+  // 5. Infraestrutura
+  const simNao = v => v === undefined || v === null
+    ? '<span class="pil pil-neutro">Não registado</span>'
+    : v ? '<span class="pil pil-ok">Sim</span>' : '<span class="pil pil-critico">Não</span>';
+  const temCamas = inf.camas !== undefined && inf.camas !== null && inf.camas !== '';
+  const corpoInfra = `<ul class="infra">
+      <li><i class=sgi-agua aria-hidden=true></i><span class="infra-rot">Água potável</span>${simNao(inf.aguaPotavel)}</li>
+      <li><i class=sgi-energia aria-hidden=true></i><span class="infra-rot">Energia eléctrica</span>${simNao(inf.energiaElectrica)}</li>
+      <li><i class=sgi-laboratorio aria-hidden=true></i><span class="infra-rot">Laboratório funcional</span>${simNao(inf.laboratorio)}</li>
+      <li><i class=sgi-vacina aria-hidden=true></i><span class="infra-rot">Posto fixo de vacinação</span>${simNao(inf.postoVacinacao)}</li>
+      <li><i class=sgi-cama aria-hidden=true></i><span class="infra-rot">Camas de internamento</span>${temCamas ? `<b>${esc(String(inf.camas))}</b>` : '<span class="pil pil-neutro">Não registado</span>'}</li>
+    </ul>`;
+
+  // 6. Localização
+  const corpoLoc = `<dl class="dados">
+      ${dado('Bairro', loc.bairro)}
+      ${dado('Comuna', loc.comuna)}
+      ${dado('Município', `${loc.municipio || 'Sumbe'}, ${loc.provincia || 'Cuanza Sul'}`)}
+      ${dado('Ponto de referência', loc.referencia)}
+      ${dado('Código interno', u?.codigo, { mono:true })}
+    </dl>`;
+
+  // 7. Contactos e horário
+  const corpoCont = `<dl class="dados">
+      ${dado('Telefone', ct.telefone, { mono:true })}
+      ${dado('Emergência', ct.emergencia, { mono:true })}
+      ${dado('E-mail', ct.email)}
+      ${dado('Segunda a sexta', hor.semana)}
+      ${dado('Sábado', hor.sabado)}
+      ${dado('Domingo e feriados', hor.domingo)}
+      ${dado('Observações', u?.infraestrutura?.resumo, { falta:'Sem observações' })}
+    </dl>`;
+
+  // 8. Completude
+  const corpoComp = `
+    <div class="compl">
+      <span class="compl-num">${comp.pct}%</span>
+      <div class="barra ${comp.pct < 50 ? 'critico' : comp.pct < 80 ? 'atencao' : ''}" aria-hidden="true"><span style="width:${comp.pct}%"></span></div>
+    </div>
+    ${comp.falta.length
+      ? `<p class="compl-falta">Falta registar: ${esc(comp.falta.join(', '))}.</p>`
+      : `<p class="compl-falta">Todos os campos principais estão preenchidos.</p>`}`;
+
+  const hoje = new Date().toLocaleDateString('pt-PT', { day:'2-digit', month:'long', year:'numeric' });
+
+  document.getElementById('content').innerHTML = `
+    ${faixa}
+    <div class="grelha">
+      <div class="col">
+        ${cartao('pessoas', 'Pessoal por categoria', corpoRH, categorias.length ? `${categorias.length} categoria${categorias.length > 1 ? 's' : ''}` : '', 2)}
+        ${cartao('prancheta', 'Serviços prestados', corpoServ, servicos.length ? `${servicos.length}` : '', 4)}
+        ${cartao('telefone', 'Contactos e horário', corpoCont, '', 5)}
+      </div>
+      <div class="col">
+        ${cartao('utilizador', 'Chefia', corpoChefe, '', 1)}
+        ${cartao('edificio', 'Infraestrutura', corpoInfra, '', 3)}
+        ${cartao('local', 'Localização', corpoLoc, '', 6)}
+        <div class="no-print ord-7">${cartao('verificar', 'Ficha preenchida', corpoComp)}</div>
+      </div>
+    </div>
+    <p class="rodape-ficha">Ficha gerada pelo SIGDOC em ${esc(hoje)}. Pessoal contado a partir do cadastro de funcionários.</p>`;
 }
 
 async function carregarFicha(){
@@ -456,18 +612,27 @@ function mostrarLogin(erro=''){
 
 function mostrarPagina(){
   document.getElementById('login-screen').style.display = 'none';
-  document.getElementById('topbar').style.display = 'flex';
   document.getElementById('page').style.display = 'block';
-  const nome = STATE.perfil?.nome || STATE.user?.email || 'Utilizador';
-  document.getElementById('topbar-avatar').textContent = nome[0].toUpperCase();
-  document.getElementById('topbar-name').textContent = nome;
-  document.getElementById('topbar-role').textContent = ETIQUETAS[obterPerfilPrincipalUnidades(STATE.perfil)] || obterPerfilPrincipalUnidades(STATE.perfil);
+  // Fase 13: menu lateral comum, como nas restantes páginas
+  window._sigdocAuth = auth;
+  if(window.SIGDOC_NAV){
+    SIGDOC_NAV.mount({
+      pagina: 'unidades',
+      nome:   STATE.perfil?.nome || STATE.user?.email || 'Utilizador',
+      perfil: obterPerfilPrincipalUnidades(STATE.perfil),
+      roles:  STATE.perfil?.roles || [obterPerfilPrincipalUnidades(STATE.perfil)],
+      onLogout: async () => {
+        const { signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+        await signOut(auth);
+        window.location.href = "index.html";
+      }
+    });
+  }
   if(window.SIGDOC_SESSION && typeof window.SIGDOC_SESSION.vigiar === 'function'){
     window.SIGDOC_SESSION.vigiar(db, STATE.user.uid, auth);
   }
   carregarFicha();
 }
-
 
 window.exportarFichaPDF = function(){
   if(STATE.unidade) window.print();

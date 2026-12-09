@@ -2246,6 +2246,14 @@ async function carregarTudoFonteUnica(){
 
     actualizarKPIs();
     render();
+    // Fase 13: vindo da Ficha da unidade («Editar ficha»), abre logo o formulário dessa unidade
+    try{
+      const _ed = new URLSearchParams(location.search).get('editar');
+      if(_ed && temAlgumRoleUnidades(PERFIL_DOC, PODE_EDITAR) && TODAS_UNIDADES.some(x=>x.id===_ed)){
+        history.replaceState(null,'',location.pathname);
+        window.abrirModalFicha(_ed);
+      }
+    }catch(_){}
   } catch(e){
     console.error(e);
     document.getElementById('grid').innerHTML='<div class="vazio"><div class="vazio-ic">!</div><p>Erro ao carregar dados. Verifique a ligação.</p></div>';
