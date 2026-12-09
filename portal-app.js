@@ -253,7 +253,66 @@ onAuthStateChanged(auth,async user=>{
   }catch(e){console.error(e);mostrarEcra("ecra-entrada");esconderLoading();}
 });
 
-window.mostrarEcra=function(id){document.querySelectorAll(".ecra").forEach(e=>e.classList.remove("activo"));document.getElementById(id).classList.add("activo");};
+window.mostrarEcra=function(id){
+  // Fase 14: o formulário de login passou para o ecrã de entrada
+  if(id==="ecra-login-func") id="ecra-entrada";
+  document.querySelectorAll(".ecra").forEach(e=>e.classList.remove("activo"));
+  document.getElementById(id).classList.add("activo");
+  if(id==="ecra-entrada") aplicarContaLembradaPortal();
+};
+
+// ── Fase 14: conta lembrada neste computador (e-mail e nome abreviado; nunca a senha) ──
+const PL_EMAIL="sigdoc.portal.email", PL_NOME="sigdoc.portal.nome";
+function _plNomeAbreviado(nome){
+  const p=String(nome||"").trim().split(/\s+/).filter(Boolean);
+  return p.length>1 ? p[0]+" "+p[p.length-1] : (p[0]||"");
+}
+function _plIniciais(txt){
+  const p=String(txt||"").trim().split(/\s+/).filter(Boolean);
+  if(!p.length) return "?";
+  return ((p[0][0]||"")+(p.length>1?p[p.length-1][0]:"")).toUpperCase();
+}
+function _plMascarar(email){
+  const [loc,dom]=String(email||"").split("@");
+  if(!dom) return email||"";
+  return loc.slice(0,Math.max(1,Math.min(7,Math.ceil(loc.length/2))))+"•••@"+dom;
+}
+function aplicarContaLembradaPortal(){
+  let email="", nome="";
+  try{ email=localStorage.getItem(PL_EMAIL)||""; nome=localStorage.getItem(PL_NOME)||""; }catch(_){}
+  const cartao=document.getElementById("pl-conta"), campo=document.getElementById("pl-campo-email");
+  const outra=document.getElementById("pl-outra"), lembrar=document.getElementById("pl-lembrar");
+  const inp=document.getElementById("lf-email"), senha=document.getElementById("lf-senha");
+  if(!cartao||!campo||!inp) return;
+  if(senha) senha.value="";
+  if(email){
+    inp.value=email;
+    if(lembrar) lembrar.checked=true;
+    document.getElementById("pl-conta-nome").textContent=nome||email.split("@")[0];
+    document.getElementById("pl-conta-mail").textContent=_plMascarar(email);
+    document.getElementById("pl-conta-av").textContent=_plIniciais(nome||email);
+    cartao.hidden=false; campo.hidden=true; if(outra) outra.hidden=false;
+  }else{
+    cartao.hidden=true; campo.hidden=false; if(outra) outra.hidden=true;
+  }
+}
+window.usarOutraContaPortal=function(){
+  try{ localStorage.removeItem(PL_EMAIL); localStorage.removeItem(PL_NOME); }catch(_){}
+  const inp=document.getElementById("lf-email"), lembrar=document.getElementById("pl-lembrar");
+  if(inp) inp.value="";
+  if(lembrar) lembrar.checked=false;
+  const m=document.getElementById("msg-login-func"); if(m) m.innerHTML="";
+  aplicarContaLembradaPortal();
+  inp?.focus();
+};
+(function(){
+  const em=document.getElementById("lf-email"), se=document.getElementById("lf-senha"), caps=document.getElementById("pl-caps");
+  em?.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); se?.focus(); } });
+  const verCaps=e=>{ if(caps && e.getModifierState) caps.hidden=!e.getModifierState("CapsLock"); };
+  se?.addEventListener("keydown",verCaps); se?.addEventListener("keyup",verCaps);
+  se?.addEventListener("blur",()=>{ if(caps) caps.hidden=true; });
+  aplicarContaLembradaPortal();
+})();
 
 // VERIFICAÇÃO
 // ══ VALIDAÇÃO ROBUSTA — Número de Agente ══════════════════
@@ -623,8 +682,16 @@ window.fazerLoginFuncionario=async function(){
   const msg=document.getElementById("msg-login-func");
   if(!email||!senha){msg.innerHTML=`<div class="alerta alerta-erro">Preencha o e-mail e a senha.</div>`;return;}
   btn.disabled=true; btn.innerHTML='<span class="spinner"></span> A entrar…'; msg.innerHTML="";
-  try{const c=await signInWithEmailAndPassword(auth,email,senha);_utilizador=c.user;}
-  catch(e){let m="E-mail ou senha incorrectos.";if(e.code==="auth/too-many-requests")m="Muitas tentativas. Aguarde um momento.";if(e.code==="auth/network-request-failed")m="Sem ligação. Verifique a internet.";msg.innerHTML=`<div class="alerta alerta-erro">${m}</div>`;btn.disabled=false;btn.innerHTML="Entrar →";}
+  try{
+    const c=await signInWithEmailAndPassword(auth,email,senha);_utilizador=c.user;
+    // Fase 14: «Lembrar-me neste computador»
+    try{
+      if(document.getElementById("pl-lembrar")?.checked) localStorage.setItem(PL_EMAIL,email);
+      else { localStorage.removeItem(PL_EMAIL); localStorage.removeItem(PL_NOME); }
+    }catch(_){}
+    btn.disabled=false; btn.innerHTML="Entrar";
+  }
+  catch(e){let m="E-mail ou senha incorrectos.";if(e.code==="auth/too-many-requests")m="Muitas tentativas. Aguarde um momento.";if(e.code==="auth/network-request-failed")m="Sem ligação. Verifique a internet.";msg.innerHTML=`<div class="alerta alerta-erro">${m}</div>`;btn.disabled=false;btn.innerHTML="Entrar";}
 };
 
 // ── RECUPERAÇÃO DE SENHA ──
@@ -829,6 +896,12 @@ window.enviarRecuperacao = async function() {
 // PORTAL DASHBOARD
 function mostrarPortal(user,dados){
   const nome=dados.nome||user.email;
+  // Fase 14: guardar o nome abreviado se esta conta estiver lembrada neste computador
+  try{
+    const lem=localStorage.getItem(PL_EMAIL);
+    if(lem && user?.email && lem.toLowerCase()===user.email.toLowerCase() && dados.nome)
+      localStorage.setItem(PL_NOME,_plNomeAbreviado(dados.nome));
+  }catch(_){}
   const primeiroNome=nome.split(" ")[0];
   setTimeout(()=>{
     const f=_funcDoc||{};
@@ -2525,11 +2598,11 @@ function _forcarLogout(motivo) {
   mostrarEcra("ecra-entrada");
   // Injectar alerta no ecrã de entrada
   setTimeout(() => {
-    const zona = document.querySelector("#ecra-entrada .entrada-dir");
+    const zona = document.querySelector("#ecra-entrada .pl-cartao");
     if (zona) {
       const alerta = document.createElement("div");
       alerta.className = "alerta alerta-" + (motivo === "sessao_expirada" ? "aviso" : "erro");
-      alerta.style.cssText = "margin-bottom:16px;max-width:360px;width:100%";
+      alerta.style.cssText = "margin-bottom:16px;width:100%";
       alerta.textContent = msg;
       zona.insertBefore(alerta, zona.firstChild);
       setTimeout(() => alerta.remove(), 10000);

@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="portal.css"/>
   <link rel="stylesheet" href="core/tema-portal.css"/>
   <link rel="stylesheet" href="core/portal-v2.css"/>
+  <link rel="stylesheet" href="core/portal-login.css"/>
   <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
@@ -61,41 +62,130 @@
 
 </div>
 
-<!-- ════ ECRÃ ENTRADA ════ -->
+<!-- ════ ECRÃ ENTRADA (Fase 14: entrar logo no primeiro ecrã; mesma família do ecrã de entrada do SIGDOC) ════ -->
 <div id="ecra-entrada" class="ecra">
-  <div class="entrada-esq">
-    <div class="entrada-grid"></div>
-    <div class="entrada-emblema">
-      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:56px;height:56px">
-        <rect x="3" y="3" width="18" height="18" rx="4" fill="rgba(255,255,255,0.1)"/>
-        <path d="M9 12h6M12 9v6"/>
-      </svg>
-    </div>
-    <div class="entrada-titulo">Portal do<br><em>Funcionário</em></div>
-    <p class="entrada-sub">Acesso exclusivo aos funcionários da Direcção Municipal da Saúde do Sumbe. Consulte e solicite documentos sem se deslocar.</p>
-    <div class="chips">
-      <div class="chip"><span class="chip-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span> Solicitar Guias de Férias e outros documentos</div>
-      <div class="chip"><span class="chip-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span> Acompanhar o estado em tempo real</div>
-      <div class="chip"><span class="chip-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="8" r="4"/></svg></span> Consultar e actualizar o seu perfil</div>
-    </div>
-    <div class="entrada-rodape">SIGDOC-SUMBE · Kwanza Sul, Angola · 2026</div>
-  </div>
-  <div class="entrada-dir">
-    <div class="entrada-logo">
-      <div class="entrada-logo-emblema">
-        <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="width:52px;height:52px">
-          <rect x="3" y="3" width="18" height="18" rx="4" fill="var(--primary-xl)"/>
-          <path d="M9 12h6M12 9v6"/>
-        </svg>
+  <div class="pl-grelha">
+
+    <header class="pl-marca">
+      <img class="pl-insignia" src="insignia.jpeg" alt="Insígnia da República de Angola" width="44" height="44"/>
+      <div class="pl-marca-txt">
+        <span class="pl-marca-nome">Portal do Funcionário</span>
+        <span class="pl-marca-ent">Direcção Municipal da Saúde do Sumbe</span>
       </div>
-      <h2>SIGDOC-SUMBE</h2>
-      <p>Sistema Integrado de Gestão Documental e RH</p>
-    </div>
-    <button class="btn-ent btn-ent-prim" onclick="mostrarEcra('ecra-verificacao')"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Verificar pré-registo</button>
-    <div class="sep"><span>Já tem conta?</span></div>
-    <button class="btn-ent btn-ent-sec" onclick="mostrarEcra('ecra-login-func')"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/></svg> Entrar com a minha conta</button>
-    <div class="sep" style="margin-top:20px"></div>
-    <p class="link-admin">Administração? <a href="index.html">Aceder ao painel →</a></p>
+    </header>
+
+    <main class="pl-form">
+      <form class="pl-cartao" id="form-login-func" novalidate onsubmit="event.preventDefault(); fazerLoginFuncionario();">
+        <h1 class="pl-titulo">Entrar no Portal</h1>
+        <p class="pl-sub" id="pl-sub">Peça e acompanhe os seus documentos sem se deslocar.</p>
+
+        <!-- Conta lembrada (só com «Lembrar-me neste computador» marcado) -->
+        <div class="pl-conta" id="pl-conta" hidden>
+          <span class="pl-conta-av" id="pl-conta-av" aria-hidden="true"></span>
+          <span class="pl-conta-txt">
+            <span class="pl-conta-nome" id="pl-conta-nome"></span>
+            <span class="pl-conta-mail" id="pl-conta-mail"></span>
+          </span>
+          <span class="pl-conta-selo">Usada da última vez</span>
+        </div>
+
+        <div class="pl-campo" id="pl-campo-email">
+          <label for="lf-email">E-mail</label>
+          <input type="email" id="lf-email" name="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="o.seu.email@exemplo.com"/>
+        </div>
+
+        <div class="pl-campo">
+          <label for="lf-senha">Senha</label>
+          <div class="pl-input">
+            <input type="password" id="lf-senha" name="senha" autocomplete="current-password" aria-describedby="pl-caps"/>
+            <button type="button" class="pl-olho" onclick="toggleVerSenha('lf-senha',this)" aria-label="Mostrar senha"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <p class="pl-caps" id="pl-caps" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> Caps Lock está activado</p>
+        </div>
+
+        <div class="pl-linha">
+          <label class="pl-lembrar"><input type="checkbox" id="pl-lembrar"/> Lembrar-me neste computador</label>
+          <button type="button" class="pl-link" onclick="prepararRecuperacao()">Esqueci-me da senha</button>
+        </div>
+
+        <button class="pl-entrar" id="btn-login-func" type="submit">Entrar</button>
+        <div id="msg-login-func" class="pl-msg" role="alert"></div>
+
+        <button type="button" class="pl-outra" id="pl-outra" onclick="usarOutraContaPortal()" hidden>Usar outra conta</button>
+
+        <div class="pl-primeiro">
+          <div>
+            <b>Primeiro acesso?</b>
+            <span>Confirme os seus dados e crie a sua senha.</span>
+          </div>
+          <button type="button" class="pl-sec" onclick="mostrarEcra('ecra-verificacao')">Activar a minha conta</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="pl-rodape">
+      <nav class="pl-legal" aria-label="Ligações">
+        <a href="index.html">Gestão do SIGDOC</a>
+        <a href="privacidade.html">Política de privacidade</a>
+        <a href="termos.html">Termos de utilização</a>
+      </nav>
+      <span>© 2026 Direcção Municipal da Saúde do Sumbe · Desenvolvido por AFC CRIATIVA</span>
+    </footer>
+
+    <aside class="pl-arte">
+      <svg class="pl-ilustra" viewBox="0 0 640 560" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="320" cy="290" r="260" fill="#0F4A37"/>
+        <circle cx="320" cy="290" r="196" fill="none" stroke="#1E6B52" stroke-width="2" stroke-dasharray="4 10"/>
+        <!-- calendário atrás -->
+        <g transform="rotate(-7 250 300)">
+          <rect x="128" y="190" width="220" height="230" rx="18" fill="#CFE3D8"/>
+          <rect x="128" y="190" width="220" height="48" rx="18" fill="#146C4E"/>
+          <rect x="128" y="220" width="220" height="18" fill="#146C4E"/>
+          <rect x="168" y="176" width="10" height="30" rx="5" fill="#0B3B2C"/><rect x="298" y="176" width="10" height="30" rx="5" fill="#0B3B2C"/>
+          <g fill="#9CC2AE">
+            <rect x="150" y="258" width="26" height="22" rx="5"/><rect x="186" y="258" width="26" height="22" rx="5"/><rect x="222" y="258" width="26" height="22" rx="5"/><rect x="258" y="258" width="26" height="22" rx="5"/><rect x="294" y="258" width="26" height="22" rx="5"/>
+            <rect x="150" y="292" width="26" height="22" rx="5"/><rect x="294" y="292" width="26" height="22" rx="5"/>
+            <rect x="150" y="326" width="26" height="22" rx="5"/><rect x="186" y="326" width="26" height="22" rx="5"/><rect x="222" y="326" width="26" height="22" rx="5"/><rect x="258" y="326" width="26" height="22" rx="5"/><rect x="294" y="326" width="26" height="22" rx="5"/>
+          </g>
+          <rect x="186" y="292" width="98" height="22" rx="6" fill="#F5C451"/>
+        </g>
+        <!-- guia de férias -->
+        <g transform="rotate(4 400 290)">
+          <rect x="300" y="110" width="236" height="320" rx="18" fill="#FBFAF6"/>
+          <circle cx="338" cy="152" r="16" fill="#E3EFE8"/>
+          <rect x="364" y="142" width="122" height="9" rx="4.5" fill="#0B3B2C"/>
+          <rect x="364" y="158" width="76" height="7" rx="3.5" fill="#A9B8B0"/>
+          <rect x="326" y="196" width="184" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="326" y="214" width="160" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="326" y="232" width="172" height="7" rx="3.5" fill="#D3DBD6"/>
+          <rect x="326" y="266" width="80" height="34" rx="8" fill="#E3EFE8"/><rect x="336" y="276" width="44" height="6" rx="3" fill="#146C4E"/><rect x="336" y="287" width="30" height="5" rx="2.5" fill="#9CC2AE"/>
+          <rect x="416" y="266" width="80" height="34" rx="8" fill="#E3EFE8"/><rect x="426" y="276" width="44" height="6" rx="3" fill="#146C4E"/><rect x="426" y="287" width="30" height="5" rx="2.5" fill="#9CC2AE"/>
+          <path d="M330 376 c14-22 26 10 38-6 s18-16 30 4" fill="none" stroke="#0B3B2C" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="326" y="394" width="88" height="5" rx="2.5" fill="#D3DBD6"/>
+        </g>
+        <!-- carimbo de aprovado -->
+        <g class="pl-carimbo">
+          <circle cx="492" cy="372" r="44" fill="#146C4E"/>
+          <circle cx="492" cy="372" r="36" fill="none" stroke="#9CC2AE" stroke-width="2" stroke-dasharray="3 5"/>
+          <path class="pl-visto" d="M474 372 l12 12 l24 -26" pathLength="1" fill="none" stroke="#FBFAF6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- o funcionário -->
+<g class="pl-pessoa">
+        <circle cx="160" cy="150" r="46" fill="#F5C451"/>
+        <circle cx="160" cy="138" r="15" fill="#0B3B2C"/>
+        <path d="M134 176 c4-16 14-22 26-22 s22 6 26 22" fill="#0B3B2C"/>
+        </g>
+        <circle cx="560" cy="200" r="5" fill="#F5C451"/>
+        <circle cx="92" cy="330" r="5" fill="#2F8A6C"/>
+        <circle cx="560" cy="470" r="4" fill="#2F8A6C"/>
+      </svg>
+      <ul class="pl-beneficios">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8"/></svg>Peça guias de férias, declarações e outros documentos</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Acompanhe cada pedido até ficar pronto</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Consulte e actualize os seus dados</li>
+      </ul>
+    </aside>
+
   </div>
 </div>
 
@@ -277,39 +367,7 @@
   </div>
 </div>
 
-<!-- ════ ECRÃ LOGIN FUNCIONÁRIO ════ -->
-<div id="ecra-login-func" class="ecra ecra-fluxo">
-  <div class="caixa">
-    <div class="caixa-topo">
-      <div class="caixa-passo">Portal do Funcionário</div>
-      <div class="caixa-titulo">Entrar na minha conta</div>
-      <div class="caixa-sub">Introduza as credenciais que criou durante o registo.</div>
-    </div>
-    <div class="caixa-corpo">
-      <div class="campo-g">
-        <label>E-mail</label>
-        <input type="email" id="lf-email" class="campo-inp" placeholder="o.seu.email@exemplo.com" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('lf-senha').focus()"/>
-      </div>
-      <div class="campo-g">
-        <label>Senha</label>
-        <div class="campo-inp-wrap">
-          <input type="password" id="lf-senha" class="campo-inp" placeholder="A sua senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')fazerLoginFuncionario()"/>
-          <button type="button" class="btn-ver-senha" onclick="toggleVerSenha('lf-senha',this)" aria-label="Mostrar ou ocultar senha" title="Mostrar/Ocultar senha"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-        </div>
-      </div>
-      <div id="msg-login-func"></div>
-      <div class="login-ajuda">
-        <div class="login-ajuda-titulo">Esqueceu a senha?</div>
-        <div class="login-ajuda-sub">Pode receber um link de redefinição pelo e-mail da conta ou localizar o e-mail pelo N.º de Agente ou BI.</div>
-        <button type="button" class="link-recuperar" onclick="prepararRecuperacao()">Recuperar acesso →</button>
-      </div>
-    </div>
-    <div class="caixa-rodape">
-      <button class="btn btn-sec" onclick="mostrarEcra('ecra-entrada')">← Voltar</button>
-      <button class="btn btn-prim" id="btn-login-func" onclick="fazerLoginFuncionario()">Entrar →</button>
-    </div>
-  </div>
-</div>
+<!-- ════ ECRÃ LOGIN FUNCIONÁRIO: desde a Fase 14 o formulário está no ecrã de entrada ════ -->
 
 <!-- ════ ECRÃ RECUPERAÇÃO DE SENHA ════ -->
 <div id="ecra-recuperar-senha" class="ecra ecra-fluxo">
