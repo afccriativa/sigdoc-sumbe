@@ -1,127 +1,203 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="robots" content="noindex, nofollow"/>
 <title>Códigos de activação — SIGDOC-SUMBE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="sigdoc-config.js"></script>
+<script src="sigdoc-nav.js"></script>
+<script src="sigdoc-session.js"></script>
+<link rel="stylesheet" href="core/tokens.css"/>
+<link rel="stylesheet" href="core/icones.css"/>
 <style>
-  :root { color-scheme: light dark; --bg:#f6f7f8; --fg:#16202a; --mut:#5d6b78; --card:#fff; --bd:#d9dee3; --ac:#0b6e6e; --ok:#1c7a46; --warn:#a15c00; --err:#b3261e; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12171c; --fg:#e6ebef; --mut:#98a6b3; --card:#1a2128; --bd:#2c3640; --ac:#4fc3c3; --ok:#5ccf8c; --warn:#e5a54b; --err:#f2877f; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0); }
-  main { max-width:960px; margin:0 auto; padding:24px 0 48px; }
-  h1 { font-size:1.35rem; margin:0 0 6px; }
-  p { margin:0 0 14px; color:var(--mut); max-width:70ch; }
-  section { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:16px; margin-bottom:16px; }
-  label { display:block; font-size:.85rem; color:var(--mut); margin-bottom:4px; }
-  input[type=email], input[type=password] { width:100%; padding:9px 10px; border:1px solid var(--bd); border-radius:8px; background:transparent; color:inherit; font:inherit; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
-  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--ac); background:var(--ac); color:#fff; cursor:pointer; }
-  @media (prefers-color-scheme: dark) { button { color:#0a1a1a; } }
-  button.sec { background:transparent; color:var(--ac); }
-  button:disabled { opacity:.45; cursor:not-allowed; }
-  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-  .kpis { display:flex; flex-wrap:wrap; gap:8px 22px; margin:14px 0; }
-  .kpis b { font-size:1.25rem; display:block; }
-  .scroll { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:.85rem; }
-  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--bd); vertical-align:top; }
-  th { color:var(--mut); font-weight:600; }
-  .t-OK { color:var(--ok); } .t-A_CORRIGIR { color:var(--warn); } .t-DUPLICADO, .t-CONFLITO, .t-SEM_NUMERO, .t-REVER { color:var(--err); }
-  #msg { min-height:1.4em; font-size:.9rem; }
-  [hidden] { display:none !important; }
-  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
+/* ══ SIGDOC-SUMBE · Códigos de activação do Portal — Fase 16 (09/12/2026) ══
+   Passa a fazer parte do sistema: menu lateral (só administradores), início de
+   sessão comum, desenho do SIGDOC. A lógica de gerar/guardar/substituir códigos
+   é a mesma da versão anterior; os códigos já entregues continuam válidos. */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font:var(--sd-t-corpo);background:var(--sd-fundo);color:var(--sd-texto);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+#ecra-carregando{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:14px;color:var(--sd-texto-aux)}
+#ecra-negado{display:none;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:12px;text-align:center;padding:20px}
+#ecra-negado a{margin-top:8px;padding:10px 20px;border-radius:var(--sd-raio-controlo);background:var(--sd-primaria);color:#fff;font-weight:700;text-decoration:none}
+.roda{width:26px;height:26px;border-radius:50%;border:3px solid var(--sd-linha-forte);border-top-color:var(--sd-primaria);animation:roda .8s linear infinite}
+@keyframes roda{to{transform:rotate(360deg)}}
+
+.pag-cab{max-width:1280px;padding:32px 32px 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.pag-migalha{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+.pag-titulo{font:var(--sd-t-titulo);letter-spacing:-.4px;margin-top:4px}
+.pag-desc{color:var(--sd-texto-aux);margin-top:6px;max-width:680px}
+.pag-accoes{display:flex;flex-wrap:wrap;gap:8px}
+.conteudo{max-width:1280px;padding:20px 32px 48px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:var(--sd-alvo-min);padding:0 16px;border-radius:var(--sd-raio-controlo);font:var(--sd-t-rotulo);font-size:13px;border:1px solid var(--sd-linha-forte);background:var(--sd-superficie);color:var(--sd-texto);transition:background var(--sd-transicao)}
+.btn:hover:not(:disabled){background:var(--sd-superficie-hover)}
+.btn-pri{background:var(--sd-primaria);border-color:var(--sd-primaria);color:#fff}
+.btn-pri:hover:not(:disabled){background:var(--sd-primaria-hover);border-color:var(--sd-primaria-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.filtro:focus-visible{outline:2px solid var(--sd-primaria);outline-offset:2px}
+.btn i{font-size:16px}
+.btn-mini{min-height:34px;padding:0 12px;font-size:12.5px}
+
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:var(--sd-raio-cartao);background:var(--sd-info-bg,#EAF2FB);color:var(--sd-info-txt,#1E3A5F);font:var(--sd-t-corpo-sm);margin-bottom:16px;max-width:900px}
+.aviso i{font-size:18px;flex:none;margin-top:1px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--sd-superficie);border:1px solid var(--sd-linha);border-radius:var(--sd-raio-cartao);padding:16px 18px}
+.kpi-rot{font:var(--sd-t-rotulo);color:var(--sd-texto-aux)}
+.kpi-val{font:var(--sd-t-num-lg);margin-top:6px}
+.kpi-det{font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux);margin-top:2px}
+.kpi.atencao .kpi-val{color:var(--sd-atencao-txt)}
+
+.cartao{background:var(--sd-superficie);border:1px solid var(--sd-linha);border-radius:var(--sd-raio-cartao);overflow:hidden}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--sd-linha)}
+.filtro{min-height:40px;padding:0 12px;border:1px solid var(--sd-linha-forte);border-radius:var(--sd-raio-controlo);background:#fff;font:var(--sd-t-corpo-sm);color:var(--sd-texto)}
+.filtro-pesq{flex:1 1 220px}
+.filtros .conta{margin-left:auto;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+.tab-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font:var(--sd-t-corpo-sm)}
+thead th{position:sticky;top:0;background:var(--sd-superficie-alt,#F4F5F2);text-align:left;font:var(--sd-t-rotulo);color:var(--sd-texto-aux);padding:10px 14px;white-space:nowrap;border-bottom:1px solid var(--sd-linha)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--sd-linha);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--sd-superficie-hover)}
+.cod{font-family:var(--sd-fonte-num,'DM Mono',monospace);font-weight:500;letter-spacing:.06em;white-space:nowrap}
+.num{font-family:var(--sd-fonte-num,'DM Mono',monospace);white-space:nowrap}
+.pil{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:var(--sd-raio-pilula);font:var(--sd-t-rotulo);font-size:12px;white-space:nowrap}
+.pil::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pil-ok{background:var(--sd-ok-bg);color:var(--sd-ok-txt)}
+.pil-atencao{background:var(--sd-atencao-bg);color:var(--sd-atencao-txt)}
+.pil-neutro{background:var(--sd-neutro-bg);color:var(--sd-neutro-txt)}
+.vazio{padding:40px 20px;text-align:center;color:var(--sd-texto-aux)}
+#msg{min-height:20px;margin:12px 2px 0;font:var(--sd-t-corpo-sm);color:var(--sd-texto-aux)}
+
+#folha{display:none}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){.pag-cab{padding:72px 16px 0}.conteudo{padding:16px 16px 40px}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.pag-accoes{width:100%}.pag-accoes .btn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.roda{animation:none}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#000}
+  body *{visibility:hidden}
+  #folha,#folha *{visibility:visible}
+  #folha{display:block!important;position:absolute;inset:0 auto auto 0;width:100%}
+  #folha section{break-after:page}
+  #folha section:last-child{break-after:auto}
+  #folha .f-ent{font-size:9pt;color:#444}
+  #folha h2{font-size:15pt;margin:2pt 0 4pt}
+  #folha .f-inst{font-size:9.5pt;margin:0 0 10pt;line-height:1.45}
+  #folha table{font-size:10pt;width:100%;border-collapse:collapse}
+  #folha th,#folha td{border-bottom:1px solid #999;padding:6pt;text-align:left;color:#000}
+  #folha th{font-size:8.5pt;color:#444}
+  #folha td.ass{width:32%}
+}
 </style>
-<style>
-  .cod { font-family: ui-monospace,Menlo,Consolas,monospace; font-weight:700; letter-spacing:.06em; }
-  .est-livre { color:var(--ok); } .est-usado { color:var(--mut); } .est-sem { color:var(--warn); }
-  #folha { display:none; }
-  @media print {
-    body > main, .noprint { display:none !important; }
-    #folha { display:block !important; }
-    #folha h2 { page-break-before:always; font-size:14pt; margin:0 0 8pt; }
-    #folha h2:first-child { page-break-before:avoid; }
-    #folha table { font-size:10pt; } #folha td, #folha th { border-bottom:1px solid #999; padding:5pt 6pt; color:#000; }
-    #folha .aviso { font-size:9pt; margin-bottom:8pt; }
-    body { background:#fff; color:#000; }
-  }
-</style>
-  <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
-<main class="noprint">
-  <h1>Códigos de activação do portal</h1>
-  <p>Cada funcionário sem conta recebe um código de <b>uso único</b>, sem expiração. Sem o código, o registo no portal é recusado. Entregue o código em mão (impressão por unidade) e nunca por canais públicos.</p>
+<div id="ecra-carregando"><div class="roda" aria-hidden="true"></div><span>A verificar acesso…</span></div>
+<div id="ecra-negado" role="alert">
+  <b>Acesso não autorizado</b>
+  <span>Só os administradores podem gerir os códigos de activação.</span>
+  <a href="index.html">Voltar ao SIGDOC</a>
+</div>
 
-  <section id="login">
-    <div class="row">
-      <div><label for="email">Email do administrador</label><input id="email" type="email" autocomplete="username"></div>
-      <div><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password"></div>
+<div id="ecra-principal" hidden>
+  <header class="pag-cab">
+    <div>
+      <div class="pag-migalha">Gestão · Portal do Funcionário</div>
+      <h1 class="pag-titulo">Códigos de activação</h1>
+      <p class="pag-desc">Cada funcionário sem conta no Portal precisa de um código pessoal, de uso único e sem prazo, para criar a sua conta. Entregue-o em mão, nunca por WhatsApp ou e-mail.</p>
     </div>
-    <button id="btn-entrar" type="button">Entrar</button>
-  </section>
+    <div class="pag-accoes">
+      <button class="btn" id="btn-carregar" type="button"><i class=sgi-actualizar aria-hidden=true></i>Actualizar</button>
+      <button class="btn" id="btn-csv" type="button" disabled><i class=sgi-documento aria-hidden=true></i>Exportar CSV</button>
+      <button class="btn" id="btn-imprimir" type="button" disabled><i class=sgi-documento aria-hidden=true></i>Imprimir por unidade</button>
+      <button class="btn btn-pri" id="btn-gerar" type="button" disabled><i class=sgi-chave aria-hidden=true></i>Gerar códigos em falta</button>
+    </div>
+  </header>
 
-  <section id="painel" hidden>
-    <div class="bar">
-      <button id="btn-carregar" type="button">Carregar / actualizar</button>
-      <button id="btn-gerar" type="button" disabled>Gerar códigos em falta</button>
-      <button id="btn-csv" type="button" class="sec" disabled>Exportar CSV</button>
-      <button id="btn-imprimir" type="button" class="sec" disabled>Imprimir por unidade</button>
-      <button id="btn-sair" type="button" class="sec">Sair</button>
-    </div>
-    <div class="kpis" id="kpis"></div>
-    <div id="msg" role="status"></div>
-    <div class="scroll"><table id="tab" hidden>
-      <thead><tr><th>Unidade</th><th>N.º agente</th><th>Nome</th><th>Estado</th><th>Código</th><th></th></tr></thead>
-      <tbody></tbody>
-    </table></div>
-  </section>
-</main>
+  <main class="conteudo">
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+
+    <section class="cartao" aria-label="Funcionários sem conta no Portal">
+      <div class="filtros">
+        <input class="filtro filtro-pesq" id="f-pesq" type="search" placeholder="Procurar por nome ou N.º de agente" aria-label="Procurar por nome ou número de agente"/>
+        <select class="filtro" id="f-unid" aria-label="Unidade"><option value="">Todas as unidades</option></select>
+        <select class="filtro" id="f-est" aria-label="Estado">
+          <option value="">Todos os estados</option>
+          <option value="sem">Sem código</option>
+          <option value="livre">Por usar</option>
+        </select>
+        <span class="conta" id="f-conta"></span>
+      </div>
+      <div class="tab-wrap">
+        <table id="tab">
+          <thead><tr><th>Unidade</th><th>N.º de agente</th><th>Nome</th><th>Estado</th><th>Código</th><th><span class="sr">Acção</span></th></tr></thead>
+          <tbody><tr><td colspan="6" class="vazio">A carregar…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p id="msg" role="status"></p>
+  </main>
+</div>
 <div id="folha"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { collection, getDocs, doc, getDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { auth, db } from "./core/firebase.js";
 
-const CFG = {
-  apiKey: "AIzaSyCCgn96OJulWh-xhj0jE8y-LtO8uEqwdEE",
-  authDomain: "sigdoc-sumbe.firebaseapp.com",
-  projectId: "sigdoc-sumbe",
-  storageBucket: "sigdoc-sumbe.firebasestorage.app",
-  messagingSenderId: "323467521938",
-  appId: "1:323467521938:web:1e8170bfd3961784241b4b"
-};
-const app = initializeApp(CFG, "sigdoc-codigos");
-const auth = getAuth(app);
-const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const msg = t => { $("msg").textContent = t; };
 const ALFA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 símbolos, sem 0/O/1/I
 const fmt = c => c.slice(0,4) + "-" + c.slice(4);
-let linhas = []; // {id,nome,numero,unidade,portalUid,codigo,usado}
+let linhas = []; // {id,nome,numero,unidade,codigo,usado}
 
 function novoCodigo() {
   const b = new Uint8Array(8); crypto.getRandomValues(b);
   return Array.from(b, x => ALFA[x & 31]).join("");
 }
 
-$("btn-entrar").onclick = async () => {
-  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value); }
-  catch (e) { alert("Não foi possível entrar: " + e.code); }
-};
-$("btn-sair").onclick = () => signOut(auth);
+function ehAdmin(d) {
+  if (window.SIGDOC_AUTHZ) {
+    const p = window.SIGDOC_AUTHZ.normalizarPerfilDoc(d);
+    return (p.roles || []).includes("admin") || p.perfilPrincipal === "admin";
+  }
+  const roles = Array.isArray(d.roles) ? d.roles : [];
+  return d.perfil === "admin" || roles.includes("admin");
+}
 
 onAuthStateChanged(auth, async u => {
-  $("login").hidden = !!u; $("painel").hidden = true;
-  if (!u) return;
-  const { getDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
-  const s = await getDoc(doc(db, "utilizadores", u.uid));
-  const d = s.exists() ? s.data() : {};
-  const roles = Array.isArray(d.roles) ? d.roles : [];
-  if (d.perfil === "admin" || roles.includes("admin")) { $("painel").hidden = false; }
-  else { alert("Apenas administradores."); signOut(auth); }
+  if (!u) { window.location.replace("index.html"); return; }
+  try {
+    const s = await getDoc(doc(db, "utilizadores", u.uid));
+    const d = s.exists() ? s.data() : {};
+    if (!ehAdmin(d)) {
+      $("ecra-carregando").style.display = "none";
+      $("ecra-negado").style.display = "flex";
+      return;
+    }
+    window._sigdocAuth = auth;
+    SIGDOC_NAV.mount({
+      pagina: "codigos", nome: d.nome || u.email, perfil: "admin", roles: d.roles || ["admin"],
+      onLogout: async () => { await signOut(auth); window.location.href = "index.html"; }
+    });
+    if (window.SIGDOC_SESSION) SIGDOC_SESSION.vigiar(db, u.uid, auth);
+    $("ecra-carregando").style.display = "none";
+    $("ecra-principal").hidden = false;
+    carregar().catch(e => msg("Erro ao carregar: " + (e.code || e.message)));
+  } catch (e) {
+    console.error(e);
+    $("ecra-carregando").style.display = "none";
+    $("ecra-negado").style.display = "flex";
+  }
 });
 
 async function carregar() {
@@ -140,33 +216,46 @@ async function carregar() {
     linhas.push({ id: f.id, nome: d.nome || "", numero: d.numero || "", unidade: d.unidade || "(sem unidade)", codigo: c?.codigo || "", usado: !!c?.usado });
   });
   linhas.sort((a, b) => a.unidade.localeCompare(b.unidade, "pt") || a.nome.localeCompare(b.nome, "pt"));
+  const unids = [...new Set(linhas.map(l => l.unidade))];
+  const sel = $("f-unid"), actual = sel.value;
+  sel.innerHTML = '<option value="">Todas as unidades</option>' + unids.map(u => `<option>${esc(u)}</option>`).join("");
+  if (unids.includes(actual)) sel.value = actual;
   render();
-  msg("Leituras: " + (fs.size + cs.size) + " documentos.");
+  msg("Actualizado às " + new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }) + ".");
 }
+
+function estado(l) { return !l.codigo || l.usado ? "sem" : "livre"; }
 
 function render() {
   const sem = linhas.filter(l => !l.codigo).length;
   const livres = linhas.filter(l => l.codigo && !l.usado).length;
-  $("kpis").innerHTML = `<div><b>${linhas.length}</b>sem conta</div><div><b>${sem}</b>sem código</div><div><b>${livres}</b>com código por usar</div>`;
-  $("tab").hidden = !linhas.length;
-  $("tab").querySelector("tbody").innerHTML = linhas.map((l, i) => {
-    const est = !l.codigo ? '<span class="est-sem">Sem código</span>' : l.usado ? '<span class="est-usado">Usado</span>' : '<span class="est-livre">Por usar</span>';
-    return `<tr><td>${esc(l.unidade)}</td><td>${esc(l.numero)}</td><td>${esc(l.nome)}</td><td>${est}</td>
+  $("kpis").innerHTML = `
+    <div class="kpi"><div class="kpi-rot">Sem conta no Portal</div><div class="kpi-val">${linhas.length}</div><div class="kpi-det">funcionários cadastrados</div></div>
+    <div class="kpi${sem ? " atencao" : ""}"><div class="kpi-rot">Sem código</div><div class="kpi-val">${sem}</div><div class="kpi-det">${sem ? "use «Gerar códigos em falta»" : "todos têm código"}</div></div>
+    <div class="kpi"><div class="kpi-rot">Com código por usar</div><div class="kpi-val">${livres}</div><div class="kpi-det">prontos para entregar</div></div>`;
+
+  const q = $("f-pesq").value.trim().toLowerCase(), fu = $("f-unid").value, fe = $("f-est").value;
+  const vis = linhas.map((l, i) => ({ l, i })).filter(({ l }) =>
+    (!fu || l.unidade === fu) && (!fe || estado(l) === fe) &&
+    (!q || l.nome.toLowerCase().includes(q) || String(l.numero).includes(q)));
+  $("f-conta").textContent = vis.length === linhas.length ? `${linhas.length} funcionários` : `${vis.length} de ${linhas.length}`;
+
+  $("tab").querySelector("tbody").innerHTML = vis.length ? vis.map(({ l, i }) => {
+    const est = !l.codigo ? '<span class="pil pil-atencao">Sem código</span>' : l.usado ? '<span class="pil pil-neutro">Usado</span>' : '<span class="pil pil-ok">Por usar</span>';
+    return `<tr><td>${esc(l.unidade)}</td><td class="num">${esc(l.numero) || "—"}</td><td>${esc(l.nome)}</td><td>${est}</td>
       <td class="cod">${l.codigo && !l.usado ? esc(fmt(l.codigo)) : "—"}</td>
-      <td><button type="button" class="sec" data-i="${i}">${l.codigo ? "Novo código" : "Gerar"}</button></td></tr>`;
-  }).join("");
+      <td><button type="button" class="btn btn-mini" data-i="${i}">${l.codigo ? "Novo código" : "Gerar"}</button></td></tr>`;
+  }).join("") : `<tr><td colspan="6" class="vazio">${linhas.length ? "Nenhum funcionário corresponde aos filtros." : "Todos os funcionários cadastrados já têm conta no Portal."}</td></tr>`;
+
   $("btn-gerar").disabled = !sem;
   $("btn-csv").disabled = $("btn-imprimir").disabled = !livres;
 }
+["f-pesq", "f-unid", "f-est"].forEach(id => $(id).addEventListener("input", render));
 
 async function gravar(lista) {
-  // lista: [{l, antigo}] ; batches de 200 operações (≤500)
+  // lista: [{l, antigo}] ; lotes de 150 operações (≤500)
   const uid = auth.currentUser.uid;
-  let ops = [];
-  for (const { l, antigo } of lista) {
-    const novo = novoCodigo();
-    ops.push({ l, novo, antigo });
-  }
+  const ops = lista.map(({ l, antigo }) => ({ l, novo: novoCodigo(), antigo }));
   for (let i = 0; i < ops.length; i += 150) {
     const b = writeBatch(db);
     ops.slice(i, i + 150).forEach(({ l, novo, antigo }) => {
@@ -179,12 +268,12 @@ async function gravar(lista) {
   }
 }
 
-$("btn-carregar").onclick = () => carregar().catch(e => msg("Erro: " + e.code));
+$("btn-carregar").onclick = () => carregar().catch(e => msg("Erro: " + (e.code || e.message)));
 $("btn-gerar").onclick = async () => {
   const lista = linhas.filter(l => !l.codigo).map(l => ({ l, antigo: "" }));
   if (!confirm("Gerar " + lista.length + " códigos?")) return;
   try { await gravar(lista); render(); msg("Concluído: " + lista.length + " códigos gerados."); }
-  catch (e) { msg("Erro: " + e.code + " — recarregue para ver o estado real."); }
+  catch (e) { msg("Erro: " + e.code + " — use «Actualizar» para ver o estado real."); }
 };
 $("tab").onclick = async ev => {
   const b = ev.target.closest("button[data-i]"); if (!b) return;
@@ -199,20 +288,27 @@ function descarregar(nome, texto, tipo) {
   a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
+function porEntregar() {
+  const fu = $("f-unid").value;
+  return linhas.filter(l => l.codigo && !l.usado && (!fu || l.unidade === fu));
+}
 $("btn-csv").onclick = () => {
   const q = v => '"' + String(v).replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"';
   const linhasCsv = ["Unidade;N.º agente;Nome;Código"].concat(
-    linhas.filter(l => l.codigo && !l.usado).map(l => [l.unidade, l.numero, l.nome, fmt(l.codigo)].map(q).join(";")));
-  descarregar("codigos-activacao.csv", "\ufeff" + linhasCsv.join("\r\n"), "text/csv;charset=utf-8");
+    porEntregar().map(l => [l.unidade, l.numero, l.nome, fmt(l.codigo)].map(q).join(";")));
+  descarregar("codigos-activacao.csv", "﻿" + linhasCsv.join("\r\n"), "text/csv;charset=utf-8");
 };
 $("btn-imprimir").onclick = () => {
   const por = new Map();
-  linhas.filter(l => l.codigo && !l.usado).forEach(l => { if (!por.has(l.unidade)) por.set(l.unidade, []); por.get(l.unidade).push(l); });
-  $("folha").innerHTML = [...por].map(([u, ls]) => `<h2>${esc(u)}</h2>
-    <p class="aviso">Código pessoal e de uso único para criar a conta no Portal do Funcionário. Não partilhe.</p>
+  porEntregar().forEach(l => { if (!por.has(l.unidade)) por.set(l.unidade, []); por.get(l.unidade).push(l); });
+  const hoje = new Date().toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
+  $("folha").innerHTML = [...por].map(([u, ls]) => `<section>
+    <div class="f-ent">Direcção Municipal da Saúde do Sumbe · Códigos de activação do Portal do Funcionário · ${esc(hoje)}</div>
+    <h2>${esc(u)}</h2>
+    <p class="f-inst">Código pessoal e de uso único. Não o partilhe. Para criar a conta: abra <b>sigdoc-sumbe.pages.dev/portal</b>, carregue em <b>«Activar a minha conta»</b>, identifique-se com o N.º de agente ou o BI e escreva este código. Ao receber, assine.</p>
     <table><thead><tr><th>N.º agente</th><th>Nome</th><th>Código</th><th>Assinatura</th></tr></thead><tbody>` +
-    ls.map(l => `<tr><td>${esc(l.numero)}</td><td>${esc(l.nome)}</td><td class="cod">${esc(fmt(l.codigo))}</td><td></td></tr>`).join("") +
-    `</tbody></table>`).join("");
+    ls.map(l => `<tr><td>${esc(l.numero)}</td><td>${esc(l.nome)}</td><td class="cod">${esc(fmt(l.codigo))}</td><td class="ass"></td></tr>`).join("") +
+    `</tbody></table></section>`).join("");
   window.print();
 };
 </script>

@@ -32,6 +32,7 @@ window.SIGDOC_NAV = (function () {
         { id: 'relatorios',  icon: 'clipboard', texto: 'Relatórios',   href: 'relatorios.html',  perfis: ['admin','director','chefe','tecnico'] },
         { id: 'ferias',      icon: 'calendar', texto: 'Férias/Ausências', href: 'ferias.html', perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
         { id: 'utilizadores',icon: 'users', texto: 'Utilizadores', href: 'index.html#utilizadores', perfis: ['admin'] },
+        { id: 'codigos',     icon: 'chave', texto: 'Códigos de activação', href: 'codigos-activacao.html', perfis: ['admin'] },
       ]
     }
   ];
@@ -225,6 +226,7 @@ window.SIGDOC_NAV = (function () {
     clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/>',
     calendar:  '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     users:     '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/>',
+    chave:     '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
     sair:      '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
     menu:      '<path d="M4 6h16M4 12h16M4 18h16"/>',
     fechar:    '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -538,6 +540,7 @@ window.SIGDOC_NAV = (function () {
       'auditoria'   → auditoria.html    (Auditoria)
       'painel'      → painel.html       (Painel RH)
       'utilizadores'→ index.html        (Utilizadores)
+      'codigos'     → codigos-activacao.html (Códigos de activação; só admin)
 
    6. Para mostrar badges (ex: 3 aprovações pendentes):
       SIGDOC_NAV.setBadges({ aprovacoes: 3 });
