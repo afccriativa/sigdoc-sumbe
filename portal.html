@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="core/tema-portal.css"/>
   <link rel="stylesheet" href="core/portal-v2.css"/>
   <link rel="stylesheet" href="core/portal-login.css"/>
+  <link rel="stylesheet" href="core/portal-fluxo.css"/>
   <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
@@ -192,15 +193,16 @@
 <!-- ════ ECRÃ VERIFICAÇÃO ════ -->
 <div id="ecra-verificacao" class="ecra ecra-fluxo">
   <div class="caixa">
+    <header class="fx-marca">
+      <img src="insignia.jpeg" alt="" width="36" height="36"/>
+      <span><b>Portal do Funcionário</b><span>Direcção Municipal da Saúde do Sumbe</span></span>
+    </header>
 
     <!-- ── Topo com indicador de passo mais proeminente ── -->
     <div class="caixa-topo">
-      <div class="verif-step-bar">
-        <div class="verif-step-badge">Passo <strong>1</strong> de 3</div>
-        <div class="passos"><div class="passo-dot activo"></div><div class="passo-dot"></div><div class="passo-dot"></div></div>
-      </div>
-      <div class="caixa-titulo">Verificar pré-registo</div>
-      <div class="caixa-sub">Os seus dados foram registados pela Secção de RH. Confirme a sua identidade para continuar.</div>
+      <ol class="fx-passos" aria-label="Etapas da activação"><li class="activo" aria-current="step"><span class="fx-n">1</span><span class="fx-l">Identificar-se</span></li><li class=""><span class="fx-n">2</span><span class="fx-l">Criar a conta</span></li><li class=""><span class="fx-n">3</span><span class="fx-l">Pronto</span></li></ol>
+      <div class="caixa-titulo">Activar a minha conta</div>
+      <div class="caixa-sub">A Secção de RH já registou os seus dados. Confirme quem é com um destes números.</div>
     </div>
 
     <div class="caixa-corpo">
@@ -210,15 +212,15 @@
         <p class="verif-escolha-label">Como pretende identificar-se?</p>
         <div class="verif-cards">
           <button class="verif-card" id="verif-card-numero" onclick="selecionarMetodoVerif('numero')" type="button">
-            <span class="verif-card-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M7 15h.01"/><path d="M11 15h2"/></svg></span>
+            <span class="verif-card-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
             <span class="verif-card-titulo">Nº de Agente</span>
-            <span class="verif-card-sub">8 dígitos numéricos</span>
+            <span class="verif-card-sub">8 algarismos</span>
             <span class="verif-card-check"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg></span>
           </button>
           <button class="verif-card" id="verif-card-bi" onclick="selecionarMetodoVerif('bi')" type="button">
             <span class="verif-card-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M7 15h.01"/><path d="M11 15h2"/></svg></span>
             <span class="verif-card-titulo">Bilhete de Identidade</span>
-            <span class="verif-card-sub">14 caracteres</span>
+            <span class="verif-card-sub">Ex.: 007199402LA041</span>
             <span class="verif-card-check"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg></span>
           </button>
         </div>
@@ -243,7 +245,7 @@
               onkeydown="if(event.key==='Enter')fazerVerificacao()" autocomplete="off"/>
             <span class="campo-icone" id="ico-numero"></span>
           </div>
-          <div class="campo-hint">8 dígitos numéricos (ex: 00123456)</div>
+          <div class="campo-hint">8 algarismos, sem espaços (ex.: 00123456).</div>
           <div class="campo-err-msg" aria-live="polite" id="erro-numero"></div>
         </div>
 
@@ -251,12 +253,12 @@
         <div class="campo-g" id="campo-wrap-bi" style="display:none">
           <label>Número do Bilhete de Identidade <em>*</em></label>
           <div class="campo-inp-wrap">
-            <input type="text" id="input-bi" class="campo-inp campo-mono" maxlength="14" placeholder="00000000LA000"
+            <input type="text" id="input-bi" class="campo-inp campo-mono" maxlength="14" placeholder="000000000LA000"
               oninput="this.value=this.value.toUpperCase();validarCampoBI()"
               onkeydown="if(event.key==='Enter')fazerVerificacao()" autocomplete="off"/>
             <span class="campo-icone" id="ico-bi"></span>
           </div>
-          <div class="campo-hint">14 caracteres: 8 dígitos + 2 letras + 3 dígitos (ex: 00123456LA083)</div>
+          <div class="campo-hint">Algarismos, 2 letras e 3 algarismos, sem espaços (ex.: 007199402LA041).</div>
           <div class="campo-err-msg" aria-live="polite" id="erro-bi"></div>
           <div class="campo-ok-msg"  id="ok-bi"></div>
         </div>
@@ -268,7 +270,7 @@
 
     <div class="caixa-rodape">
       <button class="btn btn-sec" onclick="mostrarEcra('ecra-entrada')">← Voltar</button>
-      <button class="btn btn-prim" id="btn-verificar" onclick="fazerVerificacao()" disabled>Verificar →</button>
+      <button class="btn btn-prim" id="btn-verificar" onclick="fazerVerificacao()" disabled>Verificar</button>
     </div>
   </div>
 </div>
@@ -276,13 +278,16 @@
 <!-- ════ ECRÃ CRIAR CONTA ════ -->
 <div id="ecra-criar-conta" class="ecra ecra-fluxo">
   <div class="caixa">
+    <header class="fx-marca">
+      <img src="insignia.jpeg" alt="" width="36" height="36"/>
+      <span><b>Portal do Funcionário</b><span>Direcção Municipal da Saúde do Sumbe</span></span>
+    </header>
     <div class="caixa-topo">
-      <div class="caixa-passo">Passo 2 de 3</div>
-      <div class="caixa-titulo">Pré-registo confirmado!</div>
-      <div class="caixa-sub">Encontrámos o seu registo. Crie agora a sua conta de acesso ao portal.</div>
+      <ol class="fx-passos" aria-label="Etapas da activação"><li class="feito"><span class="fx-n">1</span><span class="fx-l">Identificar-se</span></li><li class="activo" aria-current="step"><span class="fx-n">2</span><span class="fx-l">Criar a conta</span></li><li class=""><span class="fx-n">3</span><span class="fx-l">Pronto</span></li></ol>
+      <div class="caixa-titulo">Criar a sua conta</div>
+      <div class="caixa-sub">Encontrámos o seu registo. Escolha o e-mail e a senha com que vai entrar.</div>
     </div>
     <div class="caixa-corpo">
-      <div class="passos"><div class="passo-dot feito"></div><div class="passo-dot activo"></div><div class="passo-dot"></div></div>
       <div class="card-enc">
         <div class="enc-avatar" id="cc-avatar">?</div>
         <div>
@@ -293,26 +298,26 @@
         </div>
       </div>
       <div class="campo-g">
-        <label>Código de Activação <em>*</em></label>
+        <label for="cc-codigo">Código de activação <em>*</em></label>
         <div class="campo-inp-wrap">
           <input type="text" id="cc-codigo" class="campo-inp" placeholder="XXXX-XXXX" maxlength="9"
-            oninput="validarCriarConta()" autocomplete="off" autocapitalize="characters" spellcheck="false"/>
+            oninput="this.value=this.value.toUpperCase();validarCriarConta()" autocomplete="off" autocapitalize="characters" spellcheck="false"/>
         </div>
-        <div class="campo-hint">Entregue pela Secção de RH. Sem o código não é possível criar a conta.</div>
+        <div class="campo-hint">8 caracteres entregues pela Secção de RH (letras e algarismos de 2 a 9).</div>
       </div>
       <div class="campo-g">
-        <label>Endereço de E-mail <em>*</em></label>
+        <label for="cc-email">E-mail <em>*</em></label>
         <div class="campo-inp-wrap">
           <input type="email" id="cc-email" class="campo-inp" placeholder="o.seu.email@exemplo.com"
             oninput="validarCampoEmail()" autocomplete="email"/>
           <span class="campo-icone" id="ico-email"></span>
         </div>
-        <div class="campo-hint">Este será o seu e-mail de acesso ao portal</div>
+        <div class="campo-hint">É com este e-mail que vai entrar e recuperar a senha.</div>
         <div class="campo-err-msg" aria-live="polite" id="erro-email"></div>
         <div class="campo-ok-msg"  id="ok-email"></div>
       </div>
       <div class="campo-g">
-        <label>Criar Senha <em>*</em></label>
+        <label for="cc-senha">Senha <em>*</em></label>
         <div class="campo-inp-wrap">
           <input type="password" id="cc-senha" class="campo-inp" placeholder="Mínimo 8 caracteres"
             oninput="avaliarForca();validarCampoSenha();validarCriarConta()" autocomplete="new-password"/>
@@ -331,7 +336,7 @@
         <div class="campo-err-msg" aria-live="polite" id="erro-senha"></div>
       </div>
       <div class="campo-g">
-        <label>Confirmar Senha <em>*</em></label>
+        <label for="cc-senha2">Confirmar a senha <em>*</em></label>
         <div class="campo-inp-wrap">
           <input type="password" id="cc-senha2" class="campo-inp" placeholder="Repita a senha"
             oninput="validarCampoSenha2();validarCriarConta()" autocomplete="new-password"/>
@@ -344,8 +349,9 @@
       <div id="msg-criar"></div>
     </div>
     <div class="caixa-rodape">
+      <p class="fx-falta" id="cc-falta" aria-live="polite">Preencha o código, o e-mail e a senha.</p>
       <button class="btn btn-sec" onclick="mostrarEcra('ecra-verificacao')">← Voltar</button>
-      <button class="btn btn-prim" id="btn-criar" onclick="criarConta()" disabled>Criar Conta →</button>
+      <button class="btn btn-prim" id="btn-criar" onclick="criarConta()" disabled>Criar a conta</button>
     </div>
   </div>
 </div>
@@ -353,16 +359,19 @@
 <!-- ════ ECRÃ BEM-VINDO ════ -->
 <div id="ecra-bem-vindo" class="ecra ecra-fluxo">
   <div class="caixa">
-    <div class="caixa-topo" style="text-align:center;padding:40px 32px">
-      <div style="width:64px;height:64px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;background:var(--primary-xl);border-radius:50%;margin:0 auto 16px"><svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg></div>
-      <div class="caixa-passo">Passo 3 de 3 — Concluído</div>
+    <header class="fx-marca">
+      <img src="insignia.jpeg" alt="" width="36" height="36"/>
+      <span><b>Portal do Funcionário</b><span>Direcção Municipal da Saúde do Sumbe</span></span>
+    </header>
+    <div class="caixa-topo fx-centro">
+      <ol class="fx-passos" aria-label="Etapas da activação"><li class="feito"><span class="fx-n">1</span><span class="fx-l">Identificar-se</span></li><li class="feito"><span class="fx-n">2</span><span class="fx-l">Criar a conta</span></li><li class="feito"><span class="fx-n">3</span><span class="fx-l">Pronto</span></li></ol>
+      <div class="fx-feito" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
       <div class="caixa-titulo" id="bv-titulo">Bem-vindo ao Portal!</div>
       <div class="caixa-sub" id="bv-sub">A sua conta foi criada com sucesso.</div>
     </div>
-    <div class="caixa-corpo" style="text-align:center">
-      <div class="passos" style="justify-content:center"><div class="passo-dot feito"></div><div class="passo-dot feito"></div><div class="passo-dot feito"></div></div>
-      <div class="alerta alerta-sucesso" style="text-align:left">Conta criada com sucesso! Use o seu e-mail e senha para entrar sempre que precisar.</div>
-      <button class="btn btn-prim btn-full" onclick="entrarNoPortal()">Aceder ao meu portal →</button>
+    <div class="caixa-corpo fx-centro">
+      <button class="btn btn-prim btn-full" onclick="entrarNoPortal()">Entrar no meu portal</button>
+      <p class="fx-dica">Da próxima vez, entre com o seu e-mail e a senha que acabou de criar.</p>
     </div>
   </div>
 </div>
@@ -372,9 +381,12 @@
 <!-- ════ ECRÃ RECUPERAÇÃO DE SENHA ════ -->
 <div id="ecra-recuperar-senha" class="ecra ecra-fluxo">
   <div class="caixa">
+    <header class="fx-marca">
+      <img src="insignia.jpeg" alt="" width="36" height="36"/>
+      <span><b>Portal do Funcionário</b><span>Direcção Municipal da Saúde do Sumbe</span></span>
+    </header>
     <div class="caixa-topo">
-      <div class="caixa-passo">Portal do Funcionário</div>
-      <div class="caixa-titulo">Recuperar senha</div>
+      <div class="caixa-titulo">Recuperar a senha</div>
       <div class="caixa-sub">Introduza o e-mail da conta ou localize-o pelo N.º de Agente / BI. Depois enviaremos o link para redefinir a senha.</div>
     </div>
     <div class="caixa-corpo">
@@ -412,7 +424,7 @@
               autocomplete="off"/>
             <span class="campo-icone" id="ico-rec-numero"></span>
           </div>
-          <div class="campo-hint">Use o mesmo número do seu pré-registo.</div>
+          <div class="campo-hint">O número que a Secção de RH registou.</div>
           <div class="campo-err-msg" aria-live="polite" id="erro-rec-numero"></div>
         </div>
         <div class="campo-g" style="margin-bottom:0">
@@ -423,7 +435,7 @@
               id="rec-bi"
               class="campo-inp campo-mono"
               maxlength="14"
-              placeholder="00000000LA083"
+              placeholder="000000000LA000"
               oninput="this.value=this.value.toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,14);validarRecuperacaoBusca()"
               onkeydown="if(event.key==='Enter')pesquisarContaRecuperacao()"
               autocomplete="off"/>
@@ -434,7 +446,7 @@
           <div class="campo-ok-msg" id="ok-rec-bi"></div>
         </div>
       </div>
-      <button class="btn btn-sec btn-full" id="btn-localizar-rec" onclick="pesquisarContaRecuperacao()" disabled>Localizar conta →</button>
+      <button class="btn btn-sec btn-full" id="btn-localizar-rec" onclick="pesquisarContaRecuperacao()" disabled>Localizar conta</button>
       <div class="card-enc rec-resultado" id="rec-resultado">
         <div class="enc-avatar" id="rec-avatar">?</div>
         <div>
@@ -444,11 +456,11 @@
         </div>
       </div>
       <div id="msg-recuperacao"></div>
-      <div class="rec-nota">Se a sua conta ainda não existir no portal, volte e use a opção <strong>Verificar pré-registo</strong> para criar o acesso pela primeira vez.</div>
+      <div class="rec-nota">Se a sua conta ainda não existir no portal, volte e use <strong>Activar a minha conta</strong> para criar o acesso pela primeira vez.</div>
     </div>
     <div class="caixa-rodape">
       <button class="btn btn-sec" onclick="mostrarEcra('ecra-login-func')">← Voltar</button>
-      <button class="btn btn-prim" id="btn-recuperar" onclick="enviarRecuperacao()" disabled>Enviar link →</button>
+      <button class="btn btn-prim" id="btn-recuperar" onclick="enviarRecuperacao()" disabled>Enviar link</button>
     </div>
   </div>
 </div>

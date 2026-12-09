@@ -492,7 +492,7 @@ window.fazerVerificacao=async function(){
   try{
     if(!auth.currentUser)await signInAnonymously(auth);
     const idx = await consultarIndicePreRegistoPortal(num, bi);
-    if(!idx){msg.innerHTML=`<div class="alerta alerta-erro"><strong>Não encontrado.</strong> Os seus dados não estão no sistema. Por favor, contacte a Secção de RH.</div>`;btn.disabled=false;btn.innerHTML="Verificar →";return;}
+    if(!idx){msg.innerHTML=`<div class="alerta alerta-erro"><strong>Não encontrado.</strong> Os seus dados não estão no sistema. Por favor, contacte a Secção de RH.</div>`;btn.disabled=false;btn.innerHTML="Verificar";return;}
     const encId = idx.funcionarioId;
     let enc = idx.dadosFicha || null;
     if(!enc){
@@ -503,13 +503,13 @@ window.fazerVerificacao=async function(){
     }
     if(enc && enc.portalUid){
       msg.innerHTML=`<div class="alerta alerta-aviso"><strong>Conta já existente.</strong> Já foi criada uma conta para este registo. Volte atrás e escolha "Já tenho conta".</div>`;
-      btn.disabled=false;btn.innerHTML="Verificar →";
+      btn.disabled=false;btn.innerHTML="Verificar";
       return;
     }
-    if(!enc) enc = { nome: "Registo Verificado", unidade: "Direcção Municipal de Saúde", categoria: idx.chaveLabel };
+    if(!enc) enc = { nome: "Registo encontrado", unidade: "Direcção Municipal da Saúde do Sumbe", categoria: idx.chaveLabel };
     _funcDoc=enc; _funcDocId=encId;
     preencherCC(enc); mostrarEcra("ecra-criar-conta");
-  }catch(e){console.error(e);msg.innerHTML=`<div class="alerta alerta-erro">Erro de ligação. Verifique a internet e tente novamente.</div>`;btn.disabled=false;btn.innerHTML="Verificar →";}
+  }catch(e){console.error(e);msg.innerHTML=`<div class="alerta alerta-erro">Erro de ligação. Verifique a internet e tente novamente.</div>`;btn.disabled=false;btn.innerHTML="Verificar";}
 };
 
 function preencherCC(f){
@@ -607,6 +607,14 @@ window.validarCriarConta=function(){
   const s2Ok    = s2===senha && s2.length>0;
   const codOk = /^[A-Z2-9]{8}$/.test(normCodigoAct(document.getElementById("cc-codigo")?.value));
   document.getElementById("btn-criar").disabled = !(emailOk && senhaOk && s2Ok && codOk);
+  // Fase 15: dizer o que falta, em vez de deixar o botão inactivo sem explicação
+  const falta=[];
+  if(!codOk) falta.push("o código de activação (8 caracteres)");
+  if(!emailOk) falta.push("um e-mail válido");
+  if(!senhaOk) falta.push("uma senha com 8 caracteres, uma maiúscula e um número");
+  else if(!s2Ok) falta.push("a confirmação igual à senha");
+  const f=document.getElementById("cc-falta");
+  if(f) f.textContent = falta.length ? "Falta: "+falta.join("; ")+"." : "Tudo pronto. Pode criar a conta.";
 };
 
 function normCodigoAct(v){ return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
@@ -629,13 +637,13 @@ window.criarConta=async function(){
     const snapCod = await getDoc(doc(db,"codigos_activacao",codigo));
     if(!snapCod.exists() || snapCod.data().usado===true || snapCod.data().funcionarioId!==_funcDocId){
       msg.innerHTML=`<div class="alerta alerta-erro"><strong>Código inválido.</strong> Verifique o código ou peça um novo à Secção de RH.</div>`;
-      btn.disabled=false; btn.innerHTML="Criar Conta →";
+      btn.disabled=false; btn.innerHTML="Criar a conta";
       return;
     }
   }catch(eCod){
     console.error(eCod);
     msg.innerHTML=`<div class="alerta alerta-erro">Não foi possível validar o código. Verifique a internet e tente novamente.</div>`;
-    btn.disabled=false; btn.innerHTML="Criar Conta →";
+    btn.disabled=false; btn.innerHTML="Criar a conta";
     return;
   }
   try{
@@ -668,7 +676,7 @@ window.criarConta=async function(){
     if(e.code==="auth/weak-password")m="Senha demasiado fraca. Use pelo menos 8 caracteres.";
     if(e.code==="auth/invalid-email")m="Endereço de e-mail inválido.";
     msg.innerHTML=`<div class="alerta alerta-erro">${m}</div>`;
-    btn.disabled=false; btn.innerHTML="Criar Conta →";
+    btn.disabled=false; btn.innerHTML="Criar a conta";
   }
 };
 
@@ -822,7 +830,7 @@ window.pesquisarContaRecuperacao = async function() {
 
     if(!enc.portalUid&&!RE_EMAIL.test(emailConta)){
       limparResultadoRecuperacao();
-      msg.innerHTML=`<div class="alerta alerta-aviso">Encontrámos o seu registo, mas esta conta ainda não foi criada no portal. Volte e use <strong>Verificar pré-registo</strong> para criar o acesso pela primeira vez.</div>`;
+      msg.innerHTML=`<div class="alerta alerta-aviso">Encontrámos o seu registo, mas esta conta ainda não foi criada no portal. Volte e use <strong>Activar a minha conta</strong> para criar o acesso pela primeira vez.</div>`;
       return;
     }
 
@@ -842,7 +850,7 @@ window.pesquisarContaRecuperacao = async function() {
     if(e.code==="auth/network-request-failed") m="Sem ligação. Verifique a internet e tente novamente.";
     msg.innerHTML=`<div class="alerta alerta-erro">${m}</div>`;
   }finally{
-    btn.innerHTML="Localizar conta →";
+    btn.innerHTML="Localizar conta";
     btn.disabled=!(RE_NUMERO.test(numero)||RE_BI.test(bi));
     window.sincronizarRecuperacao();
   }
@@ -874,7 +882,7 @@ window.enviarRecuperacao = async function() {
       ? `<div class="alerta alerta-sucesso"><strong>Link enviado.</strong><br>Enviámos as instruções para <strong>${escapeHtml(emailMasc)}</strong>. Verifique também a pasta de spam.</div>`
       : `<div class="alerta alerta-sucesso"><strong>E-mail enviado.</strong><br>Se este endereço tiver uma conta, receberá as instruções em breve. Verifique também a pasta de spam.</div>`;
     document.getElementById("lf-email").value=email;
-    btn.innerHTML="Enviar link →";
+    btn.innerHTML="Enviar link";
     window.sincronizarRecuperacao();
     setTimeout(()=>{
       document.getElementById("msg-login-func").innerHTML=veioDaLocalizacao
@@ -888,7 +896,7 @@ window.enviarRecuperacao = async function() {
     if(e.code==="auth/invalid-email")m="Endereço de e-mail inválido.";
     if(e.code==="auth/network-request-failed")m="Sem ligação. Verifique a internet.";
     msg.innerHTML=`<div class="alerta alerta-erro">${m}</div>`;
-    btn.innerHTML="Enviar link →";
+    btn.innerHTML="Enviar link";
     window.sincronizarRecuperacao();
   }
 };
