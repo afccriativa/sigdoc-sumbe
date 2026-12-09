@@ -24,7 +24,14 @@
   .cab-in { max-width: 640px; margin: 0 auto; padding: 20px 20px 72px; display: flex; align-items: center; gap: 14px; }
   .cab img { width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 50%; padding: 4px; flex: none; }
   .cab-ent { font-size: 13px; color: var(--sd-autoridade-txt, #C4D6CE); }
-  .cab h1 { font-size: 20px; line-height: 26px; font-weight: 700; }
+  .cab h1 { font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; }
+  .cab-in > div { min-width: 0; }
+  @media (max-width: 420px) {
+    .cab-in { gap: 12px; }
+    .cab img { width: 42px; height: 42px; padding: 3px; }
+    .cab h1 { font-size: 19px; }
+    .cab-ent { font-size: 12.5px; }
+  }
 
   main { flex: 1; width: 100%; max-width: 640px; margin: -52px auto 0; padding: 0 20px 32px; }
   .cartao { background: #fff; border: 1px solid var(--sd-linha, #E3E6E1); border-radius: 14px; overflow: hidden; }
@@ -67,6 +74,26 @@
   button:focus-visible, input:focus-visible { outline: 2px solid var(--sd-primaria, #146C4E); outline-offset: 2px; }
   .ajuda { font-size: 13px; color: var(--sd-texto-aux, #5B6660); margin-top: 8px; }
 
+  /* Fase 11: ler o QR com a câmara */
+  .ou { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; font-size: 12px; color: var(--sd-texto-aux, #5B6660); }
+  .ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--sd-linha, #E3E6E1); }
+  .btn-sec {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #fff; color: var(--sd-autoridade, #0B3B2C); border: 1.5px solid var(--sd-linha-forte, #D5DAD3);
+  }
+  .btn-sec:hover { background: #F1F7F4; border-color: var(--sd-primaria, #146C4E); }
+  .btn-sec svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .leitor { margin-top: 14px; }
+  .leitor-vista { position: relative; aspect-ratio: 1 / 1; max-height: 70vh; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #06241A; }
+  .leitor-vista video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .leitor-mira {
+    position: absolute; inset: 16%; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(6, 36, 26, .45); border: 3px solid #F5C451;
+  }
+  .leitor-txt { margin-top: 10px; font-size: 13px; color: var(--sd-texto-aux, #5B6660); text-align: center; }
+  .leitor-erro { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; color: var(--sd-critico-txt, #912018); background: #FEF3F2; border: 1px solid #FECDCA; }
+  .leitor .btn-sec { margin-top: 12px; }
+
   .a-carregar { padding: 28px 20px; display: flex; align-items: center; gap: 12px; color: var(--sd-texto-aux, #5B6660); }
   .roda { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--sd-linha-forte, #D5DAD3); border-top-color: var(--sd-primaria, #146C4E); animation: gira .8s linear infinite; }
   @keyframes gira { to { transform: rotate(360deg); } }
@@ -82,7 +109,7 @@
       <img src="insignia.jpeg" alt="Insígnia da República de Angola"/>
       <div>
         <p class="cab-ent">Direcção Municipal de Saúde do Sumbe</p>
-        <h1>Verificação de documentos</h1>
+        <h1>Verificar documento</h1>
       </div>
     </div>
   </header>
@@ -101,6 +128,20 @@
           <button type="submit">Verificar</button>
         </div>
         <p class="ajuda" id="codigo-ajuda">Está impresso por baixo do código QR do documento: 10 letras e números.</p>
+
+        <div id="bloco-camara" hidden>
+          <div class="ou" aria-hidden="true"><span>ou</span></div>
+          <button type="button" class="btn-sec" id="btn-camara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Ler o QR com a câmara</button>
+          <div class="leitor" id="leitor" hidden>
+            <div class="leitor-vista">
+              <video id="video" playsinline muted aria-label="Imagem da câmara"></video>
+              <div class="leitor-mira" aria-hidden="true"></div>
+            </div>
+            <p class="leitor-txt" id="leitor-txt">Aponte a câmara para o QR do documento.</p>
+            <button type="button" class="btn-sec" id="btn-fechar">Fechar a câmara</button>
+          </div>
+          <p class="leitor-erro" id="leitor-erro" role="alert" hidden></p>
+        </div>
       </form>
     </section>
   </main>
@@ -183,6 +224,112 @@
   }
 
   $("form").addEventListener("submit", (ev) => { ev.preventDefault(); verificar($("codigo").value); });
+
+  /* ── Fase 11: ler o QR com a câmara ──────────────────────────────
+     Usa o leitor nativo do navegador (BarcodeDetector) quando existe;
+     senão carrega core/vendor/jsqr.js (só nessa altura).
+     Do QR só se aproveita o código: a consulta é sempre feita a este
+     registo, mesmo que o QR aponte para outro endereço. */
+  let fluxo = null, aLer = false, detector = null, tela = null;
+
+  function codigoDoQR(txt) {
+    const V = window.SIGDOC_VERIF;
+    let c = "";
+    try { c = new URL(txt).searchParams.get("c") || ""; } catch (_) { c = txt; }
+    c = V.normalizarCodigo(c);
+    return V.codigoValido(c) ? c : "";
+  }
+  function carregarJsQR() {
+    if (window.jsQR) return Promise.resolve();
+    return new Promise((ok, falha) => {
+      const sc = document.createElement("script");
+      sc.src = "core/vendor/jsqr.js"; sc.onload = ok; sc.onerror = falha;
+      document.head.appendChild(sc);
+    });
+  }
+  function erroCamara(msg) {
+    fecharCamara();
+    $("leitor-erro").textContent = msg; $("leitor-erro").hidden = false;
+  }
+  function fecharCamara() {
+    aLer = false;
+    if (fluxo) { fluxo.getTracks().forEach(t => t.stop()); fluxo = null; }
+    $("video").srcObject = null;
+    $("leitor").hidden = true; $("btn-camara").hidden = false;
+  }
+  async function abrirCamara() {
+    $("leitor-erro").hidden = true;
+    try {
+      if ("BarcodeDetector" in window) {
+        try {
+          const f = await BarcodeDetector.getSupportedFormats();
+          if (f.includes("qr_code")) detector = new BarcodeDetector({ formats: ["qr_code"] });
+        } catch (_) { detector = null; }
+      }
+      if (!detector) await carregarJsQR();
+    } catch (_) {
+      return erroCamara("Não foi possível preparar o leitor. Escreva o código à mão.");
+    }
+    try {
+      fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+    } catch (e) {
+      const n = e && e.name;
+      return erroCamara(n === "NotAllowedError" || n === "SecurityError"
+        ? "O acesso à câmara foi recusado. Autorize a câmara nas definições do navegador ou escreva o código à mão."
+        : n === "NotFoundError" || n === "OverconstrainedError"
+          ? "Este aparelho não tem câmara disponível. Escreva o código à mão."
+          : "Não foi possível abrir a câmara. Escreva o código à mão.");
+    }
+    const v = $("video");
+    v.srcObject = fluxo;
+    $("btn-camara").hidden = true; $("leitor").hidden = false;
+    $("leitor-txt").textContent = "Aponte a câmara para o QR do documento.";
+    try { await v.play(); } catch (_) {}
+    $("leitor").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    aLer = true;
+    ler();
+  }
+  async function ler() {
+    if (!aLer) return;
+    const v = $("video");
+    let txt = "";
+    try {
+      if (v.readyState >= 2 && v.videoWidth) {
+        if (detector) {
+          const r = await detector.detect(v);
+          if (r && r[0]) txt = r[0].rawValue || "";
+        } else {
+          tela = tela || document.createElement("canvas");
+          const esc2 = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+          tela.width = Math.round(v.videoWidth * esc2); tela.height = Math.round(v.videoHeight * esc2);
+          const cx = tela.getContext("2d", { willReadFrequently: true });
+          cx.drawImage(v, 0, 0, tela.width, tela.height);
+          const img = cx.getImageData(0, 0, tela.width, tela.height);
+          const r = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "dontInvert" });
+          if (r) txt = r.data || "";
+        }
+      }
+    } catch (_) {}
+    if (txt) {
+      const c = codigoDoQR(txt);
+      if (c) {
+        if (navigator.vibrate) { try { navigator.vibrate(60); } catch (_) {} }
+        fecharCamara();
+        verificar(c);
+        $("resultado").scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+      $("leitor-txt").textContent = "Este QR não é de um documento do SIGDOC. Aponte para o QR impresso no documento.";
+    }
+    setTimeout(ler, detector ? 150 : 220);
+  }
+  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.isSecureContext) {
+    $("bloco-camara").hidden = false;
+    $("btn-camara").addEventListener("click", abrirCamara);
+    $("btn-fechar").addEventListener("click", fecharCamara);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && fluxo) fecharCamara(); });
+    window.addEventListener("pagehide", fecharCamara);
+  }
   const inicial = new URLSearchParams(location.search).get("c");
   if (inicial) verificar(inicial);
   else $("codigo").focus();
