@@ -12,7 +12,6 @@
   <script src="sigdoc-session.js"></script>
   <!-- Bibliotecas para Exportação (Excel e PDF) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <!-- Lucide Icons via CDN (UMD) -->
   <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous"></script>
   <style>
@@ -199,6 +198,7 @@
     #print-header{display:none}
     /* ── @media print ── */
     @media print{
+      @page{size:A4;margin:12mm 10mm}
       *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
       body{background:#fff!important;color:#111827!important}
       #ecra-carregando,#ecra-negado,#notif,.topbar,.btn-exp,
@@ -1902,36 +1902,23 @@ import { esc as escHtml } from "./core/utils.js";
     notif('Excel exportado com sucesso!');
   };
 
+  // Fase 20: o PDF passa a ser feito pelo próprio navegador («Guardar como PDF»),
+  // com as regras de impressão desta página. Antes, a biblioteca html2pdf
+  // fotografava o ecrã: texto em imagem, ficheiros pesados e falhas com CSS
+  // moderno (ver Fase 9).
   window._exportarPDF = function() {
-    if (typeof html2pdf === 'undefined') { notif('Erro: Biblioteca PDF não carregada'); return; }
     _registarRelEst('PDF');
-    
-    notif('A gerar PDF... aguarde.');
-    const element = document.getElementById('ecra-principal');
-    const opt = {
-      margin:       [10, 10],
-      filename:     `SIGDOC_Relatorio_Executivo_${new Date().toISOString().slice(0,10)}.pdf`,
-      image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#F4F5F2' },
-      jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    };
-
-    // Esconder botões e elementos de navegação antes de gerar
-    const actions = document.querySelector('.topbar-actions');
-    if (actions) actions.style.display = 'none';
-    
-    html2pdf().set(opt).from(element).save().then(() => {
-      if (actions) actions.style.display = 'flex';
-      notif('Relatório PDF gerado!');
-    }).catch(err => {
-      console.error('PDF Error:', err);
-      if (actions) actions.style.display = 'flex';
-      notif('Erro ao gerar PDF');
-    });
+    const tituloAntes = document.title;
+    // O navegador usa o título da página como nome sugerido do ficheiro
+    document.title = `SIGDOC_Relatorio_Estatisticas_${new Date().toISOString().slice(0,10)}`;
+    notif('Na janela que abre, escolha «Guardar como PDF» em Destino.');
+    const repor = () => { document.title = tituloAntes; window.removeEventListener('afterprint', repor); };
+    window.addEventListener('afterprint', repor);
+    setTimeout(() => window.print(), 350);
   };
 
   window.onbeforeprint = function() {
-    document.getElementById('ph-data').textContent = new Date().toLocaleString();
+    document.getElementById('ph-data').textContent = new Date().toLocaleString('pt-PT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
     const totalImpressao = Array.isArray(_funcsFiltrados) ? _funcsFiltrados.length : _todosOsFuncs.length;
     document.getElementById('ph-total').textContent = `${totalImpressao} funcionários`;
     document.getElementById('ph-user').textContent = _nomeUtilizador;
