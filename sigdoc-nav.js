@@ -12,14 +12,19 @@ window.SIGDOC_NAV = (function () {
   /* ─────────────────────────────────────────
      ESTRUTURA DE NAVEGAÇÃO
   ───────────────────────────────────────── */
+  // Fase 19 (09/12/2026): lista ÚNICA de páginas do sistema. O menu lateral de
+  // todas as páginas, o menu do Dashboard e a pesquisa lêem daqui. Os perfis
+  // seguem a verificação de acesso de cada página (quem a página recusa não vê
+  // a ligação). 'index.html#secção' = secção dentro do Dashboard.
   const GRUPOS = [
     {
       label: 'PRINCIPAL',
       itens: [
         { id: 'index',       icon: 'dashboard', texto: 'Dashboard',    href: 'index.html',       perfis: ['admin','director','chefe','tecnico','funcionario','chefe_unidade','secretaria'] },
-        { id: 'cadastro',    icon: 'user', texto: 'Cadastro',     href: 'cadastro.html',    perfis: ['admin','director','chefe','tecnico'] },
-        { id: 'portal',      icon: 'file', texto: 'Documentos',   href: 'documentos.html',  perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
-        { id: 'aprovacoes',  icon: 'check', texto: 'Aprovações',   href: 'aprovacao.html',  perfis: ['admin','director','chefe'] },
+        { id: 'cadastro',    icon: 'user', texto: 'Cadastro',     href: 'cadastro.html',    perfis: ['admin','director','chefe','tecnico','secretaria'] },
+        { id: 'portal',      icon: 'file', texto: 'Documentos',   href: 'documentos.html',  perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'aprovacoes',  icon: 'check', texto: 'Aprovações',   href: 'aprovacao.html',  perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'secretaria',  icon: 'mensagem', texto: 'Secretaria', href: 'index.html#secretaria', perfis: ['admin','tecnico','secretaria'] },
       ]
     },
     {
@@ -27,12 +32,13 @@ window.SIGDOC_NAV = (function () {
       itens: [
         { id: 'auditoria',   icon: 'search', texto: 'Auditoria',    href: 'auditoria.html',   perfis: ['admin','director','chefe'] },
         { id: 'painel',      icon: 'trend', texto: 'Painel RH',    href: 'painel.html',      perfis: ['admin','director'] },
-        { id: 'unidades',    icon: 'building', texto: 'Unidades',     href: 'unidades.html',    perfis: ['admin','director','chefe','tecnico','secretaria','chefe_unidade'] },
+        { id: 'unidades',    icon: 'building', texto: 'Unidades',     href: 'unidades.html',    perfis: ['admin','director','chefe','tecnico','secretaria'] },
         { id: 'estatisticas', icon: 'chart', texto: 'Estatísticas',  href: 'estatisticas.html', perfis: ['admin','director','chefe','tecnico'] },
         { id: 'relatorios',  icon: 'clipboard', texto: 'Relatórios',   href: 'relatorios.html',  perfis: ['admin','director','chefe','tecnico'] },
-        { id: 'ferias',      icon: 'calendar', texto: 'Férias/Ausências', href: 'ferias.html', perfis: ['admin','director','chefe','tecnico','chefe_unidade','secretaria'] },
-        { id: 'utilizadores',icon: 'users', texto: 'Utilizadores', href: 'index.html#utilizadores', perfis: ['admin'] },
+        { id: 'ferias',      icon: 'calendar', texto: 'Férias/Ausências', href: 'ferias.html', perfis: ['admin','director','chefe','tecnico'] },
+        { id: 'utilizadores',icon: 'users', texto: 'Utilizadores', href: 'index.html#utilizadores', perfis: ['admin','tecnico'] },
         { id: 'codigos',     icon: 'chave', texto: 'Códigos de activação', href: 'codigos-activacao.html', perfis: ['admin'] },
+        { id: 'portalfunc',  icon: 'casa', texto: 'Portal do Funcionário', href: 'portal.html', novo: true, perfis: ['admin','chefe','tecnico'] },
       ]
     }
   ];
@@ -227,6 +233,8 @@ window.SIGDOC_NAV = (function () {
     calendar:  '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
     users:     '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/>',
     chave:     '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+    mensagem:  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    casa:      '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     sair:      '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
     menu:      '<path d="M4 6h16M4 12h16M4 18h16"/>',
     fechar:    '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -257,7 +265,7 @@ window.SIGDOC_NAV = (function () {
           const badge = (config.badges && config.badges[item.id])
             ? `<span class="snav-badge">${esc(config.badges[item.id])}</span>` : '';
           return `
-            <a class="snav-item${activo}" href="${item.href}" data-pagina="${item.id}"${activo ? ' aria-current="page"' : ''}>
+            <a class="snav-item${activo}" href="${item.href}" data-pagina="${item.id}"${item.novo ? ' target="_blank" rel="noopener"' : ''}${activo ? ' aria-current="page"' : ''}>
               <span class="snav-item-icon">${svg(item.icon)}</span>
               <span class="snav-item-texto">${item.texto}</span>
               ${badge}
@@ -326,6 +334,18 @@ window.SIGDOC_NAV = (function () {
   let _aberto = false;
 
   return {
+
+    /** Fase 19: lista única de páginas (cópia), para o Dashboard e a pesquisa */
+    itens() {
+      return GRUPOS.map(g => ({ label: g.label, itens: g.itens.map(i => Object.assign({}, i, { perfis: i.perfis.slice() })) }));
+    },
+    /** Perfis que podem abrir a página com este id (ou null se não existir) */
+    perfisDe(id) {
+      for (const g of GRUPOS) for (const i of g.itens) if (i.id === id) return i.perfis.slice();
+      return null;
+    },
+    /** Ícone SVG do menu, para reutilizar noutros menus */
+    icone(nome) { return svg(nome); },
 
     /**
      * Inicializa a navegação.

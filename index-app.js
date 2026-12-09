@@ -526,7 +526,10 @@ window.mostrarSecção = function(id) {
   const titulos = { dashboard:"Dashboard", utilizadores:"Gestão de Utilizadores", sessoes:"Acessos Recentes", secretaria:"Secretaria" };
   const tt = document.getElementById("topbar-titulo");
   if(tt) tt.textContent = titulos[id] || "Dashboard";
-  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("activo"));
+  document.querySelectorAll(".nav-item").forEach(n => { n.classList.remove("activo"); n.removeAttribute("aria-current"); });
+  const _navAct = document.querySelector(`.nav-item[data-sec="${id}"]`);
+  if (_navAct) { _navAct.classList.add("activo"); _navAct.setAttribute("aria-current", "page"); }
+  try { history.replaceState(null, "", id === "dashboard" ? location.pathname : "#" + id); } catch (_) {}
   if(id === "sessoes") {
     carregarSessoes();
     carregarSessoesActivas();
@@ -555,6 +558,37 @@ window.filtrarSecretaria = function(tipo, btn) {
   if (tipo === 'pedidos')  carregarPedidosSecretaria();
   if (tipo === 'reunioes') carregarReunioesSecretaria();
 };
+
+// ── Fase 19: menu lateral do Dashboard (mesma lista das outras páginas) ──
+const _SEC_DASH = ["dashboard","utilizadores","sessoes","secretaria"];
+function desenharMenuDashboard(roles) {
+  const nav = document.getElementById("sb-nav");
+  if (!nav || !window.SIGDOC_NAV) return;
+  const rotulo = l => l.charAt(0) + l.slice(1).toLowerCase();
+  nav.innerHTML = SIGDOC_NAV.itens().map(g => {
+    const itens = g.itens.filter(i => i.perfis.some(r => roles.includes(r))).map(i => {
+      const sec = i.id === "index" ? "dashboard" : (i.href.startsWith("index.html#") ? i.href.slice(11) : "");
+      const ic = `<span class="nav-ic">${SIGDOC_NAV.icone(i.icon)}</span>`;
+      if (sec) return `<a class="nav-item" href="#${sec === "dashboard" ? "" : sec}" data-sec="${sec}" data-pagina="${i.id}">${ic}<span>${escaparHtml(i.texto)}</span></a>`;
+      return `<a class="nav-item" href="${i.href}" data-pagina="${i.id}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${escaparHtml(i.texto)}</span></a>`;
+    }).join("");
+    return itens ? `<div class="sidebar-section-label">${rotulo(g.label)}</div>${itens}` : "";
+  }).join("");
+  nav.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); mostrarSecção(a.dataset.sec);
+  }));
+  // Abrir já na secção pedida (ex.: index.html#secretaria vindo de outra página)
+  const alvo = (location.hash || "").slice(1);
+  if (alvo !== "dashboard" && _SEC_DASH.includes(alvo) && nav.querySelector(`[data-sec="${alvo}"]`)) setTimeout(() => mostrarSecção(alvo), 0);
+  else { const d0 = nav.querySelector('[data-sec="dashboard"]'); if (d0) { d0.classList.add("activo"); d0.setAttribute("aria-current", "page"); } }
+}
+function _badgeMenuDashboard(idPagina, n) {
+  const a = document.querySelector(`#sb-nav .nav-item[data-pagina="${idPagina}"]`);
+  if (!a) return;
+  let b = a.querySelector(".sb-badge");
+  if (n > 0) { if (!b) { b = document.createElement("span"); b.className = "sb-badge"; a.appendChild(b); } b.textContent = n; }
+  else if (b) b.remove();
+}
 
 async function mostrarPainel(u, d) {
   const perfilDoc = normalizarPerfilDocLocal(d);
@@ -706,43 +740,16 @@ async function mostrarPainel(u, d) {
     }).join("");
   }
 
-  // Mostrar/ocultar itens da sidebar conforme perfil
-  const acessoSidebar = {
-    admin:       ["mod-cadastro","mod-documentos","mod-auditoria","mod-painel","mod-portal","mod-utilizadores-card","mod-secretaria"],
-    chefe:       ["mod-cadastro","mod-documentos","mod-auditoria","mod-portal"],
-    tecnico:     ["mod-cadastro","mod-documentos","mod-aprovacao","mod-secretaria","mod-portal","mod-utilizadores-card"],
-    secretaria:  ["mod-secretaria"],
-    director:    ["mod-auditoria","mod-painel"],
-    funcionario: []
-  };
-  const vis = [...new Set(roles.flatMap(role => acessoSidebar[role] || []))];
-  ["mod-cadastro","mod-documentos","mod-aprovacao","mod-auditoria","mod-painel","mod-portal","mod-utilizadores-card","mod-secretaria"].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.style.display = vis.includes(id) ? "" : "none";
-  });
-  // Ocultar section labels se nenhum item do grupo estiver visível
-  const principalVis = ["mod-cadastro","mod-documentos","mod-aprovacao","mod-secretaria"].some(id => vis.includes(id));
-  const gestaoVis    = ["mod-auditoria","mod-painel","mod-portal","mod-utilizadores-card"].some(id => vis.includes(id));
-  const lp = document.getElementById("label-principal");
-  const lg = document.getElementById("label-gestao");
-  if(lp) lp.style.display = principalVis ? "" : "none";
-  if(lg) lg.style.display = gestaoVis    ? "" : "none";
-
-  // Controlar os cards do dashboard com a mesma matriz —
-  // cada card tem id = sidebar_id + "-card"
-  // O admin vê tudo, os outros só os seus módulos
-  const acessoCards = {
-    admin:       ["mod-cadastro-card","mod-documentos-card","mod-auditoria-card","mod-painel-card","mod-secretaria-card","mod-unidades-card","mod-estatisticas-card","mod-relatorios-card","mod-ferias-card"],
-    chefe:       ["mod-cadastro-card","mod-documentos-card","mod-auditoria-card","mod-unidades-card","mod-estatisticas-card","mod-relatorios-card","mod-ferias-card"],
-    tecnico:     ["mod-cadastro-card","mod-documentos-card","mod-aprovacao-card","mod-secretaria-card","mod-unidades-card","mod-estatisticas-card","mod-relatorios-card","mod-ferias-card"],
-    secretaria:  ["mod-secretaria-card","mod-unidades-card"],
-    director:    ["mod-auditoria-card","mod-painel-card","mod-unidades-card","mod-estatisticas-card","mod-relatorios-card","mod-ferias-card"],
-    funcionario: []
-  };
-  const visCards = [...new Set(roles.flatMap(role => acessoCards[role] || []))];
-  ["mod-cadastro-card","mod-documentos-card","mod-aprovacao-card","mod-auditoria-card","mod-painel-card","mod-secretaria-card","mod-unidades-card","mod-estatisticas-card","mod-relatorios-card","mod-ferias-card"].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.style.display = visCards.includes(id) ? "" : "none";
+  // Fase 19: menu lateral e cartões de módulos a partir da lista ÚNICA de páginas
+  // (sigdoc-nav.js) — o Dashboard passa a mostrar o mesmo menu das outras páginas.
+  desenharMenuDashboard(roles);
+  const _pode = id => { const pf = window.SIGDOC_NAV && SIGDOC_NAV.perfisDe(id); return !!pf && pf.some(r => roles.includes(r)); };
+  const _cards = { "mod-cadastro-card":"cadastro", "mod-documentos-card":"portal", "mod-aprovacao-card":"aprovacoes",
+    "mod-auditoria-card":"auditoria", "mod-painel-card":"painel", "mod-unidades-card":"unidades",
+    "mod-estatisticas-card":"estatisticas", "mod-relatorios-card":"relatorios", "mod-ferias-card":"ferias" };
+  Object.entries(_cards).forEach(([idCard, idPag]) => {
+    const el = document.getElementById(idCard);
+    if (el) el.style.display = _pode(idPag) ? "" : "none";
   });
 
   // C9 fix: "+ Novo Registo" restrito a admin — único perfil que cria utilizadores
@@ -821,6 +828,7 @@ function actualizarSinoTecnico() {
   actualizarBadgeSino(total, 0); // solicitações novas = todas urgentes
 
   if (window.SIGDOC_NAV) SIGDOC_NAV.setBadges({ aprovacoes: total });
+  _badgeMenuDashboard("aprovacoes", total);
 
   if (!lista) return;
 
@@ -868,6 +876,7 @@ function actualizarSino() {
 
   // Badge sidebar — só documentos para aprovação
   if (window.SIGDOC_NAV) SIGDOC_NAV.setBadges({ aprovacoes: totalDocs });
+  _badgeMenuDashboard("aprovacoes", totalDocs);
 
   const lista = document.getElementById("notif-drop-lista");
   if (!lista) return;
@@ -1520,30 +1529,32 @@ function actualizarDataHora(){
 //  • Só mostra o que o perfil pode abrir.
 // ══════════════════════════════════════════════════════════
 
-const PS_PERFIS_CADASTRO = ["admin","director","chefe","tecnico"];
+// Fase 19: perfis lidos da lista única de páginas (sigdoc-nav.js)
+const _psNav = (id, alt) => (window.SIGDOC_NAV && SIGDOC_NAV.perfisDe(id)) || alt;
+const PS_PERFIS_CADASTRO = _psNav("cadastro", ["admin","director","chefe","tecnico","secretaria"]);
 const PS_PERFIS_UNIDADES = ["admin","director","chefe","chefe_unidade","tecnico","secretaria"];
-const PS_PERFIS_DOCS     = ["admin","director","chefe","tecnico","chefe_unidade","secretaria"];
+const PS_PERFIS_DOCS     = _psNav("portal", ["admin","director","chefe","tecnico"]);
 const PS_RECENTES = "sigdoc.pesquisa.recentes";
 const PS_ALFA_COD = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{10}$/;
 
 // Páginas e acções (mesmos perfis do menu lateral)
 const PS_PAGINAS = [
-  { t:"Novo funcionário",       s:"Cadastro · registar um funcionário", k:"novo registo cadastrar adicionar funcionario", ic:"utilizador", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
-  { t:"Cadastro de funcionários", s:"Lista, fichas e edição",          k:"cadastro funcionarios lista pessoal", ic:"pessoas", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
-  { t:"Gerar documento",        s:"Guia de férias, guia médica, declaração", k:"documentos guia ferias medica declaracao oficio gerar emitir", ic:"documento", href:"documentos.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
-  { t:"Aprovações",             s:"Pedidos à espera de decisão",        k:"aprovacoes aprovar pendentes pedidos", ic:"verificar", href:"aprovacao.html", p:["admin","director","chefe"] },
-  { t:"Unidades sanitárias",    s:"Directório e fichas das unidades",   k:"unidades sanitarias centros postos hospital", ic:"unidade", href:"unidades.html", p:PS_PERFIS_UNIDADES },
-  { t:"Férias e ausências",     s:"Mapa e plano de férias",             k:"ferias ausencias licencas mapa plano", ic:"ferias", href:"ferias.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
-  { t:"Estatísticas",           s:"Indicadores de pessoal",             k:"estatisticas indicadores graficos", ic:"grafico", href:"estatisticas.html", p:["admin","director","chefe","tecnico"] },
-  { t:"Relatórios",             s:"Relatórios e mapas para exportar",   k:"relatorios mapas exportar pdf excel efectividade", ic:"prancheta", href:"relatorios.html", p:["admin","director","chefe","tecnico"] },
-  { t:"Auditoria",              s:"Registo de actividade",              k:"auditoria registo actividade historico", ic:"pesquisa", href:"auditoria.html", p:["admin","director","chefe"] },
-  { t:"Painel RH",              s:"Visão de gestão de recursos humanos", k:"painel rh gestao", ic:"grafico", href:"painel.html", p:["admin","director"] },
-  { t:"Utilizadores",           s:"Contas de acesso ao SIGDOC",         k:"utilizadores contas acesso perfis", ic:"pessoas", sec:"utilizadores", p:["admin","tecnico"] },
+  { n:"cadastro", t:"Novo funcionário",       s:"Cadastro · registar um funcionário", k:"novo registo cadastrar adicionar funcionario", ic:"utilizador", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
+  { n:"cadastro", t:"Cadastro de funcionários", s:"Lista, fichas e edição",          k:"cadastro funcionarios lista pessoal", ic:"pessoas", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
+  { n:"portal", t:"Gerar documento",        s:"Guia de férias, guia médica, declaração", k:"documentos guia ferias medica declaracao oficio gerar emitir", ic:"documento", href:"documentos.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
+  { n:"aprovacoes", t:"Aprovações",             s:"Pedidos à espera de decisão",        k:"aprovacoes aprovar pendentes pedidos", ic:"verificar", href:"aprovacao.html", p:["admin","director","chefe"] },
+  { n:"unidades", t:"Unidades sanitárias",    s:"Directório e fichas das unidades",   k:"unidades sanitarias centros postos hospital", ic:"unidade", href:"unidades.html", p:PS_PERFIS_UNIDADES },
+  { n:"ferias", t:"Férias e ausências",     s:"Mapa e plano de férias",             k:"ferias ausencias licencas mapa plano", ic:"ferias", href:"ferias.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
+  { n:"estatisticas", t:"Estatísticas",           s:"Indicadores de pessoal",             k:"estatisticas indicadores graficos", ic:"grafico", href:"estatisticas.html", p:["admin","director","chefe","tecnico"] },
+  { n:"relatorios", t:"Relatórios",             s:"Relatórios e mapas para exportar",   k:"relatorios mapas exportar pdf excel efectividade", ic:"prancheta", href:"relatorios.html", p:["admin","director","chefe","tecnico"] },
+  { n:"auditoria", t:"Auditoria",              s:"Registo de actividade",              k:"auditoria registo actividade historico", ic:"pesquisa", href:"auditoria.html", p:["admin","director","chefe"] },
+  { n:"painel", t:"Painel RH",              s:"Visão de gestão de recursos humanos", k:"painel rh gestao", ic:"grafico", href:"painel.html", p:["admin","director"] },
+  { n:"utilizadores", t:"Utilizadores",           s:"Contas de acesso ao SIGDOC",         k:"utilizadores contas acesso perfis", ic:"pessoas", sec:"utilizadores", p:["admin","tecnico"] },
   { t:"Acessos recentes",       s:"Quem entrou e saiu",                 k:"acessos sessoes entradas saidas", ic:"calendario", sec:"sessoes", p:["admin"] },
-  { t:"Secretaria",             s:"Pedidos e reuniões",                 k:"secretaria pedidos reunioes mensagens", ic:"mensagem", sec:"secretaria", p:["admin","tecnico","secretaria"] },
-  { t:"Códigos de activação",   s:"Portal do Funcionário",              k:"codigos activacao portal contas", ic:"chave", href:"codigos-activacao.html", p:["admin"] },
+  { n:"secretaria", t:"Secretaria",             s:"Pedidos e reuniões",                 k:"secretaria pedidos reunioes mensagens", ic:"mensagem", sec:"secretaria", p:["admin","tecnico","secretaria"] },
+  { n:"codigos", t:"Códigos de activação",   s:"Portal do Funcionário",              k:"codigos activacao portal contas", ic:"chave", href:"codigos-activacao.html", p:["admin"] },
   { t:"Verificar documento",    s:"Confirmar um documento pelo código", k:"verificar autenticidade qr codigo", ic:"verificar", href:"verificar.html", p:null },
-  { t:"Portal do Funcionário",  s:"Abre noutro separador",              k:"portal funcionario", ic:"casa", href:"portal.html", novo:true, p:null }
+  { n:"portalfunc", t:"Portal do Funcionário",  s:"Abre noutro separador",              k:"portal funcionario", ic:"casa", href:"portal.html", novo:true, p:null }
 ];
 
 let _ps = { func: null, unid: null, carregando: null, itens: [], foco: -1, timerDoc: null, ultimo: "" };
@@ -1552,6 +1563,7 @@ function psNorm(v) {
   return String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
 function psPode(perfis) { return !perfis || _exigirPerfil(perfis); }
+function psPerfisPag(p) { return (p.n && window.SIGDOC_NAV && SIGDOC_NAV.perfisDe(p.n)) || p.p; }
 
 async function psCarregarDados() {
   if (_ps.carregando) return _ps.carregando;
@@ -1681,7 +1693,7 @@ function psRender(termo) {
     const rec = psRecentes();
     if (rec.length) html += psGrupo("Abertos recentemente", rec.map(r => add({ ...r })).join(""),
       `<button type="button" class="ps-limpar" onclick="limparRecentesPesquisa()">Limpar</button>`);
-    const atalhos = PS_PAGINAS.filter(p => psPode(p.p)).slice(0, 6);
+    const atalhos = PS_PAGINAS.filter(p => psPode(psPerfisPag(p))).slice(0, 6);
     html += psGrupo("Ir para", atalhos.map(p => add({ chave: "p:" + p.t, t: p.t, s: p.s, ic: p.ic, href: p.href, sec: p.sec, novo: p.novo })).join(""));
     html += `<p class="ps-dica">Escreva um nome, um N.º de agente, uma unidade ou uma página. Para um documento, escreva o código de verificação (ex.: <span class="ps-mono">K7MQ3-XPA2B</span>) ou o número da guia (ex.: <span class="ps-mono">45/2026</span>).</p>`;
     el.innerHTML = html; psAtivarAria(); return;
@@ -1714,7 +1726,7 @@ function psRender(termo) {
       href: "ficha-unidade.html?id=" + encodeURIComponent(u.id)
     })).join(""));
   }
-  const ps = PS_PAGINAS.filter(p => psPode(p.p)).map(p => ({ p, n: psNorm(p.t), k: psNorm(p.t + " " + p.k) }))
+  const ps = PS_PAGINAS.filter(p => psPode(psPerfisPag(p))).map(p => ({ p, n: psNorm(p.t), k: psNorm(p.t + " " + p.k) }))
     .filter(x => palavras.every(w => x.k.includes(w))).sort((a, b) => (b.n.startsWith(frase) ? 1 : 0) - (a.n.startsWith(frase) ? 1 : 0)).slice(0, 5);
   if (ps.length) html += psGrupo("Páginas e acções", ps.map(({ p }) => add({ chave: "p:" + p.t, t: p.t, s: p.s, ic: p.ic, href: p.href, sec: p.sec, novo: p.novo })).join(""));
 

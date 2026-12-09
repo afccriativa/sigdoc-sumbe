@@ -3159,3 +3159,10 @@ body:has(#secção-secretaria[style*="block"]) .conteudo {
   .efmensal-modal-grid, .efmensal-subsidios-grid { grid-template-columns: 1fr; }
   .efmensal-toolbar { flex-direction: column; align-items: stretch; }
 }
+
+/* ── Fase 19: menu do Dashboard desenhado a partir de sigdoc-nav.js ── */
+.sb-nav { display: flex; flex-direction: column; overflow-y: auto; flex: 1; min-height: 0; padding-bottom: 8px; }
+.sb-nav .nav-ic svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sb-nav .nav-item > span:not(.nav-ic):not(.sb-badge) { flex: 1; min-width: 0; }
+.sb-nav .nav-item:focus-visible { outline: 2px solid #F5C451; outline-offset: -2px; }
+.sb-badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #F5C451; color: #0B3B2C; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
