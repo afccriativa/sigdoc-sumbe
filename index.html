@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="core/tema-index.css"/>
   <link rel="stylesheet" href="core/icones.css">
   <link rel="stylesheet" href="core/login.css">
+<link rel="stylesheet" href="core/pesquisa.css">
 </head>
 <body>
 
@@ -226,11 +227,11 @@
         <span class="topbar-titulo" id="topbar-titulo">Direcção Municipal<br>da Saúde</span>
       </div>
       <!-- Search — oculto mobile, visível desktop -->
-      <div class="topbar-search" onclick="abrirPesquisa()" id="topbar-search-bar"
-        style="display:flex;align-items:center;gap:8px;flex:1;max-width:420px;background:#f1f5f9;border-radius:12px;padding:10px 16px;cursor:pointer">
-        <span class="topbar-search-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <input type="text" id="topbar-search-input" placeholder="Pesquisar no sistema…" readonly/>
-      </div>
+      <button type="button" class="ps-gatilho" onclick="abrirPesquisa()" id="topbar-search-bar" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">
+        <i class=sgi-pesquisa aria-hidden=true></i>
+        <span class="ps-gatilho-txt">Procurar funcionário, unidade, documento…</span>
+        <kbd class="ps-kbd" aria-hidden="true">/</kbd>
+      </button>
       <!-- Direita: notif + avatar -->
       <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
         <div class="topbar-notif" id="sino-btn" onclick="toggleDropdownNotif(event)"
@@ -427,12 +428,10 @@
         </div><!-- /#dash-home-funcionario -->
 
         <!-- Barra de pesquisa mobile (visível só no mobile) -->
-        <div class="topbar-search" onclick="abrirPesquisa()"
-          style="display:none;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 16px;cursor:pointer;margin-bottom:20px;box-shadow:var(--sh)"
-          id="dash-search-mobile">
-          <span style="color:#94a3b8;display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-          <span style="font-size:14px;color:#94a3b8">Pesquisar no sistema…</span>
-        </div>
+        <button type="button" class="ps-gatilho ps-gatilho-mob" onclick="abrirPesquisa()" id="dash-search-mobile" aria-haspopup="dialog">
+          <i class=sgi-pesquisa aria-hidden=true></i>
+          <span class="ps-gatilho-txt">Procurar funcionário, unidade, documento…</span>
+        </button>
 
         <!-- KPIs -->
         <div class="kpi-grid" id="indicadores">
@@ -1255,28 +1254,22 @@
 <script type="module" src="efectividade-mensal.js"></script>
 
 <!-- ════ OVERLAY PESQUISA GLOBAL ════ -->
-<div class="sp-overlay" id="sp-overlay" onclick="if(event.target===this)fecharPesquisa()">
-  <div class="sp-caixa" id="sp-caixa">
-    <div class="sp-topo">
-      <span class="sp-topo-ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input class="sp-input" id="sp-input"
-             placeholder="Pesquisar funcionários, documentos, solicitações…"
-             oninput="pesquisarGlobal(this.value)"
-             onkeydown="navegarResultados(event)"/>
-      <span class="sp-kbd" onclick="fecharPesquisa()">Esc</span>
+<div class="sp-overlay ps-overlay" id="sp-overlay" onclick="if(event.target===this)fecharPesquisa()">
+  <div class="ps-caixa" role="dialog" aria-modal="true" aria-label="Pesquisa">
+    <div class="ps-topo">
+      <i class=sgi-pesquisa aria-hidden=true></i>
+      <input class="ps-input" id="sp-input" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Nome, N.º de agente, unidade, página ou código de documento"
+             role="combobox" aria-expanded="false" aria-controls="sp-resultados" aria-autocomplete="list"
+             oninput="pesquisarGlobal(this.value)" onkeydown="navegarResultados(event)"/>
+      <button type="button" class="ps-fechar" onclick="fecharPesquisa()" aria-label="Fechar a pesquisa">Esc</button>
     </div>
-    <div class="sp-resultados" id="sp-resultados">
-      <div class="sp-vazio" id="sp-estado-inicial">
-        <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
-        Escreva para pesquisar em <strong style="color:var(--pri)">funcionários</strong>,
-        <strong style="color:var(--pri)">documentos</strong> e
-        <strong style="color:var(--pri)">solicitações</strong>
-      </div>
-    </div>
-    <div class="sp-rodape">
-      <span><kbd>↑↓</kbd> Navegar</span>
-      <span><kbd>Enter</kbd> Abrir</span>
-      <span><kbd>Esc</kbd> Fechar</span>
+    <div class="ps-resultados" id="sp-resultados" role="listbox" aria-label="Resultados"></div>
+    <div class="ps-rodape" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> escolher</span>
+      <span><kbd>Enter</kbd> abrir</span>
+      <span><kbd>Ctrl</kbd><kbd>Enter</kbd> gerar documento</span>
+      <span><kbd>Esc</kbd> fechar</span>
     </div>
   </div>
 </div>

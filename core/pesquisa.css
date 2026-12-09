@@ -1,0 +1,80 @@
+/* ══ SIGDOC-SUMBE · Pesquisa do Dashboard — Fase 18 (09/12/2026) ══
+   Gatilho na barra de topo (botão, não caixa de texto falsa) e janela de pesquisa
+   com grupos: Funcionários · Unidades · Páginas e acções · Documento. */
+
+/* Gatilho */
+.ps-gatilho {
+  display: flex; align-items: center; gap: 10px; flex: 1; max-width: 460px; min-width: 0;
+  height: 44px; padding: 0 8px 0 14px; border-radius: 12px; cursor: pointer;
+  background: #fff; border: 1.5px solid #D5DAD3; color: #5B6660;
+  font: 500 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left;
+  transition: border-color .15s, box-shadow .15s;
+}
+.ps-gatilho:hover { border-color: #146C4E; }
+.ps-gatilho:focus-visible { outline: none; border-color: #146C4E; box-shadow: 0 0 0 4px rgba(20,108,78,.16); }
+.ps-gatilho i { font-size: 17px; color: #146C4E; flex: none; }
+.ps-gatilho-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-kbd { flex: none; min-width: 26px; height: 26px; display: grid; place-items: center; padding: 0 6px; border-radius: 7px; border: 1px solid #D5DAD3; background: #F4F5F2; color: #47524C; font: 500 12px/1 'DM Mono', ui-monospace, monospace; }
+.ps-gatilho-mob { display: none; width: 100%; max-width: none; height: 48px; margin-bottom: 20px; }
+
+/* Janela */
+.ps-overlay { background: rgba(6, 36, 26, .45) !important; backdrop-filter: blur(4px); padding: 72px 16px 16px !important; }
+.ps-caixa {
+  width: 100%; max-width: 640px; max-height: calc(100vh - 110px); display: flex; flex-direction: column;
+  background: #fff; border-radius: 18px; border: 1px solid #E3E6E1; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(6, 36, 26, .25);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B;
+}
+.ps-topo { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 18px; height: 60px; border-bottom: 1px solid #EDEFEB; flex: none; }
+.ps-topo > i { font-size: 20px; color: #146C4E; flex: none; }
+.ps-input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; font: 500 16px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B; }
+.ps-input::placeholder { color: #8A938E; font-weight: 400; }
+.ps-input::-webkit-search-cancel-button { display: none; }
+.ps-fechar { flex: none; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #D5DAD3; background: #F4F5F2; color: #47524C; cursor: pointer; font: 500 12px/1 'DM Mono', ui-monospace, monospace; }
+.ps-fechar:hover { background: #EDEFEB; }
+
+.ps-resultados { overflow-y: auto; flex: 1; padding: 6px 0 10px; overscroll-behavior: contain; }
+.ps-grupo + .ps-grupo { border-top: 1px solid #F0F2EE; margin-top: 4px; padding-top: 4px; }
+.ps-grupo-tit { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 6px; font-size: 12px; line-height: 16px; font-weight: 700; color: #5B6660; }
+.ps-limpar { border: 0; background: none; padding: 2px 4px; cursor: pointer; font: 600 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #146C4E; }
+.ps-limpar:hover { text-decoration: underline; }
+
+.ps-item { display: flex; align-items: center; gap: 12px; margin: 0 8px; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+.ps-item:hover, .ps-item.foco { background: #F1F7F4; }
+.ps-item.foco { box-shadow: inset 0 0 0 1.5px #146C4E; }
+.ps-ic { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; background: #E3EFE8; color: #0B3B2C; font-size: 17px; }
+.ps-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ps-t { font-size: 14.5px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-s { font-size: 12.5px; line-height: 17px; color: #5B6660; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-item mark { background: #FDF0C4; color: inherit; border-radius: 3px; padding: 0 1px; }
+.ps-estado { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: capitalize; }
+.ps-estado-ok { background: #D7E5DD; color: #065F46; }
+.ps-estado-critico { background: #FEE4E2; color: #912018; }
+.ps-estado-neutro { background: #EEF0EC; color: #47524C; }
+.ps-accao { flex: none; height: 32px; padding: 0 12px; border-radius: 9px; border: 1.5px solid #CFE3D8; background: #fff; color: #0B3B2C; cursor: pointer; font: 700 12.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; white-space: nowrap; }
+.ps-accao:hover { border-color: #146C4E; background: #F1F7F4; }
+.ps-item:not(:hover):not(.foco) .ps-accao { opacity: .85; }
+
+.ps-doc { margin: 0 18px 6px; padding: 12px 14px; border-radius: 12px; background: #F8F9F7; font-size: 13px; line-height: 19px; color: #5B6660; display: flex; align-items: center; gap: 10px; }
+.ps-doc-falha { background: #FEF3F2; color: #912018; }
+.ps-mono { font-family: 'DM Mono', ui-monospace, monospace; letter-spacing: .03em; }
+.ps-dica { margin: 10px 18px 4px; padding: 12px 14px; border-radius: 12px; background: #F8F9F7; font-size: 12.5px; line-height: 19px; color: #5B6660; }
+.ps-vazio { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; text-align: center; font-size: 13.5px; line-height: 20px; color: #5B6660; }
+.ps-vazio b { color: #17201B; font-size: 14.5px; }
+.ps-carregando { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px; font-size: 13px; color: #5B6660; }
+.ps-roda { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #D5DAD3; border-top-color: #146C4E; animation: ps-gira .8s linear infinite; flex: none; }
+@keyframes ps-gira { to { transform: rotate(360deg); } }
+
+.ps-rodape { flex: none; display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 18px; border-top: 1px solid #EDEFEB; background: #FAFBF9; font-size: 12px; color: #5B6660; }
+.ps-rodape kbd { display: inline-block; min-width: 20px; padding: 2px 5px; margin-right: 3px; border: 1px solid #D5DAD3; border-radius: 5px; background: #fff; text-align: center; font: 500 11px/1.2 'DM Mono', ui-monospace, monospace; color: #47524C; }
+
+@media (max-width: 640px) {
+  .ps-overlay { padding: 0 !important; align-items: stretch !important; }
+  .ps-caixa { max-width: none; max-height: none; height: 100dvh; border-radius: 0; border: 0; }
+  .ps-rodape { display: none; }
+  .ps-accao { height: 36px; }
+  .ps-item { flex-wrap: wrap; }
+  .ps-item .ps-txt { flex: 1 1 calc(100% - 60px); }
+  .ps-item .ps-accao { margin-left: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .ps-roda { animation: none; } }

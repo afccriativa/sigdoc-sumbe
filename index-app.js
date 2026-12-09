@@ -1510,233 +1510,292 @@ function actualizarDataHora(){
 }
 
 // ══════════════════════════════════════════════════════════
-//  PESQUISA GLOBAL — busca real no Firestore
+//  PESQUISA — Fase 18 (09/12/2026)
+//  • Lê funcionários e unidades UMA vez por sessão (na primeira abertura) e
+//    procura no próprio computador: instantâneo e sem leituras por tecla.
+//  • Documentos: só por código de verificação (1 leitura, colecção pública
+//    «verificacoes») ou por número de guia «45/2026» (1 consulta).
+//  • Ignora acentos e maiúsculas; várias palavras; nomes que começam primeiro.
+//  • Cada resultado leva a algum lado (ficha, página, verificação).
+//  • Só mostra o que o perfil pode abrir.
 // ══════════════════════════════════════════════════════════
 
-let _spTimer = null;
-let _spFocoIdx = -1;
+const PS_PERFIS_CADASTRO = ["admin","director","chefe","tecnico"];
+const PS_PERFIS_UNIDADES = ["admin","director","chefe","chefe_unidade","tecnico","secretaria"];
+const PS_PERFIS_DOCS     = ["admin","director","chefe","tecnico","chefe_unidade","secretaria"];
+const PS_RECENTES = "sigdoc.pesquisa.recentes";
+const PS_ALFA_COD = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{10}$/;
 
-// Atalho de teclado: / para abrir, Esc para fechar
-document.addEventListener('keydown', e => {
-  if (e.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
-    e.preventDefault();
-    abrirPesquisa();
+// Páginas e acções (mesmos perfis do menu lateral)
+const PS_PAGINAS = [
+  { t:"Novo funcionário",       s:"Cadastro · registar um funcionário", k:"novo registo cadastrar adicionar funcionario", ic:"utilizador", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
+  { t:"Cadastro de funcionários", s:"Lista, fichas e edição",          k:"cadastro funcionarios lista pessoal", ic:"pessoas", href:"cadastro.html", p:PS_PERFIS_CADASTRO },
+  { t:"Gerar documento",        s:"Guia de férias, guia médica, declaração", k:"documentos guia ferias medica declaracao oficio gerar emitir", ic:"documento", href:"documentos.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
+  { t:"Aprovações",             s:"Pedidos à espera de decisão",        k:"aprovacoes aprovar pendentes pedidos", ic:"verificar", href:"aprovacao.html", p:["admin","director","chefe"] },
+  { t:"Unidades sanitárias",    s:"Directório e fichas das unidades",   k:"unidades sanitarias centros postos hospital", ic:"unidade", href:"unidades.html", p:PS_PERFIS_UNIDADES },
+  { t:"Férias e ausências",     s:"Mapa e plano de férias",             k:"ferias ausencias licencas mapa plano", ic:"ferias", href:"ferias.html", p:["admin","director","chefe","tecnico","chefe_unidade","secretaria"] },
+  { t:"Estatísticas",           s:"Indicadores de pessoal",             k:"estatisticas indicadores graficos", ic:"grafico", href:"estatisticas.html", p:["admin","director","chefe","tecnico"] },
+  { t:"Relatórios",             s:"Relatórios e mapas para exportar",   k:"relatorios mapas exportar pdf excel efectividade", ic:"prancheta", href:"relatorios.html", p:["admin","director","chefe","tecnico"] },
+  { t:"Auditoria",              s:"Registo de actividade",              k:"auditoria registo actividade historico", ic:"pesquisa", href:"auditoria.html", p:["admin","director","chefe"] },
+  { t:"Painel RH",              s:"Visão de gestão de recursos humanos", k:"painel rh gestao", ic:"grafico", href:"painel.html", p:["admin","director"] },
+  { t:"Utilizadores",           s:"Contas de acesso ao SIGDOC",         k:"utilizadores contas acesso perfis", ic:"pessoas", sec:"utilizadores", p:["admin","tecnico"] },
+  { t:"Acessos recentes",       s:"Quem entrou e saiu",                 k:"acessos sessoes entradas saidas", ic:"calendario", sec:"sessoes", p:["admin"] },
+  { t:"Secretaria",             s:"Pedidos e reuniões",                 k:"secretaria pedidos reunioes mensagens", ic:"mensagem", sec:"secretaria", p:["admin","tecnico","secretaria"] },
+  { t:"Códigos de activação",   s:"Portal do Funcionário",              k:"codigos activacao portal contas", ic:"chave", href:"codigos-activacao.html", p:["admin"] },
+  { t:"Verificar documento",    s:"Confirmar um documento pelo código", k:"verificar autenticidade qr codigo", ic:"verificar", href:"verificar.html", p:null },
+  { t:"Portal do Funcionário",  s:"Abre noutro separador",              k:"portal funcionario", ic:"casa", href:"portal.html", novo:true, p:null }
+];
+
+let _ps = { func: null, unid: null, carregando: null, itens: [], foco: -1, timerDoc: null, ultimo: "" };
+
+function psNorm(v) {
+  return String(v ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
+function psPode(perfis) { return !perfis || _exigirPerfil(perfis); }
+
+async function psCarregarDados() {
+  if (_ps.carregando) return _ps.carregando;
+  _ps.carregando = (async () => {
+    const tarefas = [];
+    if (psPode(PS_PERFIS_CADASTRO)) {
+      tarefas.push(getDocs(collection(db, "funcionarios")).then(s => {
+        _ps.func = [];
+        s.forEach(d => {
+          const f = d.data();
+          const nome = f.nome || f.nomeCompleto || "";
+          _ps.func.push({ id: d.id, nome, numero: f.numero || "", bi: f.bi || "", categoria: f.categoria || "", unidade: f.unidade || "", estado: f.estado || "",
+            n: psNorm(nome), chave: psNorm([nome, f.numero, f.bi, f.categoria, f.unidade, f.email].join(" ")) });
+        });
+      }).catch(e => { console.warn("Pesquisa (funcionários):", e); _ps.func = []; }));
+    } else _ps.func = [];
+    if (psPode(PS_PERFIS_UNIDADES)) {
+      tarefas.push(getDocs(collection(db, "unidades")).then(s => {
+        _ps.unid = [];
+        s.forEach(d => {
+          const u = d.data(); if (u.activa === false) return;
+          const nome = u.nome || d.id;
+          const loc = u.localizacao || {};
+          _ps.unid.push({ id: d.id, nome, tipo: u.tipo || "", bairro: loc.bairro || "", n: psNorm(nome),
+            chave: psNorm([nome, u.nomeAbreviado, u.codigo, loc.bairro, loc.comuna, u.responsavel?.nome].join(" ")) });
+        });
+      }).catch(e => { console.warn("Pesquisa (unidades):", e); _ps.unid = []; }));
+    } else _ps.unid = [];
+    await Promise.all(tarefas);
+  })();
+  return _ps.carregando;
+}
+
+// Pontuação: todas as palavras têm de aparecer; nome a começar pelo termo vale mais
+function psPontuar(item, palavras, frase) {
+  for (const p of palavras) if (!item.chave.includes(p)) return 0;
+  let pts = 1;
+  if (item.n.startsWith(frase)) pts += 6;
+  else if (item.n.split(" ").some(w => w.startsWith(palavras[0]))) pts += 3;
+  if (item.n.includes(frase)) pts += 2;
+  return pts;
+}
+function psProcurar(lista, palavras, frase, max) {
+  return (lista || []).map(i => ({ i, p: psPontuar(i, palavras, frase) })).filter(x => x.p > 0)
+    .sort((a, b) => b.p - a.p || a.i.nome.localeCompare(b.i.nome, "pt")).slice(0, max).map(x => x.i);
+}
+
+function psDestacar(texto, palavras) {
+  const t = String(texto ?? "");
+  if (!palavras.length) return escaparHtml(t);
+  const base = psNorm(t), marcas = new Array(t.length).fill(false);
+  // psNorm preserva o comprimento para letras latinas com acento (NFD + remoção de marcas)
+  if (base.length === t.length) {
+    for (const p of palavras) { let i = base.indexOf(p); while (i >= 0 && p) { for (let k = i; k < i + p.length; k++) marcas[k] = true; i = base.indexOf(p, i + p.length); } }
   }
-  if (e.key === 'Escape') fecharPesquisa();
+  let out = "", dentro = false;
+  for (let k = 0; k < t.length; k++) {
+    if (marcas[k] && !dentro) { out += "<mark>"; dentro = true; }
+    if (!marcas[k] && dentro) { out += "</mark>"; dentro = false; }
+    out += escaparHtml(t[k]);
+  }
+  return out + (dentro ? "</mark>" : "");
+}
+
+function psIc(nome) { return `<span class="ps-ic"><i class=sgi-${nome} aria-hidden=true></i></span>`; }
+
+// ── Recentes ──
+function psRecentes() { try { return JSON.parse(sessionStorage.getItem(PS_RECENTES) || "[]"); } catch (_) { return []; } }
+function psGuardarRecente(it) {
+  try {
+    const r = psRecentes().filter(x => x.chave !== it.chave);
+    r.unshift({ chave: it.chave, t: it.t, s: it.s, ic: it.ic, href: it.href || "", sec: it.sec || "", novo: !!it.novo });
+    sessionStorage.setItem(PS_RECENTES, JSON.stringify(r.slice(0, 5)));
+  } catch (_) {}
+}
+window.limparRecentesPesquisa = function () { try { sessionStorage.removeItem(PS_RECENTES); } catch (_) {} psRender(""); document.getElementById("sp-input").focus(); };
+
+// ── Abrir / fechar ──
+window.abrirPesquisa = function () {
+  const ov = document.getElementById("sp-overlay");
+  ov.classList.add("activo");
+  document.body.style.overflow = "hidden";
+  const inp = document.getElementById("sp-input");
+  inp.value = ""; inp.focus();
+  psRender("");
+  psCarregarDados().then(() => { if (ov.classList.contains("activo")) psRender(inp.value); });
+};
+window.fecharPesquisa = function () {
+  document.getElementById("sp-overlay").classList.remove("activo");
+  document.body.style.overflow = "";
+};
+document.addEventListener("keydown", e => {
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  const aEscrever = ["INPUT","TEXTAREA","SELECT"].includes(tag) || document.activeElement?.isContentEditable;
+  if ((e.key === "/" && !aEscrever) || ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K"))) {
+    if (!utilizadorActual) return;
+    e.preventDefault(); abrirPesquisa();
+  }
+  if (e.key === "Escape" && document.getElementById("sp-overlay")?.classList.contains("activo")) fecharPesquisa();
 });
 
-window.abrirPesquisa = function() {
-  document.getElementById('sp-overlay').classList.add('activo');
-  const inp = document.getElementById('sp-input');
-  inp.value = '';
-  inp.focus();
-  _spFocoIdx = -1;
-  mostrarEstadoInicial();
-};
+window.pesquisarGlobal = function (termo) { psRender(termo); };
 
-window.fecharPesquisa = function() {
-  document.getElementById('sp-overlay').classList.remove('activo');
-};
-
-function mostrarEstadoInicial() {
-  document.getElementById('sp-resultados').innerHTML =
-    `<div class="sp-vazio" id="sp-estado-inicial">
-      <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
-      Escreva para pesquisar em <strong style="color:var(--pri)">funcionários</strong>,
-      <strong style="color:var(--pri)">documentos</strong> e
-      <strong style="color:var(--pri)">solicitações</strong>
-    </div>`;
+// ── Desenho dos resultados ──
+function psGrupo(titulo, itensHtml, extra) {
+  return `<div class="ps-grupo" role="presentation"><div class="ps-grupo-tit">${titulo}${extra || ""}</div>${itensHtml}</div>`;
+}
+function psLinha(it, palavras, idx) {
+  const acc = it.accao ? `<button type="button" class="ps-accao" tabindex="-1" data-ps-accao="${idx}">${escaparHtml(it.accao.t)}</button>` : "";
+  const est = it.estado ? `<span class="ps-estado ${it.estadoCls || ""}">${escaparHtml(it.estado)}</span>` : "";
+  return `<div class="ps-item" role="option" id="ps-op-${idx}" aria-selected="false" data-ps="${idx}">
+    ${psIc(it.ic)}
+    <span class="ps-txt"><span class="ps-t">${psDestacar(it.t, palavras)}</span>${it.s ? `<span class="ps-s">${psDestacar(it.s, palavras)}</span>` : ""}</span>
+    ${est}${acc}
+  </div>`;
 }
 
-window.pesquisarGlobal = function(termo) {
-  clearTimeout(_spTimer);
-  const t = (termo || '').trim().toLowerCase();
-  if (!t) { mostrarEstadoInicial(); return; }
-  if (t.length < 2) return;
-  document.getElementById('sp-resultados').innerHTML =
-    '<div class="sp-carregando"><i class=sgi-pendente aria-hidden=true></i> A pesquisar…</div>';
-  _spTimer = setTimeout(() => executarPesquisa(t), 280);
-};
+function psRender(termo) {
+  const el = document.getElementById("sp-resultados");
+  const frase = psNorm(termo);
+  const palavras = frase.split(/\s+/).filter(Boolean);
+  _ps.itens = []; _ps.foco = -1; _ps.ultimo = frase;
+  const add = it => { _ps.itens.push(it); return psLinha(it, palavras, _ps.itens.length - 1); };
+  let html = "";
 
-async function executarPesquisa(termo) {
-  const resultados = { funcionarios: [], documentos: [], solicitacoes: [] };
+  if (!frase) {
+    const rec = psRecentes();
+    if (rec.length) html += psGrupo("Abertos recentemente", rec.map(r => add({ ...r })).join(""),
+      `<button type="button" class="ps-limpar" onclick="limparRecentesPesquisa()">Limpar</button>`);
+    const atalhos = PS_PAGINAS.filter(p => psPode(p.p)).slice(0, 6);
+    html += psGrupo("Ir para", atalhos.map(p => add({ chave: "p:" + p.t, t: p.t, s: p.s, ic: p.ic, href: p.href, sec: p.sec, novo: p.novo })).join(""));
+    html += `<p class="ps-dica">Escreva um nome, um N.º de agente, uma unidade ou uma página. Para um documento, escreva o código de verificação (ex.: <span class="ps-mono">K7MQ3-XPA2B</span>) ou o número da guia (ex.: <span class="ps-mono">45/2026</span>).</p>`;
+    el.innerHTML = html; psAtivarAria(); return;
+  }
 
+  // Documentos: código de verificação ou número de guia
+  const codigo = String(termo).toUpperCase().replace(/[^0-9A-Z]/g, "");
+  const guia = String(termo).trim().match(/^(\d{1,5})\s*\/\s*(\d{4})$/);
+  const ehCodigo = PS_ALFA_COD.test(codigo);
+  if (ehCodigo || guia) {
+    html += psGrupo("Documento", `<div class="ps-doc" id="ps-doc"><span class="ps-roda" aria-hidden="true"></span> A procurar o documento…</div>`);
+    clearTimeout(_ps.timerDoc);
+    _ps.timerDoc = setTimeout(() => psProcurarDocumento(ehCodigo ? codigo : null, guia), 250);
+  }
+
+  if (_ps.func === null || _ps.unid === null) {
+    html += `<div class="ps-carregando"><span class="ps-roda" aria-hidden="true"></span> A preparar a pesquisa…</div>`;
+  } else {
+    const fs = psProcurar(_ps.func, palavras, frase, 6);
+    if (fs.length) html += psGrupo("Funcionários", fs.map(f => add({
+      chave: "f:" + f.id, t: f.nome || "(sem nome)", ic: "utilizador",
+      s: [f.categoria, f.unidade, f.numero ? "N.º " + f.numero : ""].filter(Boolean).join(" · "),
+      estado: f.estado && f.estado !== "activo" ? f.estado : "", estadoCls: "ps-estado-neutro",
+      href: "cadastro.html?abrir=" + encodeURIComponent(f.id),
+      accao: psPode(PS_PERFIS_DOCS) ? { t: "Gerar documento", href: "documentos.html?origem=pesquisa&func=" + encodeURIComponent(f.id) + "&nome=" + encodeURIComponent(f.nome) } : null
+    })).join(""));
+    const us = psProcurar(_ps.unid, palavras, frase, 5);
+    if (us.length) html += psGrupo("Unidades", us.map(u => add({
+      chave: "u:" + u.id, t: u.nome, ic: "unidade", s: [u.bairro].filter(Boolean).join(" · ") || "Unidade sanitária",
+      href: "ficha-unidade.html?id=" + encodeURIComponent(u.id)
+    })).join(""));
+  }
+  const ps = PS_PAGINAS.filter(p => psPode(p.p)).map(p => ({ p, n: psNorm(p.t), k: psNorm(p.t + " " + p.k) }))
+    .filter(x => palavras.every(w => x.k.includes(w))).sort((a, b) => (b.n.startsWith(frase) ? 1 : 0) - (a.n.startsWith(frase) ? 1 : 0)).slice(0, 5);
+  if (ps.length) html += psGrupo("Páginas e acções", ps.map(({ p }) => add({ chave: "p:" + p.t, t: p.t, s: p.s, ic: p.ic, href: p.href, sec: p.sec, novo: p.novo })).join(""));
+
+  if (!_ps.itens.length && !(ehCodigo || guia) && _ps.func !== null) {
+    html += `<div class="ps-vazio"><b>Nada encontrado para «${escaparHtml(termo)}».</b><span>Experimente parte do nome, o N.º de agente ou o nome da unidade.${psPode(PS_PERFIS_CADASTRO) ? " Se a pessoa ainda não estiver registada, use «Novo funcionário»." : ""}</span></div>`;
+  }
+  el.innerHTML = html; psAtivarAria();
+}
+
+async function psProcurarDocumento(codigo, guia) {
+  const alvo = () => document.getElementById("ps-doc");
+  const termoAntes = _ps.ultimo;
+  const mostrar = (htmlDoc) => { if (_ps.ultimo === termoAntes && alvo()) alvo().outerHTML = htmlDoc; psAtivarAria(); };
+  const linhaDoc = (it) => { _ps.itens.push(it); return psLinha(it, [], _ps.itens.length - 1); };
   try {
-    // ── Funcionários: pesquisa local por nome, número, BI, unidade, categoria ──
-    const snapF = await getDocs(collection(db, 'funcionarios'));
-    snapF.forEach(d => {
-      const f = d.data();
-      const campos = [f.nome, f.numero, f.bi, f.unidade, f.categoria, f.email].join(' ').toLowerCase();
-      if (campos.includes(termo)) resultados.funcionarios.push({ id: d.id, ...f });
-    });
-  } catch(e) { console.warn('Pesquisa funcionarios:', e); }
-
-  try {
-    // ── Documentos: pesquisa por tipo, referência, nome do funcionário, estado ──
-    const snapD = await getDocs(collection(db, 'documentos'));
-    snapD.forEach(d => {
-      const doc = d.data();
-      const campos = [doc.tipo, doc.referencia, doc.nomeFuncionario, doc.estado, doc.unidade].join(' ').toLowerCase();
-      if (campos.includes(termo)) resultados.documentos.push({ id: d.id, ...doc });
-    });
-  } catch(e) { console.warn('Pesquisa documentos:', e); }
-
-  try {
-    // ── Solicitações: pesquisa por tipo, estado, nome ──
-    const snapS = await getDocs(collection(db, 'solicitacoes'));
-    snapS.forEach(d => {
-      const s = d.data();
-      const campos = [s.tipo, s.estado, s.nomeFuncionario, s.numero].join(' ').toLowerCase();
-      if (campos.includes(termo)) resultados.solicitacoes.push({ id: d.id, ...s });
-    });
-  } catch(e) { console.warn('Pesquisa solicitacoes:', e); }
-
-  renderResultados(resultados, termo);
-}
-
-function highlight(texto, termo) {
-  if (!texto) return '—';
-  if (!termo) return escaparHtml(texto);
-  const re = new RegExp('(' + termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-  return String(texto).split(re).map((parte, i) =>
-    i % 2 ? '<span class="sp-highlight">' + escaparHtml(parte) + '</span>' : escaparHtml(parte)
-  ).join('');
-}
-
-function renderResultados(res, termo) {
-  const total = res.funcionarios.length + res.documentos.length + res.solicitacoes.length;
-  const el = document.getElementById('sp-resultados');
-
-  if (total === 0) {
-    el.innerHTML = `<div class="sp-vazio">
-      <div style="font-size:32px;margin-bottom:8px"><i class=sgi-pesquisa aria-hidden=true></i></div>
-      Sem resultados para <strong style="color:var(--pri)">"${escaparHtml(termo)}"</strong>
-    </div>`;
-    return;
-  }
-
-  let html = '';
-
-  if (res.funcionarios.length) {
-    html += `<div class="sp-grupo-titulo"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg> Funcionários (${res.funcionarios.length})</div>`;
-    res.funcionarios.slice(0, 6).forEach(f => {
-      const sub = [f.categoria, f.unidade, f.numero ? 'Nº '+f.numero : ''].filter(Boolean).join(' · ');
-      const est = f.estado === 'activo'
-        ? `<span class="sp-item-badge" style="background:rgba(16,200,134,.15);color:var(--c-500)">Activo</span>`
-        : `<span class="sp-item-badge" style="background:rgba(148,163,184,.1);color:var(--neu-400)">${f.estado||'—'}</span>`;
-      html += `<div class="sp-item" onclick="abrirFicha('${f.id}','funcionario')" data-sp-item>
-        <div class="sp-item-ic sp-ic-func"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg></div>
-        <div>
-          <div class="sp-item-nome">${highlight(f.nome, termo)}</div>
-          <div class="sp-item-sub">${highlight(sub, termo)}</div>
-        </div>
-        ${est}
-      </div>`;
-    });
-  }
-
-  if (res.documentos.length) {
-    html += `<div class="sp-grupo-titulo"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/><line x1='16' x2='8' y1='13' y2='13'/><line x1='16' x2='8' y1='17' y2='17'/><line x1='10' x2='8' y1='9' y2='9'/></svg> Documentos (${res.documentos.length})</div>`;
-    res.documentos.slice(0, 6).forEach(d => {
-      const sub = [d.nomeFuncionario, d.referencia ? 'Ref: '+d.referencia : ''].filter(Boolean).join(' · ');
-      const estadoCor = {
-        'aprovado':'rgba(16,200,134,.15);color:var(--c-500)',
-        'pendente':'rgba(245,158,11,.15);color:var(--a-500)',
-        'rejeitado':'rgba(220,38,38,.15);color:var(--r-600)',
-        'processando':'rgba(37,99,235,.15);color:#60a5fa'
-      }[d.estado] || 'rgba(148,163,184,.1);color:var(--neu-400)';
-      html += `<div class="sp-item" onclick="abrirFicha('${d.id}','documento')" data-sp-item>
-        <div class="sp-item-ic sp-ic-doc"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/><line x1='16' x2='8' y1='13' y2='13'/><line x1='16' x2='8' y1='17' y2='17'/><line x1='10' x2='8' y1='9' y2='9'/></svg></div>
-        <div>
-          <div class="sp-item-nome">${highlight(d.tipo||d.referencia||'Documento', termo)}</div>
-          <div class="sp-item-sub">${highlight(sub, termo)}</div>
-        </div>
-        <span class="sp-item-badge" style="background:${estadoCor}">${d.estado||'—'}</span>
-      </div>`;
-    });
-  }
-
-  if (res.solicitacoes.length) {
-    html += `<div class="sp-grupo-titulo"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/></svg> Solicitações (${res.solicitacoes.length})</div>`;
-    res.solicitacoes.slice(0, 6).forEach(s => {
-      const sub = [s.nomeFuncionario, s.numero ? 'Nº '+s.numero : ''].filter(Boolean).join(' · ');
-      const estadoCor = {
-        'aprovado':'rgba(16,200,134,.15);color:var(--c-500)',
-        'pendente':'rgba(245,158,11,.15);color:var(--a-500)',
-        'nova':'rgba(37,99,235,.15);color:#60a5fa',
-        'rejeitado':'rgba(220,38,38,.15);color:var(--r-600)'
-      }[s.estado] || 'rgba(148,163,184,.1);color:var(--neu-400)';
-      html += `<div class="sp-item" onclick="abrirFicha('${s.id}','solicitacao')" data-sp-item>
-        <div class="sp-item-ic sp-ic-sol"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/></svg></div>
-        <div>
-          <div class="sp-item-nome">${highlight(s.tipo||'Solicitação', termo)}</div>
-          <div class="sp-item-sub">${highlight(sub, termo)}</div>
-        </div>
-        <span class="sp-item-badge" style="background:${estadoCor}">${s.estado||'—'}</span>
-      </div>`;
-    });
-  }
-
-  el.innerHTML = html;
-  _spFocoIdx = -1;
-}
-
-// Navegação por teclado nos resultados
-window.navegarResultados = function(e) {
-  const items = document.querySelectorAll('[data-sp-item]');
-  if (!items.length) return;
-  if (e.key === 'ArrowDown') {
-    e.preventDefault();
-    _spFocoIdx = Math.min(_spFocoIdx + 1, items.length - 1);
-  } else if (e.key === 'ArrowUp') {
-    e.preventDefault();
-    _spFocoIdx = Math.max(_spFocoIdx - 1, 0);
-  } else if (e.key === 'Enter' && _spFocoIdx >= 0) {
-    e.preventDefault();
-    items[_spFocoIdx]?.click();
-    return;
-  } else { return; }
-  items.forEach((el, i) => el.classList.toggle('foco', i === _spFocoIdx));
-  items[_spFocoIdx]?.scrollIntoView({ block: 'nearest' });
-};
-
-// Abrir ficha do resultado seleccionado
-window.abrirFicha = async function(id, tipo) {
-  fecharPesquisa();
-  if (tipo === 'funcionario') {
-    mostrarSecção('utilizadores');
-    await carregarUtilizadores();
-    // C12 fix: abrirModalPerfil() ignora argumentos (mostra o utilizador actual).
-    // Mostrar um toast com os dados do funcionário encontrado é o comportamento correcto.
-    try {
-      const snap = await getDoc(doc(db, 'funcionarios', id));
-      if (snap.exists()) {
-        const f = snap.data();
-        const nome   = escaparHtml(f.nomeCompleto || f.nome || '—');
-        const cargo  = escaparHtml(f.categoria || f.cargo || '—');
-        const unidade = escaparHtml(f.unidade || '—');
-        mostrarNotif(`${nome} · ${cargo} · ${unidade}`, 'info');
-      } else {
-        mostrarNotif('Funcionário encontrado — sem dados adicionais.', 'info');
-      }
-    } catch(e) {
-      mostrarNotif('Erro ao carregar dados do funcionário.', 'erro');
+    if (codigo) {
+      const s = await getDoc(doc(db, "verificacoes", codigo));
+      if (!s.exists()) return mostrar(`<div class="ps-doc ps-doc-falha">Não existe nenhum documento com o código <span class="ps-mono">${escaparHtml(codigo.slice(0,5) + "-" + codigo.slice(5))}</span>. Confira as letras e os algarismos.</div>`);
+      const v = s.data();
+      return mostrar(linhaDoc({ chave: "v:" + codigo, ic: "verificar", t: (v.tipoNome || "Documento") + (v.numero ? " n.º " + v.numero : ""),
+        s: [v.funcionario, v.dataEmissao, "código " + codigo.slice(0,5) + "-" + codigo.slice(5)].filter(Boolean).join(" · "),
+        estado: v.anulado ? "Anulado" : "Autêntico", estadoCls: v.anulado ? "ps-estado-critico" : "ps-estado-ok",
+        href: "verificar.html?c=" + codigo }));
     }
-  } else if (tipo === 'documento' || tipo === 'solicitacao') {
-    const col = tipo === 'documento' ? 'documentos' : 'solicitacoes';
-    mostrarSecção('dashboard');
-    try {
-      const snap = await getDoc(doc(db, col, id));
-      if (snap.exists()) {
-        const d = snap.data();
-        const label = tipo === 'documento'
-          ? (d.tipo || 'Documento') + (d.referencia ? ' — Ref: ' + d.referencia : '')
-          : (d.tipo || 'Solicitação') + ' — ' + (d.nomeFuncionario || '');
-        mostrarNotif('' + label + ' → estado: ' + (d.estado || '—'), 'info');
-      }
-    } catch(e) { mostrarNotif('Erro ao abrir registo.', 'erro'); }
+    if (!psPode(PS_PERFIS_DOCS)) return mostrar(`<div class="ps-doc ps-doc-falha">O seu perfil não pode consultar documentos pelo número.</div>`);
+    const [, num, ano] = guia;
+    let snap = await getDocs(query(collection(db, "documentos"), where("numGuia", "==", num)));
+    if (snap.empty && /^\d+$/.test(num)) snap = await getDocs(query(collection(db, "documentos"), where("numGuia", "==", Number(num))));
+    const docs = []; snap.forEach(d => { const x = d.data(); if (!x.anoGuia || String(x.anoGuia) === ano) docs.push(x); });
+    if (!docs.length) return mostrar(`<div class="ps-doc ps-doc-falha">Não encontrei nenhuma guia n.º ${escaparHtml(num + "/" + ano)}.</div>`);
+    const nomes = { "guia-ferias":"Guia de Férias", "guia-medica":"Guia Médica", "declaracao-servico":"Declaração de Adiantamento Salarial", "oficio":"Ofício" };
+    mostrar(docs.slice(0, 3).map(x => linhaDoc({ chave: "g:" + (x.codigoVerificacao || num + "/" + ano + x.funcionarioNome), ic: "documento",
+      t: (nomes[x.tipo] || "Documento") + " n.º " + num + "/" + ano, s: [x.funcionarioNome, x.dataEmissao].filter(Boolean).join(" · "),
+      href: x.codigoVerificacao ? "verificar.html?c=" + x.codigoVerificacao : "documentos.html" })).join(""));
+  } catch (e) {
+    console.warn("Pesquisa (documento):", e);
+    mostrar(`<div class="ps-doc ps-doc-falha">Não foi possível procurar o documento. Verifique a ligação.</div>`);
+  }
+}
+
+function psAtivarAria() {
+  const inp = document.getElementById("sp-input");
+  inp.setAttribute("aria-expanded", _ps.itens.length ? "true" : "false");
+  inp.removeAttribute("aria-activedescendant");
+}
+function psFocar(i) {
+  const els = document.querySelectorAll("#sp-resultados [data-ps]");
+  if (!els.length) return;
+  _ps.foco = Math.max(0, Math.min(i, els.length - 1));
+  els.forEach((el, k) => { const on = k === _ps.foco; el.classList.toggle("foco", on); el.setAttribute("aria-selected", on ? "true" : "false"); });
+  const alvo = els[_ps.foco];
+  document.getElementById("sp-input").setAttribute("aria-activedescendant", alvo.id);
+  alvo.scrollIntoView({ block: "nearest" });
+}
+function psAbrir(it, viaAccao) {
+  if (!it) return;
+  const destino = viaAccao && it.accao ? it.accao : it;
+  psGuardarRecente(it);
+  fecharPesquisa();
+  if (destino.sec) { mostrarSecção(destino.sec); return; }
+  if (destino.novo) { window.open(destino.href, "_blank", "noopener"); return; }
+  window.location.href = destino.href;
+}
+
+window.navegarResultados = function (e) {
+  if (e.key === "ArrowDown") { e.preventDefault(); psFocar(_ps.foco + 1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); psFocar(_ps.foco - 1); }
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    const idx = _ps.foco >= 0 ? _ps.foco : 0;
+    const el = document.querySelectorAll("#sp-resultados [data-ps]")[idx];
+    if (el) psAbrir(_ps.itens[+el.dataset.ps], e.ctrlKey || e.metaKey);
   }
 };
+document.addEventListener("click", e => {
+  const box = e.target.closest("#sp-resultados"); if (!box) return;
+  const acc = e.target.closest("[data-ps-accao]");
+  if (acc) { e.stopPropagation(); psAbrir(_ps.itens[+acc.dataset.psAccao], true); return; }
+  const it = e.target.closest("[data-ps]");
+  if (it) psAbrir(_ps.itens[+it.dataset.ps], false);
+});
 
 
 // ══════════════════════════════════════════════════════════

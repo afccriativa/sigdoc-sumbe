@@ -3159,7 +3159,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   // Handler para deep-link vindo da Secretaria: documentos.html?func=<docId>&origem=secretaria
   async function verificarParamSecretaria() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('origem') !== 'secretaria') return;
+    const _origem = params.get('origem');
+    // Fase 18: também vem da pesquisa do Dashboard («Gerar documento»)
+    if (_origem !== 'secretaria' && _origem !== 'pesquisa') return;
     const funcId = params.get('func') || '';
     const nome   = params.get('nome') ? decodeURIComponent(params.get('nome')) : '';
     if (!funcId) return;
@@ -3183,7 +3185,14 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const infoTxt = document.getElementById('bp-info-texto');
     const titulo  = banner?.querySelector('.bp-titulo');
     const badge   = banner?.querySelector('.bp-badge');
-    if (banner) {
+    if (banner && _origem === 'pesquisa') {
+      if (titulo)  titulo.textContent  = 'Funcionário escolhido na pesquisa';
+      if (infoTxt) infoTxt.textContent = nome
+        ? `${nome} já está seleccionado. Escolha o tipo de documento e preencha os campos necessários.`
+        : 'Funcionário já seleccionado. Escolha o tipo de documento.';
+      if (badge)   badge.textContent   = 'Confirme os dados antes de gerar';
+      banner.style.display = 'block';
+    } else if (banner) {
       if (titulo)  titulo.textContent  = 'Acesso via Secretaria';
       if (infoTxt) infoTxt.textContent = nome
         ? `Funcionário pré-seleccionado: ${nome}. Escolha o tipo de documento e preencha os campos necessários.`
