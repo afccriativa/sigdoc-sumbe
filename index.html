@@ -19,13 +19,27 @@
 </head>
 <body>
 
-<!-- ECRÃ DE CARREGAMENTO -->
-<div id="ecrã-loading" style="position:fixed;inset:0;background:#052e1c;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
-  <div style="font-size:48px;margin-bottom:16px"><i class=sgi-unidade aria-hidden=true></i></div>
-  <div style="color:white;font-size:16px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif">SIGDOC-SUMBE</div>
-  <div style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif">A verificar sessão…</div>
-  <div style="margin-top:24px;width:48px;height:3px;background:rgba(255,255,255,0.15);border-radius:2px;overflow:hidden">
-    <div style="width:40%;height:100%;background:#10c886;border-radius:2px;animation:lgbar 1.1s ease-in-out infinite"></div>
+<!-- ECRÃ DE CARREGAMENTO (Fase 17: claro, como as restantes páginas; só aparece se demorar) -->
+<style>
+  #ecrã-loading{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:#F4F5F2;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#5B6660;text-align:center;padding:20px}
+  #ecrã-loading .cl-conteudo{display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;animation:cl-surge .25s ease-out .3s forwards}
+  #ecrã-loading img{width:56px;height:56px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;border:1px solid #E3E6E1}
+  #ecrã-loading .cl-nome{font-size:16px;line-height:20px;font-weight:800;color:#0B3B2C;letter-spacing:-.01em}
+  #ecrã-loading .cl-ent{font-size:12.5px;line-height:16px;margin-top:-10px}
+  #ecrã-loading .cl-roda{width:26px;height:26px;border-radius:50%;border:3px solid #D5DAD3;border-top-color:#146C4E;animation:cl-gira .8s linear infinite;margin-top:6px}
+  #ecrã-loading .cl-estado{font-size:13px}
+  @keyframes cl-surge{to{opacity:1}}
+  @keyframes cl-gira{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){#ecrã-loading .cl-conteudo{animation:none;opacity:1}#ecrã-loading .cl-roda{animation:none}}
+</style>
+<div id="ecrã-loading" role="status" aria-live="polite">
+  <div class="cl-conteudo">
+    <img src="insignia.jpeg" alt="" width="56" height="56"/>
+    <div class="cl-nome">SIGDOC-SUMBE</div>
+    <div class="cl-ent">Direcção Municipal da Saúde do Sumbe</div>
+    <div class="cl-roda" aria-hidden="true"></div>
+    <div class="cl-estado" id="cl-estado">A verificar a sessão…</div>
   </div>
 </div>
 

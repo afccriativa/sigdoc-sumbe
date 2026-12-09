@@ -327,7 +327,12 @@ window.toggleSenha = function() {
 };
 
 onAuthStateChanged(auth, async u => {
-  if (u) { utilizadorActual = u; await carregarPerfil(u); }
+  if (u) {
+    utilizadorActual = u;
+    const _ce = document.getElementById("cl-estado");
+    if (_ce) _ce.textContent = "A preparar o seu painel…";
+    await carregarPerfil(u);
+  }
   else    { mostrarLogin(); }
   // Esconder loading DEPOIS do conteúdo estar pronto, sem animação
   const loading = document.getElementById("ecrã-loading");
@@ -344,6 +349,8 @@ window.fazerLogin = async function() {
   btn.innerHTML = '<span class="spinner"></span> A entrar...';
   err.style.display = "none"; err.classList.remove("lg-ok");
   try {
+    // Fase 17: um início de sessão escrito à mão é sempre uma entrada nova
+    try { SIGDOC_SESSION.limparToken(); } catch (_) {}
     await signInWithEmailAndPassword(auth, email, senha);
     // Fase 10c: "Lembrar-me neste computador" (e-mail e nome abreviado; a senha nunca é guardada)
     try {
@@ -484,10 +491,20 @@ async function carregarPerfil(u) {
           await updateDoc(doc(db, "utilizadores", u.uid), payloadPerfilLocal(d));
         } catch(eMig) { console.warn("Migracao de roles:", eMig); }
       }
-      await registarSessao(u, d, "entrada");
       // ── Gestão de sessão concorrente ──
-      const _sToken = SIGDOC_SESSION.gerarEPersistirToken();
-      await SIGDOC_SESSION.registarLogin(db, u.uid, _sToken, { updateDoc, doc, serverTimestamp });
+      // Fase 17: só é uma ENTRADA nova se este separador ainda não tiver a sessão
+      // activa. Voltar ao Dashboard (ou recarregar) já não regista outra entrada
+      // nem troca o token — evita escritas a mais, entradas repetidas em
+      // «Acessos recentes» e a expulsão de outros separadores do mesmo utilizador.
+      const _tokLocal = SIGDOC_SESSION.tokenLocal();
+      const _mesmaSessao = !!_tokLocal && _tokLocal === dadosBrutos.sessaoToken;
+      if (!_mesmaSessao) {
+        const _sToken = SIGDOC_SESSION.gerarEPersistirToken();
+        await Promise.all([
+          registarSessao(u, d, "entrada"),
+          SIGDOC_SESSION.registarLogin(db, u.uid, _sToken, { updateDoc, doc, serverTimestamp })
+        ]);
+      }
       await mostrarPainel(u, d);
     } else {
       utilizadorActual = null;
