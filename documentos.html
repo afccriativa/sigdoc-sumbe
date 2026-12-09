@@ -1997,6 +1997,17 @@ body { background: #F4F5F2; }
 .visor-sep { width: 1px; height: 20px; background: #E3E6E1; margin: 0 6px; }
 .visor-info { margin-left: auto; color: #5B6660; font-weight: 500; }
 @media (max-width: 480px) { .visor-barra [data-accao="real"], .visor-sep { display: none; } .visor-info { width: 100%; margin-left: 0; } }
+
+/* Fase 21: opção «Incluir QR de verificação» */
+.opcao-qr{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px;padding:14px 16px;border:1.5px solid #D5DAD3;border-radius:12px;background:#fff;cursor:pointer}
+.opcao-qr:has(input:checked){border-color:#146C4E;background:#F1F7F4}
+.opcao-qr input{width:20px;height:20px;margin:1px 0 0;accent-color:#146C4E;cursor:pointer;flex:none}
+.opcao-qr-txt{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:18px;color:#5B6660}
+.opcao-qr-txt b{font-size:14px;color:#17201B}
+.opcao-qr,.opcao-qr *{text-transform:none!important;letter-spacing:0!important}
+.opcao-qr-txt span{font-weight:400!important}
+.opcao-qr-txt b{font-weight:700!important}
+.opcao-qr:has(input:focus-visible){outline:2px solid #146C4E;outline-offset:2px}
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
   <link rel="stylesheet" href="core/tokens.css"/>
@@ -2253,6 +2264,14 @@ body { background: #F4F5F2; }
         Emissão do Documento
       </div>
       <div class="cartao-corpo">
+        <!-- Fase 21: escolher se o documento leva QR de verificação -->
+        <label class="opcao-qr" for="incluir-qr">
+          <input type="checkbox" id="incluir-qr" checked/>
+          <span class="opcao-qr-txt">
+            <b>Incluir QR de verificação</b>
+            <span id="incluir-qr-ajuda">O documento leva um código e um QR que qualquer pessoa pode confirmar.</span>
+          </span>
+        </label>
         <div class="acoes-wrap">
           <button class="btn-gerar" onclick="gerarDocumento()">
             <svg class="sigdoc-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -2681,7 +2700,18 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   let utilizadorActual = null;     // utilizador autenticado
   let nomeUtilizadorActual = "";   // nome do utilizador (assinatura do aviso WhatsApp)
   let documentoSubmetido = false;  // evita dupla submissão
-  let _codigoVerifActual = null;   // Fase 5: código QR do documento guardado agora
+  let _codigoVerifActual = null;
+  // Fase 21: lembrar neste computador a escolha «Incluir QR de verificação»
+  (function () {
+    const cb = document.getElementById("incluir-qr"), aj = document.getElementById("incluir-qr-ajuda");
+    if (!cb) return;
+    const texto = () => { if (aj) aj.textContent = cb.checked
+      ? "O documento leva um código e um QR que qualquer pessoa pode confirmar."
+      : "O documento sai sem QR nem código, e não poderá ser confirmado na página Verificar."; };
+    try { if (localStorage.getItem("sigdoc.doc.qr") === "nao") cb.checked = false; } catch (_) {}
+    texto();
+    cb.addEventListener("change", () => { try { localStorage.setItem("sigdoc.doc.qr", cb.checked ? "sim" : "nao"); } catch (_) {} texto(); });
+  })();   // Fase 5: código QR do documento guardado agora
   let guiasEmitidasCache = [];
   let unsubGuiasEmitidas = null;
 
@@ -4331,8 +4361,10 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     btnSub.innerHTML = '<span class="sigdoc-spinner"></span> A guardar...';
     // Fase 5: código de verificação + QR, colocados no documento antes de o arquivar
     let codigoVerif = null;
+    // Fase 21: sem QR quando o utilizador desmarcou «Incluir QR de verificação»
+    const _comQr = document.getElementById("incluir-qr")?.checked !== false;
     try {
-      if (window.SIGDOC_VERIF && typeof window.qrcode === "function") {
+      if (_comQr && window.SIGDOC_VERIF && typeof window.qrcode === "function") {
         codigoVerif = window.SIGDOC_VERIF.novoCodigo();
         const postos = window.SIGDOC_VERIF.inserirNoDocumento(document.getElementById("area-impressao"), codigoVerif);
         window.SIGDOC_VERIF.inserirNoDocumento(document.getElementById("area-preview"), codigoVerif);
