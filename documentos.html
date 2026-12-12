@@ -2190,14 +2190,16 @@ body { background: #F4F5F2; }
 
         <!-- Dias úteis + Dias adicionais (manual) + Data de início (só férias) -->
         <div class="row3" id="linha-ferias-periodo">
-          <div id="campo-num-dias" class="campo-auto">
-            <label for="num-dias">
-              Total de dias úteis
-              <span class="auto-tag">Auto</span>
-            </label>
-            <input type="number" id="num-dias" placeholder="—"
-                   aria-label="Número total de dias úteis de férias" aria-readonly="true"
-                   aria-required="true" aria-invalid="false" readonly/>
+          <div id="campo-num-dias">
+            <!-- Fase 22: período completo (22 dias úteis) ou metade (11 dias úteis) -->
+            <label for="dias-base">Dias úteis de férias</label>
+            <select id="dias-base" aria-label="Dias úteis de férias: período completo ou metade"
+                    onchange="recalcularDiasTotal(); actualizarPreview()">
+              <option value="22">22 dias</option>
+              <option value="11">11 dias</option>
+            </select>
+            <!-- Total (dias úteis + adicionais), usado no documento e nos cálculos -->
+            <input type="hidden" id="num-dias" aria-required="true" aria-invalid="false"/>
             <div id="info-dias" class="info-calc"></div>
           </div>
           <div id="campo-dias-adicionais">
@@ -3374,6 +3376,12 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   // desactivada (novo regime legal). Os 22 dias úteis de base mantêm-se fixos;
   // os dias adicionais passam a ser inseridos manualmente em #dias-adicionais.
   const DIAS_BASE_FERIAS = 22;
+  // Fase 22: o funcionário pode gozar o período completo (22) ou metade (11)
+  function obterDiasBaseSeleccionados() {
+    const el = document.getElementById("dias-base");
+    const v = el ? parseInt(el.value, 10) : DIAS_BASE_FERIAS;
+    return v === 11 ? 11 : DIAS_BASE_FERIAS;
+  }
 
   function obterDiasAdicionaisSeleccionados() {
     const el = document.getElementById("dias-adicionais");
@@ -3383,7 +3391,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
   window.recalcularDiasTotal = function() {
     const adicionais = obterDiasAdicionaisSeleccionados();
-    const total = DIAS_BASE_FERIAS + adicionais;
+    const base = obterDiasBaseSeleccionados();
+    const total = base + adicionais;
     const elNumDias = document.getElementById("num-dias");
     if (elNumDias) {
       elNumDias.value = total;
@@ -3392,8 +3401,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const infoEl = document.getElementById("info-dias");
     if (infoEl) {
       infoEl.innerHTML = adicionais > 0
-        ? _icon('check-circle') + ' ' + DIAS_BASE_FERIAS + ' + ' + adicionais + ' = ' + total + ' dias úteis'
-        : _icon('check-circle') + ' ' + total + ' dias úteis (base)';
+        ? _icon('check-circle') + ' ' + base + ' + ' + adicionais + ' adicionais = <strong>' + total + ' dias úteis</strong>'
+        : _icon('check-circle') + ' Total: <strong>' + total + ' dias úteis</strong>' + (base === 11 ? ' (metade do período)' : ' (período completo)');
       infoEl.style.display = 'block';
     }
     calcularApresentacao();
@@ -3624,6 +3633,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     // Novo funcionário seleccionado → reinicia dias adicionais para 0 (insere-se manualmente)
     const elAdicionais = document.getElementById("dias-adicionais");
     if (elAdicionais) elAdicionais.value = "0";
+    const elBase = document.getElementById("dias-base");
+    if (elBase) elBase.value = "22";
     window.recalcularDiasTotal();
 
     const infoEl = document.getElementById("info-dias");
@@ -3796,6 +3807,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         if (elDias) elDias.value = "";
         const elAdicionaisReset = document.getElementById("dias-adicionais");
         if (elAdicionaisReset) elAdicionaisReset.value = "0";
+        const elBaseReset = document.getElementById("dias-base");
+        if (elBaseReset) elBaseReset.value = "22";
         const elDiasInfo = document.getElementById("info-dias");
         if (elDiasInfo) elDiasInfo.style.display = "none";
         const elApres = document.getElementById("data-apresentacao");
@@ -4194,7 +4207,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       if (!silencioso && (!numGuia || !nomeFuncionario || !numDias || !dataInicio || !dataEmissao)) {
         if (!numGuia)       marcarErro("num-guia",    "Número da Guia obrigatório.");
         if (!nomeFuncionario) marcarErro("pesquisa-func", "Seleccione um funcionário da lista.");
-        if (!numDias)       marcarErro("num-dias",    "Dias de férias em falta — seleccione um funcionário.");
+        if (!numDias)       marcarErro("dias-base",   "Dias de férias em falta — seleccione um funcionário.");
         if (!dataInicio)    marcarErro("data-inicio", "Data de início das férias obrigatória.");
         if (!dataEmissao)   marcarErro("data-emissao","Data de emissão obrigatória.");
         mostrarNotificacao(_icon("alert") + " Preencha todos os campos obrigatórios.");
