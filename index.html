@@ -184,7 +184,7 @@
           <div class="sidebar-user-nome" id="nome-utilizador-topo">—</div>
           <div class="sidebar-user-cargo" id="perfil-utilizador-topo">—</div>
         </div>
-        <button class="sidebar-logout" onclick="event.stopPropagation();fazerLogout()" title="Sair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
+        <button class="sidebar-logout" onclick="event.stopPropagation();fazerLogout(this)" title="Terminar sessão" aria-label="Terminar sessão" aria-haspopup="dialog" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button>
       </div>
     </div>
   </div>
@@ -1120,7 +1120,7 @@
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="fecharModalPerfil()" class="btn-cancelar" style="flex:1;">Fechar</button>
-      <button onclick="fazerLogout()" style="flex:1;background:var(--r-100);color:var(--r-600);border:none;padding:10px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);">Sair do Sistema</button>
+      <button onclick="fazerLogout(this)" style="flex:1;background:var(--r-100);color:var(--r-600);border:none;padding:10px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);">Sair do Sistema</button>
     </div>
   </div>
 </div>

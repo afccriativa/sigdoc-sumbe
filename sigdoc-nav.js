@@ -141,6 +141,7 @@ window.SIGDOC_NAV = (function () {
       transition: background .12s ease-out, color .12s ease-out;
     }
     .snav-logout-btn:hover { color: #fff; background: rgba(180,35,24,.55); }
+    .snav-logout-btn[aria-expanded="true"] { color: #fff; background: rgba(180,35,24,.55); }
     .snav-logout-btn:focus-visible, .snav-collapse-btn:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
 
     /* Botão do menu (telemóvel) */
@@ -321,7 +322,7 @@ window.SIGDOC_NAV = (function () {
             <div class="snav-user-nome" id="snav-nome">${esc(config.nome || '—')}</div>
             <div class="snav-user-perfil" id="snav-perfil">${perfilLabel}</div>
           </div>
-          <button class="snav-logout-btn" onclick="SIGDOC_NAV.logout()" title="Terminar sessão" aria-label="Terminar sessão">${svg('sair')}</button>
+          <button class="snav-logout-btn" onclick="SIGDOC_NAV.logout(this)" title="Terminar sessão" aria-label="Terminar sessão" aria-haspopup="dialog" aria-expanded="false">${svg('sair')}</button>
         </div>
 
       </aside>`;
@@ -332,6 +333,152 @@ window.SIGDOC_NAV = (function () {
   ───────────────────────────────────────── */
   let _config = {};
   let _aberto = false;
+
+
+  /* ─────────────────────────────────────────
+     CONFIRMAÇÃO DE SAÍDA (Fase 23)
+     Pequeno cartão ancorado ao botão de sair, igual em todas as páginas.
+     Esc, clique fora ou «Cancelar» fecham; Enter confirma.
+  ───────────────────────────────────────── */
+  const CSS_SAIDA = `
+    .sgs-pop {
+      position: fixed; z-index: 10050; width: 252px;
+      background: #fff; color: #17201B; border: 1px solid #E2E6E2; border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(11,59,44,.18), 0 2px 6px rgba(11,59,44,.08);
+      padding: 14px 14px 12px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      opacity: 0; transform: translateY(6px) scale(.97); transform-origin: var(--sgs-origem, bottom left);
+      transition: opacity .14s ease-out, transform .16s cubic-bezier(.2,.8,.2,1);
+    }
+    .sgs-pop.sgs-abaixo { transform: translateY(-6px) scale(.97); }
+    .sgs-pop.sgs-visivel { opacity: 1; transform: none; }
+    .sgs-cab { display: flex; align-items: flex-start; gap: 10px; }
+    .sgs-ic {
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: #FDECEA; color: #B42318; display: flex; align-items: center; justify-content: center;
+    }
+    .sgs-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sgs-tit { font-size: 14px; font-weight: 700; line-height: 1.25; margin: 1px 0 2px; }
+    .sgs-txt { font-size: 12.5px; color: #5B6660; line-height: 1.4; margin: 0; }
+    .sgs-accoes { display: flex; gap: 8px; margin-top: 12px; }
+    .sgs-btn {
+      flex: 1; height: 34px; border-radius: 8px; font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background .12s ease-out, border-color .12s ease-out, color .12s ease-out;
+    }
+    .sgs-btn:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+    .sgs-cancelar { background: #fff; color: #17201B; border: 1px solid #D5DBD6; }
+    .sgs-cancelar:hover { background: #F4F5F2; }
+    .sgs-sair { background: #B42318; color: #fff; border: 1px solid #B42318; }
+    .sgs-sair:hover { background: #912018; border-color: #912018; }
+    .sgs-sair[disabled] { opacity: .85; cursor: progress; }
+    .sgs-roda {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.45); border-top-color: #fff;
+      animation: sgs-gira .7s linear infinite;
+    }
+    @keyframes sgs-gira { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .sgs-pop, .sgs-pop.sgs-abaixo { transition: opacity .1s; transform: none; }
+      .sgs-roda { animation-duration: 1.6s; }
+    }
+  `;
+
+  let _saida = null; // { pop, ancora, fechar }
+
+  function _fecharSaida(devolverFoco) {
+    if (!_saida) return;
+    const { pop, ancora, limpar } = _saida;
+    _saida = null;
+    limpar();
+    if (ancora) ancora.setAttribute('aria-expanded', 'false');
+    pop.classList.remove('sgs-visivel');
+    setTimeout(() => pop.remove(), 160);
+    if (devolverFoco && ancora && document.contains(ancora)) ancora.focus({ preventScroll: true });
+  }
+
+  function confirmarSaida(ancora, aoConfirmar) {
+    // Segundo clique no mesmo botão fecha
+    if (_saida) { const mesma = _saida.ancora === ancora; _fecharSaida(true); if (mesma) return; }
+
+    if (!document.getElementById('sigdoc-saida-style')) {
+      const st = document.createElement('style');
+      st.id = 'sigdoc-saida-style'; st.textContent = CSS_SAIDA;
+      document.head.appendChild(st);
+    }
+
+    const pop = document.createElement('div');
+    pop.className = 'sgs-pop';
+    pop.setAttribute('role', 'alertdialog');
+    pop.setAttribute('aria-labelledby', 'sgs-tit');
+    pop.setAttribute('aria-describedby', 'sgs-txt');
+    pop.innerHTML =
+      '<div class="sgs-cab"><span class="sgs-ic">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>' +
+      '</span><div><p class="sgs-tit" id="sgs-tit">Terminar sessão?</p>' +
+      '<p class="sgs-txt" id="sgs-txt">Terá de entrar de novo.</p></div></div>' +
+      '<div class="sgs-accoes"><button type="button" class="sgs-btn sgs-cancelar">Cancelar</button>' +
+      '<button type="button" class="sgs-btn sgs-sair">Sair</button></div>';
+    document.body.appendChild(pop);
+
+    // Posição: por cima do botão (menu lateral está em baixo); se não couber, por baixo
+    const W = pop.offsetWidth, H = pop.offsetHeight, M = 8;
+    const r = ancora ? ancora.getBoundingClientRect()
+                     : { left: (innerWidth - W) / 2, right: (innerWidth + W) / 2, top: innerHeight / 2 + H / 2, bottom: innerHeight / 2 - H / 2 };
+    let left = r.right - W + 6;              // alinhado à direita do botão
+    if (left < M) left = Math.min(r.left - 6, innerWidth - W - M);
+    left = Math.max(M, Math.min(left, innerWidth - W - M));
+    let top = r.top - H - 10, abaixo = false;
+    if (top < M) { top = r.bottom + 10; abaixo = true; }
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(Math.min(top, innerHeight - H - M)) + 'px';
+    const ox = ancora ? Math.max(12, Math.min(W - 12, (r.left + r.right) / 2 - left)) : W / 2;
+    pop.style.setProperty('--sgs-origem', ox + 'px ' + (abaixo ? 'top' : 'bottom'));
+    if (abaixo) pop.classList.add('sgs-abaixo');
+
+    const bCanc = pop.querySelector('.sgs-cancelar');
+    const bSair = pop.querySelector('.sgs-sair');
+
+    const aoTeclar = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); _fecharSaida(true); }
+      else if (e.key === 'Tab') {             // foco fica nos dois botões
+        e.preventDefault();
+        (document.activeElement === bSair ? bCanc : bSair).focus();
+      }
+    };
+    const aoClicarFora = (e) => {
+      if (pop.contains(e.target) || (ancora && ancora.contains(e.target))) return;
+      _fecharSaida(false);
+    };
+    const aoMudar = () => _fecharSaida(false);
+    document.addEventListener('keydown', aoTeclar, true);
+    document.addEventListener('pointerdown', aoClicarFora, true);
+    window.addEventListener('resize', aoMudar);
+
+    _saida = {
+      pop, ancora,
+      limpar() {
+        document.removeEventListener('keydown', aoTeclar, true);
+        document.removeEventListener('pointerdown', aoClicarFora, true);
+        window.removeEventListener('resize', aoMudar);
+      }
+    };
+    if (ancora) { ancora.setAttribute('aria-haspopup', 'dialog'); ancora.setAttribute('aria-expanded', 'true'); }
+
+    bCanc.addEventListener('click', () => _fecharSaida(true));
+    bSair.addEventListener('click', async () => {
+      bSair.disabled = true; bCanc.disabled = true;
+      bSair.innerHTML = '<span class="sgs-roda" aria-hidden="true"></span>A sair…';
+      try {
+        await aoConfirmar();
+        _fecharSaida(false);   // ex.: no Dashboard o ecrã de entrada aparece no mesmo sítio
+      } catch (e) {
+        console.error('[SIGDOC] Falha ao terminar sessão:', e);
+        bSair.disabled = false; bCanc.disabled = false; bSair.textContent = 'Tentar de novo';
+      }
+    });
+
+    requestAnimationFrame(() => { pop.classList.add('sgs-visivel'); bSair.focus({ preventScroll: true }); });
+  }
 
   return {
 
@@ -501,9 +648,17 @@ window.SIGDOC_NAV = (function () {
       localStorage.setItem('sigdoc-sidebar-colapsada', '0');
     },
 
-    logout() {
+    // Fase 23: pede confirmação antes de sair (antes saía logo nas páginas com este menu)
+    confirmarSaida,
+
+    logout(ancora) {
+      const btn = (ancora && ancora.nodeType === 1) ? ancora : document.querySelector('.snav-logout-btn');
+      confirmarSaida(btn, () => SIGDOC_NAV._sairJa());
+    },
+
+    _sairJa() {
       if (_config.onLogout) {
-        _config.onLogout();
+        return _config.onLogout();
       } else {
         // Comportamento padrão: tentar usar Firebase signOut se disponível
         if (window._sigdocAuth) {

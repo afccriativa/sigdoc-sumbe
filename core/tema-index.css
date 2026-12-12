@@ -180,3 +180,15 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   .btn-filtro-sec { padding: 0 12px; font-size: 12px; min-height: 36px; }
   .btn-filtro-sec svg { display: none; }
 }
+
+/* Fase 23: botão de sair do menu lateral, discreto e com área de toque correcta */
+.sidebar-logout {
+  width: 32px; height: 32px; flex-shrink: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 8px; cursor: pointer;
+  color: #C4D6CE; transition: background .12s ease-out, color .12s ease-out;
+}
+.sidebar-logout svg { width: 16px; height: 16px; }
+.sidebar-logout:hover,
+.sidebar-logout[aria-expanded="true"] { color: #fff; background: rgba(180,35,24,.55); }
+.sidebar-logout:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }

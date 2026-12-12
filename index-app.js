@@ -449,22 +449,22 @@ window.recuperarSenhaLogin = async function () {
   err.classList.add("lg-ok"); err.style.display = "block";
 };
 
-window.fazerLogout = function() {
-  mostrarNotif(
-    "Tem a certeza que deseja sair do sistema?",
-    "aviso",
-    {
-      label: "Sair agora →",
-      timeout: 7000,
-      fn: async () => {
-        if (utilizadorActual && perfilActual)
-          await registarSessao(utilizadorActual, perfilActual, "saída");
-        SIGDOC_SESSION.parar();
-        SIGDOC_SESSION.limparToken();
-        await signOut(auth);
-      }
-    }
-  );
+// Fase 23: confirmação compacta junto ao botão (a mesma das outras páginas)
+window.fazerLogout = function(ancora) {
+  const sair = async () => {
+    if (utilizadorActual && perfilActual)
+      await registarSessao(utilizadorActual, perfilActual, "saída");
+    SIGDOC_SESSION.parar();
+    SIGDOC_SESSION.limparToken();
+    await signOut(auth);
+  };
+  if (window.SIGDOC_NAV && SIGDOC_NAV.confirmarSaida) {
+    const btn = (ancora && ancora.nodeType === 1) ? ancora : document.querySelector(".sidebar-logout");
+    SIGDOC_NAV.confirmarSaida(btn, sair);
+    return;
+  }
+  mostrarNotif("Tem a certeza que deseja sair do sistema?", "aviso",
+    { label: "Sair agora →", timeout: 7000, fn: sair });
 };
 
 // Retentativa para falhas de rede transitórias (ligação lenta ou instável)
