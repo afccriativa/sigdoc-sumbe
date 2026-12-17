@@ -200,7 +200,7 @@
         ["Número", d.numero ? esc(d.numero) : "", true],
         ["Funcionário", esc(d.funcionario)],
         [d.localRotulo || "Local", esc(d.local)],
-        ["Salário líquido declarado", kz(d.salarioLiquido), true],
+        [d.tipoSalario === "base" ? "Salário base declarado" : "Salário líquido declarado", kz(d.salarioLiquido), true],
         ["Meses de adiantamento", mesesTxt(d.mesesAdiantamento)],
         ["Data de emissão", data(d.dataEmissao) || data(d.emitidoEm)],
         ["Emitido por", esc(d.entidade)],

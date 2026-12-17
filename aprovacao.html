@@ -648,7 +648,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     if(tipo === "declaracao-servico"){
       const partes = [];
       if(s.mesesAdiantamento) partes.push(formatarMesesAprovacao(s.mesesAdiantamento));
-      if(s.salarioLiquido) partes.push(formatarMoedaKzAprovacao(s.salarioLiquido));
+      if(s.salarioLiquido) partes.push(formatarMoedaKzAprovacao(s.salarioLiquido) + (s.tipoSalario === "base" ? " (base)" : ""));
       return partes.join(" · ");
     }
     return s.motivo || "";
@@ -662,7 +662,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         {l:"Categoria", v:d.categoria || "—"},
         {l:"Unidade", v:d.localColocacao || d.unidade || "—"},
         {l:"Meses do adiantamento", v:formatarMesesAprovacao(d.mesesAdiantamento)},
-        {l:"Salário líquido", v:formatarMoedaKzAprovacao(d.salarioLiquido)},
+        {l:d.tipoSalario === "base" ? "Salário base" : "Salário líquido", v:formatarMoedaKzAprovacao(d.salarioLiquido)},
         {l:"Número de conta", v:normalizarNumeroContaAprovacao(d.numeroConta)},
         {l:"Data de Emissão", v:fmtData(d.dataEmissao)}
       ];
@@ -1039,7 +1039,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     if(s.tipo === "declaracao-servico"){
       const linhasDeclaracao = [
         { l:"Meses do adiantamento", v:formatarMesesAprovacao(s.mesesAdiantamento) },
-        { l:"Salário líquido", v:formatarMoedaKzAprovacao(s.salarioLiquido) },
+        { l:s.tipoSalario === "base" ? "Salário base" : "Salário líquido", v:formatarMoedaKzAprovacao(s.salarioLiquido) },
         { l:"Número de conta", v:normalizarNumeroContaAprovacao(s.numeroConta) }
       ];
       mBox.innerHTML = `<strong>Dados da declaração:</strong>
@@ -1126,6 +1126,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         if (solSel.tipo === "declaracao-servico") {
           p.set("mesesAdiantamento", solSel.mesesAdiantamento || "");
           p.set("salarioLiquido", solSel.salarioLiquido || "");
+          p.set("tipoSalario", solSel.tipoSalario === "base" ? "base" : "liquido");
           p.set("numeroConta", solSel.numeroConta || "");
         }
         setTimeout(()=>{window.location.href="documentos.html?"+p.toString();},800);
@@ -1191,6 +1192,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         localColocacao: d.localColocacao || d.unidade || "___________________________",
         numeroAgente: d.funcionarioNumero || d.numeroAgente || "________________",
         salarioLiquido: d.salarioLiquido,
+        tipoSalario: d.tipoSalario === "base" ? "base" : "liquido",
         mesesAdiantamento: d.mesesAdiantamento,
         numeroConta: d.numeroConta || "________________",
         dataEmissao: d.dataEmissao || "",

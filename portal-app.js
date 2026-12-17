@@ -64,17 +64,27 @@ function obterDetalheCurtoPortal(item){
   if(tipo === "declaracao-servico"){
     const partes = [];
     if(item.mesesAdiantamento) partes.push(formatarMesesAdiantamento(item.mesesAdiantamento));
-    if(item.salarioLiquido) partes.push(formatarMoedaKzPortal(item.salarioLiquido));
+    if(item.salarioLiquido) partes.push(formatarMoedaKzPortal(item.salarioLiquido) + (item.tipoSalario === "base" ? " (base)" : ""));
     return partes.join(" · ");
   }
   return item?.motivo || "";
 }
 
+// Fase 24: salário a declarar na Declaração de Adiantamento ("liquido" por omissão)
+function tipoSalarioPortal(){
+  const r = document.querySelector('input[name="sol-tipo-salario"]:checked');
+  return r && r.value === "base" ? "base" : "liquido";
+}
+window.mudarTipoSalarioPortal = function(){
+  const lbl = document.getElementById("sol-salario-rotulo");
+  if (lbl) lbl.innerHTML = (tipoSalarioPortal() === "base" ? "Salário base" : "Salário líquido") + ' em AKZ <em style="color:var(--red)">*</em>';
+};
+
 function obterBlocoDeclaracaoPortal(item){
   if((item?.tipo || item?.tipoDocumento || "") !== "declaracao-servico") return "";
   const linhas = [
     { rotulo: "Meses do adiantamento", valor: formatarMesesAdiantamento(item.mesesAdiantamento) },
-    { rotulo: "Salário líquido", valor: formatarMoedaKzPortal(item.salarioLiquido) },
+    { rotulo: item.tipoSalario === "base" ? "Salário base" : "Salário líquido", valor: formatarMoedaKzPortal(item.salarioLiquido) },
     { rotulo: "Número de conta", valor: normalizarNumeroContaPortal(item.numeroConta) || "—" }
   ];
   return `<div style="display:grid;gap:8px;background:var(--neu-50);border-radius:var(--r-sm);padding:12px">
@@ -1390,7 +1400,7 @@ window.submeterSolicitacao=async function(){
         return;
       }
       if(!Number.isFinite(salarioLiquido) || salarioLiquido<=0){
-        msg.innerHTML=`<div class="alerta alerta-aviso">Indique o <strong>salário líquido</strong> em AKZ.</div>`;
+        msg.innerHTML=`<div class="alerta alerta-aviso">Indique o <strong>salário ${tipoSalarioPortal() === "base" ? "base" : "líquido"}</strong> em AKZ.</div>`;
         document.getElementById("sol-salario-liquido")?.focus();
         if(btn){btn.disabled=false;btn.innerHTML='<svg class="ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg> Rever e enviar';}
         return;
@@ -1444,7 +1454,8 @@ window.submeterSolicitacao=async function(){
     } else if(_tipoSel === "declaracao-servico") {
       dadosSolicitacao.mesesAdiantamento = mesesAdiantamento;
       dadosSolicitacao.numeroConta = numeroConta;
-      dadosSolicitacao.salarioLiquido = salarioLiquido;
+      dadosSolicitacao.salarioLiquido = salarioLiquido;   // valor declarado (líquido ou base)
+      if (tipoSalarioPortal() === "base") dadosSolicitacao.tipoSalario = "base";
     } else {
       dadosSolicitacao.motivo = motivo;
     }
@@ -1460,6 +1471,7 @@ window.submeterSolicitacao=async function(){
     document.getElementById("sol-meses-adiantamento").value="";
     document.getElementById("sol-numero-conta").value="";
     document.getElementById("sol-salario-liquido").value="";
+    { const r = document.querySelector('input[name="sol-tipo-salario"][value="liquido"]'); if (r) { r.checked = true; mudarTipoSalarioPortal(); } }
     setTimeout(()=>carregarSolicitacoes(_utilizador.uid,_funcDocId),1500);
   }catch(e){
     console.error(e);
@@ -1523,7 +1535,7 @@ window.abrirRevisaoPedido = function() {
       return;
     }
     if (!Number.isFinite(salarioLiquido) || salarioLiquido <= 0) {
-      msg.innerHTML=`<div class="alerta alerta-aviso">Indique o <strong>salário líquido</strong> em AKZ antes de rever o pedido.</div>`;
+      msg.innerHTML=`<div class="alerta alerta-aviso">Indique o <strong>salário ${tipoSalarioPortal() === "base" ? "base" : "líquido"}</strong> em AKZ antes de rever o pedido.</div>`;
       document.getElementById("sol-salario-liquido")?.focus();
       return;
     }
@@ -1565,7 +1577,7 @@ window.abrirRevisaoPedido = function() {
         <span class="revisao-linha-valor">${escapeHtml(formatarMesesAdiantamento(mesesAdiantamento))}</span>
       </div>
       <div class="revisao-linha">
-        <span class="revisao-linha-label">Salário líquido</span>
+        <span class="revisao-linha-label">${tipoSalarioPortal() === "base" ? "Salário base" : "Salário líquido"}</span>
         <span class="revisao-linha-valor">${escapeHtml(formatarMoedaKzPortal(salarioLiquido))}</span>
       </div>
       <div class="revisao-linha">

@@ -131,7 +131,8 @@
       categoria = "___________________________",
       localColocacao = "___________________________",
       numeroAgente = "________________",
-      salarioLiquido = NaN,
+      salarioLiquido = NaN,       // valor declarado (líquido ou base, conforme tipoSalario)
+      tipoSalario = "liquido",    // Fase 24: "liquido" | "base"
       mesesAdiantamento = NaN,
       numeroConta = "________________",
       dataEmissao = "",
@@ -148,6 +149,7 @@
       : "__";
     const mesesTexto = formatarMesesExtenso(mesesAdiantamento);
     const mesesSufixo = Number(mesesAdiantamento) === 1 ? "mês" : "meses";
+    const salarioTipoTxt = tipoSalario === "base" ? "base" : "líquido";
     const salarioFmt = formatarMoeda(salarioLiquido);
     const salarioExt = valorAkzPorExtenso(salarioLiquido);
     const contaFmt = String(numeroConta || "________________").trim().toUpperCase();
@@ -288,7 +290,7 @@
               declara-se que ${tratamento} <strong>${escapeHtml(nomeFuncionario)}</strong>, é ${funcionarioTxt}
               do Ministério da Saúde, ${colocadoTxt} ${preposicao} <strong>${escapeHtml(localColocacao)}</strong>,
               com a categoria de <strong>${escapeHtml(categoria)}</strong>, agente nº
-              <strong>${escapeHtml(numeroAgente)}</strong>, auferindo o salário líquido mensal de
+              <strong>${escapeHtml(numeroAgente)}</strong>, auferindo o salário ${salarioTipoTxt} mensal de
               <strong>AKZ ${escapeHtml(salarioFmt)}</strong> (${escapeHtml(salarioExt)}).
             </p>
           </div>

@@ -2174,11 +2174,20 @@ body { background: #F4F5F2; }
               <div style="font-size:10px;color:var(--s-400);margin-top:5px;font-style:italic">Ex: "(4) quatro meses"</div>
             </div>
             <div>
-              <label for="declaracao-salario">Salário líquido (AKZ) <span style="color:var(--warning)" aria-hidden="true">*</span></label>
-              <input type="text" id="declaracao-salario" inputmode="decimal" placeholder="Ex: 205.082,30"
-                     aria-required="true" aria-invalid="false"
-                     oninput="mascaraValorKzDocumentos(this); actualizarPreview()"/>
+              <!-- Fase 24: há quem declare o salário líquido e quem declare o base -->
+              <label for="declaracao-tipo-salario">Salário a declarar</label>
+              <select id="declaracao-tipo-salario" onchange="mudarTipoSalarioDeclaracao()">
+                <option value="liquido">Salário líquido</option>
+                <option value="base">Salário base</option>
+              </select>
             </div>
+          </div>
+          <div style="margin-top:12px">
+            <label for="declaracao-salario" id="declaracao-salario-rotulo">Salário líquido (AKZ) <span style="color:var(--warning)" aria-hidden="true">*</span></label>
+            <input type="text" id="declaracao-salario" inputmode="decimal" placeholder="Ex: 205.082,30"
+                   aria-required="true" aria-invalid="false" aria-describedby="declaracao-salario-hint"
+                   oninput="delete this.dataset.auto; actualizarHintSalarioDeclaracao(); mascaraValorKzDocumentos(this); actualizarPreview()"/>
+            <div id="declaracao-salario-hint" class="info-calc"></div>
           </div>
           <div style="margin-top:12px">
             <label for="declaracao-conta">Número de conta / IBAN <span style="color:var(--warning)" aria-hidden="true">*</span></label>
@@ -2889,6 +2898,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       const unid = params.get('unid') || '';
       const meses = parseInt(params.get('mesesAdiantamento') || '', 10);
       const salario = Number(params.get('salarioLiquido') || '');
+      const tipoSalarioParam = params.get('tipoSalario') === 'base' ? 'base' : 'liquido';
       const conta = normalizarNumeroContaDocumentos(params.get('numeroConta') || '');
 
       document.getElementById('tipo-documento').value = 'declaracao-servico';
@@ -2900,7 +2910,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         banner.style.display = 'block';
         const partes = [];
         if (Number.isInteger(meses) && meses > 0) partes.push(formatarMesesAdiantamentoDocumentos(meses));
-        if (Number.isFinite(salario) && salario > 0) partes.push(formatarMoedaKzDocumentos(salario));
+        if (Number.isFinite(salario) && salario > 0) partes.push(formatarMoedaKzDocumentos(salario) + (tipoSalarioParam === 'base' ? ' (salário base)' : ' (salário líquido)'));
         infoTxt.textContent =
           `Solicitação: Declaração de Adiantamento Salarial para ${nome || '(funcionário não identificado)'}. ` +
           `${partes.length ? partes.join(' · ') + '. ' : ''}` +
@@ -2941,6 +2951,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
           campoMeses.classList.add('campo-preenchido');
         }
       }
+      { const selTipo = document.getElementById('declaracao-tipo-salario'); if (selTipo) selTipo.value = tipoSalarioParam; actualizarRotuloSalarioDeclaracao(); }
       if (Number.isFinite(salario) && salario > 0) {
         const campoSalario = document.getElementById('declaracao-salario');
         if (campoSalario) {
@@ -2975,9 +2986,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         if (!document.getElementById('declaracao-conta').value && funcObj.numeroConta) {
           document.getElementById('declaracao-conta').value = normalizarNumeroContaDocumentos(funcObj.numeroConta);
         }
-        if (!Number.isFinite(obterNumeroKzDocumentos(document.getElementById('declaracao-salario').value)) && Number(funcObj.salarioBase) > 0) {
-          document.getElementById('declaracao-salario').value = formatarMoedaKzDocumentos(funcObj.salarioBase, { sufixo: false });
-        }
+        preencherSalarioBaseDeclaracao(funcObj);   // Fase 24: só com «Salário base»
         // UX v3: mostrar cartão de resumo e actualizar step cards
         setTimeout(() => { actualizarCartaoResumoFuncionario(); actualizarEstadoStepCards(); }, 50);
       }
@@ -3345,6 +3354,57 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     return nomeTipoDocumentoGerado(tipo);
   }
 
+  /* ── Fase 24: salário a declarar (líquido ou base) ── */
+  function tipoSalarioDeclaracao() {
+    return document.getElementById("declaracao-tipo-salario")?.value === "base" ? "base" : "liquido";
+  }
+  function actualizarRotuloSalarioDeclaracao() {
+    const lbl = document.getElementById("declaracao-salario-rotulo");
+    if (lbl) lbl.innerHTML = (tipoSalarioDeclaracao() === "base" ? "Salário base" : "Salário líquido") +
+      ' (AKZ) <span style="color:var(--warning)" aria-hidden="true">*</span>';
+    actualizarHintSalarioDeclaracao();
+  }
+  window.actualizarHintSalarioDeclaracao = function() {
+    const campo = document.getElementById("declaracao-salario");
+    const hint = document.getElementById("declaracao-salario-hint");
+    if (!campo || !hint) return;
+    if (tipoSalarioDeclaracao() === "base") {
+      const baseCad = Number(funcionarioSeleccionado?.salarioBase) || 0;
+      const escrito = obterNumeroKzDocumentos(campo.value);
+      if (campo.dataset.auto) hint.textContent = "Valor do Cadastro. Pode corrigir, se for preciso.";
+      else if (funcionarioSeleccionado && !(baseCad > 0)) hint.textContent = "Sem salário base no Cadastro: escreva o valor.";
+      else if (baseCad > 0 && Number.isFinite(escrito) && Math.abs(escrito - baseCad) >= 0.01)
+        hint.textContent = "Atenção: no Cadastro o salário base é " + formatarMoedaKzDocumentos(baseCad) + ".";
+      else hint.textContent = "";
+    } else {
+      hint.textContent = "Escreva o valor líquido que o funcionário recebe.";
+    }
+    const aviso = /^Atenção|^Sem salário/.test(hint.textContent);
+    hint.style.display = hint.textContent ? "flex" : "none";
+    hint.style.background = aviso ? "#FEF3C7" : "";
+    hint.style.color = aviso ? "#92400E" : "";
+    hint.style.borderColor = aviso ? "#FDE68A" : "";
+  };
+  // Com «Salário base», usa o valor do Cadastro se o campo estiver vazio (ou tiver sido preenchido por nós)
+  function preencherSalarioBaseDeclaracao(f) {
+    const campo = document.getElementById("declaracao-salario");
+    if (!campo) return;
+    if (tipoSalarioDeclaracao() === "base" && f && Number(f.salarioBase) > 0 &&
+        (!Number.isFinite(obterNumeroKzDocumentos(campo.value)) || campo.dataset.auto)) {
+      campo.value = formatarMoedaKzDocumentos(f.salarioBase, { sufixo: false });
+      campo.dataset.auto = "1";
+    }
+    actualizarHintSalarioDeclaracao();
+  }
+  window.mudarTipoSalarioDeclaracao = function() {
+    const campo = document.getElementById("declaracao-salario");
+    // O valor que o sistema pôs não serve para o outro tipo
+    if (campo && campo.dataset.auto) { campo.value = ""; delete campo.dataset.auto; }
+    actualizarRotuloSalarioDeclaracao();
+    preencherSalarioBaseDeclaracao(funcionarioSeleccionado);
+    if (typeof actualizarPreview === "function") actualizarPreview();
+  };
+
   function detalheDocumentoArquivo(d) {
     const tipo = d?.tipo || d?.tipoDocumento || "";
     if (tipo === "guia-medica") {
@@ -3353,7 +3413,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (tipo === "declaracao-servico") {
       const partes = [];
       if (d?.mesesAdiantamento) partes.push(formatarMesesAdiantamentoDocumentos(d.mesesAdiantamento));
-      if (d?.salarioLiquido) partes.push(formatarMoedaKzDocumentos(d.salarioLiquido));
+      if (d?.salarioLiquido) partes.push(formatarMoedaKzDocumentos(d.salarioLiquido) + (d.tipoSalario === "base" ? " (base)" : ""));
       if (d?.numeroConta) partes.push(normalizarNumeroContaDocumentos(d.numeroConta));
       return partes.join(" · ") || "Sem detalhe adicional";
     }
@@ -3514,6 +3574,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     } else if (isDeclaracaoServico) {
       campoUnidade.style.display = "none";
       if (camposDeclaracao) camposDeclaracao.style.display = "block";
+      actualizarRotuloSalarioDeclaracao();
+      preencherSalarioBaseDeclaracao(funcionarioSeleccionado);
     } else {
       campoUnidade.style.display = "none";
       if (camposDeclaracao) camposDeclaracao.style.display = "none";
@@ -3592,9 +3654,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       if (campoConta && !campoConta.value.trim() && f.numeroConta) {
         campoConta.value = normalizarNumeroContaDocumentos(f.numeroConta);
       }
-      if (campoSalario && !Number.isFinite(obterNumeroKzDocumentos(campoSalario.value)) && Number(f.salarioBase) > 0) {
-        campoSalario.value = formatarMoedaKzDocumentos(f.salarioBase, { sufixo: false });
-      }
+      // Fase 24: antes punha o salário BASE num campo chamado «líquido». Agora só com «Salário base».
+      if (campoSalario && campoSalario.dataset.auto) { campoSalario.value = ""; delete campoSalario.dataset.auto; }
+      preencherSalarioBaseDeclaracao(f);
     }
 
     // ── Alerta de Validade do BI ──
@@ -4062,7 +4124,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       }
 
       const mesesAdiantamento = parseInt(document.getElementById("declaracao-meses").value, 10);
-      const salarioLiquido = obterNumeroKzDocumentos(document.getElementById("declaracao-salario").value);
+      const salarioLiquido = obterNumeroKzDocumentos(document.getElementById("declaracao-salario").value); // valor declarado
+      const tipoSalario = tipoSalarioDeclaracao();
       const numeroConta = normalizarNumeroContaDocumentos(document.getElementById("declaracao-conta").value);
       const categoria = document.getElementById("categoria-func").value.trim() || document.getElementById("cargo-func").value.trim();
       const localColocacao = document.getElementById("local-func").value.trim() || funcionarioSeleccionado?.unidade || "";
@@ -4076,8 +4139,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
           return;
         }
         if (!Number.isFinite(salarioLiquido) || salarioLiquido <= 0) {
-          marcarErro("declaracao-salario", "Indique o salário líquido em AKZ.");
-          mostrarNotificacao(_icon("alert") + " Indique o salário líquido em AKZ.");
+          const _msgSal = "Indique o salário " + (tipoSalario === "base" ? "base" : "líquido") + " em AKZ.";
+          marcarErro("declaracao-salario", _msgSal);
+          mostrarNotificacao(_icon("alert") + " " + _msgSal);
           return;
         }
         if (!numeroConta) {
@@ -4094,6 +4158,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         localColocacao: localColocacao || "___________________________",
         numeroAgente: funcionarioSeleccionado?.numero || "________________",
         salarioLiquido,
+        tipoSalario,
         mesesAdiantamento,
         numeroConta,
         dataEmissao,
@@ -4116,7 +4181,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         nomeChefe: nomeDirector,
         sexo,
         mesesAdiantamento,
-        salarioLiquido,
+        salarioLiquido,              // valor declarado; o tipo vai em tipoSalario
+        ...(tipoSalario === "base" ? { tipoSalario: "base" } : {}),   // ausente = líquido (como sempre foi)
         numeroConta
       };
 
@@ -4419,6 +4485,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
             // Declaração para o banco: o que importa confirmar são os valores
             ...(_d.tipo === "declaracao-servico" ? {
               salarioLiquido: Number(_d.salarioLiquido) || null,
+              ...(_d.tipoSalario === "base" ? { tipoSalario: "base" } : {}),
               mesesAdiantamento: Number(_d.mesesAdiantamento) || null
             } : {})
           });

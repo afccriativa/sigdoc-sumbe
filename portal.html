@@ -20,6 +20,17 @@
   <link rel="stylesheet" href="core/portal-login.css"/>
   <link rel="stylesheet" href="core/portal-fluxo.css"/>
   <link rel="stylesheet" href="core/icones.css">
+  <style>
+    /* Fase 24: escolha do salário a declarar (Portal) */
+    .campo-lbl-grupo { display:block; font-size:13px; font-weight:600; color:var(--pv-texto,#17201B); margin-bottom:6px; }
+    .seg-salario { display:inline-flex; padding:3px; gap:3px; background:#EEF1EC; border:1px solid #E3E6E1; border-radius:10px; }
+    .seg-salario-op { position:relative; margin:0; cursor:pointer; }
+    .seg-salario-op input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+    .seg-salario-op span { display:block; min-width:96px; text-align:center; padding:8px 14px; border-radius:8px;
+      font-size:13px; font-weight:600; color:#5B6660; transition:background .12s ease-out, color .12s ease-out; }
+    .seg-salario-op input:checked + span { background:#fff; color:#0B3B2C; box-shadow:0 1px 2px rgba(11,59,44,.12); }
+    .seg-salario-op input:focus-visible + span { outline:2px solid #146C4E; outline-offset:1px; }
+  </style>
 </head>
 <body>
 <div id="ecra-loading" style="position:fixed;inset:0;z-index:9999;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#071c12;">
@@ -721,6 +732,15 @@
               <div class="campo-hint" id="hint-sol-motivo">Opcional — ajuda a RH a processar mais rapidamente.</div>
             </div>
             <div id="campos-declaracao-wrap" style="display:none">
+              <!-- Fase 24: o funcionário escolhe se a declaração mostra o salário líquido ou o base -->
+              <div class="campo-g">
+                <span class="campo-lbl-grupo" id="sol-tipo-salario-lbl">Salário a declarar</span>
+                <div class="seg-salario" role="radiogroup" aria-labelledby="sol-tipo-salario-lbl">
+                  <label class="seg-salario-op"><input type="radio" name="sol-tipo-salario" value="liquido" checked onchange="mudarTipoSalarioPortal()"/><span>Líquido</span></label>
+                  <label class="seg-salario-op"><input type="radio" name="sol-tipo-salario" value="base" onchange="mudarTipoSalarioPortal()"/><span>Base</span></label>
+                </div>
+                <div class="campo-hint">Escolha o que o banco lhe pediu. Na dúvida, use o líquido.</div>
+              </div>
               <div class="row2">
                 <div class="campo-g">
                   <label>Número de meses <em style="color:var(--red)">*</em></label>
@@ -728,11 +748,12 @@
                   <div class="campo-hint">Quantidade de meses do adiantamento solicitado.</div>
                 </div>
                 <div class="campo-g">
-                  <label>Salário líquido em AKZ <em style="color:var(--red)">*</em></label>
+                  <label for="sol-salario-liquido" id="sol-salario-rotulo">Salário líquido em AKZ <em style="color:var(--red)">*</em></label>
                   <input type="text" id="sol-salario-liquido" class="campo-inp campo-mono" inputmode="decimal" placeholder="Ex: 205.082,30" oninput="mascaraValorKzPortal(this)"/>
-                  <div class="campo-hint">Valor mensal informado pelo funcionário para constar da declaração.</div>
+                  <div class="campo-hint">Valor mensal a constar da declaração.</div>
                 </div>
               </div>
+
               <div class="campo-g">
                 <label>Número de conta <em style="color:var(--red)">*</em></label>
                 <input type="text" id="sol-numero-conta" class="campo-inp campo-mono" maxlength="40" placeholder="Ex: 0282-N41339-011" oninput="this.value=this.value.toUpperCase()"/>
