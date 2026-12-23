@@ -198,7 +198,8 @@
       const linhas = [
         ["Documento", esc(d.tipoNome)],
         ["Número", d.numero ? esc(d.numero) : "", true],
-        ["Funcionário", esc(d.funcionario)],
+        ["Utente", esc(d.beneficiario)],   // Fase 25: guia médica de filho menor
+        [d.beneficiario ? "Filho(a) de" : "Funcionário", esc(d.funcionario)],
         [d.localRotulo || "Local", esc(d.local)],
         [d.tipoSalario === "base" ? "Salário base declarado" : "Salário líquido declarado", kz(d.salarioLiquido), true],
         ["Meses de adiantamento", mesesTxt(d.mesesAdiantamento)],

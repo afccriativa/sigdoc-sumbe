@@ -669,6 +669,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     }
     if(tipo === "guia-medica"){
       return [
+        ...(d.paraFilho ? [{l:"Utente (filho/a)", v:d.beneficiarioNome || "—"}] : []),
         {l:"Funcionário", v:d.funcionarioNome || "—"},
         {l:"Categoria", v:d.categoria || "—"},
         {l:"Unidade Sanitária", v:d.unidadeSanitaria || d.unidadeSanitariaFinal || "—"},

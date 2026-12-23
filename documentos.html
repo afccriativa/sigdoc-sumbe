@@ -2008,6 +2008,17 @@ body { background: #F4F5F2; }
 .opcao-qr-txt span{font-weight:400!important}
 .opcao-qr-txt b{font-weight:700!important}
 .opcao-qr:has(input:focus-visible){outline:2px solid #146C4E;outline-offset:2px}
+/* Fase 25: guia médica para o funcionário ou para um filho menor */
+.lbl-grupo-gm{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6660;margin-bottom:6px}
+.seg-gm{display:flex;padding:3px;gap:3px;background:#EEF1EC;border:1px solid #E3E6E1;border-radius:10px;margin-bottom:14px}
+.seg-gm label{position:relative;flex:1;margin:0;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
+.seg-gm input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg-gm span{display:block;text-align:center;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:600;color:#5B6660;transition:background .12s ease-out,color .12s ease-out}
+.seg-gm input:checked+span{background:#fff;color:#0B3B2C;box-shadow:0 1px 2px rgba(11,59,44,.12)}
+.seg-gm input:focus-visible+span{outline:2px solid #146C4E;outline-offset:1px}
+#campos-filho{border-left:3px solid #146C4E;padding-left:12px;margin-bottom:16px}
+#campos-filho>div{margin-bottom:10px}
+.hint-gm{font-size:11px;color:#5B6660;margin-top:4px;line-height:1.4}
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
   <link rel="stylesheet" href="core/tokens.css"/>
@@ -2153,6 +2164,66 @@ body { background: #F4F5F2; }
       </div>
 
       <div class="cartao-corpo">
+
+        <!-- Fase 25: guia médica para o funcionário ou para um filho menor -->
+        <div id="campo-guia-para" style="display:none">
+          <span class="lbl-grupo-gm" id="guia-para-lbl">A guia é para</span>
+          <div class="seg-gm" role="radiogroup" aria-labelledby="guia-para-lbl">
+            <label><input type="radio" name="guia-para" value="funcionario" checked onchange="mudarGuiaPara()"/><span>O funcionário</span></label>
+            <label><input type="radio" name="guia-para" value="filho" onchange="mudarGuiaPara()"/><span>Um filho menor</span></label>
+          </div>
+          <div id="campos-filho" style="display:none">
+            <div id="campo-filho-escolha" style="display:none">
+              <label for="filho-escolha">Filho</label>
+              <select id="filho-escolha" onchange="escolherFilhoGuardado()"></select>
+            </div>
+            <div>
+              <label for="filho-nome">Nome completo da criança <span style="color:var(--warning)" aria-hidden="true">*</span></label>
+              <input type="text" id="filho-nome" placeholder="Como está no BI ou na cédula" aria-required="true" aria-invalid="false" oninput="actualizarPreview()"/>
+            </div>
+            <div class="row2">
+              <div>
+                <label for="filho-nascimento">Data de nascimento <span style="color:var(--warning)" aria-hidden="true">*</span></label>
+                <input type="date" id="filho-nascimento" aria-required="true" aria-invalid="false" onchange="actualizarIdadeFilho(); actualizarPreview()"/>
+              </div>
+              <div>
+                <label for="filho-sexo">Sexo da criança</label>
+                <select id="filho-sexo" onchange="actualizarPreview()">
+                  <option value="Masculino">Masculino</option>
+                  <option value="Feminino">Feminino</option>
+                </select>
+              </div>
+            </div>
+            <div id="info-filho-idade" class="info-calc"></div>
+            <div class="row2">
+              <div>
+                <label for="filho-naturalidade">Naturalidade (município) <span style="color:var(--warning)" aria-hidden="true">*</span></label>
+                <input type="text" id="filho-naturalidade" placeholder="Ex: Sumbe" aria-required="true" aria-invalid="false" oninput="actualizarPreview()"/>
+              </div>
+              <div>
+                <label for="filho-provincia">Província</label>
+                <input type="text" id="filho-provincia" value="Cuanza Sul" oninput="actualizarPreview()"/>
+              </div>
+            </div>
+            <div id="campo-filho-papel" style="display:none">
+              <label for="filho-papel">O funcionário é</label>
+              <select id="filho-papel" onchange="actualizarRotuloOutroProgenitor(); actualizarPreview()">
+                <option value="pai">O pai</option>
+                <option value="mae">A mãe</option>
+              </select>
+              <div class="hint-gm">O sexo deste funcionário não está no Cadastro.</div>
+            </div>
+            <div>
+              <label for="filho-outro" id="filho-outro-rotulo">Nome da mãe <span style="color:var(--warning)" aria-hidden="true">*</span></label>
+              <input type="text" id="filho-outro" aria-required="true" aria-invalid="false" oninput="actualizarPreview()"/>
+              <div class="hint-gm" id="filho-outro-hint">O funcionário fica como pai. Na guia, o pai vem primeiro e a mãe a seguir, como no BI.</div>
+            </div>
+            <label class="opcao-qr" style="margin:4px 0 0">
+              <input type="checkbox" id="filho-guardar" checked/>
+              <span class="opcao-qr-txt"><b>Guardar na ficha do funcionário</b><span>Na próxima guia, escolhe-se este filho da lista.</span></span>
+            </label>
+          </div>
+        </div>
 
         <!-- Unidade sanitária (guia médica) -->
         <div id="campo-unidade-sanitaria" style="display:none">
@@ -3405,10 +3476,120 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (typeof actualizarPreview === "function") actualizarPreview();
   };
 
+  /* ── Fase 25: guia médica em nome de um filho menor ── */
+  function guiaParaFilho() {
+    return document.querySelector('input[name="guia-para"]:checked')?.value === "filho"
+      && document.getElementById("tipo-documento")?.value === "guia-medica";
+  }
+  function papelFuncionarioFilho() {
+    const sx = String(funcionarioSeleccionado?.sexo || "").trim().toLowerCase();
+    if (sx === "feminino" || sx === "f") return "mae";
+    if (sx === "masculino" || sx === "m") return "pai";
+    return document.getElementById("filho-papel")?.value === "mae" ? "mae" : "pai";
+  }
+  function idadeFilho(nascISO) {
+    if (!nascISO) return null;
+    const n = new Date(nascISO + "T12:00:00"), h = new Date();
+    if (isNaN(n) || n > h) return null;
+    let meses = (h.getFullYear() - n.getFullYear()) * 12 + (h.getMonth() - n.getMonth());
+    if (h.getDate() < n.getDate()) meses--;
+    return { anos: Math.floor(meses / 12), meses };
+  }
+  window.idadeTextoFilho = function(nascISO) {
+    const i = idadeFilho(nascISO);
+    if (!i) return "";
+    if (i.anos >= 1) return i.anos + (i.anos === 1 ? " ANO" : " ANOS");
+    if (i.meses >= 1) return i.meses + (i.meses === 1 ? " MÊS" : " MESES");
+    return "MENOS DE 1 MÊS";
+  };
+  function lerDadosFilho() {
+    const v = (id) => (document.getElementById(id)?.value || "").trim();
+    const sel = document.getElementById("filho-escolha");
+    return {
+      id: sel && sel.value && sel.value !== "__novo" ? sel.value : null,
+      nome: v("filho-nome"), nascimento: v("filho-nascimento"),
+      sexo: v("filho-sexo") === "Feminino" ? "Feminino" : "Masculino",
+      naturalidade: v("filho-naturalidade"), provincia: v("filho-provincia") || "Cuanza Sul",
+      outroProgenitor: v("filho-outro"), papelFuncionario: papelFuncionarioFilho()
+    };
+  }
+  window.actualizarIdadeFilho = function() {
+    const el = document.getElementById("info-filho-idade");
+    if (!el) return;
+    const nasc = document.getElementById("filho-nascimento")?.value;
+    const i = idadeFilho(nasc);
+    if (!i) { el.style.display = nasc ? "flex" : "none"; el.textContent = nasc ? "A data de nascimento não pode ser no futuro." : ""; el.style.cssText += nasc ? ";background:#FEF3C7;color:#92400E;border-color:#FDE68A" : ""; return; }
+    const adulto = i.anos >= 18;
+    el.style.display = "flex";
+    el.style.background = adulto ? "#FEF3C7" : ""; el.style.color = adulto ? "#92400E" : ""; el.style.borderColor = adulto ? "#FDE68A" : "";
+    el.textContent = adulto
+      ? "Atenção: com " + i.anos + " anos já não é menor. Confirme se a guia deve ir em nome do filho."
+      : "Idade na guia: " + idadeTextoFilho(nasc).toLowerCase() + ".";
+  };
+  window.actualizarRotuloOutroProgenitor = function() {
+    const papel = papelFuncionarioFilho();
+    const lbl = document.getElementById("filho-outro-rotulo");
+    const hint = document.getElementById("filho-outro-hint");
+    if (lbl) lbl.innerHTML = (papel === "mae" ? "Nome do pai" : "Nome da mãe") + ' <span style="color:var(--warning)" aria-hidden="true">*</span>';
+    if (hint) hint.textContent = (papel === "mae" ? "O funcionário fica como mãe." : "O funcionário fica como pai.") + " Na guia, o pai vem primeiro e a mãe a seguir, como no BI.";
+  };
+  function preencherCamposFilho(f) {
+    const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ""; };
+    set("filho-nome", f?.nome); set("filho-nascimento", f?.nascimento);
+    set("filho-sexo", f?.sexo === "Feminino" ? "Feminino" : "Masculino");
+    set("filho-naturalidade", f?.naturalidade); set("filho-provincia", f?.provincia || "Cuanza Sul");
+    set("filho-outro", f?.outroProgenitor);
+    if (f?.papelFuncionario) set("filho-papel", f.papelFuncionario);
+  }
+  window.actualizarCamposFilho = function() {
+    const paraFilho = guiaParaFilho();
+    const bloco = document.getElementById("campos-filho");
+    if (bloco) bloco.style.display = paraFilho ? "block" : "none";
+    if (!paraFilho) return;
+    const filhos = Array.isArray(funcionarioSeleccionado?.filhos) ? funcionarioSeleccionado.filhos : [];
+    const wrapSel = document.getElementById("campo-filho-escolha");
+    const sel = document.getElementById("filho-escolha");
+    if (wrapSel && sel) {
+      wrapSel.style.display = filhos.length ? "block" : "none";
+      const actual = sel.value;
+      const escH = (t) => String(t || "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+      sel.innerHTML = filhos.map(x => `<option value="${escH(x.id)}">${escH(x.nome)}${x.nascimento ? " (" + escH(idadeTextoFilho(x.nascimento).toLowerCase()) + ")" : ""}</option>`).join("")
+        + '<option value="__novo">Outro filho…</option>';
+      if (actual && [...sel.options].some(o => o.value === actual)) sel.value = actual;
+      else if (filhos.length) { sel.value = filhos[0].id; preencherCamposFilho(filhos[0]); }
+      else sel.value = "__novo";
+    }
+    const semSexo = !["feminino","f","masculino","m"].includes(String(funcionarioSeleccionado?.sexo || "").trim().toLowerCase());
+    const papelWrap = document.getElementById("campo-filho-papel");
+    if (papelWrap) papelWrap.style.display = semSexo && funcionarioSeleccionado ? "block" : "none";
+    actualizarRotuloOutroProgenitor();
+    actualizarIdadeFilho();
+  };
+  window.escolherFilhoGuardado = function() {
+    const sel = document.getElementById("filho-escolha");
+    const filhos = Array.isArray(funcionarioSeleccionado?.filhos) ? funcionarioSeleccionado.filhos : [];
+    preencherCamposFilho(sel?.value === "__novo" ? null : filhos.find(x => x.id === sel?.value));
+    actualizarIdadeFilho();
+    if (typeof actualizarPreview === "function") actualizarPreview();
+  };
+  window.mudarGuiaPara = function() {
+    actualizarCamposFilho();
+    if (typeof actualizarPreview === "function") actualizarPreview();
+  };
+  function reporGuiaParaFuncionario() {
+    const r = document.querySelector('input[name="guia-para"][value="funcionario"]');
+    if (r) r.checked = true;
+    preencherCamposFilho(null);
+    const sel = document.getElementById("filho-escolha"); if (sel) sel.innerHTML = "";
+    const g = document.getElementById("filho-guardar"); if (g) g.checked = true;
+    actualizarCamposFilho();
+  }
+
   function detalheDocumentoArquivo(d) {
     const tipo = d?.tipo || d?.tipoDocumento || "";
     if (tipo === "guia-medica") {
-      return d?.unidadeSanitaria || "Unidade não indicada";
+      const u = d?.unidadeSanitaria || "Unidade não indicada";
+      return d?.paraFilho && d?.beneficiarioNome ? u + " · para " + d.beneficiarioNome : u;
     }
     if (tipo === "declaracao-servico") {
       const partes = [];
@@ -3533,6 +3714,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       const el = document.getElementById(id);
       if (el) el.style.display = (isGuiaMedica || isDeclaracaoServico) ? "none" : "";
     });
+    { const gp = document.getElementById("campo-guia-para"); if (gp) gp.style.display = isGuiaMedica ? "block" : "none"; }
+    if (isGuiaMedica) actualizarCamposFilho();
 
     if (campoAnoGuia) {
       campoAnoGuia.style.display = (isGuiaMedica || isDeclaracaoServico) ? "none" : "";
@@ -3690,6 +3873,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         alertaEl.style.display = 'none';
       }
     })();
+
+    // Fase 25: outro funcionário → a guia volta a ser para ele, e os dados da criança limpam-se
+    reporGuiaParaFuncionario();
 
     const anos = calcularAnos(f.admissao);
     // Novo funcionário seleccionado → reinicia dias adicionais para 0 (insere-se manualmente)
@@ -4226,7 +4412,32 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         }
       }
 
-      htmlDoc = construirGuiaMedica({
+      // Fase 25: guia em nome de um filho menor do funcionário
+      const _filho = guiaParaFilho() ? lerDadosFilho() : null;
+      window._filhoGuardarPendente = null;
+      if (_filho && !silencioso) {
+        const faltas = [["filho-nome", _filho.nome, "Escreva o nome completo da criança."],
+                        ["filho-nascimento", _filho.nascimento, "Indique a data de nascimento da criança."],
+                        ["filho-naturalidade", _filho.naturalidade, "Indique a naturalidade da criança."],
+                        ["filho-outro", _filho.outroProgenitor, "Escreva o nome " + (_filho.papelFuncionario === "mae" ? "do pai" : "da mãe") + " da criança."]];
+        for (const [id, v, msg] of faltas) {
+          if (!v) { marcarErro(id, msg); mostrarNotificacao(_icon("alert") + " " + msg); return; }
+        }
+      }
+
+      htmlDoc = construirGuiaMedica(_filho ? {
+        numGuia: numGuia || '___',
+        nomeFuncionario: _filho.nome || '__________________________________________',
+        nomePai: (_filho.papelFuncionario === "mae" ? _filho.outroProgenitor : nomeFuncionario) || '__________________________________________',
+        nomeMae: (_filho.papelFuncionario === "mae" ? nomeFuncionario : _filho.outroProgenitor) || '__________________________________________',
+        naturalidade: _filho.naturalidade || '___________________',
+        provincia: _filho.provincia || 'CUANZA SUL',
+        idadeTexto: idadeTextoFilho(_filho.nascimento) || '____',
+        sexo: _filho.sexo,
+        situacaoTexto: (_filho.sexo === "Feminino" ? "FILHA DE " : "FILHO DE ") + (_filho.papelFuncionario === "mae" ? "FUNCIONÁRIA" : "FUNCIONÁRIO"),
+        nomeChefe: document.getElementById("nome-chefe").value.trim() || 'Hildebrando M.T. Cassacula',
+        dataEmissao: dataEmissao
+      } : {
         numGuia: numGuia || '___',
         nomeFuncionario: nomeFuncionario,
         nomePai: funcionarioSeleccionado?.nomePai || '__________________________________________',
@@ -4255,8 +4466,19 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         dataEmissao: dataEmissao,
         nomeChefe: document.getElementById("nome-chefe").value.trim(),
         unidadeSanitaria: unidadeSanitaria,
-        naturalidade: funcionarioSeleccionado?.municipioNatal || ''
+        naturalidade: _filho ? _filho.naturalidade : (funcionarioSeleccionado?.municipioNatal || ''),
+        // Fase 25: só nas guias de filho (as outras ficam como sempre)
+        ...(_filho ? {
+          paraFilho: true,
+          beneficiarioNome: _filho.nome,
+          beneficiarioNascimento: _filho.nascimento,
+          beneficiarioSexo: _filho.sexo,
+          outroProgenitor: _filho.outroProgenitor
+        } : {})
       };
+      if (_filho && document.getElementById("filho-guardar")?.checked && funcionarioSeleccionado?.id) {
+        window._filhoGuardarPendente = { funcionarioId: funcionarioSeleccionado.id, filho: _filho };
+      }
 
     } else {
       // ── GUIA DE FÉRIAS (código existente) ───
@@ -4476,6 +4698,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
             tipoNome: _tipos[_d.tipo] || "Documento",
             numero: (_d.numGuia && _d.anoGuia) ? (_d.numGuia + "/" + _d.anoGuia) : null,
             funcionario: window.SIGDOC_VERIF.abreviarNome(_d.funcionarioNome),
+            ...(_d.paraFilho && _d.beneficiarioNome ? { beneficiario: window.SIGDOC_VERIF.abreviarNome(_d.beneficiarioNome) } : {}),
             local: (_d.tipo === "guia-medica" ? _d.unidadeSanitaria : _d.localColocacao) || null,
             localRotulo: _d.tipo === "guia-medica" ? "Apresenta-se em" : "Local de colocação",
             dataEmissao: _d.dataEmissao || null,
@@ -4582,6 +4805,32 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
           window._solicitacaoOrigemId = null;
           window._solicitacaoOrigemFuncionarioUid = null;
         } catch(eUpd) { console.warn("Não actualizou solicitação:", eUpd); }
+      }
+
+      // Fase 25: guardar o filho na ficha do funcionário (só acrescenta o campo «filhos»)
+      if (window._filhoGuardarPendente) {
+        const { funcionarioId, filho } = window._filhoGuardarPendente;
+        window._filhoGuardarPendente = null;
+        try {
+          const f = todosFuncionarios.find(x => x.id === funcionarioId);
+          const lista = Array.isArray(f?.filhos) ? f.filhos.slice() : [];
+          const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+          let i = filho.id ? lista.findIndex(x => x.id === filho.id) : -1;
+          if (i < 0) i = lista.findIndex(x => norm(x.nome) === norm(filho.nome));
+          const registo = {
+            id: (i >= 0 && lista[i].id) || filho.id || ("f" + Date.now().toString(36)),
+            nome: filho.nome, nascimento: filho.nascimento, sexo: filho.sexo,
+            naturalidade: filho.naturalidade, provincia: filho.provincia,
+            outroProgenitor: filho.outroProgenitor, papelFuncionario: filho.papelFuncionario,
+            actualizadoEm: new Date().toISOString()
+          };
+          if (i >= 0) lista[i] = registo; else lista.push(registo);
+          await updateDoc(doc(db, "funcionarios", funcionarioId), { filhos: lista });
+          if (f) f.filhos = lista;
+        } catch (eFilho) {
+          console.warn("Não guardou o filho na ficha:", eFilho);
+          mostrarNotificacao(_icon("alert") + " Guia guardada, mas o filho não ficou na ficha do funcionário (sem permissão ou sem ligação).");
+        }
       }
 
       // Documento guardado — fluxo completo sem aprovação digital

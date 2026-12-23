@@ -30,7 +30,9 @@ window.construirGuiaMedica = function(dados, unidadeSanitaria, opcoes) {
     idade = '____',
     sexo = 'Masculino',
     nomeChefe = 'HILDEBRANDO M.T. CASSACULA',
-    dataEmissao = ''
+    dataEmissao = '',
+    situacaoTexto = '',   // Fase 25: ex. «FILHA DE FUNCIONÁRIO» (guia de filho menor)
+    idadeTexto = ''       // Fase 25: ex. «7 ANOS», «8 MESES»
   } = dados;
 
   const situacaoAuto = (sexo.toLowerCase() === 'feminino' || sexo.toLowerCase() === 'f') ? 'FUNCIONÁRIA' : 'FUNCIONÁRIO';
@@ -256,10 +258,10 @@ window.construirGuiaMedica = function(dados, unidadeSanitaria, opcoes) {
           <div class="gm-campo"><div class="gm-label">NOME:</div><div class="gm-valor">${esc(String(nomeFuncionario).toUpperCase())}</div></div>
           <div class="gm-campo"><div class="gm-label">PAI:</div><div class="gm-valor">${esc(String(nomePai).toUpperCase())}</div></div>
           <div class="gm-campo"><div class="gm-label">MÃE:</div><div class="gm-valor">${esc(String(nomeMae).toUpperCase())}</div></div>
-          <div class="gm-campo"><div class="gm-label">SITUAÇÃO:</div><div class="gm-valor">${situacaoAuto}</div></div>
+          <div class="gm-campo"><div class="gm-label">SITUAÇÃO:</div><div class="gm-valor">${esc(situacaoTexto || situacaoAuto)}</div></div>
           <div class="gm-campo"><div class="gm-label">NATURALIDADE:</div><div class="gm-valor">${esc(String(naturalidade).toUpperCase())}</div></div>
           <div class="gm-campo"><div class="gm-label">PROVINCIA:</div><div class="gm-valor">${esc(String(provincia).toUpperCase())}</div></div>
-          <div class="gm-campo"><div class="gm-label">IDADE:</div><div class="gm-valor">${esc(idade)} ANOS</div></div>
+          <div class="gm-campo"><div class="gm-label">IDADE:</div><div class="gm-valor">${idadeTexto ? esc(idadeTexto) : esc(idade) + ' ANOS'}</div></div>
           <div class="gm-campo"><div class="gm-label">SEXO:</div><div class="gm-valor">${esc(String(sexo).toUpperCase())}</div></div>
         </div>
 
