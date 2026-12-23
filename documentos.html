@@ -4895,10 +4895,38 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     return "boa noite";
   }
 
-  function mensagemAvisoWhatsApp(nomeFunc, tipo, nomeTecnico) {
+  // Fase 26: «Olá, colega Maria Neto» — mais próximo do que só o nome
+  function saudacaoColega(func) { return func ? "Olá, colega " + func : "Olá, colega"; }
+
+  // Fase 26: na guia médica, palavras de melhoras para quem está doente (o colega ou o filho)
+  function primeiroNome(nome) {
+    const t = String(nome || "").trim().split(/\s+/)[0] || "";
+    return t ? t.charAt(0).toLocaleUpperCase("pt-PT") + t.slice(1).toLocaleLowerCase("pt-PT") : "";
+  }
+  function contextoGuiaMedica(tipo, d) {
+    if (tipo !== "guia-medica") return null;
+    if (d?.paraFilho && d?.beneficiarioNome) {
+      const nome = primeiroNome(d.beneficiarioNome);
+      const art = d.beneficiarioSexo === "Feminino" ? "a" : "o";   // «da Ana» / «do António»
+      return { filho: true, nome, de: "d" + art + " " + nome, a: (art === "a" ? "à " : "ao ") + nome };
+    }
+    return { filho: false };
+  }
+
+  function mensagemAvisoWhatsApp(nomeFunc, tipo, nomeTecnico, d) {
     const func = primeiroUltimoNome(nomeFunc);
     const tec  = primeiroUltimoNome(nomeTecnico);
-    return `Olá${func ? " " + func : ""}, ${saudacaoPorHora()}! ` +
+    const gm = contextoGuiaMedica(tipo, d);
+    if (gm) {
+      return `${saudacaoColega(func)}, ${saudacaoPorHora()}! ` +
+             (gm.filho
+               ? `A guia médica ${gm.de} já está disponível. Pode levantá-la ${WA_LOCAL_LEVANTAMENTO}.\n\n` +
+                 `Desejamos ${gm.a} rápidas melhoras e muita força para a família.`
+               : `A sua guia médica já está disponível. Pode levantá-la ${WA_LOCAL_LEVANTAMENTO}.\n\n` +
+                 `Desejamos-lhe rápidas melhoras. Cuide-se bem!`) +
+             (tec ? `\n\nAss. ${tec}` : "");
+    }
+    return `${saudacaoColega(func)}, ${saudacaoPorHora()}! ` +
            `O seu documento (${nomeTipoDocumentoGerado(tipo)}) já está disponível. ` +
            `Pode levantá-lo ${WA_LOCAL_LEVANTAMENTO}.` +
            (tec ? `\n\nAss. ${tec}` : "");
@@ -4907,11 +4935,21 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   // SMS: sem acentos (com acentos o SMS passa de 160 para 70 caracteres por mensagem)
   function semAcentos(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[–—]/g, "-"); }
 
-  function mensagemAvisoSMS(nomeFunc, tipo, nomeTecnico) {
+  function mensagemAvisoSMS(nomeFunc, tipo, nomeTecnico, d) {
     const func = primeiroUltimoNome(nomeFunc);
     const tec  = primeiroUltimoNome(nomeTecnico);
+    const gm = contextoGuiaMedica(tipo, d);
+    if (gm) {   // curto, para caber num só SMS sempre que possível
+      return semAcentos(
+        `${saudacaoColega(func)}, ${saudacaoPorHora()}! ` +
+        (gm.filho ? `A guia médica ${gm.de} já está disponível` : `A sua guia médica já está disponível`) +
+        ` ${WA_LOCAL_LEVANTAMENTO}. ` +
+        (gm.filho ? `Melhoras ${gm.a}!` : `Rápidas melhoras!`) +
+        (tec ? ` Ass. ${tec}` : "")
+      );
+    }
     return semAcentos(
-      `Olá${func ? " " + func : ""}, ${saudacaoPorHora()}! ` +
+      `${saudacaoColega(func)}, ${saudacaoPorHora()}! ` +
       `O seu documento (${nomeTipoDocumentoGerado(tipo)}) já está disponível. ` +
       `Pode levantá-lo ${WA_LOCAL_LEVANTAMENTO}.` +
       (tec ? ` Ass. ${tec}` : "")
@@ -4950,8 +4988,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       _avisoCtx = {
         docId, tel,
         nomeFunc: d.funcionarioNome || func.nome,
-        textoWA:  mensagemAvisoWhatsApp(d.funcionarioNome || func.nome, tipo, nomeTec),
-        textoSMS: mensagemAvisoSMS(d.funcionarioNome || func.nome, tipo, nomeTec)
+        textoWA:  mensagemAvisoWhatsApp(d.funcionarioNome || func.nome, tipo, nomeTec, d),
+        textoSMS: mensagemAvisoSMS(d.funcionarioNome || func.nome, tipo, nomeTec, d)
       };
       renderizarModalAviso();
     } finally { _avisoAbrir = false; }
