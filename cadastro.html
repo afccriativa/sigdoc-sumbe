@@ -11,7 +11,8 @@
   <script src="sigdoc-session.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous"></script>
+  <!-- Performance (Fase 28): o Lucide (cerca de 80 KB) carrega sem bloquear a página; quando chega, desenha os ícones já no ecrã -->
+  <script async src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous" onload="window.lucide&&lucide.createIcons()"></script>
   <link rel="stylesheet" href="core/tokens.css"/>
   <link rel="stylesheet" href="cadastro.css">
   <link rel="stylesheet" href="core/tema-cadastro.css"/>
