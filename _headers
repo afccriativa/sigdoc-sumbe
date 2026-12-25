@@ -22,3 +22,16 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+
+# Fase 29 (performance): ficheiros que não mudam ficam guardados no navegador 30 dias,
+# em vez de o navegador perguntar ao servidor a cada página aberta.
+# REGRA: se um destes ficheiros tiver de mudar, grava-o com OUTRO NOME (ex.: insignia-ui-2.webp)
+# e actualiza as referências; senão, quem já o tem guardado continua a ver o antigo até 30 dias.
+/insignia-ui.webp
+  Cache-Control: public, max-age=2592000
+/insignia.jpeg
+  Cache-Control: public, max-age=2592000
+/Imagem1.png
+  Cache-Control: public, max-age=2592000
+/core/vendor/*
+  Cache-Control: public, max-age=2592000
