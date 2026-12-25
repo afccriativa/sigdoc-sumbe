@@ -10,10 +10,9 @@
   <script src="sigdoc-config.js"></script>
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
-  <!-- Bibliotecas para Exportação (Excel e PDF) -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
-  <!-- Lucide Icons via CDN (UMD) -->
-  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous"></script>
+  <!-- Performance (Fase 27): o SheetJS (cerca de 315 KB) só é carregado ao clicar «Exportar Excel».
+       O Lucide carrega sem bloquear a página; quando chega, desenha os ícones que já estão no ecrã. -->
+  <script async src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous" onload="window.lucide&&lucide.createIcons()"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Plus Jakarta Sans',sans-serif;background:#F4F5F2;color:#17201B;min-height:100vh}
@@ -1820,8 +1819,30 @@ import { esc as escHtml } from "./core/utils.js";
   }
   window._imprimirEstatisticas = function() { _registarRelEst('Impressão'); window.print(); };
 
-  window._exportarExcel = function() {
-    if (typeof XLSX === 'undefined') { notif('Erro: Biblioteca Excel não carregada'); return; }
+  // Fase 27: SheetJS carregado só quando é preciso (uma vez por visita)
+  let _xlsxPromessa = null;
+  function _carregarXlsx() {
+    if (typeof XLSX !== 'undefined') return Promise.resolve();
+    if (!_xlsxPromessa) {
+      _xlsxPromessa = new Promise((ok, falha) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js';
+        s.onload = ok;
+        s.onerror = () => { _xlsxPromessa = null; s.remove(); falha(new Error('xlsx')); };
+        document.head.appendChild(s);
+      });
+    }
+    return _xlsxPromessa;
+  }
+  window._exportarExcel = async function() {
+    const btn = document.getElementById('btn-xls');
+    if (typeof XLSX === 'undefined') {
+      const htmlOriginal = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = 'A preparar o Excel…'; }
+      try { await _carregarXlsx(); }
+      catch (e) { notif('Não foi possível carregar o Excel. Verifique a ligação e tente de novo.'); return; }
+      finally { if (btn) { btn.disabled = false; btn.innerHTML = htmlOriginal; } }
+    }
     _registarRelEst('Excel');
     
     const wb = XLSX.utils.book_new();
