@@ -308,9 +308,8 @@ window.SIGDOC_NOTIF = (function () {
 
   async function marcarTodas() {
     const naoLidas = _todas.filter(n => !n.lida);
-    for (const n of naoLidas) {
-      await marcarLida(n.id);
-    }
+    // Performance (Fase 30): em paralelo, em vez de uma de cada vez
+    await Promise.all(naoLidas.map(n => marcarLida(n.id)));
   }
 
   // ── Inicializar listener onSnapshot ──

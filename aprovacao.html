@@ -580,8 +580,12 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     try {
       const u = utilizadorActual;
       if (!u) return;
-      const snapU = await getDoc(doc(db, "utilizadores", u.uid));
-      const du = snapU.exists() ? normalizarPerfilAcesso(snapU.data()) : {};
+      // Performance (Fase 30): usa o perfil já lido ao abrir a página, em vez de o ler a cada documento aberto
+      let du = _perfilActual;
+      if (!du) {
+        const snapU = await getDoc(doc(db, "utilizadores", u.uid));
+        du = snapU.exists() ? normalizarPerfilAcesso(snapU.data()) : {};
+      }
       await addDoc(collection(db, "auditoria"), {
         timestamp:        serverTimestamp(),
         accao,

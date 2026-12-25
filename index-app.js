@@ -1122,10 +1122,29 @@ function _kpiProporcao(id, parte, total, cor) {
   el.innerHTML = `<rect x="0" y="12" width="100" height="6" rx="3" fill="var(--sd-superficie-alt, #EEF0EC)"/><rect x="0" y="12" width="${(p * 100).toFixed(1)}" height="6" rx="3" fill="${cor}"/>`;
 }
 
+// Performance (Fase 30): leituras partilhadas.
+// Se duas partes do Dashboard pedem a mesma colecção ao mesmo tempo, faz-se um só pedido.
+// Depois de responder, o pedido seguinte volta a ler do servidor (dados sempre frescos).
+const _leiturasEmCurso = {};
+function lerColeccaoPartilhada(nome) {
+  if (!_leiturasEmCurso[nome]) {
+    _leiturasEmCurso[nome] = getDocs(collection(db, nome))
+      .then(snap => { if (nome === "funcionarios") _ultimoSnapFuncionarios = { snap, em: Date.now() }; return snap; })
+      .finally(() => { delete _leiturasEmCurso[nome]; });
+  }
+  return _leiturasEmCurso[nome];
+}
+// Funcionários lidos pelos indicadores: a pesquisa reaproveita-os se tiverem menos de 10 minutos
+let _ultimoSnapFuncionarios = null;
+
 async function carregarIndicadores() {
   const limite30 = Date.now() - 30 * _KPI_DIA;
+  // utilizadores e funcionários ao mesmo tempo, em vez de um a seguir ao outro
+  const pUtil = lerColeccaoPartilhada("utilizadores");
+  const pFunc = lerColeccaoPartilhada("funcionarios");
+  pUtil.catch(() => {}); pFunc.catch(() => {});
   try {
-    const snap = await getDocs(collection(db,"utilizadores"));
+    const snap = await pUtil;
     let activos = 0; const datas = [];
     snap.forEach(d => { const u = d.data(); if (u.activo) activos++; const c = toDate(u.criadoEm); if (c) datas.push(c); });
     const total = snap.size, novos = datas.filter(d => d.getTime() >= limite30).length;
@@ -1142,7 +1161,7 @@ async function carregarIndicadores() {
     _kpiProporcao("kpi-graf-activos", activos, total, "var(--ok)");
   } catch(e) { console.error(e); mostrarNotif("Erro ao carregar indicadores.","aviso"); }
   try {
-    const snapF = await getDocs(collection(db,"funcionarios"));
+    const snapF = await pFunc;
     const uns = new Set(); const datas = []; let emServico = 0;
     snapF.forEach(d => {
       const f = d.data(); const u = f.unidade; if (u) uns.add(u);
@@ -1165,7 +1184,7 @@ async function carregarUtilizadores() {
   const tb = document.getElementById("corpo-tabela-utilizadores");
   tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><p>A carregar...</p></div></td></tr>`;
   try {
-    const snap = await getDocs(collection(db,"utilizadores"));
+    const snap = await lerColeccaoPartilhada("utilizadores");
     if(snap.empty){ tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p>Nenhum utilizador.</p></div></td></tr>`; return; }
     let html="";
     snap.forEach(d=>{
@@ -1570,7 +1589,8 @@ async function psCarregarDados() {
   _ps.carregando = (async () => {
     const tarefas = [];
     if (psPode(PS_PERFIS_CADASTRO)) {
-      tarefas.push(getDocs(collection(db, "funcionarios")).then(s => {
+      const recente = _ultimoSnapFuncionarios && (Date.now() - _ultimoSnapFuncionarios.em < 10 * 60 * 1000);
+      tarefas.push((recente ? Promise.resolve(_ultimoSnapFuncionarios.snap) : lerColeccaoPartilhada("funcionarios")).then(s => {
         _ps.func = [];
         s.forEach(d => {
           const f = d.data();
