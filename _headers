@@ -35,3 +35,5 @@
   Cache-Control: public, max-age=2592000
 /core/vendor/*
   Cache-Control: public, max-age=2592000
+/core/fontes/*
+  Cache-Control: public, max-age=2592000
