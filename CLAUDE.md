@@ -1,0 +1,74 @@
+# SIGDOC-SUMBE — notas para o Claude
+
+Sistema de gestão documental e de RH da Direcção Municipal da Saúde do Sumbe (DMS Sumbe).
+Desenvolvido por AFC CRIATIVA.
+
+- **Stack:** páginas HTML estáticas + JavaScript sem framework + Firebase (Auth e Firestore, plano Spark).
+- **Publicação:** GitHub (`afccriativa/sigdoc-sumbe`) → Cloudflare Pages (`sigdoc-sumbe.pages.dev`), automática a cada push.
+- **Língua:** português de Angola, grafia pré-acordo ("Direcção", "actualização").
+- **Trabalho:** analisar primeiro, propor, depois alterar. Mudanças cirúrgicas e aditivas, que preservem a lógica e os dados em produção.
+- **Segurança:** a CSP em `_headers` é obrigatória. Qualquer domínio novo tem de entrar lá, e cada página é verificada sem violações.
+
+## Performance — regras (Fases 27 a 33, Dezembro de 2026)
+
+Estas regras vêm de uma auditoria de performance com medições de antes e depois.
+Medição de laboratório: rede 4G lenta (1,6 Mbps, 150 ms) e processador 4× mais lento.
+Não as quebrar sem medir de novo.
+
+### Carregamento das páginas
+
+1. **Nenhuma biblioteca externa bloqueia o `<head>`.**
+   - Bibliotecas que só servem para uma acção carregam quando a pessoa clica. Exemplo: o SheetJS, só no botão «Exportar Excel» (ver `_carregarXlsx()` em `estatisticas.html`).
+   - Bibliotecas de ícones (Lucide) usam `async` e `onload="window.lucide&&lucide.createIcons()"`.
+   - Todo o código que chama o Lucide verifica primeiro `if (window.lucide)`.
+2. **Fontes alojadas no próprio site** (`core/fontes.css` + `core/fontes/`).
+   - Não voltar ao Google Fonts.
+   - Não usar `<link rel="preload">` para fontes: medido, atrasava o primeiro desenho em rede lenta.
+   - Declarar só os pesos que se usam. A Plus Jakarta Sans é variável: um só ficheiro serve todos os pesos.
+3. **Não acrescentar ficheiros CSS pequenos a uma página.** Cada `<link rel="stylesheet">` é mais um pedido antes do primeiro desenho. Estilos comuns vão para `core/tokens.css`; foi para lá que foram os skeletons.
+
+### Imagens e cache
+
+4. **Imagens com o tamanho do ecrã, em WebP**, a cerca de 2× o tamanho mostrado e com `width`/`height` no HTML.
+   - Nos ecrãs, a insígnia é `insignia-ui.webp` (98×112 px, 8 KB).
+   - `insignia.jpeg` (525×600 px) é só para documentos impressos (builders, guias, declarações).
+5. **Cache do navegador** (`_headers`):
+   - HTML: `no-cache`.
+   - JS e CSS das páginas: ficam com o padrão do Cloudflare (o navegador revalida), porque os nomes não levam versão.
+   - Ficheiros que não mudam ficam 30 dias: insígnias, `Imagem1.png`, `core/vendor/*`, `core/fontes/*`.
+   - **Se um destes ficheiros mudar, grava-se com OUTRO NOME** (ex.: `-v7`) e actualizam-se as referências.
+
+### Firestore
+
+6. **Pedidos independentes correm em paralelo** (`Promise.all`), nunca `await` um a seguir ao outro.
+7. **Não ler a mesma colecção duas vezes no mesmo ecrã.**
+   - No Dashboard, usar `lerColeccaoPartilhada(nome)` em `index-app.js`.
+   - Reaproveitar o perfil já lido (ex.: `_perfilActual` em `aprovacao.html`).
+8. **Colecções pequenas podem ser lidas inteiras:** `funcionarios` (cerca de 120), `unidades`, `utilizadores`.
+   **Colecções que crescem levam sempre `limit()` ou um filtro por data** em código novo: `documentos`, `solicitacoes`, `sessoes`, `auditoria`, `pedidos_secretaria`, `reunioes`, `ferias_ausencias`.
+   - Pendente (precisa de decisão do utilizador): o arquivo de Documentos e as Aprovações ainda lêem todos os documentos.
+9. **Não activar a cache offline do Firestore** (`persistentLocalCache` ou IndexedDB). Os computadores da DMS são partilhados e os dados são de RH. Nunca guardar dados privados em cache partilhada; `sessionStorage` só para conveniências (ex.: pesquisas recentes).
+10. **Pesquisa:** filtrar em memória os dados já carregados. Se tiver de ir ao servidor, esperar pelo menos 300 ms depois da última tecla.
+
+### Estados de carregamento
+
+11. **Skeletons em vez de «A carregar…»**: classe `.sk`, definida em `core/tokens.css`.
+    - Incluir um `<span class="sk-sr">A carregar…</span>` para leitores de ecrã.
+    - Se a leitura falhar, trocar o skeleton por «—» ou por uma mensagem; nunca deixar o skeleton para sempre.
+    - Os critérios de teste «dados carregados» têm de ignorar `.sk` e `.sk-item`.
+
+### O que NÃO acrescentar
+
+12. **Não acrescentar Redis, filas, várias instâncias, tracing de servidor nem connection pooling.** A app não tem servidor próprio e serve algumas dezenas de pessoas. Optimistic UI também não, em documentos oficiais: só aparecem como feitos depois de o servidor confirmar.
+
+### Medir
+
+13. **Medir sempre antes e depois, nas mesmas condições.**
+    - Ferramenta: Chrome DevTools, separador Network com «Slow 4G» e Performance com CPU 4× mais lento, ou Lighthouse em modo Mobile.
+    - Dizer como se mediu, e não inventar números para o que não se mediu (Firestore real, gravações).
+    - Comparar sempre em condições iguais. Exemplo do que correu mal: a primeira medição das fontes comparava uma versão sem fontes com outra com fontes.
+
+### Fora do código (por confirmar pelo dono do projecto)
+
+- Região do Firestore: Firebase Console → Definições do projecto → «Local padrão dos recursos».
+- Medição de utilizadores reais: Cloudflare → Workers & Pages → `sigdoc-sumbe` → Metrics → Web Analytics (gratuito).

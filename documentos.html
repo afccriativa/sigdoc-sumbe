@@ -2022,9 +2022,7 @@ body { background: #F4F5F2; }
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
   <link rel="stylesheet" href="core/tokens.css"/>
-  <link rel="stylesheet" href="core/esqueleto.css"/>
-  <!-- Fase 32: fontes alojadas no próprio site (antes: Google Fonts) -->
-  <link rel="preload" href="core/fontes/plus-jakarta-sans-latin-v6.woff2" as="font" type="font/woff2" crossorigin/>
+  <!-- Fase 32: fontes alojadas no próprio site. Fase 33: sem preload (medido: atrasava o 1.º desenho em rede lenta) -->
   <link rel="stylesheet" href="core/fontes.css"/>
   <link rel="stylesheet" href="core/icones.css">
   <script defer src="core/vendor/qrcode-generator.js"></script>

@@ -9,13 +9,11 @@
   <script src="sigdoc-unidades.js"></script>
   <script src="sigdoc-nav.js"></script>
   <script src="sigdoc-session.js"></script>
-  <!-- Fase 32: fontes alojadas no próprio site (antes: Google Fonts) -->
-  <link rel="preload" href="core/fontes/plus-jakarta-sans-latin-v6.woff2" as="font" type="font/woff2" crossorigin/>
+  <!-- Fase 32: fontes alojadas no próprio site. Fase 33: sem preload (medido: atrasava o 1.º desenho em rede lenta) -->
   <link rel="stylesheet" href="core/fontes.css"/>
   <!-- Performance (Fase 28): o Lucide (cerca de 80 KB) carrega sem bloquear a página; quando chega, desenha os ícones já no ecrã -->
   <script async src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous" onload="window.lucide&&lucide.createIcons()"></script>
   <link rel="stylesheet" href="core/tokens.css"/>
-  <link rel="stylesheet" href="core/esqueleto.css"/>
   <link rel="stylesheet" href="cadastro.css">
   <link rel="stylesheet" href="core/tema-cadastro.css"/>
   <!-- K1 fix: sigdoc-config.js já carregado no início do <head> — duplicado removido -->
