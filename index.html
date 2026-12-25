@@ -12,6 +12,7 @@
   <script src="sigdoc-session.js"></script>
   <script src="sigdoc-builder-utils.js"></script>
   <link rel="stylesheet" href="core/tokens.css"/>
+  <link rel="stylesheet" href="core/esqueleto.css"/>
   <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="core/tema-index.css"/>
   <link rel="stylesheet" href="core/icones.css">
@@ -413,10 +414,10 @@
               <span class="kpi-trend" id="kpi-tend-utilizadores" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-utilizadores">—</div>
+              <div class="kpi-num" id="total-utilizadores"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
               <div class="kpi-icon" style="background:rgba(18,65,161,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-utilizadores">&nbsp;</div>
+            <div class="kpi-sub" id="kpi-sub-utilizadores"><span class="sk" style="width:75%;height:10px"></span></div>
             <svg class="kpi-sparkline" id="kpi-graf-utilizadores" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
@@ -425,10 +426,10 @@
               <span class="kpi-trend" id="kpi-tend-activos" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-activos">—</div>
+              <div class="kpi-num" id="total-activos"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
               <div class="kpi-icon" style="background:rgba(5,150,105,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-activos">&nbsp;</div>
+            <div class="kpi-sub" id="kpi-sub-activos"><span class="sk" style="width:75%;height:10px"></span></div>
             <svg class="kpi-sparkline" id="kpi-graf-activos" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
@@ -437,10 +438,10 @@
               <span class="kpi-trend" id="kpi-tend-unidades" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-unidades">—</div>
+              <div class="kpi-num" id="total-unidades"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
               <div class="kpi-icon" style="background:rgba(245,158,11,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-unidades">&nbsp;</div>
+            <div class="kpi-sub" id="kpi-sub-unidades"><span class="sk" style="width:75%;height:10px"></span></div>
             <svg class="kpi-sparkline" id="kpi-graf-unidades" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
           <div class="kpi-card">
@@ -449,10 +450,10 @@
               <span class="kpi-trend" id="kpi-tend-funcionarios" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-funcionarios">—</div>
+              <div class="kpi-num" id="total-funcionarios"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
               <div class="kpi-icon" style="background:rgba(139,92,246,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-funcionarios">&nbsp;</div>
+            <div class="kpi-sub" id="kpi-sub-funcionarios"><span class="sk" style="width:75%;height:10px"></span></div>
             <svg class="kpi-sparkline" id="kpi-graf-funcionarios" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
         </div>
@@ -750,7 +751,7 @@
             <table class="tabela-modern">
               <thead><tr><th>Nome</th><th>E-mail</th><th>Roles</th><th>Estado</th><th>Último Acesso</th><th>Acções</th></tr></thead>
               <tbody id="corpo-tabela-utilizadores">
-                <tr><td colspan="6"><div class="vazio-estado"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p>A carregar...</p></div></td></tr>
+                <tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item"><td colspan="6"><span class="sk-sr">A carregar utilizadores…</span></td></tr>
               </tbody>
             </table>
           </div>

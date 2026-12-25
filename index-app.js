@@ -1178,11 +1178,15 @@ async function carregarIndicadores() {
     const media = uns.size ? Math.round(snapF.size / uns.size) : 0;
     _kpiTexto("kpi-sub-unidades", uns.size ? `com funcionários · média de ${media} por unidade` : "Sem funcionários registados");
   } catch(e) { console.error(e); }
+  // Fase 31: se algum número não pôde ser lido (ex.: sem permissão), o skeleton dá lugar a «—»
+  document.querySelectorAll(".kpi-card .kpi-num").forEach(el => { if (el.querySelector(".sk")) el.textContent = "—"; });
+  document.querySelectorAll(".kpi-card .kpi-sub").forEach(el => { if (el.querySelector(".sk")) el.innerHTML = "&nbsp;"; });
 }
 
 async function carregarUtilizadores() {
   const tb = document.getElementById("corpo-tabela-utilizadores");
-  tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><p>A carregar...</p></div></td></tr>`;
+  // Fase 31: skeleton com a forma das linhas, em vez de «A carregar...»
+  tb.innerHTML = `<tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:70%"></span><span class="sk" style="width:40%;height:10px"></span></td><td><span class="sk" style="width:80%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:70px"></span></td><td><span class="sk" style="width:90px;height:26px"></span></td></tr><tr class="sk-item"><td colspan="6"><span class="sk-sr">A carregar utilizadores…</span></td></tr>`;
   try {
     const snap = await lerColeccaoPartilhada("utilizadores");
     if(snap.empty){ tb.innerHTML=`<tr><td colspan="6"><div class="vazio-estado"><div class="icone"><i class=sgi-pessoas aria-hidden=true></i></div><p>Nenhum utilizador.</p></div></td></tr>`; return; }

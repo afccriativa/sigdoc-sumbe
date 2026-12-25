@@ -14,6 +14,7 @@
   <!-- Performance (Fase 28): o Lucide (cerca de 80 KB) carrega sem bloquear a página; quando chega, desenha os ícones já no ecrã -->
   <script async src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" integrity="sha384-o6FXhuZPtHyHq8dTDlMKcfaSO4T+4d3NeX02xDZNTUExIiFJyVhcp0IPJDY7WpIz" crossorigin="anonymous" onload="window.lucide&&lucide.createIcons()"></script>
   <link rel="stylesheet" href="core/tokens.css"/>
+  <link rel="stylesheet" href="core/esqueleto.css"/>
   <link rel="stylesheet" href="cadastro.css">
   <link rel="stylesheet" href="core/tema-cadastro.css"/>
   <!-- K1 fix: sigdoc-config.js já carregado no início do <head> — duplicado removido -->
@@ -103,7 +104,7 @@
         <div class="tabela-header-eyebrow">Base principal</div>
         <div class="tabela-header-titulo">Lista de Funcionários Cadastrados</div>
       </div>
-      <div class="tabela-contagem" id="contagem-resultado">A carregar...</div>
+      <div class="tabela-contagem" id="contagem-resultado"><span class="sk sk-inline" style="width:140px;height:10px"></span></div>
     </div>
     <div class="tabela-scroll">
       <table>
@@ -118,7 +119,7 @@
           </tr>
         </thead>
         <tbody id="corpo-tabela">
-          <tr><td colspan="6"><div class="vazio-tabela"><div class="icone"><i data-lucide="hourglass" style="width:40px;height:40px;stroke-width:1.5"></i></div><p>A carregar funcionários...</p></div></td></tr>
+          <tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:75%"></span><span class="sk" style="width:45%;height:10px"></span></td><td><span class="sk" style="width:70%"></span></td><td><span class="sk" style="width:65%"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:60px"></span></td><td><span class="sk" style="width:80px;height:26px"></span></td></tr><tr class="sk-item"><td colspan="6"><span class="sk-sr">A carregar funcionários…</span></td></tr>
         </tbody>
       </table>
     </div>

@@ -2022,6 +2022,7 @@ body { background: #F4F5F2; }
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
   <link rel="stylesheet" href="core/tokens.css"/>
+  <link rel="stylesheet" href="core/esqueleto.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -2621,7 +2622,7 @@ body { background: #F4F5F2; }
              aria-label="Filtrar documentos emitidos"
              oninput="filtrarGuiasEmitidas()"/>
       <div class="lista-guias-emitidas" id="lista-guias-emitidas">
-        <div class="arquivo-vazio">A carregar arquivo de documentos...</div>
+        <div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><span class="sk-sr">A carregar arquivo de documentos…</span>
       </div>
       <div class="arquivo-paginacao" id="arquivo-paginacao" role="navigation" aria-label="Paginação do arquivo">
         <span class="pag-info" id="pag-info" aria-live="polite"></span>
@@ -5291,7 +5292,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (!lista) return;
     if (unsubGuiasEmitidas) { unsubGuiasEmitidas(); unsubGuiasEmitidas = null; }
     // F1-F: classe arquivo-vazio-loading aplica animação pulse enquanto o onSnapshot não responde
-    lista.innerHTML = `<div class="arquivo-vazio arquivo-vazio-loading">${_icon("clock")} A carregar arquivo de documentos...</div>`;
+    // Fase 31: skeleton com a forma dos documentos
+    lista.innerHTML = `<div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><span class="sk-sr">A carregar arquivo de documentos…</span>`;
     unsubGuiasEmitidas = onSnapshot(
       collection(db, "documentos"),
       snap => {
