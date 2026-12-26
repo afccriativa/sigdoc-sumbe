@@ -91,3 +91,4 @@ Não as quebrar sem medir de novo.
 - Dashboard: barra de topo `#0B6E4F`, fundo `#E4EAE7`, cartões brancos com risca de 2 px no topo, cantos de 6 px (4 px em botões e etiquetas).
 - Cores dos números com significado: verde = documentos; vermelho `#A93226` só quando há pedidos à espera (classe `kpi-alerta`); o resto em carvão `#24343A`. Não introduzir cores decorativas.
 - Não usar Tailwind, Google Fonts nem Material Symbols: o desenho foi reproduzido com o CSS e as fontes do próprio site.
+- Fase 44: `core/executivo.css` leva o visual às páginas com menu (por agora Documentos, Cadastro e Aprovações). Liga-se em ÚLTIMO lugar no `<head>` e usa o prefixo `body.sigdoc-nav-ready` para ganhar às regras de cada página. O cabeçalho `.pag-cab` passa a faixa verde (`flex-shrink: 0`, senão encolhe dentro de `#sigdoc-page-content`). Para levar outra página ao visual: ligar o ficheiro e acrescentar as regras dela no fim.

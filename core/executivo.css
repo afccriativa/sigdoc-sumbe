@@ -1,0 +1,88 @@
+/* ══ SIGDOC-SUMBE · core/executivo.css — visual «Executivo» nas páginas com menu (Fase 44)
+   Carregado em ÚLTIMO lugar no <head>. Só cores, cantos e o cabeçalho; não muda funcionalidades.
+   Paleta: verde-marca #0B6E4F / #08543C · fundo #E4EAE7 · linhas #CFD9D4 · carvão #24343A
+   Prefixo body.sigdoc-nav-ready: ganha às regras próprias de cada página sem !important. ══ */
+
+body.sigdoc-nav-ready { background: #E4EAE7; }
+
+/* ── Cabeçalho da página: faixa verde, como a barra de topo do Dashboard ── */
+body.sigdoc-nav-ready .pag-cab {
+  max-width: none; width: 100%; margin: 0; box-sizing: border-box;
+  background: #0B6E4F; border-bottom: 1px solid #08543C;
+  padding: 16px 88px 16px 32px; min-height: 76px; flex-shrink: 0; height: auto;
+}
+body.sigdoc-nav-ready .pag-migalha { color: #CBECE0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; }
+body.sigdoc-nav-ready .pag-titulo { color: #fff; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.3px; margin-top: 2px; }
+body.sigdoc-nav-ready .pag-desc { color: #CBECE0; font-size: 13px; line-height: 18px; margin-top: 2px; }
+/* avatar do canto sobre a faixa verde */
+body.sigdoc-nav-ready #snav-conta.sgc-host { top: 18px; }
+body.sigdoc-nav-ready #snav-conta .sgc-btn { background: #08543C; color: #fff; border: 1px solid rgba(255,255,255,.3); }
+body.sigdoc-nav-ready #snav-conta .sgc-btn:hover, body.sigdoc-nav-ready #snav-conta .sgc-btn[aria-expanded="true"] { background: #fff; color: #08543C; box-shadow: none; }
+body.sigdoc-nav-ready #snav-conta .sgc-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* conteúdo começa abaixo da faixa com o espaço habitual */
+body.sigdoc-nav-ready .pag-cab + .layout, body.sigdoc-nav-ready .pag-cab + .conteudo, body.sigdoc-nav-ready .pag-cab ~ .conteudo { padding-top: 24px; }
+
+/* ── Botões principais: o mesmo verde da marca ── */
+body.sigdoc-nav-ready .btn-gerar, body.sigdoc-nav-ready .btn-novo, body.sigdoc-nav-ready .btn-aprovar,
+body.sigdoc-nav-ready .btn-concluir, body.sigdoc-nav-ready .btn-imprimir { border-radius: 4px; }
+body.sigdoc-nav-ready .btn-gerar, body.sigdoc-nav-ready .btn-novo:not(.btn-alerta), body.sigdoc-nav-ready .btn-aprovar, body.sigdoc-nav-ready .btn-concluir { background: #0B6E4F; }
+body.sigdoc-nav-ready .btn-gerar:hover:not(:disabled), body.sigdoc-nav-ready .btn-novo:not(.btn-alerta):hover, body.sigdoc-nav-ready .btn-aprovar:hover, body.sigdoc-nav-ready .btn-concluir:hover { background: #08543C; }
+
+/* ═════════ Documentos ═════════ */
+body.sigdoc-nav-ready .cartao { border-radius: 6px; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .cartao-cabecalho { background: #F3F6F4; }
+body.sigdoc-nav-ready .step-card--ativo { border-color: #0B6E4F !important; }
+body.sigdoc-nav-ready .step-card--ativo::before { background: #0B6E4F; }
+body.sigdoc-nav-ready .step-card--ativo .step-num { background: #0B6E4F; box-shadow: 0 0 0 3px rgba(11,110,79,.18); }
+body.sigdoc-nav-ready .step-card--ativo .cartao-cabecalho { background: #E1F4EC; }
+body.sigdoc-nav-ready .btn-submeter, body.sigdoc-nav-ready .btn-whatsapp, body.sigdoc-nav-ready .btn-arquivo-acao { border-radius: 4px; }
+body.sigdoc-nav-ready .arquivo-badge { border-radius: 4px; font-family: 'DM Mono', ui-monospace, monospace; }
+body.sigdoc-nav-ready .arquivo-filtro { border-radius: 4px; }
+body.sigdoc-nav-ready .arquivo-mais { border-radius: 6px; }
+
+/* ═════════ Cadastro ═════════ */
+/* números: carvão sóbrio (nenhum destes valores é um alerta) */
+body.sigdoc-nav-ready .kpi-card { background: #24343A; border: 0; border-radius: 6px; color: #fff; }
+body.sigdoc-nav-ready .kpi-card:hover { border: 0; filter: brightness(1.06); }
+body.sigdoc-nav-ready .kpi-card .kpi-icon { background: rgba(255,255,255,.08) !important; color: rgba(255,255,255,.75) !important; border-radius: 4px; }
+body.sigdoc-nav-ready .kpi-card .kpi-num { color: #fff; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -.5px; }
+body.sigdoc-nav-ready .kpi-card .kpi-lbl { color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+body.sigdoc-nav-ready .barra-acoes { border-radius: 6px; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .pesquisa-wrap, body.sigdoc-nav-ready .filtro-select, body.sigdoc-nav-ready .btn-novo, body.sigdoc-nav-ready .btn-alerta { border-radius: 4px; }
+body.sigdoc-nav-ready .tabela-card { border-radius: 6px; border-color: #CFD9D4; border-top: 2px solid #0B6E4F; }
+body.sigdoc-nav-ready .tabela-header-eyebrow { font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; }
+body.sigdoc-nav-ready .tabela-contagem { border-radius: 4px; background: #F3F6F4; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .tabela-card thead th { background: #F3F6F4; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; letter-spacing: .5px; color: #4A5953; }
+body.sigdoc-nav-ready .badge { border-radius: 4px; }
+
+/* ═════════ Aprovações ═════════ */
+body.sigdoc-nav-ready .abas-card, body.sigdoc-nav-ready .filtros-card, body.sigdoc-nav-ready .lista-card,
+body.sigdoc-nav-ready .placeholder, body.sigdoc-nav-ready .detalhe-card, body.sigdoc-nav-ready .preview-card,
+body.sigdoc-nav-ready .accao-card, body.sigdoc-nav-ready .sol-card { border-radius: 6px; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .preview-card { border-top: 2px solid #1F4E78; }
+body.sigdoc-nav-ready .accao-card { border-top: 2px solid #0B6E4F; }
+body.sigdoc-nav-ready .aba-btn.activa { color: #0B6E4F; border-bottom-color: #0B6E4F; background: #E1F4EC; }
+body.sigdoc-nav-ready .filtro-btn { border-radius: 4px; }
+body.sigdoc-nav-ready .filtro-btn.activo { border-color: #0B6E4F; background: #E1F4EC; color: #08543C; }
+body.sigdoc-nav-ready .filtro-btn.activo .filtro-conta { background: #0B6E4F; }
+body.sigdoc-nav-ready .filtro-conta { border-radius: 4px; font-family: 'DM Mono', ui-monospace, monospace; }
+body.sigdoc-nav-ready .item-badge { border-radius: 4px; }
+body.sigdoc-nav-ready .detalhe-head { background: #182024; }
+body.sigdoc-nav-ready .detalhe-head-meta { color: #9BAEA8; }
+body.sigdoc-nav-ready .dado-item, body.sigdoc-nav-ready .sol-dado, body.sigdoc-nav-ready .sol-motivo { border-radius: 4px; background: #F3F6F4; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .accao-titulo::before { background: #0B6E4F; }
+body.sigdoc-nav-ready .btn-rejeitar, body.sigdoc-nav-ready .btn-rejeitar-sol, body.sigdoc-nav-ready .btn-processar,
+body.sigdoc-nav-ready .btn-confirmar-rej, body.sigdoc-nav-ready .sol-rej-campo button { border-radius: 4px; }
+body.sigdoc-nav-ready .badge-pend { background: #fff; color: #9A4400; border: 0; border-radius: 4px; font-weight: 700; }
+body.sigdoc-nav-ready .apr-mais { border-radius: 6px; }
+
+@media (max-width: 768px) {
+  /* o botão do menu (canto superior esquerdo) e o avatar (direito) ficam sobre a faixa */
+  body.sigdoc-nav-ready .pag-cab { padding: 14px 68px 14px 68px; min-height: 72px; }
+  body.sigdoc-nav-ready .pag-titulo { font-size: 18px; line-height: 24px; }
+  body.sigdoc-nav-ready .pag-desc { display: none; }
+  body.sigdoc-nav-ready #snav-conta.sgc-host { top: 14px; }
+  body.sigdoc-nav-ready .pag-cab + .layout, body.sigdoc-nav-ready .pag-cab + .conteudo, body.sigdoc-nav-ready .pag-cab ~ .conteudo { padding-top: 16px; }
+}
+/* Documentos: painel de pré-visualização com os mesmos cantos */
+body.sigdoc-nav-ready .painel-preview { --r-xl: 6px; --border: #CFD9D4; }
