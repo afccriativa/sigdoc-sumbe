@@ -212,6 +212,37 @@ window.SIGDOC_NAV = (function () {
       #sigdoc-sidebar, #sigdoc-nav-toggle, #sigdoc-nav-overlay { display: none !important; }
       #sigdoc-page-content { margin-left: 0 !important; }
     }
+
+    /* ═══ Fase 43 — visual «Executivo»: menu carvão com tampa verde ═══
+       carvão #182024 · superfície #212C31 · linhas #2A373D · texto #E7EEEC / #9BAEA8
+       verde-marca #0B6E4F (activo) · tampa #08543C */
+    #sigdoc-sidebar { background: #182024; border-right: 1px solid #2A373D; }
+    .snav-brand { background: #08543C; border-bottom: 1px solid #2A373D; min-height: 64px; box-sizing: border-box; padding: 14px 56px 14px 16px; gap: 10px; }
+    .snav-brand-icon { width: 32px; height: 32px; border-radius: 4px; background: #fff; color: #08543C; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+    .snav-brand-nome { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+    .snav-brand-sub { font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; color: #CBECE0; }
+    .snav-collapse-wrap { position: absolute; top: 18px; right: 14px; padding: 0; z-index: 2; }
+    .snav-collapse-btn { width: 28px; height: 28px; border-radius: 4px; background: #0B6E4F; color: #fff; }
+    .snav-collapse-btn:hover { background: #fff; color: #08543C; }
+    .snav-body { padding: 16px 0 12px; }
+    .snav-grupo { margin-bottom: 0; padding-bottom: 12px; }
+    .snav-grupo + .snav-grupo { border-top: 1px solid #2A373D; padding-top: 8px; margin: 0 4px; }
+    .snav-grupo-label { font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .5px; color: #9BAEA8; padding: 8px 20px 6px; }
+    .snav-item { border-radius: 4px; min-height: 38px; margin: 2px 10px; padding: 0 10px; color: #9BAEA8; font-size: 13.5px; }
+    .snav-item:hover { background: #212C31; color: #E7EEEC; }
+    .snav-item.snav-activo { background: #0B6E4F; color: #fff; font-weight: 600; }
+    .snav-divider { background: #2A373D; }
+    .snav-badge { border-radius: 4px; }
+    #sigdoc-nav-toggle { background: #182024; border-color: #2A373D; border-radius: 6px; box-shadow: 0 4px 14px rgba(24,32,36,.35); }
+    #sigdoc-nav-overlay { background: rgba(24,32,36,.6); }
+    #sigdoc-sidebar.snav-colapsado .snav-brand { padding: 16px 0; justify-content: center; }
+    #sigdoc-sidebar.snav-colapsado .snav-collapse-wrap { position: static; display: flex; justify-content: center; padding: 10px 0 0; }
+    #sigdoc-sidebar.snav-colapsado .snav-item { margin: 2px 10px; }
+    #sigdoc-sidebar.snav-colapsado .snav-grupo + .snav-grupo { margin: 0 8px; }
+    @media (max-width: 768px) {
+      .snav-brand { padding: 14px 20px 14px 72px; }
+    }
+    .sgc-av { background: #0B6E4F; }
   `;
 
   /* ─────────────────────────────────────────
@@ -486,7 +517,7 @@ window.SIGDOC_NAV = (function () {
      Fase 41 — PAINEL DA CONTA (avatar), igual em todas as páginas
      Versão: «1.<n.º da fase publicada>». Subir em cada fase publicada.
   ───────────────────────────────────────── */
-  const VERSAO = '1.42';
+  const VERSAO = '1.43';
   const VERSAO_DATA = '26/12/2026';
   const AJUDA_WHATSAPP = '244953494800';   // suporte técnico do SIGDOC
 

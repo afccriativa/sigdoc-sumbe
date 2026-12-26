@@ -1160,6 +1160,7 @@ function _kpiDaFila(docs, nPedidosPortal, nParaAprovar) {
   // nParaAprovar = -1: este perfil não aprova, conta só os pedidos do Portal
   const aprova = nParaAprovar !== -1, a = aprova ? (nParaAprovar || 0) : 0, b = nPedidosPortal || 0;
   num("total-pedidos", a + b);
+  document.getElementById("kpi-card-pedidos")?.classList.toggle("kpi-alerta", a + b > 0);   // Fase 43: vermelho só quando há algo à espera
   _kpiTendencia("kpi-tend-pedidos", (a + b) ? "a tratar" : "", "trend-warn");
   _kpiTexto("kpi-sub-pedidos", !(a + b) ? "Nada à espera" : aprova ? `${a} para aprovar · ${b} do Portal` : `${b} do Portal`);
 }

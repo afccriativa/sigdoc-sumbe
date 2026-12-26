@@ -84,3 +84,10 @@ Não as quebrar sem medir de novo.
 - Não ler a colecção `documentos` inteira. O arquivo (documentos.html) e as Aprovações lêem em tempo real só os últimos 90 dias (`geradoEm >= corte`, `orderBy geradoEm desc`); os mais antigos vêm a pedido, 100 de cada vez («Ver mais antigos», `startAfter`).
 - Nas Aprovações, os pendentes são lidos todos (`estado == "pendente"`), sem limite de data: nenhum pode ficar de fora. Os totais de aprovados e rejeitados vêm de `getCountFromServer`.
 - Documentos antigos sem `geradoEm` não aparecem em consultas por data: o arquivo conta-os no fim e oferece «Carregar os sem data».
+
+## Visual «Executivo» (Fase 43)
+
+- Menu lateral (todas as páginas): carvão `#182024`, superfície `#212C31`, linhas `#2A373D`, texto `#E7EEEC` / `#9BAEA8`; tampa da marca `#08543C`; item activo `#0B6E4F`. As regras estão no fim do CSS de `sigdoc-nav.js` (bloco «Fase 43») e, para o Dashboard, em `core/tema-index.css`.
+- Dashboard: barra de topo `#0B6E4F`, fundo `#E4EAE7`, cartões brancos com risca de 2 px no topo, cantos de 6 px (4 px em botões e etiquetas).
+- Cores dos números com significado: verde = documentos; vermelho `#A93226` só quando há pedidos à espera (classe `kpi-alerta`); o resto em carvão `#24343A`. Não introduzir cores decorativas.
+- Não usar Tailwind, Google Fonts nem Material Symbols: o desenho foi reproduzido com o CSS e as fontes do próprio site.

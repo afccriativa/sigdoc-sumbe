@@ -44,9 +44,9 @@
   #ecrã-loading.cl-modo-painel{display:block;padding:0;text-align:left}
   #ecrã-loading.cl-modo-painel .cl-conteudo{display:none}
   #ecrã-loading.cl-modo-painel .cl-shell{display:flex;height:100%}
-  .cl-sb{width:248px;flex-shrink:0;background:#0B3B2C;display:flex;flex-direction:column}
-  .cl-sb-marca{display:flex;align-items:center;gap:12px;padding:22px 20px 18px}
-  .cl-sb-emb{width:36px;height:36px;border-radius:10px;background:#146C4E;flex-shrink:0}
+  .cl-sb{width:248px;flex-shrink:0;background:#182024;display:flex;flex-direction:column}
+  .cl-sb-marca{display:flex;align-items:center;gap:10px;padding:14px 16px;min-height:64px;box-sizing:border-box;background:#08543C;border-bottom:1px solid #2A373D}
+  .cl-sb-emb{width:32px;height:32px;border-radius:4px;background:#fff;flex-shrink:0}
   .cl-sb-nome{font-size:14px;font-weight:800;color:#fff;line-height:1.15}
   .cl-sb-nome span{display:block;font-size:12px;font-weight:500;color:#C4D6CE;margin-top:2px}
   .cl-sb-nav{padding:46px 12px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -55,7 +55,7 @@
   .cl-sb-item.activo{background:#16503D}
   .cl-sb-item i{width:16px;height:16px;border-radius:4px;flex-shrink:0}
   .cl-sb-item b{height:9px;border-radius:5px}
-  .cl-sb-pe{margin:0 16px 0 20px;padding:14px 0 18px;border-top:1px solid #16503D;display:flex;align-items:center;gap:10px}
+  .cl-sb-pe{display:none!important;margin:0 16px 0 20px;padding:14px 0 18px;border-top:1px solid #2A373D;display:flex;align-items:center;gap:10px}
   .cl-sb-pe i{width:36px;height:36px;border-radius:50%;flex-shrink:0}
   /* No fundo verde, as formas são claras e translúcidas */
   /* Fase 39: menu recolhido (mesma preferência das outras páginas) */
@@ -64,14 +64,15 @@
   html.sb-recolhido-pref .cl-sb-item{justify-content:center;padding:0}
   .cl-sb .skv{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 75%);background-size:200% 100%;animation:sk-brilho 1.3s ease-in-out infinite;display:block}
   .cl-main{flex:1;min-width:0;display:flex;flex-direction:column}
-  .cl-top{height:60px;flex-shrink:0;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(0,0,0,.04);display:flex;align-items:center;gap:16px;padding:0 24px}
-  .cl-top-busca{flex:0 1 441px;height:44px;border-radius:12px;border:1px solid #D5DAD3;background:#fff;display:flex;align-items:center;padding:0 14px;margin-left:160px}
+  .cl-top{height:64px;flex-shrink:0;background:#0B6E4F;box-shadow:none;border-bottom:1px solid #08543C;display:flex;align-items:center;gap:16px;padding:0 24px}
+  .cl-top-busca{flex:0 1 441px;height:36px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:#08543C;display:flex;align-items:center;padding:0 14px;margin-left:160px}
   .cl-top-dir{margin-left:auto;display:flex;align-items:center;gap:12px}
   .cl-redondo{width:40px;height:40px;border-radius:50%}
-  .cl-corpo{padding:28px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
-  .cl-bloco{background:#fff;border:1px solid #E3E6E1;border-radius:12px;padding:20px}
+  .cl-corpo{padding:24px;display:flex;flex-direction:column;gap:24px;overflow:hidden;background:#E4EAE7}
+  .cl-bloco{background:#fff;border:1px solid #CFD9D4;border-top:2px solid #0B6E4F;border-radius:6px;padding:20px}
   .cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .cl-kpi{background:#fff;border:1px solid #E3E6E1;border-radius:12px;padding:16px 20px;min-height:96px;display:flex;flex-direction:column;gap:10px}
+  .cl-kpi{background:#24343A;border:0;border-radius:6px;padding:16px 20px;min-height:110px;display:flex;flex-direction:column;gap:10px}
+  .cl-kpi .sk{background:rgba(255,255,255,.16)!important;animation:none}
   .cl-busca-movel,.cl-nav-movel{display:none}
   @media (max-width:768px){
     .cl-sb{display:none}
@@ -504,7 +505,8 @@
         <!-- KPIs -->
         <div class="kpi-grid" id="indicadores">
           <!-- Fase 38: «Documentos este mês» e «Pedidos pendentes» substituem «Utilizadores» e «Contas activas» -->
-          <a class="kpi-card kpi-link" href="documentos.html">
+          <a class="kpi-card kpi-link kpi-c-docs" href="documentos.html">
+            <svg class="kpi-deco" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
             <div class="kpi-top">
               <span class="kpi-label">Documentos este mês</span>
               <span class="kpi-trend" id="kpi-tend-docmes" hidden></span>
@@ -514,7 +516,8 @@
             </div>
             <div class="kpi-sub" id="kpi-sub-docmes"><span class="sk" style="width:75%;height:10px"></span></div>
           </a>
-          <a class="kpi-card kpi-link" href="aprovacao.html" id="kpi-card-pedidos">
+          <a class="kpi-card kpi-link kpi-c-pedidos" href="aprovacao.html" id="kpi-card-pedidos">
+            <svg class="kpi-deco" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8"/><rect x="1" y="3" width="22" height="5" rx="1"/><path d="M10 12h4"/></svg>
             <div class="kpi-top">
               <span class="kpi-label">Pedidos pendentes</span>
               <span class="kpi-trend" id="kpi-tend-pedidos" hidden></span>
@@ -524,7 +527,8 @@
             </div>
             <div class="kpi-sub" id="kpi-sub-pedidos"><span class="sk" style="width:75%;height:10px"></span></div>
           </a>
-          <div class="kpi-card">
+          <div class="kpi-card kpi-c-sobrio">
+            <svg class="kpi-deco" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/></svg>
             <div class="kpi-top">
               <span class="kpi-label">Unidades de saúde</span>
               <span class="kpi-trend" id="kpi-tend-unidades" hidden></span>
@@ -536,7 +540,8 @@
             <div class="kpi-sub" id="kpi-sub-unidades"><span class="sk" style="width:75%;height:10px"></span></div>
             <svg class="kpi-sparkline" id="kpi-graf-unidades" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card kpi-c-sobrio">
+            <svg class="kpi-deco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.7"/></svg>
             <div class="kpi-top">
               <span class="kpi-label">Funcionários</span>
               <span class="kpi-trend" id="kpi-tend-funcionarios" hidden></span>
