@@ -139,6 +139,24 @@ body.sigdoc-nav-ready .fu-accoes .btn.btn-pri:hover { background: #CBECE0; }
   body.sigdoc-nav-ready { background: #fff; }
 }
 
+/* ═════════ Fase 46 — Relatórios, Férias, Auditoria, Códigos ═════════ */
+/* botões dentro da faixa verde (Códigos e outras que tenham .btn no cabeçalho) */
+body.sigdoc-nav-ready .pag-cab .btn { background: #08543C; color: #fff; border-color: rgba(255,255,255,.3); border-radius: 4px; }
+body.sigdoc-nav-ready .pag-cab .btn:hover:not(:disabled) { background: #fff; color: #08543C; }
+body.sigdoc-nav-ready .pag-cab .btn.btn-pri { background: #fff; color: #08543C; border-color: #fff; }
+body.sigdoc-nav-ready .pag-cab .btn.btn-pri:hover:not(:disabled) { background: #CBECE0; }
+body.sigdoc-nav-ready .pag-cab .btn:disabled { opacity: .55; }
+body.sigdoc-nav-ready .pag-cab .btn:focus-visible { outline-color: #fff; }
+/* Férias: cartões e números com os cantos novos */
+body.sigdoc-nav-ready .card, body.sigdoc-nav-ready .modal-box { border-radius: 6px; }
+body.sigdoc-nav-ready .kpi-icon, body.sigdoc-nav-ready .ind-icone { border-radius: 4px; }
+
+@media (max-width: 768px) {
+  /* a faixa tem 68 px à esquerda para o botão do menu; os botões usam a largura toda */
+  body.sigdoc-nav-ready .pag-accoes { display: flex; flex-wrap: wrap; gap: 8px; width: calc(100% + 104px); flex: 0 0 auto; margin: 10px 0 0 -52px; }
+  body.sigdoc-nav-ready .pag-accoes .btn { flex: 1 1 calc(50% - 4px); justify-content: center; padding: 0 10px; font-size: 12px; min-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
 @media (max-width: 768px) {
   body.sigdoc-nav-ready .barra-topo { padding: 14px 68px 14px 68px !important; min-height: 72px; }
   body.sigdoc-nav-ready .titulo-painel .pag-titulo, body.sigdoc-nav-ready .page-titulo, body.sigdoc-nav-ready .fu-titulo { font-size: 18px !important; line-height: 24px !important; }
