@@ -78,3 +78,9 @@ Não as quebrar sem medir de novo.
 - A versão vive num só sítio: `VERSAO` e `VERSAO_DATA` em `sigdoc-nav.js`. Formato `1.<número da fase publicada>` (ex.: Fase 41 → `1.41`). Subir em cada fase publicada, junto com a data.
 - O painel da conta (avatar no canto superior direito) é um só componente, `SIGDOC_NAV.montarConta()`, usado por todas as páginas. As páginas com menu recebem-no automaticamente em `SIGDOC_NAV.mount()`; o Dashboard chama-o no seu topo (`preencherPainelConta` em `index-app.js`). Não criar painéis de conta paralelos.
 - «Pedir ajuda» abre o WhatsApp do suporte (`AJUDA_WHATSAPP` em `sigdoc-nav.js`) com a página e o utilizador já escritos.
+
+## Arquivo e Aprovações (Fase 42)
+
+- Não ler a colecção `documentos` inteira. O arquivo (documentos.html) e as Aprovações lêem em tempo real só os últimos 90 dias (`geradoEm >= corte`, `orderBy geradoEm desc`); os mais antigos vêm a pedido, 100 de cada vez («Ver mais antigos», `startAfter`).
+- Nas Aprovações, os pendentes são lidos todos (`estado == "pendente"`), sem limite de data: nenhum pode ficar de fora. Os totais de aprovados e rejeitados vêm de `getCountFromServer`.
+- Documentos antigos sem `geradoEm` não aparecem em consultas por data: o arquivo conta-os no fim e oferece «Carregar os sem data».

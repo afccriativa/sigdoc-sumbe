@@ -961,6 +961,14 @@ select {
   flex-wrap: wrap;
 }
 .arquivo-paginacao.visivel { display: flex; }
+/* Fase 42 — «Ver mais antigos» */
+.arquivo-mais { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding: 12px 14px; border: 1px dashed #CDD3CB; border-radius: 10px; background: #F9FAF8; }
+.arquivo-mais[hidden] { display: none; }
+.arquivo-mais-txt { font-size: 12.5px; color: #5B6660; line-height: 1.4; }
+.arquivo-mais-btn { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #D5DBD6; background: #fff; color: #17201B; font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; }
+.arquivo-mais-btn:hover { background: #F4F5F2; }
+.arquivo-mais-btn:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+.arquivo-mais-btn[disabled] { opacity: .7; cursor: progress; }
 
 .pag-navegacao { display: flex; align-items: center; gap: 6px; }
 
@@ -2641,6 +2649,11 @@ body { background: #F4F5F2; }
           </button>
         </div>
       </div>
+      <!-- Fase 42: o arquivo carrega os últimos 90 dias; os mais antigos vêm a pedido -->
+      <div class="arquivo-mais" id="arquivo-mais" hidden>
+        <span class="arquivo-mais-txt" id="arquivo-mais-txt" aria-live="polite"></span>
+        <button type="button" class="arquivo-mais-btn" id="arquivo-mais-btn" onclick="carregarArquivoAntigo()">Ver mais antigos</button>
+      </div>
     </div>
   </div>
 </div>
@@ -2664,7 +2677,7 @@ body { background: #F4F5F2; }
 // ── Segurança: sanitização e escape vêm do núcleo comum (core/utils.js) ──
 import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-  import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, setDoc, onSnapshot, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, setDoc, onSnapshot, serverTimestamp, query, where, orderBy, limit, startAfter, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
 
@@ -5158,7 +5171,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       return !termo || alvo.includes(termo);
     });
 
-    if (badge) badge.textContent = `${guiasEmitidasCache.length} documentos`;
+    if (badge) badge.textContent = `${guiasEmitidasCache.length} documentos` + (_arquivoFim ? "" : ` · últimos ${ARQUIVO_DIAS} dias` + (_arquivoAntigos.length ? " e mais antigos" : ""));   // Fase 42
 
     if (!docs.length) {
       lista.innerHTML = `<div class="arquivo-vazio">Nenhum documento encontrado para o filtro actual.</div>`;
@@ -5331,19 +5344,17 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     // F1-F: classe arquivo-vazio-loading aplica animação pulse enquanto o onSnapshot não responde
     // Fase 31: skeleton com a forma dos documentos
     lista.innerHTML = `<div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><div class="guia-emitida-item sk-item" aria-hidden="true"><div class="guia-emitida-main" style="flex:1"><span class="sk" style="width:62%"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk sk-inline" style="width:150px;height:28px;border-radius:8px"></span></div><span class="sk-sr">A carregar arquivo de documentos…</span>`;
+    // Fase 42: só os últimos 90 dias em tempo real (antes lia a colecção inteira em cada abertura)
+    _arquivoCorte = new Date(Date.now() - ARQUIVO_DIAS * 86400000);
     unsubGuiasEmitidas = onSnapshot(
-      collection(db, "documentos"),
+      query(collection(db, "documentos"), where("geradoEm", ">=", _arquivoCorte), orderBy("geradoEm", "desc")),
       snap => {
         // F3-C: Novos dados do Firestore → repor na 1ª página para não ficar desalinhado
         window._arquivoPaginaActual = 1;
-        guiasEmitidasCache = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => {
-            const ta = a.geradoEm?.toDate ? a.geradoEm.toDate() : new Date(0);
-            const tb = b.geradoEm?.toDate ? b.geradoEm.toDate() : new Date(0);
-            return tb - ta;
-          });
+        _arquivoRecentes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        _juntarArquivo();
         renderizarListaGuiasEmitidas();
+        _actualizarArquivoMais();
         // Fase 36: vindo do Dashboard (documentos.html#avisar=<id>) abre logo o aviso ao funcionário
         if (!window._avisoHashTratado && location.hash.startsWith("#avisar=")) {
           window._avisoHashTratado = true;
@@ -5367,10 +5378,91 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     );
   }
 
+  // ── Fase 42: arquivo em duas partes — recentes (tempo real) + antigos (a pedido, 100 de cada vez) ──
+  const ARQUIVO_DIAS = 90, ARQUIVO_LOTE = 100;
+  let _arquivoCorte = null, _arquivoRecentes = [], _arquivoAntigos = [], _arquivoCursor = null;
+  let _arquivoFim = false, _arquivoSemData = null, _arquivoSemDataCarregados = false;
+  function _tsArquivo(d) { return d.geradoEm?.toDate ? d.geradoEm.toDate().getTime() : 0; }
+  function _juntarArquivo() {
+    const vistos = new Set(), todos = [];
+    [..._arquivoRecentes, ..._arquivoAntigos].forEach(d => { if (!vistos.has(d.id)) { vistos.add(d.id); todos.push(d); } });
+    guiasEmitidasCache = todos.sort((a, b) => _tsArquivo(b) - _tsArquivo(a));
+  }
+  function _actualizarArquivoMais() {
+    const box = document.getElementById("arquivo-mais"), txt = document.getElementById("arquivo-mais-txt"), btn = document.getElementById("arquivo-mais-btn");
+    if (!box) return;
+    const termo = (document.getElementById("pesquisa-guia-emitida")?.value || "").trim();
+    const dataCorte = _arquivoCorte ? _arquivoCorte.toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }) : "";
+    box.hidden = false;
+    if (!_arquivoFim) {
+      txt.textContent = (_arquivoAntigos.length ? `Carregados os documentos até ${new Date(_tsArquivo(_arquivoAntigos[_arquivoAntigos.length - 1])).toLocaleDateString("pt-PT")}.` : `A mostrar os documentos desde ${dataCorte} (últimos ${ARQUIVO_DIAS} dias).`)
+        + (termo ? " A pesquisa só procura nos documentos carregados." : "");
+      btn.hidden = false; btn.textContent = "Ver mais antigos"; btn.onclick = () => carregarArquivoAntigo();
+    } else if (_arquivoSemData > 0 && !_arquivoSemDataCarregados) {
+      txt.textContent = `Já está tudo carregado, excepto ${_arquivoSemData} documento${_arquivoSemData === 1 ? "" : "s"} antigo${_arquivoSemData === 1 ? "" : "s"} sem data de emissão.`;
+      btn.hidden = false; btn.textContent = "Carregar os sem data"; btn.onclick = () => carregarArquivoSemData();
+    } else {
+      txt.textContent = "Todo o arquivo está carregado.";
+      btn.hidden = true;
+    }
+  }
+  window.carregarArquivoAntigo = async function () {
+    const btn = document.getElementById("arquivo-mais-btn");
+    if (!_arquivoCorte || _arquivoFim) return;
+    if (btn) { btn.disabled = true; btn.textContent = "A carregar…"; }
+    try {
+      const partes = [collection(db, "documentos"), where("geradoEm", "<", _arquivoCorte), orderBy("geradoEm", "desc")];
+      if (_arquivoCursor) partes.push(startAfter(_arquivoCursor));
+      partes.push(limit(ARQUIVO_LOTE));
+      const snap = await getDocs(query(...partes));
+      _arquivoAntigos = _arquivoAntigos.concat(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+      if (snap.docs.length) _arquivoCursor = snap.docs[snap.docs.length - 1];
+      if (snap.docs.length < ARQUIVO_LOTE) {
+        _arquivoFim = true;
+        // documentos muito antigos podem não ter «geradoEm»: as consultas por data não os apanham
+        try {
+          const [cTodos, cComData] = await Promise.all([
+            getCountFromServer(collection(db, "documentos")),
+            getCountFromServer(query(collection(db, "documentos"), where("geradoEm", ">", new Date(0))))
+          ]);
+          _arquivoSemData = Math.max(0, cTodos.data().count - cComData.data().count);
+        } catch (e) { console.warn("Contagem do arquivo:", e); _arquivoSemData = 0; }
+      }
+      _juntarArquivo();
+      renderizarListaGuiasEmitidas();
+    } catch (e) {
+      console.error("Arquivo antigo:", e);
+      mostrarNotificacao(_icon("alert") + " Não foi possível carregar os documentos mais antigos. Verifique a ligação e tente de novo.", "erro");
+    } finally {
+      if (btn) btn.disabled = false;
+      _actualizarArquivoMais();
+    }
+  };
+  window.carregarArquivoSemData = async function () {
+    const btn = document.getElementById("arquivo-mais-btn");
+    if (btn) { btn.disabled = true; btn.textContent = "A carregar…"; }
+    try {
+      // não há forma de pedir só «os que não têm o campo»: lê-se a colecção uma vez
+      const snap = await getDocs(collection(db, "documentos"));
+      const sem = snap.docs.filter(d => !d.data().geradoEm).map(d => ({ id: d.id, ...d.data() }));
+      _arquivoAntigos = _arquivoAntigos.concat(sem);
+      _arquivoSemDataCarregados = true;
+      _juntarArquivo();
+      renderizarListaGuiasEmitidas();
+    } catch (e) {
+      console.error("Arquivo sem data:", e);
+      mostrarNotificacao(_icon("alert") + " Não foi possível carregar esses documentos.", "erro");
+    } finally {
+      if (btn) btn.disabled = false;
+      _actualizarArquivoMais();
+    }
+  };
+
   window.filtrarGuiasEmitidas = function() {
     // F3-C: Pesquisa nova → voltar sempre à 1ª página para não ficar numa página vazia
     window._arquivoPaginaActual = 1;
     renderizarListaGuiasEmitidas();
+    _actualizarArquivoMais();   // Fase 42: avisa que a pesquisa só abrange o que está carregado
   };
 
   window.abrirGuiaEmitida = function(id) {

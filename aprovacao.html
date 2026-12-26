@@ -372,7 +372,14 @@
       .placeholder{min-height:200px}
     }
     @media(max-width:768px){.pag-cab{padding:72px 16px 4px}}
-  </style>
+  
+/* Fase 42 — «Ver mais antigos» nos aprovados e rejeitados */
+.apr-mais { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin: 10px; padding: 12px 14px; border: 1px dashed #CDD3CB; border-radius: 10px; background: #F9FAF8; font-size: 12.5px; color: #5B6660; line-height: 1.4; }
+.apr-mais-btn { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #D5DBD6; background: #fff; color: #17201B; font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; }
+.apr-mais-btn:hover { background: #F4F5F2; }
+.apr-mais-btn:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+.apr-mais-btn[disabled] { opacity: .7; cursor: progress; }
+</style>
   <link rel="stylesheet" href="core/icones.css">
 </head>
 <body>
@@ -550,7 +557,8 @@
 import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
   import { getFirestore, collection, addDoc, query, orderBy, where,
-           onSnapshot, getDocs, doc, updateDoc, getDoc, serverTimestamp }
+           onSnapshot, getDocs, doc, updateDoc, getDoc, serverTimestamp,
+           limit, startAfter, getCountFromServer }
     from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   import { app, auth, db } from "./core/firebase.js";
@@ -735,20 +743,69 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
           subscreverDocumentos();
   });
 
-  function subscreverDocumentos(){
-    const q=query(collection(db,"documentos"),orderBy("geradoEm","desc"));
-    onSnapshot(q,snap=>{
-      todosDocumentos=snap.docs.map(d=>({id:d.id,...d.data()}));
-      actualizarContadores();
-      renderizarLista();
-      if(docSel){const u=todosDocumentos.find(d=>d.id===docSel.id);if(u)selDoc(u);}
-    });
+  // Fase 42: já não se lê a colecção inteira. Três partes:
+  //  · pendentes — todos, em tempo real (nunca podem ficar de fora)
+  //  · últimos 90 dias — em tempo real
+  //  · mais antigos — a pedido, 100 de cada vez («Ver mais antigos»)
+  //  Os totais de aprovados e rejeitados vêm de contagens no servidor.
+  const APR_DIAS=90, APR_LOTE=100;
+  let _aprPend=[],_aprRec=[],_aprAnt=[],_aprCursor=null,_aprFim=false,_aprCorte=null,_aprTotais=null,_aprTimerContar=null;
+  function _aprTs(d){return d.geradoEm?.toDate?d.geradoEm.toDate().getTime():0;}
+  function _aprJuntar(){
+    const porId=new Map();
+    // ordem de prioridade: o estado mais recente vem das consultas em tempo real
+    [..._aprAnt,..._aprRec,..._aprPend].forEach(d=>porId.set(d.id,d));
+    todosDocumentos=[...porId.values()].sort((a,b)=>_aprTs(b)-_aprTs(a));
+    actualizarContadores();
+    renderizarLista();
+    if(docSel){const u=todosDocumentos.find(d=>d.id===docSel.id);if(u)selDoc(u);}
   }
+  function _aprContar(){
+    clearTimeout(_aprTimerContar);
+    _aprTimerContar=setTimeout(async()=>{
+      try{
+        const [a,r]=await Promise.all([
+          getCountFromServer(query(collection(db,"documentos"),where("estado","==","aprovado"))),
+          getCountFromServer(query(collection(db,"documentos"),where("estado","==","rejeitado")))
+        ]);
+        _aprTotais={aprovado:a.data().count,rejeitado:r.data().count};
+        actualizarContadores(); renderizarLista();
+      }catch(e){console.warn("Contagens:",e);}
+    },400);
+  }
+  function subscreverDocumentos(){
+    _aprCorte=new Date(Date.now()-APR_DIAS*86400000);
+    onSnapshot(query(collection(db,"documentos"),where("estado","==","pendente")),snap=>{
+      _aprPend=snap.docs.map(d=>({id:d.id,...d.data()}));
+      _aprJuntar(); _aprContar();
+    },e=>console.error("Pendentes:",e));
+    onSnapshot(query(collection(db,"documentos"),where("geradoEm",">=",_aprCorte),orderBy("geradoEm","desc")),snap=>{
+      _aprRec=snap.docs.map(d=>({id:d.id,...d.data()}));
+      // um documento que estava pendente e foi decidido: actualizar a cópia antiga, se existir
+      _aprAnt=_aprAnt.filter(d=>!_aprRec.some(x=>x.id===d.id));
+      _aprJuntar();
+    },e=>console.error("Documentos recentes:",e));
+  }
+  window.carregarAprovacoesAntigas=async function(btn){
+    if(_aprFim||!_aprCorte)return;
+    if(btn){btn.disabled=true;btn.textContent="A carregar…";}
+    try{
+      const partes=[collection(db,"documentos"),where("geradoEm","<",_aprCorte),orderBy("geradoEm","desc")];
+      if(_aprCursor)partes.push(startAfter(_aprCursor));
+      partes.push(limit(APR_LOTE));
+      const snap=await getDocs(query(...partes));
+      _aprAnt=_aprAnt.concat(snap.docs.map(d=>({id:d.id,...d.data()})));
+      if(snap.docs.length)_aprCursor=snap.docs[snap.docs.length-1];
+      if(snap.docs.length<APR_LOTE)_aprFim=true;
+      _aprJuntar();
+    }catch(e){console.error(e);notif("Não foi possível carregar os documentos mais antigos.","err");if(btn){btn.disabled=false;btn.textContent="Ver mais antigos";}}
+  };
 
   function actualizarContadores(){
     const pend=todosDocumentos.filter(d=>d.estado==="pendente").length;
-    const aprov=todosDocumentos.filter(d=>d.estado==="aprovado").length;
-    const rej=todosDocumentos.filter(d=>d.estado==="rejeitado").length;
+    // Fase 42: totais do servidor (a lista só tem os documentos carregados)
+    const aprov=_aprTotais?_aprTotais.aprovado:todosDocumentos.filter(d=>d.estado==="aprovado").length;
+    const rej=_aprTotais?_aprTotais.rejeitado:todosDocumentos.filter(d=>d.estado==="rejeitado").length;
     document.getElementById("conta-pendente").textContent=pend;
     document.getElementById("conta-aprovado").textContent=aprov;
     document.getElementById("conta-rejeitado").textContent=rej;
@@ -768,10 +825,19 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
   function renderizarLista(){
     const lista=document.getElementById("lista-documentos");
     const filtrados=todosDocumentos.filter(d=>d.estado===filtroActual);
+    // Fase 42: nos aprovados e rejeitados, avisar o que está carregado e oferecer os mais antigos
+    let rodape="";
+    if(filtroActual!=="pendente"&&_aprCorte){
+      const total=_aprTotais?_aprTotais[filtroActual]:null;
+      const faltam=total!=null?Math.max(0,total-filtrados.length):null;
+      if(!_aprFim&&faltam!==0){
+        rodape=`<div class="apr-mais"><span>${faltam?`A mostrar ${filtrados.length} de ${total}. `:""}Carregados os últimos ${APR_DIAS} dias${_aprAnt.length?" e alguns mais antigos":""}.</span><button type="button" class="apr-mais-btn" onclick="carregarAprovacoesAntigas(this)">Ver mais antigos</button></div>`;
+      }
+    }
     if(filtrados.length===0){
       const msgs={pendente:"Nenhum documento pendente",aprovado:"Nenhum documento aprovado",rejeitado:"Nenhum documento rejeitado"};
       const icons={pendente:"",aprovado:"",rejeitado:""};
-      lista.innerHTML=`<div class="vazio-lista"><div class="icone">${icons[filtroActual]}</div><p>${msgs[filtroActual]}</p></div>`;
+      lista.innerHTML=`<div class="vazio-lista"><div class="icone">${icons[filtroActual]}</div><p>${msgs[filtroActual]}</p></div>`+rodape;
       return;
     }
     window._docs={};
@@ -788,7 +854,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
         <div class="item-meta">Por: ${escA(d.geradoPorEmail||"—")}</div>
         <span class="item-badge ${bCls}">${bTxt}</span>
       </div>`;
-    }).join("");
+    }).join("")+rodape;   // Fase 42
   }
 
   window.selDoc=function(d){
