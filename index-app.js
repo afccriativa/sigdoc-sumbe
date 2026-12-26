@@ -624,11 +624,11 @@ async function mostrarPainel(u, d) {
 
   // Mostrar/ocultar secções conforme perfil
   if (p==="admin") {
-    carregarUtilizadores(); carregarSessoes(); carregarSessoesActivas(); carregarIndicadores();
+    carregarUtilizadores(); carregarSessoes(); carregarSessoesActivas(); carregarIndicadores(); carregarFilaAtencao(p);
   } else if (p==="chefe"||p==="director") {
-    carregarSessoes(); carregarIndicadores();
+    carregarSessoes(); carregarIndicadores(); carregarFilaAtencao(p);
   } else if (p==="tecnico") {
-    carregarIndicadores(); // sessoes: só gestão tem acesso
+    carregarIndicadores(); carregarFilaAtencao(p); // sessoes: só gestão tem acesso
     // Esconder secção Acessos Recentes — tecnico não tem permissão na colecção sessoes
     const secSessoes = document.getElementById("secção-sessoes-mini");
     const secSessoesWrap = secSessoes?.closest(".sessoes-rodape-secção");
@@ -1535,6 +1535,206 @@ function mostrarNotif(msg, tipo="sucesso", accao=null) {
   if (_toastTimer) clearTimeout(_toastTimer);
   _toastTimer = setTimeout(fecharToast, accao ? (accao.timeout || 7000) : 4500);
 }
+// ══════════════════════════════════════════════════════════
+//  Fase 36 — «Precisa da sua atenção» e «Documentos recentes»
+//  Leituras únicas ao abrir (sem escuta contínua) para poupar o plano Spark.
+//  «Por levantar»: documentos dos últimos 90 dias, nem pendentes nem rejeitados, sem «levantamento».
+// ══════════════════════════════════════════════════════════
+const _FILA_DIAS = 90;
+const _FILA_TIPOS = { "guia-medica": "Guia médica", "guia-ferias": "Guia de férias", "declaracao-servico": "Declaração de adiantamento", "oficio": "Ofício" };
+const _FILA_IC = {
+  aprov:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>',
+  pedido:   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/></svg>',
+  levantar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>',
+  ferias:   '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+  contas:   '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+  ok:       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+const _FILA_CAT = { aprov: "Aprovações", pedido: "Pedidos", levantar: "Por levantar", ferias: "Férias", contas: "Contas" };
+let _filaItens = [], _filaFiltro = "tudo", _filaTodos = false, _filaPerfil = null, _filaFalhas = 0;
+
+function _filaData(v) { try { return v?.toDate ? v.toDate() : (v instanceof Date ? v : (v ? new Date(v) : null)); } catch (_) { return null; } }
+function _filaHa(d) {
+  if (!d) return "";
+  const s = (Date.now() - d.getTime()) / 1000;
+  if (s < 3600) return "há " + Math.max(1, Math.round(s / 60)) + " min";
+  if (s < 86400) { const h = Math.round(s / 3600); return "há " + h + (h === 1 ? " hora" : " horas"); }
+  const dias = Math.floor(s / 86400);
+  if (dias === 1) return "ontem";
+  if (dias < 31) return "há " + dias + " dias";
+  const m = Math.round(dias / 30); return "há " + m + (m === 1 ? " mês" : " meses");
+}
+function _filaRef(d) { return (d.numGuia && d.anoGuia) ? d.numGuia + "/" + d.anoGuia : ""; }
+function _filaDataCurta(d) {
+  if (!d) return "—";
+  const mes = d.toLocaleDateString("pt-PT", { month: "short" }).replace(".", "");
+  return d.getDate() + " " + mes.charAt(0).toUpperCase() + mes.slice(1) + " " + d.getFullYear();
+}
+function _filaHoje() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+async function carregarFilaAtencao(perfil) {
+  const sec = document.getElementById("fila-atencao"), secDocs = document.getElementById("docs-recentes");
+  if (!sec || !secDocs) return;
+  _filaPerfil = perfil;
+  sec.hidden = false; secDocs.hidden = false;
+  const podeAprovar = ["admin", "director", "chefe"].includes(perfil);
+  const desde = new Date(Date.now() - _FILA_DIAS * 86400000);
+  const [rPend, rSols, rDocs, rCods] = await Promise.allSettled([
+    podeAprovar ? getDocs(query(collection(db, "documentos"), where("estado", "==", "pendente"))) : Promise.resolve(null),
+    getDocs(query(collection(db, "solicitacoes"), where("estado", "==", "nova"))),
+    getDocs(query(collection(db, "documentos"), where("geradoEm", ">=", desde))),
+    perfil === "admin" ? getDocs(query(collection(db, "codigos_activacao"), where("usado", "==", false))) : Promise.resolve(null)
+  ]);
+  const itens = [];
+  _filaFalhas = [rPend, rSols, rDocs, rCods].filter(r => r.status === "rejected").length;
+  [rPend, rSols, rDocs, rCods].forEach(r => { if (r.status === "rejected") console.warn("Fila de atenção:", r.reason); });
+
+  if (rPend.status === "fulfilled" && rPend.value) rPend.value.docs.forEach(s => {
+    const d = s.data(), quando = _filaData(d.geradoEm);
+    itens.push({ cat: "aprov", id: s.id, ordem: quando ? quando.getTime() : 0,
+      titulo: (_FILA_TIPOS[d.tipo] || "Documento") + (_filaRef(d) ? " " + _filaRef(d) : "") + " para aprovar",
+      meta: [d.funcionarioNome, _filaHa(quando)].filter(Boolean).join(" · "),
+      chip: ["Pendente", "aviso"], accoes: [{ txt: "Rever", href: "aprovacao.html", prim: true }] });
+  });
+  if (rSols.status === "fulfilled") rSols.value.docs.forEach(s => {
+    const d = s.data(), quando = _filaData(d.criadaEm);
+    const tipo = _FILA_TIPOS[d.tipo || d.tipoDocumento] || (d.tipo || "documento");
+    itens.push({ cat: "pedido", id: s.id, ordem: quando ? quando.getTime() : 0,
+      titulo: "Pedido de " + tipo.charAt(0).toLowerCase() + tipo.slice(1) + " (Portal)",
+      meta: [d.funcionarioNome || d.funcionarioEmail, _filaHa(quando)].filter(Boolean).join(" · "),
+      chip: ["Pedido", "info"], accoes: [{ txt: "Gerar documento", href: "aprovacao.html", prim: !podeAprovar }] });
+  });
+  let docsRecentes = [];
+  if (rDocs.status === "fulfilled") {
+    docsRecentes = rDocs.value.docs.map(s => ({ id: s.id, ...s.data() }));
+    const hoje = _filaHoje(), daqui7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    docsRecentes.forEach(d => {
+      const quando = _filaData(d.geradoEm);
+      if (_FILA_TIPOS[d.tipo] && d.estado !== "rejeitado" && d.estado !== "pendente" && !d.levantamento) {
+        itens.push({ cat: "levantar", id: d.id, ordem: quando ? quando.getTime() : 0,
+          titulo: (_FILA_TIPOS[d.tipo]) + (_filaRef(d) ? " " + _filaRef(d) : "") + " por levantar",
+          meta: [d.funcionarioNome, "emitido " + _filaHa(quando)].filter(Boolean).join(" · "),
+          chip: d.aviso ? ["Avisado", "info"] : ["Por avisar", "aviso"],
+          accoes: [ ...(d.aviso ? [] : [{ txt: "Avisar", href: "documentos.html#avisar=" + encodeURIComponent(d.id) }]), { txt: "Levantado", levantar: d.id, prim: !!d.aviso } ] });
+      }
+      if (d.tipo === "guia-ferias" && d.estado !== "rejeitado" && d.dataInicio && d.dataInicio >= hoje && d.dataInicio <= daqui7) {
+        const ini = new Date(d.dataInicio + "T12:00:00");
+        const dia = ini.toLocaleDateString("pt-PT", { weekday: "long" });
+        const mes = ini.toLocaleDateString("pt-PT", { month: "short" }).replace(".", "");
+        itens.push({ cat: "ferias", id: d.id + "-f", ordem: ini.getTime(),
+          titulo: "Férias começam " + (d.dataInicio === hoje ? "hoje" : dia + " (" + ini.getDate() + " " + mes.charAt(0).toUpperCase() + mes.slice(1) + ")"),
+          meta: [d.funcionarioNome, d.numDias ? d.numDias + " dias úteis" : ""].filter(Boolean).join(" · "),
+          chip: ["Esta semana", "ok"], accoes: [] });
+      }
+    });
+  }
+  if (rCods.status === "fulfilled" && rCods.value && rCods.value.size) {
+    const n = rCods.value.size;
+    itens.push({ cat: "contas", id: "contas", ordem: 0,
+      titulo: n + (n === 1 ? " conta do Portal por activar" : " contas do Portal por activar"),
+      meta: "Códigos entregues que ainda não foram usados",
+      chip: null, accoes: [{ txt: "Ver códigos", href: "codigos-activacao.html" }] });
+  }
+  // Ordem: aprovações e pedidos (mais antigos primeiro), por levantar (mais antigos primeiro), férias (mais próximas), contas
+  const pos = { aprov: 0, pedido: 1, levantar: 2, ferias: 3, contas: 4 };
+  itens.sort((a, b) => (pos[a.cat] - pos[b.cat]) || (a.cat === "ferias" ? a.ordem - b.ordem : a.ordem - b.ordem));
+  _filaItens = itens;
+  if (!itens.some(i => i.cat === _filaFiltro)) _filaFiltro = "tudo";
+  desenharFilaAtencao(_filaFalhas === 4);
+  desenharDocsRecentes(docsRecentes, rDocs.status === "rejected");
+}
+
+function desenharFilaAtencao(tudoFalhou) {
+  const lista = document.getElementById("fila-lista"), tabs = document.getElementById("fila-tabs"), pe = document.getElementById("fila-pe");
+  if (!lista) return;
+  if (tudoFalhou) {
+    tabs.innerHTML = ""; pe.hidden = true;
+    lista.innerHTML = `<li class="fila-estado fila-erro"><p>Não foi possível carregar esta lista. O resto do Dashboard continua a funcionar.</p><button type="button" class="btn-sec" onclick="recarregarFila()">Tentar de novo</button></li>`;
+    return;
+  }
+  const cont = {}; _filaItens.forEach(i => cont[i.cat] = (cont[i.cat] || 0) + 1);
+  const cats = Object.keys(_FILA_CAT).filter(c => cont[c]);
+  tabs.innerHTML = _filaItens.length ? [["tudo", "Tudo", _filaItens.length], ...cats.map(c => [c, _FILA_CAT[c], cont[c]])].map(([c, t, n]) =>
+    `<button type="button" class="fila-tab" data-cat="${c}" aria-pressed="${_filaFiltro === c}">${t}<span>${n}</span></button>`).join("") : "";
+  tabs.querySelectorAll(".fila-tab").forEach(b => b.addEventListener("click", () => { _filaFiltro = b.dataset.cat; _filaTodos = false; desenharFilaAtencao(); }));
+
+  const vis = _filaItens.filter(i => _filaFiltro === "tudo" || i.cat === _filaFiltro);
+  if (!vis.length) {
+    lista.innerHTML = `<li class="fila-estado"><span class="fila-ok">${_FILA_IC.ok}</span><p class="fila-estado-tit">Está tudo em dia. Não há nada à espera de si.</p><a class="bloco-link" href="documentos.html">Ver documentos</a></li>`;
+  } else {
+    const mostrar = _filaTodos ? vis : vis.slice(0, 8);
+    lista.innerHTML = mostrar.map(i => `
+      <li class="fila-linha" data-id="${escaparHtml(i.id)}">
+        <span class="fila-ic">${_FILA_IC[i.cat]}</span>
+        <div class="fila-txt">
+          <div class="fila-tit">${escaparHtml(i.titulo)}</div>
+          <div class="fila-meta">${escaparHtml(i.meta)}</div>
+        </div>
+        <div class="fila-dir">
+          ${i.chip ? `<span class="chip chip-${i.chip[1]}">${escaparHtml(i.chip[0])}</span>` : ""}
+          ${i.accoes.map(a => a.href
+            ? `<a class="${a.prim ? "btn-prim" : "btn-sec"}" href="${a.href}">${escaparHtml(a.txt)}</a>`
+            : `<button type="button" class="${a.prim ? "btn-prim" : "btn-sec"}" data-levantar="${escaparHtml(a.levantar)}">${escaparHtml(a.txt)}</button>`).join("")}
+        </div>
+      </li>`).join("");
+    lista.querySelectorAll("[data-levantar]").forEach(b => b.addEventListener("click", () => marcarLevantado(b.dataset.levantar, b)));
+  }
+  const resto = vis.length - (_filaTodos ? vis.length : Math.min(vis.length, 8));
+  let peHtml = resto > 0 ? `<button type="button" class="bloco-link" id="fila-ver-mais">Ver mais ${resto}</button>` : "";
+  if (_filaFalhas) peHtml += `<span class="fila-aviso-parcial">Parte da lista não carregou. <button type="button" class="bloco-link" onclick="recarregarFila()">Tentar de novo</button></span>`;
+  pe.innerHTML = peHtml; pe.hidden = !peHtml;
+  document.getElementById("fila-ver-mais")?.addEventListener("click", () => { _filaTodos = true; desenharFilaAtencao(); });
+}
+
+async function marcarLevantado(docId, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "A guardar…"; }
+  try {
+    await updateDoc(doc(db, "documentos", docId), {
+      levantamento: { em: serverTimestamp(), por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null }
+    });
+    const item = _filaItens.find(i => i.id === docId);
+    _filaItens = _filaItens.filter(i => i.id !== docId);
+    desenharFilaAtencao();
+    mostrarNotif("Levantado: " + (item ? item.titulo.replace(/ por levantar$/, "") : "documento") + ".", "sucesso", {
+      label: "Desfazer", timeout: 7000,
+      fn: async () => {
+        try { await updateDoc(doc(db, "documentos", docId), { levantamento: null }); } catch (e) { console.error(e); }
+        carregarFilaAtencao(_filaPerfil);
+      }
+    });
+    const linha = document.querySelector(`#docs-rec-corpo tr[data-id="${CSS.escape(docId)}"] .chip`);
+    if (linha) { linha.className = "chip chip-ok"; linha.textContent = "Levantado"; }
+  } catch (e) {
+    console.error("Levantamento:", e);
+    if (btn) { btn.disabled = false; btn.textContent = "Levantado"; }
+    mostrarNotif("Não foi possível marcar como levantado (sem permissão ou sem ligação).", "erro");
+  }
+}
+
+function desenharDocsRecentes(docs, falhou) {
+  const corpo = document.getElementById("docs-rec-corpo");
+  if (!corpo) return;
+  if (falhou) { corpo.innerHTML = `<tr><td colspan="5" class="docs-rec-estado">Não foi possível carregar os documentos. <button type="button" class="bloco-link" onclick="recarregarFila()">Tentar de novo</button></td></tr>`; return; }
+  const ult = docs.slice().sort((a, b) => (_filaData(b.geradoEm)?.getTime() || 0) - (_filaData(a.geradoEm)?.getTime() || 0)).slice(0, 6);
+  if (!ult.length) { corpo.innerHTML = `<tr><td colspan="5" class="docs-rec-estado">Ainda não há documentos nos últimos ${_FILA_DIAS} dias. <a class="bloco-link" href="documentos.html">Gerar documento</a></td></tr>`; return; }
+  corpo.innerHTML = ult.map(d => {
+    let chip = ["Por levantar", "info"];
+    if (d.estado === "rejeitado") chip = ["Rejeitado", "erro"];
+    else if (d.estado === "pendente") chip = ["Pendente", "aviso"];
+    else if (d.levantamento) chip = ["Levantado", "ok"];
+    else if (!_FILA_TIPOS[d.tipo]) chip = ["Emitido", "ok"];
+    return `<tr data-id="${escaparHtml(d.id)}">
+      <td class="mono">${escaparHtml(_filaRef(d) || "—")}</td>
+      <td>${escaparHtml(_FILA_TIPOS[d.tipo] || d.tipo || "Documento")}</td>
+      <td>${escaparHtml(d.funcionarioNome || "—")}${d.paraFilho && d.beneficiarioNome ? `<span class="docs-rec-sub">para ${escaparHtml(d.beneficiarioNome)}</span>` : ""}</td>
+      <td class="docs-rec-data">${escaparHtml(_filaDataCurta(_filaData(d.geradoEm)))}</td>
+      <td><span class="chip chip-${chip[1]}">${chip[0]}</span></td>
+    </tr>`;
+  }).join("");
+}
+window.carregarFilaAtencao = carregarFilaAtencao;
+window.recarregarFila = () => carregarFilaAtencao(_filaPerfil);
+
 // ══════════════════════════════════════════════════════════
 //  Fase 35 — botão «Novo» (barra de topo)
 // ══════════════════════════════════════════════════════════

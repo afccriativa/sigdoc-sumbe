@@ -64,6 +64,7 @@
   .cl-top-dir{margin-left:auto;display:flex;align-items:center;gap:12px}
   .cl-redondo{width:40px;height:40px;border-radius:50%}
   .cl-corpo{padding:28px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
+  .cl-bloco{background:#fff;border:1px solid #E3E6E1;border-radius:12px;padding:20px}
   .cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .cl-kpi{background:#fff;border:1px solid #E3E6E1;border-radius:12px;padding:16px 20px;min-height:96px;display:flex;flex-direction:column;gap:10px}
   .cl-busca-movel,.cl-nav-movel{display:none}
@@ -110,6 +111,7 @@
         <div class="cl-top-dir"><span class="sk cl-redondo"></span><span class="sk cl-redondo"></span><span class="sk cl-top-largo" style="width:88px;height:40px;border-radius:8px;margin:0"></span></div>
       </div>
       <div class="cl-corpo">
+        <div class="cl-bloco"><span class="sk" style="width:180px;height:14px;margin:0 0 18px"></span><span class="sk" style="width:92%;height:12px"></span><span class="sk" style="width:70%;height:10px;margin-bottom:18px"></span><span class="sk" style="width:88%;height:12px"></span><span class="sk" style="width:60%;height:10px;margin-bottom:18px"></span><span class="sk" style="width:90%;height:12px"></span><span class="sk" style="width:66%;height:10px"></span></div>
         <div class="cl-busca-movel"><span class="sk" style="width:70%;height:10px;margin:0"></span></div>
         <div class="cl-kpis">
           <div class="cl-kpi"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:56px;height:26px"></span><span class="sk" style="width:80%;height:9px"></span></div>
@@ -545,6 +547,30 @@
         </div>
 
         <!-- Banner Portal -->
+
+        <!-- Fase 36: «Precisa da sua atenção» — o que espera por este utilizador hoje -->
+        <section class="fila" id="fila-atencao" aria-labelledby="fila-titulo" hidden>
+          <div class="fila-cab">
+            <h2 class="bloco-titulo" id="fila-titulo">Precisa da sua atenção</h2>
+            <div class="fila-tabs" id="fila-tabs" role="group" aria-label="Filtrar a lista"></div>
+          </div>
+          <ul class="fila-lista" id="fila-lista"><li class="fila-linha sk-item" aria-hidden="true"><span class="sk fila-ic-sk"></span><div class="fila-txt"><span class="sk" style="width:55%;height:12px"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk" style="width:84px;height:30px;border-radius:8px;margin:0"></span></li><li class="fila-linha sk-item" aria-hidden="true"><span class="sk fila-ic-sk"></span><div class="fila-txt"><span class="sk" style="width:55%;height:12px"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk" style="width:84px;height:30px;border-radius:8px;margin:0"></span></li><li class="fila-linha sk-item" aria-hidden="true"><span class="sk fila-ic-sk"></span><div class="fila-txt"><span class="sk" style="width:55%;height:12px"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk" style="width:84px;height:30px;border-radius:8px;margin:0"></span></li><li class="fila-linha sk-item" aria-hidden="true"><span class="sk fila-ic-sk"></span><div class="fila-txt"><span class="sk" style="width:55%;height:12px"></span><span class="sk" style="width:38%;height:10px"></span></div><span class="sk" style="width:84px;height:30px;border-radius:8px;margin:0"></span></li><li class="sk-item"><span class="sk-sr">A carregar…</span></li></ul>
+          <div class="fila-pe" id="fila-pe" hidden></div>
+        </section>
+
+        <!-- Fase 36: documentos recentes -->
+        <section class="docs-rec" id="docs-recentes" aria-labelledby="docs-rec-titulo" hidden>
+          <div class="fila-cab">
+            <h2 class="bloco-titulo" id="docs-rec-titulo">Documentos recentes</h2>
+            <a class="bloco-link" href="documentos.html">Ver todos</a>
+          </div>
+          <div class="docs-rec-wrap">
+            <table class="docs-rec-tabela">
+              <thead><tr><th scope="col">Nº</th><th scope="col">Tipo</th><th scope="col">Funcionário</th><th scope="col">Data</th><th scope="col">Estado</th></tr></thead>
+              <tbody id="docs-rec-corpo"><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:56px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:140px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:76px;height:20px;border-radius:999px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:56px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:140px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:76px;height:20px;border-radius:999px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:56px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:140px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:76px;height:20px;border-radius:999px"></span></td></tr><tr class="sk-item" aria-hidden="true"><td><span class="sk" style="width:56px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:140px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:76px;height:20px;border-radius:999px"></span></td></tr></tbody>
+            </table>
+          </div>
+        </section>
 
         <!-- Fase 35: saíram «Acções rápidas» e «Módulos do sistema» — repetiam o menu lateral.
              «Novo» (barra de topo) cobre as acções de criar. -->

@@ -1878,6 +1878,9 @@ select {
 .btn-whatsapp:hover { filter: brightness(.94); transform: translateY(-1px); }
 .btn-whatsapp svg { width: 17px; height: 17px; fill: currentColor; }
 .btn-arquivo-acao.btn-arquivo-wa { background: #25d366; display: inline-flex; align-items: center; gap: 5px; }
+/* Fase 36: levantamento do documento pelo funcionário */
+.btn-arquivo-acao.btn-arquivo-lev { background: #fff; color: #17201B; border: 1px solid #CDD3CB; }
+.btn-arquivo-acao.btn-arquivo-lev.feito { background: #E7F0ED; color: #146C4E; border-color: #B8D4C8; }
 .btn-arquivo-acao.btn-arquivo-wa svg { width: 13px; height: 13px; fill: currentColor; }
 .btn-arquivo-acao.btn-arquivo-wa.avisado { background: var(--g-50); color: var(--g-800); border: 1px solid var(--g-200); }
 
@@ -5192,6 +5195,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
           <div class="guia-emitida-acoes">
             <span class="guia-estado ${escaparHTML(estado)}">${escaparHTML(estado)}</span>
             <button class="btn-arquivo-acao btn-arquivo-wa${d.aviso ? " avisado" : ""}" data-wa-id="${escaparHTML(d.id)}" title="${d.aviso ? "Avisado por " + escaparHTML(d.aviso.canal || "—") + " — clique para avisar de novo" : "Avisar funcionário"}">${AVISO_ICON}${d.aviso ? "Avisado" : "Avisar"}</button>
+            ${estado !== "rejeitado" && estado !== "pendente" ? `<button class="btn-arquivo-acao btn-arquivo-lev${d.levantamento ? " feito" : ""}" data-lev-id="${escaparHTML(d.id)}" aria-pressed="${d.levantamento ? "true" : "false"}" title="${d.levantamento ? "Levantado — clique para anular" : "Marcar como levantado pelo funcionário"}">${d.levantamento ? "✓ Levantado" : "Levantado?"}</button>` : ""}
             <button class="btn-arquivo-acao" data-doc-id="${escaparHTML(d.id)}" ${podeVer ? "" : "disabled"}>Ver no painel</button>
           </div>
         </div>`;
@@ -5200,6 +5204,27 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     // Delegar eventos nos botões após injectar o HTML
     lista.querySelectorAll(".btn-arquivo-acao[data-doc-id]").forEach(btn => {
       btn.addEventListener("click", () => window.abrirGuiaEmitida(btn.dataset.docId));
+    });
+    // Fase 36: marcar (ou anular) o levantamento do documento pelo funcionário
+    lista.querySelectorAll(".btn-arquivo-lev[data-lev-id]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.levId, jaFeito = btn.getAttribute("aria-pressed") === "true";
+        btn.disabled = true;
+        try {
+          await updateDoc(doc(db, "documentos", id), {
+            levantamento: jaFeito ? null : { em: serverTimestamp(), por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null }
+          });
+          const c = guiasEmitidasCache.find(x => x.id === id);
+          if (c) c.levantamento = jaFeito ? null : { em: { toDate: () => new Date() } };
+          btn.classList.toggle("feito", !jaFeito);
+          btn.setAttribute("aria-pressed", jaFeito ? "false" : "true");
+          btn.textContent = jaFeito ? "Levantado?" : "✓ Levantado";
+          btn.title = jaFeito ? "Marcar como levantado pelo funcionário" : "Levantado — clique para anular";
+        } catch (e) {
+          console.error("Levantamento:", e);
+          mostrarNotificacao(_icon("alert") + " Não foi possível guardar (sem permissão ou sem ligação).");
+        } finally { btn.disabled = false; }
+      });
     });
     lista.querySelectorAll(".btn-arquivo-wa[data-wa-id]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -5319,6 +5344,21 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
             return tb - ta;
           });
         renderizarListaGuiasEmitidas();
+        // Fase 36: vindo do Dashboard (documentos.html#avisar=<id>) abre logo o aviso ao funcionário
+        if (!window._avisoHashTratado && location.hash.startsWith("#avisar=")) {
+          window._avisoHashTratado = true;
+          const _idAv = decodeURIComponent(location.hash.slice(8));
+          history.replaceState(null, "", location.pathname);
+          const _dAv = guiasEmitidasCache.find(x => x.id === _idAv);
+          // espera pela lista de funcionários (carrega em paralelo), no máximo ~8 s
+          let _tent = 0;
+          const _abrir = () => {
+            if (!_dAv) return;
+            if (todosFuncionarios.length || _tent++ >= 40) abrirAvisoFuncionario(_idAv, _dAv);
+            else setTimeout(_abrir, 200);
+          };
+          _abrir();
+        }
       },
       err => {
         console.error("Guias emitidas:", err);
