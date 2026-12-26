@@ -39,6 +39,7 @@
 
   /* Fase 34: forma do painel (mesmas medidas do Dashboard) */
   #ecrã-loading .cl-shell{display:none}
+  #ecrã-loading:not(.cl-modo-painel) .cl-sr-painel{display:none}
   #ecrã-loading.cl-modo-painel{display:block;padding:0;text-align:left}
   #ecrã-loading.cl-modo-painel .cl-conteudo{display:none}
   #ecrã-loading.cl-modo-painel .cl-shell{display:flex;height:100%}
@@ -63,14 +64,8 @@
   .cl-top-dir{margin-left:auto;display:flex;align-items:center;gap:12px}
   .cl-redondo{width:40px;height:40px;border-radius:50%}
   .cl-corpo{padding:28px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
-  .cl-hero{background:#0B3B2C;border-radius:14px;padding:32px 36px;min-height:161px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-  .cl-hero .skv{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 75%);background-size:200% 100%;animation:sk-brilho 1.3s ease-in-out infinite;display:block;border-radius:6px}
-  .cl-hero .cl-pill{width:120px;height:24px;border-radius:12px;background:rgba(245,196,81,.22)}
-  .cl-estado-painel{font-size:13px;color:rgba(255,255,255,.72);margin-top:2px}
   .cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-  .cl-kpi{background:#fff;border:1px solid #E3E6E1;border-radius:14px;padding:20px;min-height:165px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:14px}
-  .cl-kpi-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .cl-kpi-ic{width:40px;height:40px;border-radius:10px;flex-shrink:0}
+  .cl-kpi{background:#fff;border:1px solid #E3E6E1;border-radius:12px;padding:16px 20px;min-height:96px;display:flex;flex-direction:column;gap:10px}
   .cl-busca-movel,.cl-nav-movel{display:none}
   @media (max-width:768px){
     .cl-sb{display:none}
@@ -80,16 +75,16 @@
     .cl-nav-movel{display:flex;position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #E3E6E1;justify-content:space-around;align-items:center}
     .cl-nav-movel span{width:22px;height:22px;border-radius:6px;margin:0}
     .cl-corpo{padding:16px;gap:16px}
-    .cl-hero{min-height:170px;padding:28px 24px}
-    .cl-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .cl-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .cl-kpi{padding:14px;min-height:150px}
   }
   @media (prefers-reduced-motion:reduce){
     #ecrã-loading .cl-conteudo{animation:none;opacity:1}#ecrã-loading .cl-roda{animation:none}
-    .cl-sb .skv,.cl-hero .skv{animation:none}
+    .cl-sb .skv{animation:none}
   }
 </style>
 <div id="ecrã-loading" role="status" aria-live="polite">
+  <span class="sk-sr cl-sr-painel">A preparar o seu painel…</span>
   <!-- Fase 34: forma do painel -->
   <div class="cl-shell" aria-hidden="true">
     <aside class="cl-sb">
@@ -110,23 +105,17 @@
     </aside>
     <div class="cl-main">
       <div class="cl-top">
-        <span class="sk" style="width:110px;height:12px;margin:0"></span>
+        <div><span class="sk" style="width:72px;height:16px;margin:0"></span><span class="sk" style="width:180px;height:9px;margin:8px 0 0"></span></div>
         <div class="cl-top-busca"><span class="sk" style="width:60%;height:10px;margin:0"></span></div>
-        <div class="cl-top-dir"><span class="sk cl-redondo"></span><span class="sk cl-redondo"></span><span class="sk cl-top-largo" style="width:136px;height:40px;border-radius:12px;margin:0"></span></div>
+        <div class="cl-top-dir"><span class="sk cl-redondo"></span><span class="sk cl-redondo"></span><span class="sk cl-top-largo" style="width:88px;height:40px;border-radius:8px;margin:0"></span></div>
       </div>
       <div class="cl-corpo">
-        <div class="cl-hero">
-          <span class="cl-pill"></span>
-          <span class="skv" style="width:min(320px,70%);height:30px"></span>
-          <span class="skv" style="width:min(460px,90%);height:12px"></span>
-          <div class="cl-estado-painel">A preparar o seu painel…</div>
-        </div>
         <div class="cl-busca-movel"><span class="sk" style="width:70%;height:10px;margin:0"></span></div>
         <div class="cl-kpis">
-          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:70%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:56px;height:30px"></span><span class="sk" style="width:80%;height:10px"></span></div>
-          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:65%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:48px;height:30px"></span><span class="sk" style="width:70%;height:10px"></span></div>
-          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:75%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:52px;height:30px"></span><span class="sk" style="width:85%;height:10px"></span></div>
-          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:68%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:60px;height:30px"></span><span class="sk" style="width:75%;height:10px"></span></div>
+          <div class="cl-kpi"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:56px;height:26px"></span><span class="sk" style="width:80%;height:9px"></span></div>
+          <div class="cl-kpi"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:48px;height:26px"></span><span class="sk" style="width:70%;height:9px"></span></div>
+          <div class="cl-kpi"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:52px;height:26px"></span><span class="sk" style="width:85%;height:9px"></span></div>
+          <div class="cl-kpi"><span class="sk" style="width:60%;height:10px"></span><span class="sk" style="width:60px;height:26px"></span><span class="sk" style="width:75%;height:9px"></span></div>
         </div>
       </div>
     </div>
@@ -295,10 +284,10 @@
   <div class="main-wrap">
     <!-- TOPBAR -->
     <div class="topbar">
-      <!-- Localização -->
-      <div style="display:flex;align-items:center;gap:6px;color:var(--pri);flex-shrink:0">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span class="topbar-titulo" id="topbar-titulo">Direcção Municipal<br>da Saúde</span>
+      <!-- Fase 35: título da página; saudação e data numa linha discreta (substitui a faixa «Boa tarde») -->
+      <div class="pg-cab">
+        <h1 class="pg-titulo" id="topbar-titulo">Dashboard</h1>
+        <p class="pg-sub"><span id="msg-boas-vindas">Bem-vindo</span><span class="pg-sub-sep" aria-hidden="true"> · </span><span id="data-hora-actual"></span></p>
       </div>
       <!-- Search — oculto mobile, visível desktop -->
       <button type="button" class="ps-gatilho" onclick="abrirPesquisa()" id="topbar-search-bar" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K">
@@ -343,13 +332,19 @@
             </div>
           </div>
         </div>
+        <!-- Fase 35: «Novo» abre um menu com o que este perfil pode criar -->
+        <div class="novo-wrap" id="novo-wrap" hidden>
+          <button type="button" class="btn-novo-menu" id="btn-novo" aria-haspopup="menu" aria-expanded="false" aria-controls="novo-menu" onclick="alternarMenuNovo(event)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>Novo</span>
+            <svg class="btn-novo-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="novo-menu" id="novo-menu" role="menu" aria-labelledby="btn-novo" hidden></div>
+        </div>
         <!-- Avatar -->
         <div onclick="abrirModalPerfil()"
           style="width:38px;height:38px;border-radius:50%;background:var(--pri-20);border:2px solid var(--pri-30);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;font-weight:800;color:var(--pri)"
           id="avatar-utilizador">?</div>
-        <!-- Botão novo — só desktop -->
-        <button class="topbar-btn-new hero-data" id="topbar-btn-new" onclick="mostrarSecção('utilizadores')">+ Novo Registo</button>
-        <div class="hero-data"><div class="hero-data-txt" id="data-hora-actual">—</div></div>
       </div>
     </div>
 
@@ -359,16 +354,6 @@
       <!-- ══ SECÇÃO DASHBOARD ══ -->
       <div id="secção-dashboard">
 
-        <!-- Hero Banner — inspiração Stitch (IDs intactos) -->
-        <div class="hero-banner">
-          <div class="hero-banner-content">
-            <span class="hero-sessao-pill">Sessão Activa</span>
-            <h2 id="msg-boas-vindas" class="hero-titulo">Bom dia, Utilizador</h2>
-            <p id="dash-subtitulo" class="hero-subtitulo">Visão geral da rede municipal de saúde hoje.</p>
-          </div>
-          <div class="hero-deco-1"></div>
-          <div class="hero-deco-2"></div>
-        </div>
 
         <!-- ══ DASHBOARD SECRETARIA — perfil específico ══════════════
              Visível apenas quando perfil === 'secretaria'.
@@ -523,7 +508,7 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">Contas Activas</span>
+              <span class="kpi-label">Contas activas</span>
               <span class="kpi-trend" id="kpi-tend-activos" hidden></span>
             </div>
             <div class="kpi-middle">
@@ -535,7 +520,7 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">Unidades de Saúde</span>
+              <span class="kpi-label">Unidades de saúde</span>
               <span class="kpi-trend" id="kpi-tend-unidades" hidden></span>
             </div>
             <div class="kpi-middle">
@@ -561,165 +546,8 @@
 
         <!-- Banner Portal -->
 
-        <!-- Grid Principal -->
-        <div class="dash-grid dash-grid-single" id="menu-modulos">
-          <!-- Módulos -->
-          <div class="dash-main-column">
-            <!-- Acções Rápidas -->
-            <section class="dashboard-block">
-              <div class="dash-section-head">
-                <span class="dash-section-kicker">Operação diária</span>
-                <div class="dash-sec-titulo">
-                  <span class="sec-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span> Acções Rápidas
-                </div>
-                <div class="dash-section-sub">Atalhos de uso frequente para reduzir cliques e colocar as tarefas mais urgentes logo na frente.</div>
-              </div>
-              <div class="quick-actions-grid" id="quick-actions-grid">
-                <!-- preenchido por JS -->
-              </div>
-            </section>
-
-            <!-- Módulos do Sistema -->
-            <section class="dashboard-block">
-              <div class="dash-section-head">
-                <span class="dash-section-kicker">Ecossistema SIGDOC</span>
-                <div class="dash-sec-titulo">
-                  <span class="sec-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span> Módulos do Sistema
-                </div>
-                <div class="dash-section-sub">Cada módulo foi reposicionado para uma leitura mais natural: menos grelha mecânica, mais hierarquia entre as áreas operacionais, analíticas e de suporte.</div>
-              </div>
-              <div class="modulos-grid">
-                <a href="cadastro.html" class="modulo-card" id="mod-cadastro-card" style="--mod-accent:#2563eb;--mod-soft:rgba(37,99,235,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(59,130,246,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-                    <span class="modulo-tag">RH Base</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Cadastro de Funcionários</div>
-                    <div class="modulo-desc">Registe, actualize e pesquise o quadro de pessoal com acesso rápido aos dados centrais de cada colaborador.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="documentos.html" class="modulo-card" id="mod-documentos-card" style="--mod-accent:#d97706;--mod-soft:rgba(217,119,6,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(245,158,11,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg></div>
-                    <span class="modulo-tag">Produção</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Geração de Documentos</div>
-                    <div class="modulo-desc">Emita guias, declarações e outros documentos com pré-preenchimento, consistência visual e menos retrabalho.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="aprovacao.html" class="modulo-card" id="mod-aprovacao-card" style="--mod-accent:#0d9488;--mod-soft:rgba(13,148,136,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(16,185,129,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div>
-                    <span class="modulo-tag">Fluxos</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Aprovação e Solicitações</div>
-                    <div class="modulo-desc">Acompanhe pedidos, valide documentos e mantenha cada processo com rastreio claro até à conclusão.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="auditoria.html" class="modulo-card" id="mod-auditoria-card" style="--mod-accent:#7c3aed;--mod-soft:rgba(124,58,237,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(139,92,246,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
-                    <span class="modulo-tag">Controlo</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Auditoria e Rastreabilidade</div>
-                    <div class="modulo-desc">Consulte o histórico das acções do sistema e reforce transparência, responsabilização e conformidade operacional.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="painel.html" class="modulo-card" id="mod-painel-card" style="--mod-accent:#dc2626;--mod-soft:rgba(220,38,38,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(239,68,68,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></div>
-                    <span class="modulo-tag">Gestão</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Painel de Gestão</div>
-                    <div class="modulo-desc">Leia indicadores executivos, acompanhe volume operacional e suporte decisões com uma visão mais sintética.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="unidades.html" class="modulo-card" id="mod-unidades-card" style="--mod-accent:#1241a1;--mod-soft:rgba(18,65,161,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(18,65,161,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
-                    <span class="modulo-tag">Cobertura</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Unidades Sanitárias</div>
-                    <div class="modulo-desc">Organize o directório das unidades, o enquadramento territorial e a distribuição de cobertura por estrutura.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="estatisticas.html" class="modulo-card" id="mod-estatisticas-card" style="--mod-accent:#6d28d9;--mod-soft:rgba(109,40,217,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(124,58,237,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg></div>
-                    <span class="modulo-tag">Análise</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Estatísticas Avançadas</div>
-                    <div class="modulo-desc">Explore pirâmide etária, cobertura e outros recortes analíticos com leitura mais estratégica do quadro institucional.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="relatorios.html" class="modulo-card" id="mod-relatorios-card" style="--mod-accent:#b45309;--mod-soft:rgba(180,83,9,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(245,158,11,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></div>
-                    <span class="modulo-tag">Saída</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Relatórios e Exportação</div>
-                    <div class="modulo-desc">Produza mapas de pessoal, listagens e exportações para partilha institucional ou análise externa.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-                <a href="ferias.html" class="modulo-card" id="mod-ferias-card" style="--mod-accent:#0f766e;--mod-soft:rgba(15,118,110,.10)">
-                  <div class="modulo-card-top">
-                    <div class="modulo-icon" style="background:rgba(16,200,134,.12)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-10-2-10.5"/></svg></div>
-                    <span class="modulo-tag">Planeamento</span>
-                  </div>
-                  <div class="modulo-copy">
-                    <div class="modulo-nome">Férias e Ausências</div>
-                    <div class="modulo-desc">Registe licenças, controle faltas e acompanhe o calendário de ausências com melhor previsibilidade de equipa.</div>
-                  </div>
-                  <div class="modulo-footer">
-                    <span class="modulo-link">Abrir módulo</span>
-                    <span class="modulo-seta">↗</span>
-                  </div>
-                </a>
-              </div>
-            </section>
-          </div>
-
-        </div><!-- /#menu-modulos -->
+        <!-- Fase 35: saíram «Acções rápidas» e «Módulos do sistema» — repetiam o menu lateral.
+             «Novo» (barra de topo) cobre as acções de criar. -->
 
         <!-- ══ ACESSOS RECENTES — abaixo dos módulos (full width) ══
              Visível apenas para admin/gestão. Oculto por JS para outros perfis. -->

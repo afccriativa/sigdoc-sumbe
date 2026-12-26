@@ -2916,6 +2916,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     actualizarCamposFormulario();
     await verificarParamsPortal();
     await verificarParamSecretaria();
+    verificarParamNovo();          // Fase 35: vindo do botão «Novo» do Painel
     actualizarProgressoFormulario(); // F3-D: estado inicial (data-emissao já preenchida)
     actualizarEstadoStepCards();     // UX v3: estado inicial dos step cards
     actualizarMockupDocumento();     // UX v2: estado inicial da folha mockup
@@ -2950,6 +2951,19 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   // ============================================================
   // LER PARÂMETROS DA URL (quando vem do portal via aprovação)
   // ============================================================
+  // Fase 35: documentos.html?novo=guia-medica|guia-ferias|declaracao-servico abre o formulário desse tipo
+  function verificarParamNovo() {
+    const params = new URLSearchParams(window.location.search);
+    const tipo = params.get('novo');
+    if (!tipo) return;
+    history.replaceState(null, '', location.pathname);
+    const sel = document.getElementById('tipo-documento');
+    if (!sel || ![...sel.options].some(o => o.value === tipo && !o.disabled)) return;
+    sel.value = tipo;
+    actualizarCamposFormulario();
+    try { actualizarPreview(); } catch (_) {}
+  }
+
   async function verificarParamsPortal() {
     const params = new URLSearchParams(window.location.search);
     const origem = params.get('origem');

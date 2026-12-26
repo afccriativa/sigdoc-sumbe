@@ -273,7 +273,10 @@ onAuthStateChanged(auth, async u=>{
 
     document.getElementById("conteudo-principal").style.display="block";
     if(window.lucide) lucide.createIcons();
-    carregarFuncionarios();
+    // Fase 35: cadastro.html?novo=1 (botão «Novo» do Painel) abre logo o formulário de registo
+    const _abrirNovo = new URLSearchParams(location.search).get("novo") === "1";
+    if (_abrirNovo) history.replaceState(null, "", location.pathname);
+    carregarFuncionarios().then(() => { if (_abrirNovo) abrirFormulario(); });
   } catch(e) {
     // Falha de rede ou Firestore durante o arranque — não redirecionar;
     // mostrar ecrã de erro com opção de retry para preservar o contexto.

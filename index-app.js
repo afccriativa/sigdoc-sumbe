@@ -131,7 +131,7 @@ function actualizarCabecalhoPainel(u, d) {
     chefe_unidade:{ bg:"#ccfbf1", txt:"#0f766e", brd:"#0d9488" },
   };
   let chipEl = document.getElementById("dash-perfil-chip");
-  if (!chipEl) {
+  if (!chipEl && false) {   // Fase 35: sem chip junto à saudação; o perfil está no menu do avatar
     const hdr = document.getElementById("msg-boas-vindas");
     if (hdr) {
       chipEl = document.createElement("span");
@@ -523,7 +523,7 @@ window.mostrarSecção = function(id) {
     const el = document.getElementById("secção-" + s);
     if(el) el.style.display = s === id ? "block" : "none";
   });
-  const titulos = { dashboard:"Dashboard", utilizadores:"Gestão de Utilizadores", sessoes:"Acessos Recentes", secretaria:"Secretaria" };
+  const titulos = { dashboard:"Dashboard", utilizadores:"Utilizadores", sessoes:"Acessos recentes", secretaria:"Secretaria" };   // Fase 35
   const tt = document.getElementById("topbar-titulo");
   if(tt) tt.textContent = titulos[id] || "Dashboard";
   document.querySelectorAll(".nav-item").forEach(n => { n.classList.remove("activo"); n.removeAttribute("aria-current"); });
@@ -754,9 +754,8 @@ async function mostrarPainel(u, d) {
     if (el) el.style.display = _pode(idPag) ? "" : "none";
   });
 
-  // C9 fix: "+ Novo Registo" restrito a admin — único perfil que cria utilizadores
-  const _btnNovo = document.getElementById("topbar-btn-new");
-  if (_btnNovo) _btnNovo.style.display = roles.includes("admin") ? "" : "none";
+  // Fase 35: «Novo» com o que este perfil pode criar (antes: «+ Novo Registo», só utilizadores)
+  construirMenuNovo(roles, _pode);
 
   // Grelha de módulos em 4 colunas para técnico (8 cards → 2 linhas em vez de 4)
   const modulosGrid = document.querySelector(".modulos-grid");
@@ -1536,12 +1535,73 @@ function mostrarNotif(msg, tipo="sucesso", accao=null) {
   if (_toastTimer) clearTimeout(_toastTimer);
   _toastTimer = setTimeout(fecharToast, accao ? (accao.timeout || 7000) : 4500);
 }
+// ══════════════════════════════════════════════════════════
+//  Fase 35 — botão «Novo» (barra de topo)
+// ══════════════════════════════════════════════════════════
+const _NOVO_IC = {
+  pessoa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  doc:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+  cal:    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+  chave:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>'
+};
+function construirMenuNovo(roles, pode) {
+  const wrap = document.getElementById("novo-wrap");
+  const menu = document.getElementById("novo-menu");
+  if (!wrap || !menu) return;
+  const itens = [];
+  if (pode("cadastro")) itens.push({ href: "cadastro.html?novo=1", ic: _NOVO_IC.pessoa, txt: "Funcionário" });
+  if (pode("portal")) {
+    itens.push({ href: "documentos.html?novo=guia-medica",        ic: _NOVO_IC.doc, txt: "Guia médica" });
+    itens.push({ href: "documentos.html?novo=guia-ferias",        ic: _NOVO_IC.cal, txt: "Guia de férias" });
+    itens.push({ href: "documentos.html?novo=declaracao-servico", ic: _NOVO_IC.doc, txt: "Declaração de adiantamento" });
+  }
+  if (roles.includes("admin")) itens.push({ accao: "utilizador", ic: _NOVO_IC.chave, txt: "Utilizador do sistema", sep: true });
+  if (!itens.length) { wrap.hidden = true; return; }
+  menu.innerHTML = itens.map(it =>
+    (it.sep ? '<div class="novo-menu-sep" role="separator"></div>' : "") +
+    (it.href
+      ? `<a role="menuitem" href="${it.href}" class="novo-menu-item">${it.ic}<span>${it.txt}</span></a>`
+      : `<button type="button" role="menuitem" class="novo-menu-item" data-accao="${it.accao}">${it.ic}<span>${it.txt}</span></button>`)
+  ).join("");
+  menu.querySelector('[data-accao="utilizador"]')?.addEventListener("click", () => { fecharMenuNovo(); mostrarSecção("utilizadores"); });
+  wrap.hidden = false;
+}
+function fecharMenuNovo(devolverFoco) {
+  const menu = document.getElementById("novo-menu"), btn = document.getElementById("btn-novo");
+  if (!menu || menu.hidden) return;
+  menu.hidden = true; btn?.setAttribute("aria-expanded", "false");
+  if (devolverFoco) btn?.focus();
+}
+window.alternarMenuNovo = function(ev) {
+  ev?.stopPropagation();
+  const menu = document.getElementById("novo-menu"), btn = document.getElementById("btn-novo");
+  if (!menu) return;
+  if (!menu.hidden) { fecharMenuNovo(); return; }
+  menu.hidden = false; btn?.setAttribute("aria-expanded", "true");
+  menu.querySelector(".novo-menu-item")?.focus();
+};
+document.addEventListener("click", (e) => { if (!e.target.closest?.("#novo-wrap")) fecharMenuNovo(); });
+document.addEventListener("keydown", (e) => {
+  const menu = document.getElementById("novo-menu");
+  if (!menu || menu.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); fecharMenuNovo(true); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const itens = [...menu.querySelectorAll(".novo-menu-item")];
+    const i = itens.indexOf(document.activeElement);
+    const n = e.key === "ArrowDown" ? (i + 1) % itens.length : (i - 1 + itens.length) % itens.length;
+    itens[n]?.focus();
+  }
+});
+
 function fmtData(d){if(!d)return"—";return d.toLocaleDateString("pt-AO",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function actualizarDataHora(){
-  const a=new Date();
-  document.getElementById("data-hora-actual").textContent=
-    a.toLocaleDateString("pt-AO",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})+" · "+
-    a.toLocaleTimeString("pt-AO",{hour:"2-digit",minute:"2-digit"});
+  // Fase 35: «sábado, 26 de Dezembro» na linha discreta por baixo do título
+  const el = document.getElementById("data-hora-actual"); if (!el) return;
+  const a = new Date();
+  const dia = a.toLocaleDateString("pt-PT", { weekday: "long" });
+  const mes = a.toLocaleDateString("pt-PT", { month: "long" });
+  el.textContent = `${dia}, ${a.getDate()} de ${mes.charAt(0).toUpperCase() + mes.slice(1)}`;
 }
 
 // ══════════════════════════════════════════════════════════

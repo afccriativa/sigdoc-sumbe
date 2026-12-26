@@ -192,3 +192,63 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .sidebar-logout:hover,
 .sidebar-logout[aria-expanded="true"] { color: #fff; background: rgba(180,35,24,.55); }
 .sidebar-logout:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
+
+/* ═══════════════════════════════════════════════════════════
+   Fase 35 — Painel reorganizado (fase A: estrutura)
+   Sem faixa «Boa tarde», sem Acções rápidas nem Módulos (repetiam o menu);
+   título da página na barra de topo; números compactos; botão «Novo» com menu.
+   ═══════════════════════════════════════════════════════════ */
+.topbar { height: 64px; padding: 0 32px; }
+.pg-cab { min-width: 0; flex: 0 1 auto; margin-right: auto; }
+.pg-titulo { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -.2px; color: #17201B; }
+.pg-sub { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #5B6660; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-sub-sep:last-child, .pg-sub #data-hora-actual:empty { display: none; }
+.topbar .ps-gatilho { flex: 0 1 480px; margin: 0 auto; }
+
+/* Botão «Novo» */
+.novo-wrap { position: relative; }
+.novo-wrap[hidden] { display: none; }
+.btn-novo-menu {
+  height: 40px; padding: 0 10px 0 12px; border: 0; border-radius: 8px;
+  background: #146C4E; color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 13px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  transition: background .12s ease-out;
+}
+.btn-novo-menu:hover, .btn-novo-menu[aria-expanded="true"] { background: #0E563E; }
+.btn-novo-menu:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
+.btn-novo-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-novo-menu .btn-novo-seta { width: 16px; height: 16px; opacity: .8; margin-left: 2px; }
+.novo-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 200; min-width: 248px; white-space: nowrap;
+  background: #fff; border: 1px solid #E3E6E1; border-radius: 12px; padding: 6px;
+  box-shadow: 0 12px 32px rgba(11,59,44,.14), 0 2px 6px rgba(11,59,44,.06);
+}
+.novo-menu[hidden] { display: none; }
+.novo-menu-item {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+  border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left; text-decoration: none;
+  font: 500 14px/20px 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B;
+}
+.novo-menu-item:hover, .novo-menu-item:focus-visible { background: #F4F5F2; outline: none; }
+.novo-menu-item svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: #5B6660; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.novo-menu-sep { height: 1px; background: #E3E6E1; margin: 6px 4px; }
+
+/* Números compactos: rótulo, número, contexto — sem ícones nem mini-gráficos */
+#indicadores.kpi-grid { gap: 16px; margin-bottom: 32px; }
+#indicadores .kpi-card { padding: 16px 20px; border-radius: 12px; box-shadow: none; display: flex; flex-direction: column; justify-content: flex-start; }
+#indicadores .kpi-card:hover { box-shadow: none; border-color: #CDD3CB; }
+#indicadores .kpi-icon, #indicadores .kpi-sparkline { display: none; }
+#indicadores .kpi-top { margin-bottom: 2px; align-items: center; min-height: 22px; }
+#indicadores .kpi-label { font-size: 13px; line-height: 18px; font-weight: 500; text-transform: none; letter-spacing: 0; color: #5B6660; }
+#indicadores .kpi-middle { margin: 0; }
+#indicadores .kpi-num { font-size: 28px; line-height: 34px; color: #17201B; font-variant-numeric: tabular-nums; }
+#indicadores .kpi-sub { margin-top: 2px; font-size: 12px; line-height: 16px; color: #5B6660; }
+
+@media (max-width: 768px) {
+  .topbar { height: 56px; padding: 0 16px; }
+  .pg-titulo { font-size: 18px; line-height: 24px; }
+  .novo-wrap { display: none; }
+  #indicadores .kpi-card { padding: 14px 16px; min-height: 0; }
+  #indicadores .kpi-num { font-size: 24px; line-height: 30px; }
+}
