@@ -583,6 +583,105 @@ function desenharMenuDashboard(roles) {
   if (alvo !== "dashboard" && _SEC_DASH.includes(alvo) && nav.querySelector(`[data-sec="${alvo}"]`)) setTimeout(() => mostrarSecção(alvo), 0);
   else { const d0 = nav.querySelector('[data-sec="dashboard"]'); if (d0) { d0.classList.add("activo"); d0.setAttribute("aria-current", "page"); } }
 }
+// ═════════════════════════════════════════════════════════════
+//  Fase 40 — painel da conta (avatar da barra de topo)
+// ═════════════════════════════════════════════════════════════
+const SIGDOC_VERSAO = "2026.12";
+function preencherPainelConta(u, d, ini) {
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set("conta-av", ini); set("conta-nome", d.nome || u.email); set("conta-email", u.email || "");
+  const unid = obterTextoUnidadeVisual(d);
+  set("conta-perfil", [obterEtiquetaPerfilVisual(d), unid && unid !== "—" ? unid : ""].filter(Boolean).join(" · "));
+  set("conta-pe", `SIGDOC-SUMBE · versão ${SIGDOC_VERSAO}`);
+}
+function _contaItens() { return [...document.querySelectorAll("#conta-painel .conta-item")].filter(el => el.offsetParent !== null); }
+window.alternarPainelConta = function (e) {
+  if (e) e.stopPropagation();
+  const p = document.getElementById("conta-painel");
+  if (!p) return;
+  if (p.hidden) abrirPainelConta(); else fecharPainelConta(true);
+};
+function abrirPainelConta() {
+  const p = document.getElementById("conta-painel"), b = document.getElementById("avatar-utilizador");
+  try { window.fecharMenuNovo && fecharMenuNovo(); } catch (_) {}
+  try { document.getElementById("notif-dropdown")?.classList.remove("aberto"); } catch (_) {}
+  p.hidden = false; b.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => p.classList.add("aberto"));
+  _contaItens()[0]?.focus();
+  document.addEventListener("click", _contaFora, true);
+  document.addEventListener("keydown", _contaTeclas);
+}
+window.fecharPainelConta = function (devolverFoco) {
+  const p = document.getElementById("conta-painel"), b = document.getElementById("avatar-utilizador");
+  if (!p || p.hidden) return;
+  p.classList.remove("aberto"); p.hidden = true; b?.setAttribute("aria-expanded", "false");
+  document.removeEventListener("click", _contaFora, true);
+  document.removeEventListener("keydown", _contaTeclas);
+  if (devolverFoco === true) b?.focus();
+};
+function _contaFora(e) {
+  const w = document.getElementById("conta-wrap");
+  if (w && !w.contains(e.target) && !e.target.closest?.(".sgs-pop")) fecharPainelConta();
+}
+function _contaTeclas(e) {
+  const itens = _contaItens(), i = itens.indexOf(document.activeElement);
+  if (e.key === "Escape") { if (document.querySelector(".sgs-pop")) return; e.preventDefault(); fecharPainelConta(true); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); itens[(i + 1) % itens.length]?.focus(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); itens[(i - 1 + itens.length) % itens.length]?.focus(); }
+  else if (e.key === "Home") { e.preventDefault(); itens[0]?.focus(); }
+  else if (e.key === "End") { e.preventDefault(); itens[itens.length - 1]?.focus(); }
+  else if (e.key === "Tab") fecharPainelConta();
+}
+// «Alterar senha»: o Firebase envia um link para o e-mail da conta (o mesmo do «Esqueci-me da senha»)
+window.pedirNovaSenha = async function (btn) {
+  const email = utilizadorActual?.email;
+  fecharPainelConta();
+  if (!email) return;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    mostrarNotif(`Enviámos para ${email} um link para definir a nova senha. Veja também o spam.`, "sucesso");
+  } catch (e) {
+    console.error("Alterar senha:", e);
+    mostrarNotif(e?.code === "auth/too-many-requests" ? "Muitos pedidos seguidos. Tente daqui a alguns minutos." : "Não foi possível enviar o link. Verifique a ligação e tente de novo.", "erro");
+  }
+};
+let _contaModalOrigem = null;
+window.abrirModalConta = function (qual) {
+  const m = document.getElementById("conta-modal"), t = document.getElementById("conta-modal-tit"), c = document.getElementById("conta-modal-corpo");
+  if (!m) return;
+  _contaModalOrigem = document.getElementById("avatar-utilizador");
+  if (qual === "atalhos") {
+    t.textContent = "Atalhos de teclado";
+    const k = (teclas, txt) => `<li><span>${txt}</span><span class="conta-teclas">${teclas.map(x => `<kbd>${x}</kbd>`).join(" ")}</span></li>`;
+    c.innerHTML = `<ul class="conta-atalhos">
+      ${k(["/"], "Procurar funcionário, unidade ou documento")}
+      ${k(["Ctrl", "K"], "Procurar (alternativa)")}
+      ${k(["Esc"], "Fechar janelas e menus")}
+      ${k(["↑", "↓"], "Mover nos menus «Novo» e da conta")}
+      ${k(["Enter"], "Abrir a opção escolhida")}
+    </ul>`;
+  } else {
+    t.textContent = "Sobre o SIGDOC";
+    c.innerHTML = `<p class="conta-sobre-nome">SIGDOC-SUMBE <span>versão ${escaparHtml(SIGDOC_VERSAO)}</span></p>
+      <p>Sistema de gestão documental e de recursos humanos da Direcção Municipal de Saúde do Sumbe, Cuanza Sul.</p>
+      <dl class="conta-sobre">
+        <dt>Desenvolvido por</dt><dd>AFC CRIATIVA · Ibisner Solutions</dd>
+        <dt>Instituição</dt><dd>Direcção Municipal de Saúde do Sumbe</dd>
+      </dl>
+      <p class="conta-sobre-links"><a href="termos.html" target="_blank" rel="noopener">Termos de utilização</a> · <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>`;
+  }
+  m.hidden = false;
+  m.querySelector(".conta-modal-x")?.focus();
+  document.addEventListener("keydown", _contaModalEsc);
+};
+function _contaModalEsc(e) { if (e.key === "Escape") fecharModalConta(); }
+window.fecharModalConta = function () {
+  const m = document.getElementById("conta-modal"); if (!m || m.hidden) return;
+  m.hidden = true; document.removeEventListener("keydown", _contaModalEsc);
+  _contaModalOrigem?.focus();
+};
+document.getElementById("conta-modal")?.addEventListener("click", e => { if (e.target.id === "conta-modal") fecharModalConta(); });
+
 // Fase 39: recolher/expandir o menu — a mesma preferência das outras páginas
 window.alternarMenuRecolhido = function () {
   const r = document.documentElement.classList.toggle("sb-recolhido-pref");
@@ -616,7 +715,10 @@ async function mostrarPainel(u, d) {
       localStorage.setItem("sigdoc.login.nome", _lgNomeAbreviado(perfilDoc.nome));
   } catch (_) {}
   const _avatarInic = (perfilDoc.nome||u.email)[0].toUpperCase();
-  document.getElementById("avatar-utilizador").textContent = _avatarInic;
+  // Fase 40: duas iniciais no avatar e dados no painel da conta
+  const _ini2 = (perfilDoc.nome || u.email || "?").split(" ").filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+  document.getElementById("avatar-utilizador").textContent = _ini2;
+  preencherPainelConta(u, perfilDoc, _ini2);
   // Fase 39: duas iniciais no menu, como nas outras páginas
   document.getElementById("avatar-sb").textContent = (perfilDoc.nome || u.email || "?").split(" ").filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
   document.getElementById("nome-utilizador-topo").textContent = perfilDoc.nome || u.email;
@@ -1101,6 +1203,7 @@ function mostrarLogin() {
   try { localStorage.removeItem("sigdoc.sessao.provavel"); } catch (_) {}   // Fase 34
   document.getElementById("ecrã-login").style.display="flex";
   try { window.fecharMaisMovel && fecharMaisMovel(); } catch (_) {}   // Fase 39: a folha «Mais» não fica por cima do login
+  try { window.fecharPainelConta && fecharPainelConta(); window.fecharModalConta && fecharModalConta(); } catch (_) {}   // Fase 40
   const b = document.getElementById("btn-entrar");
   b.disabled=false; b.innerHTML="Entrar";
   aplicarContaLembrada();
@@ -3559,7 +3662,7 @@ window.abrirMaisMovel = function () {
         : `<a class="mais-item" href="${escaparHtml(i.href)}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${escaparHtml(i.texto)}</span></a>`;
     }).join("");
     return itens ? `<div class="mais-grupo">${escaparHtml(rotulo(g.label))}</div>${itens}` : "";
-  }).join("") + `<div class="mais-sep" role="separator"></div><button type="button" class="mais-item mais-sair" onclick="fazerLogout(this)" aria-haspopup="dialog" aria-expanded="false"><span class="mais-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Terminar sessão</span></button>`;   // Fase 39
+  }).join("");   // Fase 40: «Terminar sessão» passou para o painel da conta (avatar), também no telemóvel
   lista.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); fecharMaisMovel(); mbnIr(a.dataset.sec); }));
   folha.hidden = false; fundo.hidden = false;
   requestAnimationFrame(() => { folha.classList.add("aberta"); fundo.classList.add("aberto"); });
