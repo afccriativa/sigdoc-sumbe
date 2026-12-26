@@ -3,7 +3,13 @@
    Paleta: verde-marca #0B6E4F / #08543C · fundo #E4EAE7 · linhas #CFD9D4 · carvão #24343A
    Prefixo body.sigdoc-nav-ready: ganha às regras próprias de cada página sem !important. ══ */
 
-body.sigdoc-nav-ready { background: #E4EAE7; }
+body.sigdoc-nav-ready {
+  background: #E4EAE7;
+  /* Fase 45: os tokens partilhados passam ao visual executivo nas páginas que ligam este ficheiro */
+  --sd-fundo: #E4EAE7; --sd-linha: #CFD9D4;
+  --sd-primaria: #0B6E4F; --sd-primaria-hover: #08543C;
+  --sd-raio-cartao: 6px; --sd-raio-controlo: 4px;
+}
 
 /* ── Cabeçalho da página: faixa verde, como a barra de topo do Dashboard ── */
 body.sigdoc-nav-ready .pag-cab {
@@ -42,11 +48,11 @@ body.sigdoc-nav-ready .arquivo-mais { border-radius: 6px; }
 
 /* ═════════ Cadastro ═════════ */
 /* números: carvão sóbrio (nenhum destes valores é um alerta) */
-body.sigdoc-nav-ready .kpi-card { background: #24343A; border: 0; border-radius: 6px; color: #fff; }
-body.sigdoc-nav-ready .kpi-card:hover { border: 0; filter: brightness(1.06); }
-body.sigdoc-nav-ready .kpi-card .kpi-icon { background: rgba(255,255,255,.08) !important; color: rgba(255,255,255,.75) !important; border-radius: 4px; }
-body.sigdoc-nav-ready .kpi-card .kpi-num { color: #fff; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -.5px; }
-body.sigdoc-nav-ready .kpi-card .kpi-lbl { color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+body.sigdoc-nav-ready .kpi-row .kpi-card { background: #24343A; border: 0; border-radius: 6px; color: #fff; }
+body.sigdoc-nav-ready .kpi-row .kpi-card:hover { border: 0; filter: brightness(1.06); }
+body.sigdoc-nav-ready .kpi-row .kpi-card .kpi-icon { background: rgba(255,255,255,.08) !important; color: rgba(255,255,255,.75) !important; border-radius: 4px; }
+body.sigdoc-nav-ready .kpi-row .kpi-card .kpi-num { color: #fff; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: -.5px; }
+body.sigdoc-nav-ready .kpi-row .kpi-card .kpi-lbl { color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
 body.sigdoc-nav-ready .barra-acoes { border-radius: 6px; border-color: #CFD9D4; }
 body.sigdoc-nav-ready .pesquisa-wrap, body.sigdoc-nav-ready .filtro-select, body.sigdoc-nav-ready .btn-novo, body.sigdoc-nav-ready .btn-alerta { border-radius: 4px; }
 body.sigdoc-nav-ready .tabela-card { border-radius: 6px; border-color: #CFD9D4; border-top: 2px solid #0B6E4F; }
@@ -75,6 +81,73 @@ body.sigdoc-nav-ready .btn-rejeitar, body.sigdoc-nav-ready .btn-rejeitar-sol, bo
 body.sigdoc-nav-ready .btn-confirmar-rej, body.sigdoc-nav-ready .sol-rej-campo button { border-radius: 4px; }
 body.sigdoc-nav-ready .badge-pend { background: #fff; color: #9A4400; border: 0; border-radius: 4px; font-weight: 700; }
 body.sigdoc-nav-ready .apr-mais { border-radius: 6px; }
+
+/* ═════════ Fase 45 — Estatísticas ═════════ */
+body.sigdoc-nav-ready .topbar.pag-cab { position: relative; align-items: center; }
+body.sigdoc-nav-ready .pag-cab .topbar-sub { color: #CBECE0; }
+body.sigdoc-nav-ready .pag-cab .btn-exp { background: #08543C; border-color: rgba(255,255,255,.3); color: #fff; border-radius: 4px; }
+body.sigdoc-nav-ready .pag-cab .btn-exp:hover { background: #fff; color: #08543C; }
+body.sigdoc-nav-ready .pag-cab .btn-exp.btn-pdf { background: #fff; color: #08543C; border-color: #fff; }
+body.sigdoc-nav-ready .pag-cab .btn-exp.btn-pdf:hover { background: #CBECE0; }
+body.sigdoc-nav-ready .pag-cab .badge-perfil { background: rgba(255,255,255,.14); color: #fff; border-radius: 4px; }
+body.sigdoc-nav-ready .gc, body.sigdoc-nav-ready .gen-card, body.sigdoc-nav-ready .gen-det-card,
+body.sigdoc-nav-ready .kpi, body.sigdoc-nav-ready .regime-kpi, body.sigdoc-nav-ready .pg-card { border-radius: 6px; }
+
+/* ═════════ Fase 45 — Painel RH (a página usa !important no cabeçalho) ═════════ */
+body.sigdoc-nav-ready .barra-topo {
+  background: #0B6E4F !important; border-bottom: 1px solid #08543C !important;
+  padding: 16px 88px 16px 32px !important; align-items: center !important; min-height: 76px; box-sizing: border-box; flex-shrink: 0;
+}
+body.sigdoc-nav-ready .titulo-painel .pag-migalha { color: #CBECE0 !important; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; }
+body.sigdoc-nav-ready .titulo-painel .pag-titulo { color: #fff !important; font: 700 22px/28px 'Plus Jakarta Sans', system-ui, sans-serif !important; letter-spacing: -.3px; margin-top: 2px; }
+body.sigdoc-nav-ready .titulo-painel .pag-desc { color: #CBECE0 !important; font: 400 13px/18px 'Plus Jakarta Sans', system-ui, sans-serif !important; margin-top: 2px; }
+body.sigdoc-nav-ready .topo-btn { background: #fff !important; color: #08543C !important; border-radius: 4px !important; }
+body.sigdoc-nav-ready .topo-btn:hover { background: #CBECE0 !important; }
+body.sigdoc-nav-ready .data-hora .hora { color: #fff; }
+body.sigdoc-nav-ready .data-hora .data { color: #CBECE0; }
+body.sigdoc-nav-ready .kpi-card, body.sigdoc-nav-ready .mini-estat, body.sigdoc-nav-ready .tabela-simples, body.sigdoc-nav-ready .pill { border-radius: 6px; }
+body.sigdoc-nav-ready .kpi-icone { border-radius: 4px; }
+
+/* ═════════ Fase 45 — Unidades e Ficha da unidade: o cabeçalho vive dentro de um bloco
+   com largura máxima; a faixa estende-se até à margem direita com clip-path ═════════ */
+body.sigdoc-nav-ready .page-header,
+body.sigdoc-nav-ready .fu-cab {
+  background: #0B6E4F; box-shadow: 0 0 0 100vmax #0B6E4F; clip-path: inset(0 -100vmax 0 0);
+  border-bottom: 1px solid #08543C; box-sizing: border-box; min-height: 76px;
+}
+body.sigdoc-nav-ready .page { padding-top: 0; }
+body.sigdoc-nav-ready .page-header { margin: 0 -32px 24px; padding: 16px 88px 16px 32px; }
+body.sigdoc-nav-ready .page-header .pag-migalha { color: #CBECE0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; margin-bottom: 0; }
+body.sigdoc-nav-ready .page-titulo { color: #fff; font: 700 22px/28px 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.3px; margin-top: 2px; }
+body.sigdoc-nav-ready .page-sub { color: #CBECE0; font-size: 13px; line-height: 18px; margin-top: 2px; }
+body.sigdoc-nav-ready .kpi-strip-card { border-radius: 6px; border-color: #CFD9D4; }
+body.sigdoc-nav-ready .fu-cab { padding: 16px 88px 16px 32px; margin-bottom: 8px; }
+body.sigdoc-nav-ready .fu-migalha { color: #CBECE0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; }
+body.sigdoc-nav-ready .fu-migalha a { color: #fff; }
+body.sigdoc-nav-ready .fu-migalha a:focus-visible { outline-color: #fff; }
+body.sigdoc-nav-ready .fu-titulo { color: #fff; font: 700 22px/28px 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.3px; }
+body.sigdoc-nav-ready .fu-sub { color: #CBECE0; }
+body.sigdoc-nav-ready .fu-accoes .btn { background: #08543C; color: #fff; border-color: rgba(255,255,255,.3); }
+body.sigdoc-nav-ready .fu-accoes .btn:hover { background: #fff; color: #08543C; }
+body.sigdoc-nav-ready .fu-accoes .btn.btn-pri { background: #fff; color: #08543C; border-color: #fff; }
+body.sigdoc-nav-ready .fu-accoes .btn.btn-pri:hover { background: #CBECE0; }
+@media print {
+  body.sigdoc-nav-ready .page-header, body.sigdoc-nav-ready .fu-cab, body.sigdoc-nav-ready .barra-topo, body.sigdoc-nav-ready .pag-cab {
+    background: none !important; box-shadow: none !important; clip-path: none !important; border: 0 !important; color: #000 !important;
+  }
+  body.sigdoc-nav-ready .fu-titulo, body.sigdoc-nav-ready .page-titulo, body.sigdoc-nav-ready .pag-titulo { color: #000 !important; }
+  body.sigdoc-nav-ready { background: #fff; }
+}
+
+@media (max-width: 768px) {
+  body.sigdoc-nav-ready .barra-topo { padding: 14px 68px 14px 68px !important; min-height: 72px; }
+  body.sigdoc-nav-ready .titulo-painel .pag-titulo, body.sigdoc-nav-ready .page-titulo, body.sigdoc-nav-ready .fu-titulo { font-size: 18px !important; line-height: 24px !important; }
+  body.sigdoc-nav-ready .titulo-painel .pag-desc, body.sigdoc-nav-ready .page-sub { display: none !important; }
+  body.sigdoc-nav-ready .page-header { margin: 0 -16px 16px; padding: 14px 68px 14px 68px; }
+  body.sigdoc-nav-ready .fu-cab { padding: 14px 68px 14px 68px; }
+  body.sigdoc-nav-ready .topbar.pag-cab .topbar-actions { width: 100%; display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  body.sigdoc-nav-ready .topbar.pag-cab .topbar-sub { font-size: 12px; }
+}
 
 @media (max-width: 768px) {
   /* o botão do menu (canto superior esquerdo) e o avatar (direito) ficam sobre a faixa */
