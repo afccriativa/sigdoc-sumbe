@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
+<script>try{if(localStorage.getItem('sigdoc-sidebar-colapsada')==='1')document.documentElement.classList.add('sb-recolhido-pref');}catch(e){}</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>SIGDOC-SUMBE — Sistema de Gestão</title>
@@ -43,20 +44,24 @@
   #ecrã-loading.cl-modo-painel{display:block;padding:0;text-align:left}
   #ecrã-loading.cl-modo-painel .cl-conteudo{display:none}
   #ecrã-loading.cl-modo-painel .cl-shell{display:flex;height:100%}
-  .cl-sb{width:220px;flex-shrink:0;background:#0B3B2C;display:flex;flex-direction:column}
-  .cl-sb-marca{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .cl-sb{width:248px;flex-shrink:0;background:#0B3B2C;display:flex;flex-direction:column}
+  .cl-sb-marca{display:flex;align-items:center;gap:12px;padding:22px 20px 18px}
   .cl-sb-emb{width:36px;height:36px;border-radius:10px;background:#146C4E;flex-shrink:0}
-  .cl-sb-nome{font-size:13px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:.3px}
-  .cl-sb-nome span{display:block;font-size:11px;font-weight:400;color:rgba(255,255,255,.55);margin-top:2px;letter-spacing:0}
-  .cl-sb-nav{padding:18px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cl-sb-nome{font-size:14px;font-weight:800;color:#fff;line-height:1.15}
+  .cl-sb-nome span{display:block;font-size:12px;font-weight:500;color:#C4D6CE;margin-top:2px}
+  .cl-sb-nav{padding:46px 12px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
   .cl-sb-rot{width:64px;height:8px;margin:4px 10px 10px}
-  .cl-sb-item{height:38px;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 18px}
+  .cl-sb-item{height:40px;border-radius:10px;display:flex;align-items:center;gap:12px;padding:0 12px}
   .cl-sb-item.activo{background:#16503D}
   .cl-sb-item i{width:16px;height:16px;border-radius:4px;flex-shrink:0}
   .cl-sb-item b{height:9px;border-radius:5px}
-  .cl-sb-pe{margin:16px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
+  .cl-sb-pe{margin:0 16px 0 20px;padding:14px 0 18px;border-top:1px solid #16503D;display:flex;align-items:center;gap:10px}
   .cl-sb-pe i{width:36px;height:36px;border-radius:50%;flex-shrink:0}
   /* No fundo verde, as formas são claras e translúcidas */
+  /* Fase 39: menu recolhido (mesma preferência das outras páginas) */
+  html.sb-recolhido-pref .cl-sb{width:72px}
+  html.sb-recolhido-pref .cl-sb-nome,html.sb-recolhido-pref .cl-sb-item b,html.sb-recolhido-pref .cl-sb-rot{display:none}
+  html.sb-recolhido-pref .cl-sb-item{justify-content:center;padding:0}
   .cl-sb .skv{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 75%);background-size:200% 100%;animation:sk-brilho 1.3s ease-in-out infinite;display:block}
   .cl-main{flex:1;min-width:0;display:flex;flex-direction:column}
   .cl-top{height:60px;flex-shrink:0;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(0,0,0,.04);display:flex;align-items:center;gap:16px;padding:0 24px}
@@ -89,7 +94,7 @@
   <!-- Fase 34: forma do painel -->
   <div class="cl-shell" aria-hidden="true">
     <aside class="cl-sb">
-      <div class="cl-sb-marca"><span class="cl-sb-emb"></span><div class="cl-sb-nome">SIGDOC-SUMBE<span>Gestão Documental e RH</span></div></div>
+      <div class="cl-sb-marca"><span class="cl-sb-emb"></span><div class="cl-sb-nome">SIGDOC-SUMBE<span>DMS · Sumbe</span></div></div>
       <div class="cl-sb-nav">
         <span class="skv cl-sb-rot" style="border-radius:4px"></span>
         <div class="cl-sb-item activo"><i class="skv"></i><b class="skv" style="width:84px"></b></div>
@@ -260,11 +265,15 @@
 
   <!-- SIDEBAR -->
   <div class="sidebar">
+    <!-- Fase 39: marca e botão de recolher iguais aos das outras páginas (sigdoc-nav.js) -->
     <div class="sidebar-brand">
       <div class="sidebar-brand-inner">
-        <div class="sidebar-emblema"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
-        <div class="sidebar-brand-txt">SIGDOC-SUMBE<span>Gestão Documental e RH</span></div>
+        <div class="sidebar-emblema sb-sigla" aria-hidden="true">SD</div>
+        <div class="sidebar-brand-txt">SIGDOC-SUMBE<span>DMS · Sumbe</span></div>
       </div>
+    </div>
+    <div class="sb-recolher-wrap">
+      <button type="button" class="sb-recolher" id="sb-recolher" onclick="alternarMenuRecolhido()" aria-label="Recolher ou expandir o menu" title="Recolher menu" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg></button>
     </div>
 
     <!-- Fase 19: o menu é desenhado a partir da lista única de páginas (sigdoc-nav.js) -->

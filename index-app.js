@@ -569,8 +569,9 @@ function desenharMenuDashboard(roles) {
     const itens = g.itens.filter(i => i.perfis.some(r => roles.includes(r))).map(i => {
       const sec = i.id === "index" ? "dashboard" : (i.href.startsWith("index.html#") ? i.href.slice(11) : "");
       const ic = `<span class="nav-ic">${SIGDOC_NAV.icone(i.icon)}</span>`;
-      if (sec) return `<a class="nav-item" href="#${sec === "dashboard" ? "" : sec}" data-sec="${sec}" data-pagina="${i.id}">${ic}<span>${escaparHtml(i.texto)}</span></a>`;
-      return `<a class="nav-item" href="${i.href}" data-pagina="${i.id}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${escaparHtml(i.texto)}</span></a>`;
+      const dica = `<span class="sb-dica" aria-hidden="true">${escaparHtml(i.texto)}</span>`;   // Fase 39: aparece com o menu recolhido
+      if (sec) return `<a class="nav-item" href="#${sec === "dashboard" ? "" : sec}" data-sec="${sec}" data-pagina="${i.id}">${ic}<span class="nav-txt">${escaparHtml(i.texto)}</span>${dica}</a>`;
+      return `<a class="nav-item" href="${i.href}" data-pagina="${i.id}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span class="nav-txt">${escaparHtml(i.texto)}</span>${dica}</a>`;
     }).join("");
     return itens ? `<div class="sidebar-section-label">${rotulo(g.label)}</div>${itens}` : "";
   }).join("");
@@ -582,6 +583,15 @@ function desenharMenuDashboard(roles) {
   if (alvo !== "dashboard" && _SEC_DASH.includes(alvo) && nav.querySelector(`[data-sec="${alvo}"]`)) setTimeout(() => mostrarSecção(alvo), 0);
   else { const d0 = nav.querySelector('[data-sec="dashboard"]'); if (d0) { d0.classList.add("activo"); d0.setAttribute("aria-current", "page"); } }
 }
+// Fase 39: recolher/expandir o menu — a mesma preferência das outras páginas
+window.alternarMenuRecolhido = function () {
+  const r = document.documentElement.classList.toggle("sb-recolhido-pref");
+  try { localStorage.setItem("sigdoc-sidebar-colapsada", r ? "1" : "0"); } catch (_) {}
+  const b = document.getElementById("sb-recolher");
+  if (b) { b.setAttribute("aria-pressed", r ? "true" : "false"); b.title = r ? "Expandir menu" : "Recolher menu"; }
+};
+(() => { const b = document.getElementById("sb-recolher"); if (b && document.documentElement.classList.contains("sb-recolhido-pref")) { b.setAttribute("aria-pressed", "true"); b.title = "Expandir menu"; } })();
+
 function _badgeMenuDashboard(idPagina, n) {
   const mb = document.querySelector(`#mobile-bottom-nav [data-pagina="${idPagina}"] .mbn-badge`);   // Fase 38
   if (mb) { mb.textContent = n > 0 ? (n > 99 ? "99+" : n) : ""; mb.style.display = n > 0 ? "flex" : "none"; }
@@ -607,7 +617,8 @@ async function mostrarPainel(u, d) {
   } catch (_) {}
   const _avatarInic = (perfilDoc.nome||u.email)[0].toUpperCase();
   document.getElementById("avatar-utilizador").textContent = _avatarInic;
-  document.getElementById("avatar-sb").textContent = _avatarInic;
+  // Fase 39: duas iniciais no menu, como nas outras páginas
+  document.getElementById("avatar-sb").textContent = (perfilDoc.nome || u.email || "?").split(" ").filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
   document.getElementById("nome-utilizador-topo").textContent = perfilDoc.nome || u.email;
   limparPainelChefeUnidade();
   (()=>{
@@ -1089,6 +1100,7 @@ function mostrarLogin() {
   document.getElementById("ecrã-painel").style.display="none";
   try { localStorage.removeItem("sigdoc.sessao.provavel"); } catch (_) {}   // Fase 34
   document.getElementById("ecrã-login").style.display="flex";
+  try { window.fecharMaisMovel && fecharMaisMovel(); } catch (_) {}   // Fase 39: a folha «Mais» não fica por cima do login
   const b = document.getElementById("btn-entrar");
   b.disabled=false; b.innerHTML="Entrar";
   aplicarContaLembrada();
@@ -3547,7 +3559,7 @@ window.abrirMaisMovel = function () {
         : `<a class="mais-item" href="${escaparHtml(i.href)}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${escaparHtml(i.texto)}</span></a>`;
     }).join("");
     return itens ? `<div class="mais-grupo">${escaparHtml(rotulo(g.label))}</div>${itens}` : "";
-  }).join("");
+  }).join("") + `<div class="mais-sep" role="separator"></div><button type="button" class="mais-item mais-sair" onclick="fazerLogout(this)" aria-haspopup="dialog" aria-expanded="false"><span class="mais-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Terminar sessão</span></button>`;   // Fase 39
   lista.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); fecharMaisMovel(); mbnIr(a.dataset.sec); }));
   folha.hidden = false; fundo.hidden = false;
   requestAnimationFrame(() => { folha.classList.add("aberta"); fundo.classList.add("aberto"); });

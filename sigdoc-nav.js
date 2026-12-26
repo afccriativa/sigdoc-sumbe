@@ -262,7 +262,8 @@ window.SIGDOC_NAV = (function () {
       const itensHtml = grupo.itens
         .filter(item => item.perfis.some(role => roles.includes(role)))
         .map(item => {
-          const activo = item.id === config.pagina ? ' snav-activo' : '';
+          // Fase 39: documentos.html identifica-se como 'documentos'; no menu chama-se 'portal'
+          const activo = item.id === (config.pagina === 'documentos' ? 'portal' : config.pagina) ? ' snav-activo' : '';
           const badge = (config.badges && config.badges[item.id])
             ? `<span class="snav-badge">${esc(config.badges[item.id])}</span>` : '';
           return `

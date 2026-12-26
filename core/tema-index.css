@@ -402,3 +402,67 @@ a.kpi-link:focus-visible { outline: 2px solid #146C4E; outline-offset: 2px; }
 .mais-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 769px) { .mais-folha, .mais-fundo { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .mais-folha, .mais-fundo { transition: none; } }
+
+/* ═══════════════════════════════════════════════════════════
+   Fase 39 — menu lateral do Dashboard igual ao das outras páginas
+   (medidas e cores de sigdoc-nav.js, desenho aprovado na Fase 3a)
+   ═══════════════════════════════════════════════════════════ */
+#ecrã-painel .sidebar { width: 248px; min-width: 248px; background: #0B3B2C; border-right: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; transition: width .2s ease-out, min-width .2s ease-out; }
+#ecrã-painel .sidebar-brand { padding: 22px 20px 18px; border-bottom: 0; }
+#ecrã-painel .sidebar-brand-inner { gap: 12px; }
+#ecrã-painel .sb-sigla { width: 36px; height: 36px; border-radius: 10px; background: #146C4E; box-shadow: none; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .3px; }
+#ecrã-painel .sidebar-brand-txt { font-size: 14px; font-weight: 800; letter-spacing: -.1px; line-height: 1.15; white-space: nowrap; }
+#ecrã-painel .sidebar-brand-txt span { font-size: 12px; font-weight: 500; color: #C4D6CE; margin-top: 2px; }
+.sb-recolher-wrap { display: flex; justify-content: flex-end; padding: 0 14px 4px; }
+.sb-recolher { background: rgba(255,255,255,.06); border: 0; color: #C4D6CE; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .12s, color .12s, transform .2s; }
+.sb-recolher svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sb-recolher:hover { background: #16503D; color: #fff; }
+.sb-recolher:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
+#ecrã-painel .sb-nav { padding: 4px 0 12px; overflow-x: hidden; }
+#ecrã-painel .sidebar-section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #8FB0A0; padding: 12px 24px 6px; white-space: nowrap; }
+#ecrã-painel .sb-nav .sidebar-section-label:not(:first-child) { margin-top: 10px; }
+#ecrã-painel .nav-item { gap: 12px; min-height: 40px; padding: 0 12px; margin: 2px 12px; width: calc(100% - 24px); border-radius: 10px; font-size: 14px; font-weight: 500; color: #C4D6CE; position: relative; }
+#ecrã-painel .nav-item:hover { background: rgba(22,80,61,.6); color: #fff; }
+#ecrã-painel .nav-item.activo { background: #16503D; color: #fff; font-weight: 700; }
+#ecrã-painel .nav-item:focus-visible { outline: 2px solid #F5C451; outline-offset: 2px; }
+#ecrã-painel .nav-ic { width: 20px; opacity: 1; }
+#ecrã-painel .nav-ic svg { width: 18px; height: 18px; stroke-width: 2; }
+#ecrã-painel .nav-txt { white-space: nowrap; line-height: 1.2; }
+#ecrã-painel .sb-badge { min-width: 22px; height: 22px; padding: 0 7px; background: #F5C451; color: #17201B; font: 500 12px/1 'DM Mono', ui-monospace, monospace; }
+#ecrã-painel .sidebar-footer { padding: 14px 16px 18px 20px; margin: 0; border-top: 0; position: relative; }
+#ecrã-painel .sidebar-footer::before { content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: #16503D; }
+#ecrã-painel .sidebar-user { background: none; padding: 0; gap: 12px; border-radius: 10px; }
+#ecrã-painel .sidebar-user:hover { background: none; }
+#ecrã-painel .sidebar-avatar { width: 36px; height: 36px; background: #D7E5DD; color: #0B3B2C; font-size: 13px; }
+#ecrã-painel .sidebar-user-nome { font-size: 13px; }
+#ecrã-painel .sidebar-user-cargo { font-size: 12px; color: #C4D6CE; margin-top: 2px; }
+#ecrã-painel .sidebar-logout { width: 36px; height: 36px; border-radius: 10px; color: #C4D6CE; }
+.sb-dica { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); background: #17201B; color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; z-index: 999; }
+
+/* Menu recolhido (72 px) — mesma preferência «sigdoc-sidebar-colapsada» das outras páginas */
+html.sb-recolhido-pref #ecrã-painel .sidebar { width: 72px; min-width: 72px; overflow: visible; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-brand { padding: 22px 0 18px; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-brand-inner { justify-content: center; gap: 0; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-brand-txt,
+html.sb-recolhido-pref #ecrã-painel .sidebar-section-label,
+html.sb-recolhido-pref #ecrã-painel .nav-txt,
+html.sb-recolhido-pref #ecrã-painel .sb-badge,
+html.sb-recolhido-pref #ecrã-painel .sidebar-user-info,
+html.sb-recolhido-pref #ecrã-painel .sidebar-logout { display: none; }
+html.sb-recolhido-pref .sb-recolher-wrap { justify-content: center; padding: 0 0 4px; }
+html.sb-recolhido-pref .sb-recolher { transform: rotate(180deg); }
+html.sb-recolhido-pref #ecrã-painel .sb-nav { overflow: visible; }
+html.sb-recolhido-pref #ecrã-painel .nav-item { justify-content: center; padding: 0; gap: 0; }
+html.sb-recolhido-pref #ecrã-painel .nav-item:hover .sb-dica,
+html.sb-recolhido-pref #ecrã-painel .nav-item:focus-visible .sb-dica { opacity: 1; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-footer { padding: 14px 0 18px; display: flex; justify-content: center; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-footer::before { left: 12px; right: 12px; }
+html.sb-recolhido-pref #ecrã-painel .sidebar-user { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { #ecrã-painel .sidebar, .sb-recolher { transition: none; } }
+
+/* Folha «Mais»: terminar sessão */
+.mais-sep { height: 1px; background: #E3E6E1; margin: 10px 20px 4px; }
+button.mais-item { width: 100%; border: 0; background: none; font: inherit; font-size: 15px; cursor: pointer; text-align: left; }
+.mais-sair { color: #B42318; }
+.mais-sair .mais-ic { background: #FDECEA; color: #B42318; }
+#ecrã-painel .sidebar-user-cargo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
