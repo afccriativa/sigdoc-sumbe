@@ -624,7 +624,7 @@ async function mostrarPainel(u, d) {
 
   // Mostrar/ocultar secções conforme perfil
   if (p==="admin") {
-    carregarUtilizadores(); carregarSessoes(); carregarSessoesActivas(); carregarIndicadores(); carregarFilaAtencao(p);
+    carregarUtilizadores(); carregarSessoes(); carregarIndicadores(); carregarFilaAtencao(p);   // Fase 37: sessões activas vêm com a coluna lateral
   } else if (p==="chefe"||p==="director") {
     carregarSessoes(); carregarIndicadores(); carregarFilaAtencao(p);
   } else if (p==="tecnico") {
@@ -1642,6 +1642,8 @@ async function carregarFilaAtencao(perfil) {
   if (!itens.some(i => i.cat === _filaFiltro)) _filaFiltro = "tudo";
   desenharFilaAtencao(_filaFalhas === 4);
   desenharDocsRecentes(docsRecentes, rDocs.status === "rejected");
+  // Fase 37: a coluna lateral carrega uma vez e reaproveita os documentos já lidos
+  if (!_latIniciada) { _latIniciada = true; carregarColunaLateral(perfil, rDocs.status === "fulfilled" ? docsRecentes : null); }
 }
 
 function desenharFilaAtencao(tudoFalhou) {
@@ -1733,6 +1735,175 @@ function desenharDocsRecentes(docs, falhou) {
   }).join("");
 }
 window.carregarFilaAtencao = carregarFilaAtencao;
+
+// ═════════════════════════════════════════════════════════════
+//  Fase 37 — coluna lateral do Dashboard
+//  · Equipa hoje — quem está de férias ou ausente hoje (sem motivo)
+//  · Agenda — reuniões confirmadas ou remarcadas, de hoje a 7 dias
+//  · Actividade — últimos registos da auditoria (admin, director, chefe)
+//  · Sessões activas — quem tem sessão aberta (admin, director, chefe)
+//  Cada bloco só aparece se a leitura correr bem: um perfil sem permissão
+//  não vê um bloco vazio nem uma mensagem de erro.
+// ═════════════════════════════════════════════════════════════
+let _latIniciada = false;
+const _LAT_GESTAO = ["admin", "director", "chefe"];
+const _LAT_MAX = 5;
+
+function _latIsoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function _latDeIso(iso) { const [a, m, d] = String(iso || "").split("-").map(Number); return (a && m && d) ? new Date(a, m - 1, d) : null; }
+// Último dia de uma guia de férias: conta «numDias» dias úteis (seg–sex) a partir de dataInicio.
+// Não conhece os feriados — o fim pode sair um ou dois dias mais cedo do que o real.
+function _latFimFerias(inicioIso, numDias) {
+  const d = _latDeIso(inicioIso); const n = Number(numDias) || 0;
+  if (!d || n <= 0) return null;
+  let conta = 0;
+  while (true) { const w = d.getDay(); if (w !== 0 && w !== 6) { conta++; if (conta >= n) break; } d.setDate(d.getDate() + 1); }
+  return _latIsoLocal(d);
+}
+const _LAT_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const _LAT_SEM = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+function _latDiaCurto(iso) {
+  const d = _latDeIso(iso); if (!d) return "";
+  return d.getDate() + " " + _LAT_MES[d.getMonth()];
+}
+function _latQuando(iso) {
+  const hoje = _filaHoje(), amanha = _latIsoLocal(new Date(Date.now() + 86400000));
+  if (iso === hoje) return "Hoje";
+  if (iso === amanha) return "Amanhã";
+  const d = _latDeIso(iso); if (!d) return "";
+  return _LAT_SEM[d.getDay()] + ", " + d.getDate() + " " + _LAT_MES[d.getMonth()];
+}
+function _latIniciais(nome) {
+  const p = String(nome || "?").trim().split(/\s+/);
+  return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+}
+function _latMostrar(id, html) {
+  const sec = document.getElementById(id), lista = document.getElementById(id + "-lista");
+  if (!sec || !lista) return;
+  lista.innerHTML = html; sec.hidden = false;
+  const lat = document.getElementById("dash-lateral"); if (lat) lat.hidden = false;
+}
+function _latEsconder(id) { const sec = document.getElementById(id); if (sec) sec.hidden = true; }
+function _latVazio(txt) { return `<li class="lat-vazio">${escaparHtml(txt)}</li>`; }
+function _latMais(n, txt) { return n > 0 ? `<li class="lat-mais">${escaparHtml("+ " + n + " " + txt)}</li>` : ""; }
+
+async function carregarColunaLateral(perfil, docsJaLidos) {
+  const gestao = _LAT_GESTAO.includes(perfil);
+  const lat = document.getElementById("dash-lateral");
+  if (lat) lat.hidden = false;
+  // mostra já os blocos que este perfil vai ver (com a forma a carregar)
+  ["lat-equipa"].concat(gestao ? ["lat-agenda", "lat-actividade", "lat-sessoes"] : [])
+    .forEach(id => { const el = document.getElementById(id); if (el) el.hidden = false; });
+  await Promise.allSettled([
+    _latEquipa(docsJaLidos),
+    gestao ? _latAgenda() : null,
+    gestao ? _latActividade() : null,
+    gestao ? carregarSessoesActivas() : null   // a mesma leitura serve a secção «Acessos» e este bloco
+  ]);
+  // se nenhum bloco ficou visível, a coluna desaparece e o principal ocupa a largura toda
+  if (lat && ![...lat.querySelectorAll(".lat-bloco")].some(b => !b.hidden)) lat.hidden = true;
+}
+
+async function _latEquipa(docsJaLidos) {
+  const hoje = _filaHoje();
+  const fora = new Map();   // chave: nome do funcionário → { nome, estado, ate }
+  const juntar = (nome, estado, ate) => {
+    if (!nome) return;
+    const k = nome.trim().toLowerCase(), ant = fora.get(k);
+    if (!ant || (ate && (!ant.ate || ate > ant.ate))) fora.set(k, { nome: nome.trim(), estado, ate });
+  };
+  let leu = false;
+  // 1) registos do módulo Férias/Ausências, aprovados, que cobrem hoje
+  try {
+    const snap = await getDocs(query(collection(db, "ferias_ausencias"), where("dataFim", ">=", hoje)));
+    leu = true;
+    snap.forEach(s => {
+      const r = s.data();
+      if (r.estado !== "aprovado" || !r.dataInicio || r.dataInicio > hoje) return;
+      const ferias = String(r.tipo || "").toLowerCase().startsWith("feria") || String(r.tipo || "").toLowerCase().startsWith("féria");
+      juntar(r.funcionarioNome, ferias ? "Férias" : "Ausente", r.dataFim);
+    });
+  } catch (e) { console.warn("Equipa hoje (férias/ausências):", e); }
+  // 2) guias de férias emitidas (já lidas pela fila — sem leituras extra)
+  if (Array.isArray(docsJaLidos)) {
+    leu = true;
+    docsJaLidos.forEach(d => {
+      if (d.tipo !== "guia-ferias" || d.estado === "rejeitado" || d.estado === "pendente" || !d.dataInicio || d.dataInicio > hoje) return;
+      const fim = _latFimFerias(d.dataInicio, d.numDias);
+      if (fim && fim >= hoje) juntar(d.funcionarioNome, "Férias", fim);
+    });
+  }
+  if (!leu) { _latEsconder("lat-equipa"); return; }
+  const lista = [...fora.values()].sort((a, b) => (a.ate || "").localeCompare(b.ate || "") || a.nome.localeCompare(b.nome, "pt"));
+  if (!lista.length) { _latMostrar("lat-equipa", _latVazio("Ninguém de férias nem ausente hoje.")); return; }
+  const tit = document.getElementById("lat-equipa-tit");
+  if (tit) tit.innerHTML = `Equipa hoje <span class="lat-conta">${lista.length} fora</span>`;
+  _latMostrar("lat-equipa", lista.slice(0, _LAT_MAX).map(f => `<li class="lat-linha">
+      <span class="lat-av" aria-hidden="true">${escaparHtml(_latIniciais(f.nome))}</span>
+      <div class="lat-txt"><div class="lat-tit">${escaparHtml(f.nome)}</div>${f.ate ? `<div class="lat-meta">até ${escaparHtml(_latDiaCurto(f.ate))}</div>` : ""}</div>
+      <span class="chip ${f.estado === "Férias" ? "chip-info" : "chip-aviso"}">${f.estado}</span>
+    </li>`).join("") + _latMais(lista.length - _LAT_MAX, "na lista de férias e ausências"));
+}
+
+async function _latAgenda() {
+  try {
+    const snap = await getDocs(query(collection(db, "reunioes"), where("estado", "in", ["confirmada", "remarcada"])));
+    const hoje = _filaHoje(), ate = _latIsoLocal(new Date(Date.now() + 7 * 86400000));
+    const per = { manha: "Manhã", tarde: "Tarde", qualquer: "Qualquer hora" };
+    const itens = [];
+    snap.forEach(s => {
+      const r = s.data();
+      const data = r.estado === "remarcada" ? (r.dataSugerida || r.dataPreferida) : r.dataPreferida;
+      if (!data || data < hoje || data > ate) return;
+      itens.push({ data, r });
+    });
+    itens.sort((a, b) => a.data.localeCompare(b.data) || String(a.r.periodo || "").localeCompare(String(b.r.periodo || "")));
+    if (!itens.length) { _latMostrar("lat-agenda", _latVazio("Sem reuniões marcadas para os próximos 7 dias.")); return; }
+    _latMostrar("lat-agenda", itens.slice(0, _LAT_MAX).map(({ data, r }) => {
+      const quando = [_latQuando(data), per[r.periodo] || ""].filter(Boolean).join(" · ");
+      const com = [r.funcionarioNome, r.destinatarioNome ? "com " + r.destinatarioNome : ""].filter(Boolean).join(" · ");
+      return `<li class="lat-linha">
+        <div class="lat-data${data === hoje ? " hoje" : ""}" aria-hidden="true"><b>${escaparHtml(String(_latDeIso(data).getDate()))}</b><span>${_LAT_MES[_latDeIso(data).getMonth()]}</span></div>
+        <div class="lat-txt"><div class="lat-tit">${escaparHtml(r.assunto || "Reunião")}</div><div class="lat-meta">${escaparHtml(quando)}${r.local ? " · " + escaparHtml(r.local) : ""}</div>${com ? `<div class="lat-meta">${escaparHtml(com)}</div>` : ""}</div>
+        ${r.estado === "remarcada" ? '<span class="chip chip-aviso">Remarcada</span>' : ""}
+      </li>`;
+    }).join("") + _latMais(itens.length - _LAT_MAX, "na Secretaria"));
+  } catch (e) { console.warn("Agenda:", e); _latEsconder("lat-agenda"); }
+}
+
+async function _latActividade() {
+  try {
+    const snap = await getDocs(query(collection(db, "auditoria"), orderBy("timestamp", "desc"), limit(_LAT_MAX)));
+    if (snap.empty) { _latMostrar("lat-actividade", _latVazio("Ainda não há actividade registada.")); return; }
+    _latMostrar("lat-actividade", snap.docs.map(s => {
+      const a = s.data(), quem = a.nomeUtilizador || a.emailUtilizador || "—";
+      const o_que = a.accao || a.acao || "Acção registada";
+      return `<li class="lat-linha">
+        <span class="lat-av" aria-hidden="true">${escaparHtml(_latIniciais(quem))}</span>
+        <div class="lat-txt"><div class="lat-tit"><b>${escaparHtml(String(quem).split(/\s+/)[0])}</b> · ${escaparHtml(o_que)}</div><div class="lat-meta">${escaparHtml(_filaHa(_filaData(a.timestamp)) || "")}</div></div>
+      </li>`;
+    }).join(""));
+  } catch (e) { console.warn("Actividade:", e); _latEsconder("lat-actividade"); }
+}
+
+// Chamado por carregarSessoesActivas com o resultado da mesma leitura
+function desenharSessoesLateral(snap) {
+  if (!document.getElementById("lat-sessoes")) return;
+  if (!snap) { _latEsconder("lat-sessoes"); return; }
+  const us = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (_filaData(b.ultimoAcesso)?.getTime() || 0) - (_filaData(a.ultimoAcesso)?.getTime() || 0));
+  if (!us.length) { _latMostrar("lat-sessoes", _latVazio("Ninguém com sessão aberta.")); return; }
+  const tit = document.getElementById("lat-sessoes-tit");
+  if (tit) tit.innerHTML = `Sessões activas <span class="lat-conta">${us.length}</span>`;
+  _latMostrar("lat-sessoes", us.slice(0, _LAT_MAX).map(u => {
+    const nome = u.nome || u.email || "—", eu = u.id === utilizadorActual?.uid;
+    const disp = u.dispositivo ? (String(u.dispositivo).includes("Mobile") ? "telemóvel" : "computador") : "";
+    return `<li class="lat-linha">
+      <span class="lat-av lat-av-on" aria-hidden="true">${escaparHtml(_latIniciais(nome))}</span>
+      <div class="lat-txt"><div class="lat-tit">${escaparHtml(nome)}${eu ? ' <span class="lat-eu">(você)</span>' : ""}</div><div class="lat-meta">${escaparHtml([_filaHa(_filaData(u.ultimoAcesso)), disp, etiquetasPerfil[u.perfil] || u.perfil].filter(Boolean).join(" · "))}</div></div>
+    </li>`;
+  }).join("") + _latMais(us.length - _LAT_MAX, "em Acessos"));
+}
 window.recarregarFila = () => carregarFilaAtencao(_filaPerfil);
 
 // ══════════════════════════════════════════════════════════
@@ -3256,6 +3427,7 @@ window.carregarSessoesActivas = async function() {
       collection(db,'utilizadores'),
       where('sessaoToken','!=',null)
     ));
+    desenharSessoesLateral(snap);   // Fase 37
     if (snap.empty) {
       el.innerHTML = '<div class="vazio-estado"><div class="icone"><i class=sgi-ponto aria-hidden=true></i></div><p>Nenhuma sessão activa.</p></div>';
       return;
@@ -3288,6 +3460,7 @@ window.carregarSessoesActivas = async function() {
   } catch(e) {
     console.error(e);
     el.innerHTML = '<div class="vazio-estado"><p><i class=sgi-aviso aria-hidden=true></i> Erro ao carregar sessões activas.</p></div>';
+    desenharSessoesLateral(null);   // Fase 37
   }
 };
 

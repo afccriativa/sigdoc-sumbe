@@ -548,6 +548,9 @@
 
         <!-- Banner Portal -->
 
+        <!-- Fase 37: corpo do Dashboard em duas colunas — trabalho à esquerda, contexto à direita -->
+        <div class="dash-corpo" id="dash-corpo">
+        <div class="dash-principal">
         <!-- Fase 36: «Precisa da sua atenção» — o que espera por este utilizador hoje -->
         <section class="fila" id="fila-atencao" aria-labelledby="fila-titulo" hidden>
           <div class="fila-cab">
@@ -571,13 +574,36 @@
             </table>
           </div>
         </section>
+        </div><!-- /.dash-principal -->
+
+        <!-- Fase 37: coluna lateral — cada bloco só aparece se o perfil o puder ler -->
+        <aside class="dash-lateral" id="dash-lateral" aria-label="Contexto do dia" hidden>
+          <section class="lat-bloco" id="lat-equipa" aria-labelledby="lat-equipa-tit" hidden>
+            <div class="lat-cab"><h2 class="bloco-titulo" id="lat-equipa-tit">Equipa hoje</h2><a class="bloco-link" href="ferias.html">Férias e ausências</a></div>
+            <ul class="lat-lista" id="lat-equipa-lista"><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li></ul>
+          </section>
+          <section class="lat-bloco" id="lat-agenda" aria-labelledby="lat-agenda-tit" hidden>
+            <div class="lat-cab"><h2 class="bloco-titulo" id="lat-agenda-tit">Agenda</h2><button type="button" class="bloco-link" onclick="mostrarSecção('secretaria')">Ver reuniões</button></div>
+            <ul class="lat-lista" id="lat-agenda-lista"><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li></ul>
+          </section>
+          <section class="lat-bloco" id="lat-actividade" aria-labelledby="lat-actividade-tit" hidden>
+            <div class="lat-cab"><h2 class="bloco-titulo" id="lat-actividade-tit">Actividade</h2><a class="bloco-link" href="auditoria.html">Ver auditoria</a></div>
+            <ul class="lat-lista" id="lat-actividade-lista"><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li></ul>
+          </section>
+          <section class="lat-bloco" id="lat-sessoes" aria-labelledby="lat-sessoes-tit" hidden>
+            <div class="lat-cab"><h2 class="bloco-titulo" id="lat-sessoes-tit">Sessões activas</h2><button type="button" class="bloco-link" onclick="mostrarSecção('sessoes')">Ver acessos</button></div>
+            <ul class="lat-lista" id="lat-sessoes-lista"><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li><li class="lat-linha sk-item" aria-hidden="true"><div class="lat-txt"><span class="sk" style="width:70%;height:12px"></span><span class="sk" style="width:45%;height:10px"></span></div></li></ul>
+          </section>
+        </aside>
+        </div><!-- /.dash-corpo -->
 
         <!-- Fase 35: saíram «Acções rápidas» e «Módulos do sistema» — repetiam o menu lateral.
              «Novo» (barra de topo) cobre as acções de criar. -->
 
         <!-- ══ ACESSOS RECENTES — abaixo dos módulos (full width) ══
              Visível apenas para admin/gestão. Oculto por JS para outros perfis. -->
-        <section class="sessoes-rodape-secção">
+        <!-- Fase 37: substituído por «Sessões activas» na coluna lateral; fica escondido para o código antigo não falhar -->
+        <section class="sessoes-rodape-secção" hidden style="display:none">
           <div class="sessoes-rodape-header">
             <div class="dash-sec-titulo">
               <span class="sec-ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
