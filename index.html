@@ -352,34 +352,8 @@
           </button>
           <div class="novo-menu" id="novo-menu" role="menu" aria-labelledby="btn-novo" hidden></div>
         </div>
-        <!-- Fase 40: avatar abre o painel da conta (substitui o cartão do utilizador no fundo do menu) -->
-        <div class="conta-wrap" id="conta-wrap">
-          <button type="button" class="conta-btn" id="avatar-utilizador" aria-haspopup="menu" aria-expanded="false" aria-controls="conta-painel" aria-label="A minha conta" onclick="alternarPainelConta(event)">?</button>
-          <div class="conta-painel" id="conta-painel" role="menu" aria-labelledby="avatar-utilizador" hidden>
-            <div class="conta-cab">
-              <span class="conta-av" id="conta-av" aria-hidden="true">?</span>
-              <div class="conta-id">
-                <div class="conta-nome" id="conta-nome">—</div>
-                <div class="conta-email" id="conta-email">—</div>
-                <div class="conta-perfil" id="conta-perfil">—</div>
-              </div>
-            </div>
-            <div class="conta-grupo">
-              <button type="button" class="conta-item" role="menuitem" onclick="fecharPainelConta();abrirModalPerfil()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>O meu perfil</span></button>
-              <button type="button" class="conta-item" role="menuitem" onclick="pedirNovaSenha(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Alterar senha</span></button>
-              <button type="button" class="conta-item conta-so-pc" role="menuitem" onclick="fecharPainelConta();abrirModalConta('atalhos')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Atalhos de teclado</span></button>
-            </div>
-            <div class="conta-grupo">
-              <a class="conta-item" role="menuitem" href="termos.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span>Termos de utilização</span></a>
-              <a class="conta-item" role="menuitem" href="privacidade.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Privacidade</span></a>
-              <button type="button" class="conta-item" role="menuitem" onclick="fecharPainelConta();abrirModalConta('sobre')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Sobre o SIGDOC</span></button>
-            </div>
-            <div class="conta-grupo">
-              <button type="button" class="conta-item conta-sair" role="menuitem" onclick="fazerLogout(this)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Terminar sessão</span></button>
-            </div>
-            <div class="conta-pe" id="conta-pe">SIGDOC-SUMBE</div>
-          </div>
-        </div>
+        <!-- Fase 41: avatar e painel da conta vêm de sigdoc-nav.js (o mesmo das outras páginas) -->
+        <div class="conta-wrap" id="conta-wrap"><button type="button" class="sgc-btn conta-btn-espera" id="avatar-utilizador" aria-label="A minha conta" disabled>?</button></div>
       </div>
     </div>
 
@@ -1118,14 +1092,6 @@
   <div class="mais-pega" aria-hidden="true"></div>
   <div class="mais-cab"><h2 id="mais-titulo">Menu</h2><button type="button" class="mais-fechar" aria-label="Fechar" onclick="fecharMaisMovel()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <nav class="mais-lista" id="mais-lista"></nav>
-</div>
-
-<!-- Fase 40: janela pequena do painel da conta («Atalhos de teclado», «Sobre o SIGDOC») -->
-<div class="conta-modal-fundo" id="conta-modal" hidden>
-  <div class="conta-modal" role="dialog" aria-modal="true" aria-labelledby="conta-modal-tit">
-    <div class="conta-modal-cab"><h2 id="conta-modal-tit">—</h2><button type="button" class="conta-modal-x" aria-label="Fechar" onclick="fecharModalConta()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-    <div class="conta-modal-corpo" id="conta-modal-corpo"></div>
-  </div>
 </div>
 
 <!-- MODAL PERFIL (preservado) -->

@@ -481,6 +481,237 @@ window.SIGDOC_NAV = (function () {
     requestAnimationFrame(() => { pop.classList.add('sgs-visivel'); bSair.focus({ preventScroll: true }); });
   }
 
+
+  /* ─────────────────────────────────────────
+     Fase 41 — PAINEL DA CONTA (avatar), igual em todas as páginas
+     Versão: «1.<n.º da fase publicada>». Subir em cada fase publicada.
+  ───────────────────────────────────────── */
+  const VERSAO = '1.41';
+  const VERSAO_DATA = '26/12/2026';
+  const AJUDA_WHATSAPP = '244953494800';   // suporte técnico do SIGDOC
+
+  const CSS_CONTA = `
+    .sgc-host { position: relative; }
+    #snav-conta.sgc-host { position: absolute; top: 14px; right: 24px; z-index: 150; }
+    .sgc-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #D7E5DD; color: #0B3B2C;
+      font: 700 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: box-shadow .12s ease-out; }
+    .sgc-btn:hover, .sgc-btn[aria-expanded="true"] { box-shadow: 0 0 0 3px #E7F0ED, 0 0 0 4px #B8D4C8; }
+    .sgc-btn:focus-visible { outline: 2px solid #146C4E; outline-offset: 3px; }
+    .sgc-painel { position: absolute; top: calc(100% + 10px); right: 0; width: 320px; z-index: 600; background: #fff; border: 1px solid #E3E6E1;
+      border-radius: 12px; box-shadow: 0 16px 40px rgba(11,59,44,.16), 0 2px 6px rgba(11,59,44,.06); overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; }
+    .sgc-painel[hidden] { display: none; }
+    .sgc-cab { display: flex; align-items: center; gap: 14px; padding: 18px 18px 16px; border-bottom: 1px solid #EEF0EC; }
+    .sgc-av { width: 52px; height: 52px; border-radius: 50%; background: #0B3B2C; color: #fff; font: 700 18px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sgc-id { min-width: 0; }
+    .sgc-nome { font-size: 15px; font-weight: 600; color: #17201B; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sgc-email { font-size: 13px; color: #5B6660; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 18px; }
+    .sgc-perfil { font-size: 12px; color: #146C4E; font-weight: 500; line-height: 16px; margin-top: 4px; }
+    .sgc-grupo { padding: 6px 0; }
+    .sgc-grupo + .sgc-grupo { border-top: 1px solid #EEF0EC; }
+    .sgc-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 42px; padding: 0 18px; border: 0; background: none; color: #17201B;
+      font: 500 14px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+    .sgc-item svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: #5B6660; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .sgc-item:hover, .sgc-item:focus-visible { background: #F4F5F2; outline: none; }
+    .sgc-item:focus-visible { box-shadow: inset 3px 0 0 #146C4E; }
+    .sgc-item small { margin-left: auto; font-size: 12px; color: #5B6660; font-weight: 400; }
+    .sgc-sair { color: #B42318; } .sgc-sair svg { stroke: #B42318; } .sgc-sair:hover { background: #FDECEA; }
+    .sgc-pe { padding: 10px 18px 12px; border-top: 1px solid #EEF0EC; background: #F9FAF8; font-size: 12px; color: #5B6660; }
+    .sgc-aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10060; max-width: min(92vw, 460px);
+      background: #17201B; color: #fff; padding: 12px 16px; border-radius: 10px; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
+      box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+    .sgc-aviso.sgc-erro { background: #B42318; }
+    .sgc-fundo { position: fixed; inset: 0; z-index: 1000; background: rgba(11,59,44,.32); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .sgc-fundo[hidden] { display: none; }
+    .sgc-modal { width: 100%; max-width: 440px; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px rgba(11,59,44,.24);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #17201B; }
+    .sgc-modal-cab { display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 8px 20px; }
+    .sgc-modal-cab h2 { margin: 0; font-size: 17px; font-weight: 600; }
+    .sgc-x { width: 40px; height: 40px; border: 0; background: none; border-radius: 10px; color: #5B6660; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .sgc-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .sgc-x:hover { background: #F4F5F2; } .sgc-x:focus-visible { outline: 2px solid #146C4E; }
+    .sgc-corpo { padding: 4px 20px 20px; font-size: 14px; line-height: 1.5; }
+    .sgc-corpo p { margin: 0 0 12px; }
+    .sgc-atalhos { list-style: none; margin: 0; padding: 0; }
+    .sgc-atalhos li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0EC; }
+    .sgc-atalhos li:last-child { border-bottom: 0; }
+    .sgc-atalhos kbd { min-width: 26px; height: 26px; padding: 0 7px; border: 1px solid #CDD3CB; border-bottom-width: 2px; border-radius: 6px; background: #F9FAF8;
+      font: 500 12px/1 'DM Mono', monospace; display: inline-flex; align-items: center; justify-content: center; color: #17201B; }
+    .sgc-sobre-nome { font-size: 16px; font-weight: 700; } .sgc-sobre-nome span { font-size: 13px; font-weight: 500; color: #5B6660; margin-left: 6px; }
+    .sgc-sobre { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 14px; font-size: 13px; }
+    .sgc-sobre dt { color: #5B6660; } .sgc-sobre dd { margin: 0; font-weight: 500; }
+    .sgc-corpo a { color: #146C4E; font-weight: 600; }
+    @media (max-width: 768px) {
+      #snav-conta.sgc-host { top: 12px; right: 12px; }
+      #snav-conta .sgc-btn { width: 44px; height: 44px; }
+      .sgc-painel { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 140px); overflow-y: auto; }
+      .sgc-item { min-height: 48px; }
+      .sgc-so-pc { display: none; }
+    }
+    @media print { #snav-conta, .sgc-painel, .sgc-fundo { display: none !important; } }
+    body.snav-com-conta .snav-footer, body.snav-com-conta .snav-divider { display: none; }
+  `;
+  const IC_CONTA = {
+    perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    senha:  '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    teclas: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    ajuda:  '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.6-2.4 2.1-2.4 3.3M12 17h.01"/>',
+    termos: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>',
+    priv:   '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    sobre:  '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    sair:   '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+    fechar: '<path d="M18 6 6 18M6 6l12 12"/>'
+  };
+  function icC(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC_CONTA[n] + '</svg>'; }
+  function iniciais(nome) { return String(nome || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?'; }
+  function avisoConta(msg, erro) {
+    const a = document.createElement('div');
+    a.className = 'sgc-aviso' + (erro ? ' sgc-erro' : ''); a.setAttribute('role', 'status'); a.textContent = msg;
+    document.body.appendChild(a); setTimeout(() => a.remove(), 6000);
+  }
+  async function emailActual() {
+    try { const m = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js'); return m.getAuth().currentUser?.email || ''; }
+    catch (_) { return ''; }
+  }
+  function nomePagina(id) {
+    for (const g of GRUPOS) for (const i of g.itens) if (i.id === id) return i.texto;
+    return (document.title || '').replace(/\s*[—|-]\s*SIGDOC.*$/i, '') || 'SIGDOC';
+  }
+
+  let _conta = null;   // { host, btn, painel, opts }
+  function montarConta(host, opts) {
+    if (!host) return;
+    if (!document.getElementById('sigdoc-conta-style')) {
+      const st = document.createElement('style'); st.id = 'sigdoc-conta-style'; st.textContent = CSS_CONTA; document.head.appendChild(st);
+    }
+    host.classList.add('sgc-host');
+    const it = (ic, txt, attrs, extra) => `<button type="button" class="sgc-item${extra || ''}" role="menuitem" ${attrs}>${icC(ic)}<span>${txt}</span></button>`;
+    host.innerHTML = `
+      <button type="button" class="sgc-btn" aria-haspopup="menu" aria-expanded="false" aria-label="A minha conta">${esc(iniciais(opts.nome))}</button>
+      <div class="sgc-painel" role="menu" aria-label="A minha conta" hidden>
+        <div class="sgc-cab">
+          <span class="sgc-av" aria-hidden="true">${esc(iniciais(opts.nome))}</span>
+          <div class="sgc-id">
+            <div class="sgc-nome">${esc(opts.nome || '—')}</div>
+            <div class="sgc-email">${esc(opts.email || '')}</div>
+            <div class="sgc-perfil">${esc([opts.perfilLabel, opts.unidade].filter(Boolean).join(' · '))}</div>
+          </div>
+        </div>
+        <div class="sgc-grupo">
+          ${opts.aoPerfil ? it('perfil', 'O meu perfil', 'data-acc="perfil"') : ''}
+          ${it('senha', 'Alterar senha', 'data-acc="senha"')}
+          ${opts.atalhos ? it('teclas', 'Atalhos de teclado', 'data-acc="atalhos"', ' sgc-so-pc') : ''}
+        </div>
+        <div class="sgc-grupo">
+          <a class="sgc-item" role="menuitem" data-acc="ajuda" target="_blank" rel="noopener" href="#">${icC('ajuda')}<span>Pedir ajuda</span><small>WhatsApp</small></a>
+          <a class="sgc-item" role="menuitem" href="termos.html" target="_blank" rel="noopener">${icC('termos')}<span>Termos de utilização</span></a>
+          <a class="sgc-item" role="menuitem" href="privacidade.html" target="_blank" rel="noopener">${icC('priv')}<span>Privacidade</span></a>
+          ${it('sobre', 'Sobre o SIGDOC', 'data-acc="sobre"')}
+        </div>
+        <div class="sgc-grupo">
+          ${it('sair', 'Terminar sessão', 'data-acc="sair" aria-haspopup="dialog"', ' sgc-sair')}
+        </div>
+        <div class="sgc-pe">SIGDOC-SUMBE · versão ${VERSAO}</div>
+      </div>`;
+    const btn = host.querySelector('.sgc-btn'), painel = host.querySelector('.sgc-painel');
+    _conta = { host, btn, painel, opts };
+    if (!opts.email) emailActual().then(e => { if (e) { opts.email = e; const el = host.querySelector('.sgc-email'); if (el) el.textContent = e; } });
+    const ajuda = host.querySelector('[data-acc="ajuda"]');
+    const actualizarAjuda = () => {
+      const txt = `Olá! Preciso de ajuda no SIGDOC-SUMBE.\nPágina: ${nomePagina(opts.pagina)}\nUtilizador: ${opts.nome || '—'}${opts.email ? ' (' + opts.email + ')' : ''}\n\nO que aconteceu: `;
+      ajuda.href = 'https://wa.me/' + AJUDA_WHATSAPP + '?text=' + encodeURIComponent(txt);
+    };
+    actualizarAjuda();
+    btn.addEventListener('click', e => { e.stopPropagation(); painel.hidden ? abrirConta() : fecharConta(true); });
+    painel.addEventListener('click', e => {
+      const el = e.target.closest('[data-acc]'); if (!el) return;
+      const acc = el.dataset.acc;
+      if (acc === 'ajuda') { actualizarAjuda(); fecharConta(); return; }
+      if (acc === 'perfil') { fecharConta(); opts.aoPerfil(); }
+      else if (acc === 'senha') { fecharConta(); pedirSenha(); }
+      else if (acc === 'atalhos' || acc === 'sobre') { fecharConta(); abrirJanelaConta(acc); }
+      else if (acc === 'sair') { (opts.aoSair || (b => SIGDOC_NAV.logout(b)))(el); }
+    });
+  }
+  function itensConta() { return _conta ? [..._conta.painel.querySelectorAll('.sgc-item')].filter(el => el.offsetParent !== null) : []; }
+  function abrirConta() {
+    if (!_conta) return;
+    _conta.painel.hidden = false; _conta.btn.setAttribute('aria-expanded', 'true');
+    itensConta()[0]?.focus();
+    document.addEventListener('click', foraConta, true);
+    document.addEventListener('keydown', teclasConta);
+    if (_conta.opts.aoAbrir) try { _conta.opts.aoAbrir(); } catch (_) {}
+  }
+  function fecharConta(devolverFoco) {
+    if (!_conta || _conta.painel.hidden) return;
+    _conta.painel.hidden = true; _conta.btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', foraConta, true);
+    document.removeEventListener('keydown', teclasConta);
+    if (devolverFoco === true) _conta.btn.focus();
+  }
+  function foraConta(e) { if (_conta && !_conta.host.contains(e.target) && !e.target.closest?.('.sgs-pop')) fecharConta(); }
+  function teclasConta(e) {
+    const itens = itensConta(), i = itens.indexOf(document.activeElement);
+    if (e.key === 'Escape') { if (document.querySelector('.sgs-pop')) return; e.preventDefault(); fecharConta(true); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); itens[(i + 1) % itens.length]?.focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); itens[(i - 1 + itens.length) % itens.length]?.focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); itens[0]?.focus(); }
+    else if (e.key === 'End') { e.preventDefault(); itens[itens.length - 1]?.focus(); }
+    else if (e.key === 'Tab') fecharConta();
+  }
+  // «Alterar senha»: o Firebase envia um link para o e-mail da conta (o mesmo do «Esqueci-me da senha»)
+  async function pedirSenha() {
+    try {
+      const m = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+      const auth = m.getAuth(), email = auth.currentUser?.email;
+      if (!email) { avisoConta('Não foi possível identificar o e-mail da sua conta. Volte a entrar e tente de novo.', true); return; }
+      await m.sendPasswordResetEmail(auth, email);
+      avisoConta(`Enviámos para ${email} um link para definir a nova senha. Veja também o spam.`);
+    } catch (e) {
+      console.error('Alterar senha:', e);
+      avisoConta(e?.code === 'auth/too-many-requests' ? 'Muitos pedidos seguidos. Tente daqui a alguns minutos.' : 'Não foi possível enviar o link. Verifique a ligação e tente de novo.', true);
+    }
+  }
+  function abrirJanelaConta(qual) {
+    let f = document.getElementById('sgc-janela');
+    if (!f) {
+      f = document.createElement('div'); f.id = 'sgc-janela'; f.className = 'sgc-fundo'; f.hidden = true;
+      f.innerHTML = `<div class="sgc-modal" role="dialog" aria-modal="true" aria-labelledby="sgc-janela-tit">
+          <div class="sgc-modal-cab"><h2 id="sgc-janela-tit"></h2><button type="button" class="sgc-x" aria-label="Fechar">${icC('fechar')}</button></div>
+          <div class="sgc-corpo"></div></div>`;
+      document.body.appendChild(f);
+      f.addEventListener('click', e => { if (e.target === f || e.target.closest('.sgc-x')) fecharJanelaConta(); });
+    }
+    const t = f.querySelector('h2'), c = f.querySelector('.sgc-corpo');
+    if (qual === 'atalhos') {
+      t.textContent = 'Atalhos de teclado';
+      const k = (teclas, txt) => `<li><span>${txt}</span><span>${teclas.map(x => `<kbd>${x}</kbd>`).join(' ')}</span></li>`;
+      c.innerHTML = `<ul class="sgc-atalhos">
+        ${_conta?.opts.pesquisa ? k(['/'], 'Procurar funcionário, unidade ou documento') + k(['Ctrl', 'K'], 'Procurar (alternativa)') : ''}
+        ${k(['Alt', 'M'], 'Abrir ou fechar o menu (telemóvel)')}
+        ${k(['Esc'], 'Fechar janelas e menus')}
+        ${k(['↑', '↓'], 'Mover nos menus')}
+        ${k(['Enter'], 'Abrir a opção escolhida')}</ul>`;
+    } else {
+      t.textContent = 'Sobre o SIGDOC';
+      c.innerHTML = `<p class="sgc-sobre-nome">SIGDOC-SUMBE <span>versão ${VERSAO} · ${VERSAO_DATA}</span></p>
+        <p>Sistema de gestão documental e de recursos humanos da Direcção Municipal de Saúde do Sumbe, Cuanza Sul.</p>
+        <dl class="sgc-sobre"><dt>Desenvolvido por</dt><dd>AFC CRIATIVA · Ibisner Solutions</dd>
+          <dt>Instituição</dt><dd>Direcção Municipal de Saúde do Sumbe</dd>
+          <dt>Suporte</dt><dd><a href="https://wa.me/${AJUDA_WHATSAPP}" target="_blank" rel="noopener">WhatsApp +244 953 494 800</a></dd></dl>
+        <p><a href="termos.html" target="_blank" rel="noopener">Termos de utilização</a> · <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a></p>`;
+    }
+    f.hidden = false; f.querySelector('.sgc-x').focus();
+    document.addEventListener('keydown', escJanelaConta);
+  }
+  function escJanelaConta(e) { if (e.key === 'Escape') fecharJanelaConta(); }
+  function fecharJanelaConta() {
+    const f = document.getElementById('sgc-janela'); if (!f || f.hidden) return;
+    f.hidden = true; document.removeEventListener('keydown', escJanelaConta); _conta?.btn.focus();
+  }
+
   return {
 
     /** Fase 19: lista única de páginas (cópia), para o Dashboard e a pesquisa */
@@ -533,6 +764,19 @@ window.SIGDOC_NAV = (function () {
       // Preparar layout body
       document.body.classList.add('sigdoc-nav-ready');
 
+      // Fase 41: avatar com o painel da conta no canto superior direito (substitui o cartão do fundo do menu)
+      if (config.conta !== false) {
+        const host = document.createElement('div');
+        host.id = 'snav-conta';
+        pageContent.style.position = pageContent.style.position || 'relative';
+        pageContent.insertBefore(host, pageContent.firstChild);
+        const authz = window.SIGDOC_AUTHZ;
+        const pInfo = authz ? authz.normalizarPerfilDoc(config.roles || config.perfil || 'funcionario') : null;
+        const pLabel = pInfo ? authz.obterEtiquetaPrincipal(pInfo, PERFIL_LABEL) : (PERFIL_LABEL[config.perfil] || config.perfil || '');
+        montarConta(host, { nome: config.nome, perfilLabel: pLabel, pagina: config.pagina, email: config.email || '' });
+        document.body.classList.add('snav-com-conta');
+      }
+
       // Restaurar estado de colapso guardado
       if (localStorage.getItem('sigdoc-sidebar-colapsada') === '1') {
         const sidebar = document.getElementById('sigdoc-sidebar');
@@ -570,6 +814,11 @@ window.SIGDOC_NAV = (function () {
           : (PERFIL_LABEL[perfil] || perfil);
       }
       if (el_avatar) el_avatar.textContent = nome.split(' ').slice(0,2).map(p => p[0]).join('').toUpperCase();
+      if (_conta) {   // Fase 41
+        _conta.opts.nome = nome;
+        _conta.host.querySelectorAll('.sgc-btn, .sgc-av').forEach(el => { el.textContent = iniciais(nome); });
+        const n = _conta.host.querySelector('.sgc-nome'); if (n) n.textContent = nome;
+      }
     },
 
     /** Actualiza badges de notificação */
@@ -651,6 +900,11 @@ window.SIGDOC_NAV = (function () {
 
     // Fase 23: pede confirmação antes de sair (antes saía logo nas páginas com este menu)
     confirmarSaida,
+
+    // Fase 41: painel da conta (o Dashboard usa-o no seu próprio topo)
+    versao: VERSAO,
+    montarConta,
+    fecharConta() { fecharConta(); fecharJanelaConta(); },
 
     logout(ancora) {
       const btn = (ancora && ancora.nodeType === 1) ? ancora : document.querySelector('.snav-logout-btn');

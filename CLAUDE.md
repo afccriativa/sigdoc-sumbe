@@ -72,3 +72,9 @@ Não as quebrar sem medir de novo.
 
 - Região do Firestore: Firebase Console → Definições do projecto → «Local padrão dos recursos».
 - Medição de utilizadores reais: Cloudflare → Workers & Pages → `sigdoc-sumbe` → Metrics → Web Analytics (gratuito).
+
+## Versão e painel da conta (Fase 41)
+
+- A versão vive num só sítio: `VERSAO` e `VERSAO_DATA` em `sigdoc-nav.js`. Formato `1.<número da fase publicada>` (ex.: Fase 41 → `1.41`). Subir em cada fase publicada, junto com a data.
+- O painel da conta (avatar no canto superior direito) é um só componente, `SIGDOC_NAV.montarConta()`, usado por todas as páginas. As páginas com menu recebem-no automaticamente em `SIGDOC_NAV.mount()`; o Dashboard chama-o no seu topo (`preencherPainelConta` em `index-app.js`). Não criar painéis de conta paralelos.
+- «Pedir ajuda» abre o WhatsApp do suporte (`AJUDA_WHATSAPP` em `sigdoc-nav.js`) com a página e o utilizador já escritos.
