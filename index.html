@@ -20,7 +20,11 @@
 </head>
 <body>
 
-<!-- ECRÃ DE CARREGAMENTO (Fase 17: claro, como as restantes páginas; só aparece se demorar) -->
+<!-- ECRÃ DE CARREGAMENTO
+     Fase 17: claro; o logótipo só aparece se demorar.
+     Fase 34: se este computador já tem sessão aberta, mostra a forma do painel (skeleton)
+     em vez do logótipo, para o painel parecer abrir logo. Sem sessão, fica o logótipo
+     e depois o login. -->
 <style>
   #ecrã-loading{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     background:#F4F5F2;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#5B6660;text-align:center;padding:20px}
@@ -32,9 +36,103 @@
   #ecrã-loading .cl-estado{font-size:13px}
   @keyframes cl-surge{to{opacity:1}}
   @keyframes cl-gira{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){#ecrã-loading .cl-conteudo{animation:none;opacity:1}#ecrã-loading .cl-roda{animation:none}}
+
+  /* Fase 34: forma do painel (mesmas medidas do Dashboard) */
+  #ecrã-loading .cl-shell{display:none}
+  #ecrã-loading.cl-modo-painel{display:block;padding:0;text-align:left}
+  #ecrã-loading.cl-modo-painel .cl-conteudo{display:none}
+  #ecrã-loading.cl-modo-painel .cl-shell{display:flex;height:100%}
+  .cl-sb{width:220px;flex-shrink:0;background:#0B3B2C;display:flex;flex-direction:column}
+  .cl-sb-marca{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .cl-sb-emb{width:36px;height:36px;border-radius:10px;background:#146C4E;flex-shrink:0}
+  .cl-sb-nome{font-size:13px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:.3px}
+  .cl-sb-nome span{display:block;font-size:11px;font-weight:400;color:rgba(255,255,255,.55);margin-top:2px;letter-spacing:0}
+  .cl-sb-nav{padding:18px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cl-sb-rot{width:64px;height:8px;margin:4px 10px 10px}
+  .cl-sb-item{height:38px;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 18px}
+  .cl-sb-item.activo{background:#16503D}
+  .cl-sb-item i{width:16px;height:16px;border-radius:4px;flex-shrink:0}
+  .cl-sb-item b{height:9px;border-radius:5px}
+  .cl-sb-pe{margin:16px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
+  .cl-sb-pe i{width:36px;height:36px;border-radius:50%;flex-shrink:0}
+  /* No fundo verde, as formas são claras e translúcidas */
+  .cl-sb .skv{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 75%);background-size:200% 100%;animation:sk-brilho 1.3s ease-in-out infinite;display:block}
+  .cl-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .cl-top{height:60px;flex-shrink:0;background:rgba(255,255,255,.92);box-shadow:0 1px 0 rgba(0,0,0,.04);display:flex;align-items:center;gap:16px;padding:0 24px}
+  .cl-top-busca{flex:0 1 441px;height:44px;border-radius:12px;border:1px solid #D5DAD3;background:#fff;display:flex;align-items:center;padding:0 14px;margin-left:160px}
+  .cl-top-dir{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .cl-redondo{width:40px;height:40px;border-radius:50%}
+  .cl-corpo{padding:28px;display:flex;flex-direction:column;gap:24px;overflow:hidden}
+  .cl-hero{background:#0B3B2C;border-radius:14px;padding:32px 36px;min-height:161px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .cl-hero .skv{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 75%);background-size:200% 100%;animation:sk-brilho 1.3s ease-in-out infinite;display:block;border-radius:6px}
+  .cl-hero .cl-pill{width:120px;height:24px;border-radius:12px;background:rgba(245,196,81,.22)}
+  .cl-estado-painel{font-size:13px;color:rgba(255,255,255,.72);margin-top:2px}
+  .cl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .cl-kpi{background:#fff;border:1px solid #E3E6E1;border-radius:14px;padding:20px;min-height:165px;box-shadow:0 1px 2px rgba(0,0,0,.04);display:flex;flex-direction:column;gap:14px}
+  .cl-kpi-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .cl-kpi-ic{width:40px;height:40px;border-radius:10px;flex-shrink:0}
+  .cl-busca-movel,.cl-nav-movel{display:none}
+  @media (max-width:768px){
+    .cl-sb{display:none}
+    .cl-top{height:56px;padding:0 16px}
+    .cl-top-busca,.cl-top-largo{display:none}
+    .cl-busca-movel{display:flex;height:44px;border-radius:12px;border:1px solid #D5DAD3;background:#fff;align-items:center;padding:0 14px}
+    .cl-nav-movel{display:flex;position:fixed;left:0;right:0;bottom:0;height:56px;background:#fff;border-top:1px solid #E3E6E1;justify-content:space-around;align-items:center}
+    .cl-nav-movel span{width:22px;height:22px;border-radius:6px;margin:0}
+    .cl-corpo{padding:16px;gap:16px}
+    .cl-hero{min-height:170px;padding:28px 24px}
+    .cl-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .cl-kpi{padding:14px;min-height:150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #ecrã-loading .cl-conteudo{animation:none;opacity:1}#ecrã-loading .cl-roda{animation:none}
+    .cl-sb .skv,.cl-hero .skv{animation:none}
+  }
 </style>
 <div id="ecrã-loading" role="status" aria-live="polite">
+  <!-- Fase 34: forma do painel -->
+  <div class="cl-shell" aria-hidden="true">
+    <aside class="cl-sb">
+      <div class="cl-sb-marca"><span class="cl-sb-emb"></span><div class="cl-sb-nome">SIGDOC-SUMBE<span>Gestão Documental e RH</span></div></div>
+      <div class="cl-sb-nav">
+        <span class="skv cl-sb-rot" style="border-radius:4px"></span>
+        <div class="cl-sb-item activo"><i class="skv"></i><b class="skv" style="width:84px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:70px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:96px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:88px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:74px"></b></div>
+        <span class="skv cl-sb-rot" style="border-radius:4px;margin-top:22px"></span>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:72px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:80px"></b></div>
+        <div class="cl-sb-item"><i class="skv"></i><b class="skv" style="width:66px"></b></div>
+      </div>
+      <div class="cl-sb-pe"><i class="skv"></i><div style="flex:1"><b class="skv" style="width:90%;height:10px;border-radius:5px"></b><b class="skv" style="width:60%;height:8px;border-radius:4px;margin-top:7px"></b></div></div>
+    </aside>
+    <div class="cl-main">
+      <div class="cl-top">
+        <span class="sk" style="width:110px;height:12px;margin:0"></span>
+        <div class="cl-top-busca"><span class="sk" style="width:60%;height:10px;margin:0"></span></div>
+        <div class="cl-top-dir"><span class="sk cl-redondo"></span><span class="sk cl-redondo"></span><span class="sk cl-top-largo" style="width:136px;height:40px;border-radius:12px;margin:0"></span></div>
+      </div>
+      <div class="cl-corpo">
+        <div class="cl-hero">
+          <span class="cl-pill"></span>
+          <span class="skv" style="width:min(320px,70%);height:30px"></span>
+          <span class="skv" style="width:min(460px,90%);height:12px"></span>
+          <div class="cl-estado-painel">A preparar o seu painel…</div>
+        </div>
+        <div class="cl-busca-movel"><span class="sk" style="width:70%;height:10px;margin:0"></span></div>
+        <div class="cl-kpis">
+          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:70%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:56px;height:30px"></span><span class="sk" style="width:80%;height:10px"></span></div>
+          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:65%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:48px;height:30px"></span><span class="sk" style="width:70%;height:10px"></span></div>
+          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:75%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:52px;height:30px"></span><span class="sk" style="width:85%;height:10px"></span></div>
+          <div class="cl-kpi"><div class="cl-kpi-cab"><span class="sk" style="width:68%;height:10px"></span><span class="sk cl-kpi-ic"></span></div><span class="sk" style="width:60px;height:30px"></span><span class="sk" style="width:75%;height:10px"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cl-nav-movel"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+  </div>
+  <!-- Sem sessão neste computador: logótipo (Fase 17) -->
   <div class="cl-conteudo">
     <img src="insignia-ui.webp" alt="" width="56" height="56"/>
     <div class="cl-nome">SIGDOC-SUMBE</div>
@@ -43,6 +141,10 @@
     <div class="cl-estado" id="cl-estado">A verificar a sessão…</div>
   </div>
 </div>
+<script>
+  // Fase 34: escolher a forma antes do primeiro desenho (marca gravada quando o painel abre; apagada no login)
+  try { if (localStorage.getItem("sigdoc.sessao.provavel") === "1") document.getElementById("ecrã-loading").classList.add("cl-modo-painel"); } catch (_) {}
+</script>
 
 <!-- LOGIN (Fase 10c: painel do formulário + ilustração de saúde e gestão; conta lembrada neste computador) -->
 <div id="ecrã-login">

@@ -596,6 +596,8 @@ async function mostrarPainel(u, d) {
   const roles = perfilDoc.roles || [];
   document.getElementById("ecrã-login").style.display = "none";
   document.getElementById("ecrã-painel").style.display = "flex";
+  // Fase 34: este computador tem sessão aberta → no próximo arranque mostra a forma do painel
+  try { localStorage.setItem("sigdoc.sessao.provavel", "1"); } catch (_) {}
   try {
     const _lem = localStorage.getItem("sigdoc.login.email");
     if (_lem && u.email && _lem.toLowerCase() === u.email.toLowerCase() && perfilDoc.nome)
@@ -1083,6 +1085,7 @@ function _itemHtml(it, classeBase) {
 
 function mostrarLogin() {
   document.getElementById("ecrã-painel").style.display="none";
+  try { localStorage.removeItem("sigdoc.sessao.provavel"); } catch (_) {}   // Fase 34
   document.getElementById("ecrã-login").style.display="flex";
   const b = document.getElementById("btn-entrar");
   b.disabled=false; b.innerHTML="Entrar";
