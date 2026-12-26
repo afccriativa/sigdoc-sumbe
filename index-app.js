@@ -583,6 +583,8 @@ function desenharMenuDashboard(roles) {
   else { const d0 = nav.querySelector('[data-sec="dashboard"]'); if (d0) { d0.classList.add("activo"); d0.setAttribute("aria-current", "page"); } }
 }
 function _badgeMenuDashboard(idPagina, n) {
+  const mb = document.querySelector(`#mobile-bottom-nav [data-pagina="${idPagina}"] .mbn-badge`);   // Fase 38
+  if (mb) { mb.textContent = n > 0 ? (n > 99 ? "99+" : n) : ""; mb.style.display = n > 0 ? "flex" : "none"; }
   const a = document.querySelector(`#sb-nav .nav-item[data-pagina="${idPagina}"]`);
   if (!a) return;
   let b = a.querySelector(".sb-badge");
@@ -745,6 +747,7 @@ async function mostrarPainel(u, d) {
   // Fase 19: menu lateral e cartões de módulos a partir da lista ÚNICA de páginas
   // (sigdoc-nav.js) — o Dashboard passa a mostrar o mesmo menu das outras páginas.
   desenharMenuDashboard(roles);
+  construirNavMovel(roles);   // Fase 38
   const _pode = id => { const pf = window.SIGDOC_NAV && SIGDOC_NAV.perfisDe(id); return !!pf && pf.some(r => roles.includes(r)); };
   const _cards = { "mod-cadastro-card":"cadastro", "mod-documentos-card":"portal", "mod-aprovacao-card":"aprovacoes",
     "mod-auditoria-card":"auditoria", "mod-painel-card":"painel", "mod-unidades-card":"unidades",
@@ -1104,6 +1107,32 @@ function _kpiTendencia(id, texto, tipo) {
   el.textContent = texto; el.className = "kpi-trend " + (tipo || "trend-stable"); el.hidden = false;
 }
 function _kpiTexto(id, texto) { const el = document.getElementById(id); if (el) el.textContent = texto; }
+// Fase 38 — calculados com os documentos dos últimos 90 dias que a fila já leu
+// (o início do mês passado está sempre dentro desses 90 dias)
+function _kpiDaFila(docs, nPedidosPortal, nParaAprovar) {
+  const num = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  if (Array.isArray(docs)) {
+    const h = new Date(), iniMes = new Date(h.getFullYear(), h.getMonth(), 1).getTime();
+    const iniAnt = new Date(h.getFullYear(), h.getMonth() - 1, 1).getTime();
+    const mesmoDiaAnt = new Date(h.getFullYear(), h.getMonth() - 1, Math.min(h.getDate(), new Date(h.getFullYear(), h.getMonth(), 0).getDate()), 23, 59, 59).getTime();
+    let esteMes = 0, antAteHoje = 0, antTotal = 0;
+    docs.forEach(d => {
+      const t = _filaData(d.geradoEm)?.getTime(); if (!t || d.estado === "rejeitado") return;
+      if (t >= iniMes) esteMes++;
+      else if (t >= iniAnt) { antTotal++; if (t <= mesmoDiaAnt) antAteHoje++; }
+    });
+    num("total-docmes", esteMes);
+    const dif = esteMes - antAteHoje;
+    _kpiTendencia("kpi-tend-docmes", (antAteHoje || esteMes) && dif ? (dif > 0 ? "+" + dif : String(dif)) : "", dif > 0 ? "trend-up" : "trend-stable");
+    _kpiTexto("kpi-sub-docmes", `${antAteHoje} à mesma data do mês passado · ${antTotal} no total`);
+  } else { num("total-docmes", "—"); _kpiTexto("kpi-sub-docmes", "Não foi possível contar"); }
+  if (nPedidosPortal == null && nParaAprovar == null) { num("total-pedidos", "—"); _kpiTexto("kpi-sub-pedidos", "Não foi possível contar"); return; }
+  // nParaAprovar = -1: este perfil não aprova, conta só os pedidos do Portal
+  const aprova = nParaAprovar !== -1, a = aprova ? (nParaAprovar || 0) : 0, b = nPedidosPortal || 0;
+  num("total-pedidos", a + b);
+  _kpiTendencia("kpi-tend-pedidos", (a + b) ? "a tratar" : "", "trend-warn");
+  _kpiTexto("kpi-sub-pedidos", !(a + b) ? "Nada à espera" : aprova ? `${a} para aprovar · ${b} do Portal` : `${b} do Portal`);
+}
 // Mini-gráfico de barras: novos registos por mês, últimos 6 meses
 function _kpiBarrasMensais(id, datas, cor) {
   const el = document.getElementById(id); if (!el) return;
@@ -1142,26 +1171,9 @@ let _ultimoSnapFuncionarios = null;
 async function carregarIndicadores() {
   const limite30 = Date.now() - 30 * _KPI_DIA;
   // utilizadores e funcionários ao mesmo tempo, em vez de um a seguir ao outro
-  const pUtil = lerColeccaoPartilhada("utilizadores");
+  // Fase 38: «Utilizadores» e «Contas activas» saíram do Dashboard — já não se lê a colecção aqui
   const pFunc = lerColeccaoPartilhada("funcionarios");
-  pUtil.catch(() => {}); pFunc.catch(() => {});
-  try {
-    const snap = await pUtil;
-    let activos = 0; const datas = [];
-    snap.forEach(d => { const u = d.data(); if (u.activo) activos++; const c = toDate(u.criadoEm); if (c) datas.push(c); });
-    const total = snap.size, novos = datas.filter(d => d.getTime() >= limite30).length;
-    document.getElementById("total-utilizadores").textContent = total;
-    document.getElementById("total-activos").textContent = activos;
-    _kpiTendencia("kpi-tend-utilizadores", novos ? `+${novos} em 30 dias` : "", "trend-up");
-    const limite6m = new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1).getTime();
-    const recentes = datas.filter(d => d.getTime() >= limite6m);
-    _kpiTexto("kpi-sub-utilizadores", recentes.length ? "Novas contas por mês (6 meses)" : "Nenhuma conta nova nos últimos 6 meses");
-    _kpiBarrasMensais("kpi-graf-utilizadores", recentes, "var(--pri)");
-    const pct = total ? Math.round(activos / total * 100) : 0;
-    _kpiTendencia("kpi-tend-activos", total ? `${pct}%` : "", pct >= 80 ? "trend-up" : "trend-stable");
-    _kpiTexto("kpi-sub-activos", total ? `de ${total} contas estão activas` : "Sem contas registadas");
-    _kpiProporcao("kpi-graf-activos", activos, total, "var(--ok)");
-  } catch(e) { console.error(e); mostrarNotif("Erro ao carregar indicadores.","aviso"); }
+  pFunc.catch(() => {});
   try {
     const snapF = await pFunc;
     const uns = new Set(); const datas = []; let emServico = 0;
@@ -1642,6 +1654,10 @@ async function carregarFilaAtencao(perfil) {
   if (!itens.some(i => i.cat === _filaFiltro)) _filaFiltro = "tudo";
   desenharFilaAtencao(_filaFalhas === 4);
   desenharDocsRecentes(docsRecentes, rDocs.status === "rejected");
+  // Fase 38: números «Documentos este mês» e «Pedidos pendentes», sem leituras extra
+  _kpiDaFila(rDocs.status === "fulfilled" ? docsRecentes : null,
+    rSols.status === "fulfilled" ? rSols.value.size : null,
+    (rPend.status === "fulfilled" && rPend.value) ? rPend.value.size : (podeAprovar ? null : -1));
   // Fase 37: a coluna lateral carrega uma vez e reaproveita os documentos já lidos
   if (!_latIniciada) { _latIniciada = true; carregarColunaLateral(perfil, rDocs.status === "fulfilled" ? docsRecentes : null); }
 }
@@ -3478,6 +3494,77 @@ window.expulsarSessao = async function(uid, nome) {
   }
 };
 
+
+// ── Fase 38: barra inferior por perfil + folha «Mais» ─────────
+//  Aprovar (admin, director, chefe, técnico): Início · Aprovações · Documentos · Mais
+//  Secretaria: Início · Secretaria · Cadastro · Mais
+//  Restantes (funcionário, chefe de unidade): Início · Alertas
+const _MBN_SVG = {
+  mais: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'
+};
+let _mbnRoles = [];
+function _mbnSec(i) { return i.id === "index" ? "dashboard" : (i.href.startsWith("index.html#") ? i.href.slice(11) : ""); }
+function construirNavMovel(roles) {
+  const nav = document.getElementById("mobile-bottom-nav");
+  if (!nav || !window.SIGDOC_NAV) return;
+  _mbnRoles = roles;
+  const todos = SIGDOC_NAV.itens().flatMap(g => g.itens).filter(i => i.perfis.some(r => roles.includes(r)));
+  const tem = id => todos.find(i => i.id === id);
+  const fav = tem("aprovacoes") ? ["aprovacoes", "portal"] : (tem("secretaria") ? ["secretaria", "cadastro"] : []);
+  const botoes = [tem("index") || { id: "index", icon: "casa", texto: "Início", href: "index.html", perfis: [] }]
+    .concat(fav.map(tem).filter(Boolean));
+  const sobram = todos.filter(i => !botoes.includes(i)).length;
+  let html = botoes.map((i, k) => {
+    const sec = _mbnSec(i);
+    const txt = k === 0 ? "Início" : i.texto;
+    const ic = k === 0 ? SIGDOC_NAV.icone("casa") : SIGDOC_NAV.icone(i.icon);
+    const idBtn = sec ? `mbn-${sec}` : `mbn-p-${i.id}`;
+    const badge = i.id === "secretaria" ? '<span class="mbn-badge" id="mbn-badge-sec" style="display:none"></span>'
+                : i.id === "aprovacoes" ? '<span class="mbn-badge" style="display:none"></span>' : "";
+    const attr = sec ? `onclick="mbnIr('${sec}')"` : `onclick="location.href='${i.href}'"`;
+    return `<button type="button" class="mbn-item${k === 0 ? " activo" : ""}" id="${idBtn}" data-pagina="${escaparHtml(i.id)}" ${attr}><span class="mbn-ic" aria-hidden="true">${ic}</span><span class="mbn-txt">${escaparHtml(txt)}</span>${badge}</button>`;
+  }).join("");
+  if (sobram > 0) html += `<button type="button" class="mbn-item" id="mbn-mais" aria-haspopup="dialog" aria-controls="mais-folha" onclick="abrirMaisMovel()"><span class="mbn-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${_MBN_SVG.mais}</svg></span><span class="mbn-txt">Mais</span></button>`;
+  else html += `<button type="button" class="mbn-item" id="mbn-notif" onclick="toggleDropdownNotif(event)"><span class="mbn-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${_MBN_SVG.sino}</svg></span><span class="mbn-txt">Alertas</span><span class="mbn-badge" id="mbn-badge-notif" style="display:none"></span></button>`;
+  nav.innerHTML = html;
+  nav.classList.add("mbn-v2");
+  try { sincronizarBadgesMobile(); } catch (_) {}
+  // Aprovações: reaproveita o número já mostrado no menu lateral
+  const sb = document.querySelector('#sb-nav .nav-item[data-pagina="aprovacoes"] .sb-badge');
+  if (sb) _badgeMenuDashboard("aprovacoes", parseInt(sb.textContent) || 0);
+}
+window.abrirMaisMovel = function () {
+  const folha = document.getElementById("mais-folha"), fundo = document.getElementById("mais-fundo"), lista = document.getElementById("mais-lista");
+  if (!folha || !lista || !window.SIGDOC_NAV) return;
+  const rotulo = l => l.charAt(0) + l.slice(1).toLowerCase();
+  lista.innerHTML = SIGDOC_NAV.itens().map(g => {
+    const itens = g.itens.filter(i => i.perfis.some(r => _mbnRoles.includes(r)) && i.id !== "index").map(i => {
+      const sec = _mbnSec(i);
+      const ic = `<span class="mais-ic" aria-hidden="true">${SIGDOC_NAV.icone(i.icon)}</span>`;
+      return sec
+        ? `<a class="mais-item" href="#${sec}" data-sec="${sec}">${ic}<span>${escaparHtml(i.texto)}</span></a>`
+        : `<a class="mais-item" href="${escaparHtml(i.href)}"${i.novo ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${escaparHtml(i.texto)}</span></a>`;
+    }).join("");
+    return itens ? `<div class="mais-grupo">${escaparHtml(rotulo(g.label))}</div>${itens}` : "";
+  }).join("");
+  lista.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); fecharMaisMovel(); mbnIr(a.dataset.sec); }));
+  folha.hidden = false; fundo.hidden = false;
+  requestAnimationFrame(() => { folha.classList.add("aberta"); fundo.classList.add("aberto"); });
+  document.getElementById("mbn-mais")?.setAttribute("aria-expanded", "true");
+  folha.querySelector(".mais-fechar")?.focus();
+  document.addEventListener("keydown", _maisEsc);
+};
+function _maisEsc(e) { if (e.key === "Escape") fecharMaisMovel(); }
+window.fecharMaisMovel = function () {
+  const folha = document.getElementById("mais-folha"), fundo = document.getElementById("mais-fundo");
+  if (!folha || folha.hidden) return;
+  folha.classList.remove("aberta"); fundo.classList.remove("aberto");
+  document.removeEventListener("keydown", _maisEsc);
+  const b = document.getElementById("mbn-mais"); if (b) { b.setAttribute("aria-expanded", "false"); b.focus(); }
+  setTimeout(() => { folha.hidden = true; fundo.hidden = true; }, 180);
+};
+document.getElementById("mais-fundo")?.addEventListener("click", () => fecharMaisMovel());
 
 // ── Bottom nav mobile ────────────────────────────────────────
 window.mbnIr = function(seccao) {

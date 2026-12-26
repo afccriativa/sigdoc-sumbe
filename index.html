@@ -496,30 +496,27 @@
 
         <!-- KPIs -->
         <div class="kpi-grid" id="indicadores">
-          <div class="kpi-card">
+          <!-- Fase 38: «Documentos este mês» e «Pedidos pendentes» substituem «Utilizadores» e «Contas activas» -->
+          <a class="kpi-card kpi-link" href="documentos.html">
             <div class="kpi-top">
-              <span class="kpi-label">Utilizadores</span>
-              <span class="kpi-trend" id="kpi-tend-utilizadores" hidden></span>
+              <span class="kpi-label">Documentos este mês</span>
+              <span class="kpi-trend" id="kpi-tend-docmes" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-utilizadores"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
-              <div class="kpi-icon" style="background:rgba(18,65,161,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <div class="kpi-num" id="total-docmes"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-utilizadores"><span class="sk" style="width:75%;height:10px"></span></div>
-            <svg class="kpi-sparkline" id="kpi-graf-utilizadores" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
-          </div>
-          <div class="kpi-card">
+            <div class="kpi-sub" id="kpi-sub-docmes"><span class="sk" style="width:75%;height:10px"></span></div>
+          </a>
+          <a class="kpi-card kpi-link" href="aprovacao.html" id="kpi-card-pedidos">
             <div class="kpi-top">
-              <span class="kpi-label">Contas activas</span>
-              <span class="kpi-trend" id="kpi-tend-activos" hidden></span>
+              <span class="kpi-label">Pedidos pendentes</span>
+              <span class="kpi-trend" id="kpi-tend-pedidos" hidden></span>
             </div>
             <div class="kpi-middle">
-              <div class="kpi-num" id="total-activos"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
-              <div class="kpi-icon" style="background:rgba(5,150,105,.1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg></div>
+              <div class="kpi-num" id="total-pedidos"><span class="sk sk-inline" style="width:56px;height:.8em"></span><span class="sk-sr">A carregar…</span></div>
             </div>
-            <div class="kpi-sub" id="kpi-sub-activos"><span class="sk" style="width:75%;height:10px"></span></div>
-            <svg class="kpi-sparkline" id="kpi-graf-activos" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"></svg>
-          </div>
+            <div class="kpi-sub" id="kpi-sub-pedidos"><span class="sk" style="width:75%;height:10px"></span></div>
+          </a>
           <div class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Unidades de saúde</span>
@@ -1059,7 +1056,7 @@
   </div><!-- /main-wrap -->
 
   <!-- BOTTOM NAV MOBILE -->
-  <nav id="mobile-bottom-nav" style="justify-around">
+  <nav id="mobile-bottom-nav" aria-label="Navegação principal"><!-- Fase 38: os botões são refeitos por perfil em construirNavMovel() -->
     <button class="mbn-item activo" id="mbn-dashboard" onclick="mbnIr('dashboard')">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span class="mbn-txt">Início</span>
@@ -1080,6 +1077,14 @@
     </button>
   </nav>
 
+</div>
+
+<!-- Fase 38: folha «Mais» da barra inferior (telemóvel) -->
+<div class="mais-fundo" id="mais-fundo" hidden></div>
+<div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-labelledby="mais-titulo" hidden>
+  <div class="mais-pega" aria-hidden="true"></div>
+  <div class="mais-cab"><h2 id="mais-titulo">Menu</h2><button type="button" class="mais-fechar" aria-label="Fechar" onclick="fecharMaisMovel()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <nav class="mais-lista" id="mais-lista"></nav>
 </div>
 
 <!-- MODAL PERFIL (preservado) -->
