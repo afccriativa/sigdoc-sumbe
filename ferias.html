@@ -303,6 +303,9 @@
     .ficha-riscada td{color:#8A948F}
     .ficha-sub-linha td{padding-top:0}
     .ficha-tabela .btn-sm{padding:4px 10px;font-size:11.5px;min-height:32px}
+    .ficha-accoes{white-space:nowrap}
+    .ficha-accoes .btn+.btn{margin-left:4px}
+    a.btn{text-decoration:none;display:inline-flex;align-items:center}
     @media(max-width:768px){.modal-box.modal-ficha{padding:16px}.ficha-num dd{font-size:16px}}
     @media(max-width:768px){.pag-cab{padding:72px 16px 4px}.kpi-strip{padding:0 16px;grid-template-columns:1fr 1fr}.layout{padding:16px}}
   </style>
@@ -562,7 +565,7 @@ import { app, auth, db } from "./core/firebase.js";
 import { esc as escF } from "./core/utils.js";
 import { periodoDiasUteis, chaveData, diasUteisEntre } from "./core/feriados.js";   // Fase 48
 import { estadoGuia, guiaValida, refGuia, periodoPrevisto, fimEfectivo, diasContados, contaComoParcela,
-         acompanhamento, ROTULO_ACOMP, diaAnterior } from "./core/guias-ferias.js";   // Fase 49
+         acompanhamento, ROTULO_ACOMP, diaAnterior, reemitivel, rotuloVersao } from "./core/guias-ferias.js";   // Fase 49/50
 
 // ── Estado global ──
 let _user       = null;
@@ -856,7 +859,7 @@ function renderLista() {
   // corrigir plural
   if (_abaActiva === 'pendentes') lista = _todosRegistos.filter(r => r.estado === 'pendente');
   if (_abaActiva === 'aprovados') lista = _todosRegistos.filter(r => r.estado === 'aprovado');
-  if (_abaActiva === 'rejeitados')lista = _todosRegistos.filter(r => r.estado === 'rejeitado' || r.estado === 'anulado');
+  if (_abaActiva === 'rejeitados')lista = _todosRegistos.filter(r => r.estado === 'rejeitado' || r.estado === 'anulado' || r.estado === 'substituido');
   if (filTipo)    lista = lista.filter(r => r.tipo === filTipo);
   if (filUnidade) lista = lista.filter(r => r.unidade === filUnidade);
   if (filNome)    lista = lista.filter(r => (r.funcionarioNome||'').toLowerCase().includes(filNome));
@@ -870,7 +873,7 @@ function renderLista() {
   el.innerHTML = '<div class="lista-wrap">' + lista.map(r => {
     const badgeEstado = _badgeEstado(r);
     const badgeTipo = `<span class="badge ${TIPO_BADGE[r.tipo]||'badge-tipo-ferias'}">${escF(TIPO_LABEL[r.tipo]||r.tipo||'—')}</span>`
-      + (r._guia ? ` <span class="badge badge-guia">Guia Nº ${escF(r._guia.numGuia||'?')}/${escF(r._guia.anoGuia||'')}</span> ${_chipAcomp(r._guia)}` : '')
+      + (r._guia ? ` <span class="badge badge-guia">Guia Nº ${escF(r._guia.numGuia||'?')}/${escF(r._guia.anoGuia||'')}${rotuloVersao(r._guia) ? ' · ' + rotuloVersao(r._guia) : ''}</span> ${_chipAcomp(r._guia)}` : '')
       + (r._dup ? ' <span class="badge badge-dup" title="Há uma guia e um registo manual do mesmo funcionário em datas que se sobrepõem">Possível duplicado</span>' : '');
     const datas = fmtIntervalo(r.dataInicio, r.dataFim);
     const dias  = r.diasSolicitados ? `<span class="dias">${escF(r.diasSolicitados)}d</span>` : '';
@@ -1216,7 +1219,7 @@ function guiaParaRegisto(g) {
 }
 // Guia e registo manual de férias do mesmo funcionário com datas sobrepostas
 function marcarPossiveisDuplicados() {
-  const vivos = r => r.estado !== 'rejeitado' && r.estado !== 'anulado' && r.dataInicio && r.dataFim && r.funcionarioId;
+  const vivos = r => r.estado !== 'rejeitado' && r.estado !== 'anulado' && r.estado !== 'substituido' && r.dataInicio && r.dataFim && r.funcionarioId;
   const guias = _todosRegistos.filter(r => r._guia && vivos(r));
   _todosRegistos.filter(r => !r._guia && r.tipo === 'ferias' && vivos(r)).forEach(m => {
     guias.forEach(g => {
@@ -1225,11 +1228,14 @@ function marcarPossiveisDuplicados() {
   });
 }
 function _badgeEstado(r) {
-  if (r.estado === 'anulado') return '<span class="badge badge-rejeitado">Anulada</span>';
+  if (r.estado === 'substituido') return '<span class="badge badge-rejeitado">Substituída</span>';   // Fase 50
+  if (r.estado === 'anulado') return `<span class="badge badge-rejeitado">Anulada${r._guia?.substituidaPor ? ' · reemitida' : ''}</span>`;
   if (r.estado === 'rejeitado') return `<span class="badge badge-rejeitado">${r._guia ? 'Rejeitada' : 'Rejeitado'}</span>`;
   if (r.estado === 'pendente') return '<span class="badge badge-pendente">Pendente</span>';
   return r._guia ? '<span class="badge badge-aprovado">✓ Emitida</span>' : '<span class="badge badge-aprovado">✓ Aprovado</span>';
 }
+// Fase 50: quem emite guias pode reemiti-las com o mesmo número
+function _podeReemitir(g) { return reemitivel(g) && podeCriarRegistoFerias(_perfilDoc || _perfil); }
 function podeAnularGuias() { return temAlgumRoleFerias(_perfilDoc || _perfil, PERFIS_ANULAR); }
 // Só guias válidas de 2026 em diante (o histórico mais antigo não se mexe)
 function _anulavel(g) { return podeAnularGuias() && _guiaConta(g) && (_refGuia(g) || 0) >= FERIAS_ANO_ARRANQUE - 1; }
@@ -1242,6 +1248,8 @@ function _blocosRegisto(g) {
   if (g.excepcaoFerias) h += `<div class="fer-nota fer-nota-exc"><strong>Emitida com excepção</strong> por ${escF(g.excepcaoFerias.porEmail || '—')}: «${escF(g.excepcaoFerias.motivo || '')}»</div>`;
   if (g.interrupcao) h += `<div class="fer-nota fer-nota-exc"><strong>Interrompida por doença</strong> a ${fmtData(g.interrupcao.data)}: gozou ${escF(g.interrupcao.diasGozados)} dias; ${escF(g.interrupcao.diasDevolvidos)} voltaram ao saldo. Registado por ${escF(g.interrupcao.porNome || '—')}${g.interrupcao.motivo ? `: «${escF(g.interrupcao.motivo)}»` : ''}.</div>`;
   if (g.regresso) h += `<div class="fer-nota">Regresso confirmado a ${fmtData(g.regresso.data)} por ${escF(g.regresso.confirmadoPorNome || '—')}${_atrasoTxt(g)}.</div>`;
+  if (g.substitui) h += `<div class="fer-nota">${escF(rotuloVersao(g) || 'Nova versão')} — substitui a guia emitida em ${fmtTimestamp(g.substitui.emitidaEm)} (${escF(g.substitui.numDias || '?')} dias a partir de ${fmtData(g.substitui.dataInicio)}). Motivo: «${escF(g.substitui.motivo || '')}».</div>`;
+  if (g.substituidaPor && g.substituicao) h += `<div class="fer-nota fer-nota-anul"><strong>${g.anulada ? 'Reemitida' : 'Substituída'}</strong> por uma nova versão com o mesmo número, por ${escF(g.substituicao.porNome || g.substituicao.porEmail || '—')} em ${fmtTimestamp(g.substituicao.em)}: «${escF(g.substituicao.motivo || '')}»</div>`;
   if (g.anulada && g.anulacao) h += `<div class="fer-nota fer-nota-anul"><strong>Anulada</strong> por ${escF(g.anulacao.porNome || g.anulacao.porEmail || '—')} em ${fmtTimestamp(g.anulacao.em)}: «${escF(g.anulacao.motivo || '')}»</div>`;
   return h;
 }
@@ -1269,6 +1277,7 @@ function renderDetalheGuia(r) {
     <div class="fer-accoes">
       ${r.funcionarioId ? `<button class="btn btn-secondary btn-sm" onclick="abrirFichaFerias('${escF(r.funcionarioId)}')">Ficha de férias</button>` : ''}
       ${_botoesAcomp(g)}
+      ${_podeReemitir(g) ? `<a class="btn btn-secondary btn-sm" href="documentos.html#reemitir=${encodeURIComponent(g.id)}">Reemitir com novas datas</a>` : ''}
       ${podeAnular ? `<button class="btn btn-rejeitar" onclick="abrirModalAnular('${escF(g.id)}')">Anular guia</button>` : ''}
     </div>`;
   document.getElementById('card-detalhe').style.display = 'block';
@@ -1284,7 +1293,7 @@ window.abrirModalAnular = function (id) {
   if (!g || !_anulavel(g)) return;
   _toAnular = id;
   document.getElementById('anular-sub').textContent =
-    `Guia Nº ${g.numGuia || '?'}/${g.anoGuia || ''} · ${g.funcionarioNome || ''} · ${g.numDias || '?'} dias a partir de ${fmtData(g.dataInicio)}. Os dias voltam ao saldo do funcionário, o QR da guia passa a indicar «anulado» e o número não volta a ser usado.`;
+    `Guia Nº ${g.numGuia || '?'}/${g.anoGuia || ''} · ${g.funcionarioNome || ''} · ${g.numDias || '?'} dias a partir de ${fmtData(g.dataInicio)}. Os dias voltam ao saldo do funcionário, o QR da guia passa a indicar «anulado» e o número só volta a ser usado se a guia for reemitida. Se só mudaram as datas, use antes «Reemitir com novas datas».`;
   document.getElementById('motivo-anular').value = '';
   document.getElementById('modal-anular').classList.add('vis');
   document.getElementById('motivo-anular').focus();
@@ -1437,8 +1446,8 @@ function renderFicha() {
       <td class="mono">${fmtData(g.dataInicio)} → ${fmtData(per.fim)}</td>
       <td class="mono">${g.interrupcao ? `${diasContados(g)} de ${escF(g.numDias || '—')}` : escF(g.numDias || '—')}</td>
       <td>${_badgeEstado({ estado: est, _guia: g })} ${_chipAcomp(g)}</td>
-      <td>${_anulavel(g) ? `<button class="btn btn-rejeitar btn-sm" onclick="abrirModalAnular('${escF(g.id)}')">Anular</button>` : ''}</td>
-    </tr>${(g.excepcaoFerias || g.anulada || g.confirmacaoAnoAnterior || g.interrupcao || g.regresso) ? `<tr class="ficha-sub-linha"><td colspan="6">${_blocosRegisto(g)}</td></tr>` : ''}`;
+      <td class="ficha-accoes">${_podeReemitir(g) ? `<a class="btn btn-secondary btn-sm" href="documentos.html#reemitir=${encodeURIComponent(g.id)}">Reemitir</a>` : ''}${_anulavel(g) ? `<button class="btn btn-rejeitar btn-sm" onclick="abrirModalAnular('${escF(g.id)}')">Anular</button>` : ''}</td>
+    </tr>${(g.excepcaoFerias || g.anulada || g.confirmacaoAnoAnterior || g.interrupcao || g.regresso || g.substitui || g.substituidaPor) ? `<tr class="ficha-sub-linha"><td colspan="6">${_blocosRegisto(g)}</td></tr>` : ''}`;
   }).join('');
   const aus = _registosManuais.filter(r => r.funcionarioId === f.id)
     .sort((a, b) => String(b.dataInicio || '').localeCompare(String(a.dataInicio || '')));

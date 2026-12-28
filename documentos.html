@@ -2032,6 +2032,13 @@ body { background: #F4F5F2; }
 .hint-gm{font-size:11px;color:#5B6660;margin-top:4px;line-height:1.4}
 
 /* ── Fase 47: regras das guias de férias ── */
+.reem-banner { border: 1px solid #F2D7B6; background: #FDF6EE; color: #4A3200; border-radius: 6px; padding: 12px 14px; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+.reem-banner.reem-ok { border-color: #BFE0CD; background: #E6F4EC; color: #0B3B2C; }
+.reem-lbl { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: #17201B; }
+.reem-inp { width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #CDD3CB; border-radius: 4px; background: #fff; }
+.reem-inp:focus-visible, .reem-cancelar:focus-visible { outline: 2px solid #0B6E4F; outline-offset: 1px; }
+.reem-cancelar { margin-top: 8px; background: none; border: none; padding: 6px 0; color: #7A3E00; text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px; min-height: 32px; }
+input[readonly]#num-guia, input[readonly]#ano-guia { background: #F1F3F2; color: #4A5953; }
 .fc-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 14px; }
 .fc-ref select { width: 100%; }
 .fc-saldo { min-width: 0; overflow-wrap: anywhere; border: 1px solid #CFD9D4; border-radius: 6px; background: #F9FAF8; padding: 12px 14px; font-size: 13px; color: #17201B; min-height: 44px; }
@@ -2095,6 +2102,8 @@ body { background: #F4F5F2; }
       </div>
     </div>
 
+    <!-- Fase 50: reemissão de guia de férias com o mesmo número -->
+    <div id="reemissao-banner" class="reem-banner" role="status" hidden></div>
     <!-- ── ETAPA 1 · Documento ─────────────────────────────────── -->
     <div class="cartao step-card step-card--completo" id="step-card-1">
       <div class="cartao-cabecalho">
@@ -2720,7 +2729,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
   import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
   import { feriadosDoAno } from "./core/feriados.js"; // Fase 48: lista legal de feriados num só sítio
-  import { guiaValida, diasContados, contaComoParcela, fimEfectivo } from "./core/guias-ferias.js"; // Fase 49
+  import { guiaValida, diasContados, contaComoParcela, fimEfectivo, reemitivel, refGuia } from "./core/guias-ferias.js"; // Fase 49/50
 
 
 
@@ -2968,6 +2977,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     await verificarParamsPortal();
     await verificarParamSecretaria();
     verificarParamNovo();          // Fase 35: vindo do botão «Novo» do Painel
+    await verificarParamReemissao(); // Fase 50: documentos.html#reemitir=<id> (vindo de Férias e ausências)
     actualizarProgressoFormulario(); // F3-D: estado inicial (data-emissao já preenchida)
     actualizarEstadoStepCards();     // UX v3: estado inicial dos step cards
     actualizarMockupDocumento();     // UX v2: estado inicial da folha mockup
@@ -3755,6 +3765,13 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   window.preencherAnosReferencia = function () {
     const sel = document.getElementById("ano-referencia");
     if (!sel) return;
+    if (_reemissao) {   // Fase 50: a versão nova é das férias do mesmo ano que a original
+      const r = String(_reemissao.ref);
+      if (sel.value !== r || sel.options.length !== 1) { sel.innerHTML = `<option value="${r}">${r} — como a guia original</option>`; sel.value = r; sel.dataset.chave = "reemissao"; }
+      sel.disabled = true;
+      return;
+    }
+    sel.disabled = false;
     const inicio = document.getElementById("data-inicio")?.value || "";
     const ano = inicio ? _anoDe(inicio) : new Date().getFullYear();
     const noTrimestre = inicio ? inicio <= `${ano}-03-31` : new Date().getMonth() <= 2;
@@ -3867,7 +3884,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const dias = parseInt(document.getElementById("num-dias")?.value, 10) || 0;
     const base = obterDiasBaseSeleccionados(), adic = obterDiasAdicionaisSeleccionados();
     const fim = inicio && dias ? adicionarDiasUteisComFeriados(inicio, dias).fim : null;
-    const h = _histFerias.funcId === f.id ? _histFerias : { estado: "vazio", guias: [], ausencias: [] };
+    const h0 = _histFerias.funcId === f.id ? _histFerias : { estado: "vazio", guias: [], ausencias: [] };
+    // Fase 50: na reemissão, a guia original sai das contas (esta toma o lugar dela)
+    const h = _reemissao ? { ...h0, guias: h0.guias.filter(g => g.id !== _reemissao.id) } : h0;
     const guiasAno = h.estado === "ok" ? h.guias.filter(g => _guiaConta(g) && _refDaGuia(g) === anoRef) : [];
     let dir = direitoFerias(f, anoRef, adic, guiasAno);
     const bloqueios = [], avisos = [];
@@ -3985,7 +4004,102 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (!numGuia || !anoGuia) return null;
     const guias = await _guiasDoAno(tipo, anoGuia);
     // Fase 48: um número anulado ou rejeitado também não volta a ser usado (rasto da numeração)
-    return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10))) || null;
+    // Fase 50: excepto na reemissão da própria guia (a original e as versões já substituídas)
+    return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10))
+      && !(_reemissao && (g.id === _reemissao.id || g.substituida || g.substituidaPor))) || null;
+  }
+
+  // ── Fase 50: reemitir uma guia de férias com o mesmo número (alteração de datas) ──
+  // A guia original não é editada: fica «Substituída» (ou, se já estava anulada, ganha a ligação),
+  // e nasce uma versão nova com o mesmo número, QR novo e a linha «2.ª versão — substitui…».
+  let _reemissao = null;   // { id, g, ref }
+  function _fmtTs(ts) {
+    const d = ts?.toDate ? ts.toDate() : (ts?.seconds ? new Date(ts.seconds * 1000) : null);
+    return d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() : "";
+  }
+  function _notaVersaoReemissao() {
+    if (!_reemissao) return "";
+    const o = _reemissao.g, v = (Number(o.versao) || 1) + 1, em = _fmtTs(o.geradoEm);
+    return `${v}.ª versão — substitui a guia emitida${em ? " em " + em : ""} (alteração de datas)`;
+  }
+  async function verificarParamReemissao() {
+    const m = /^#reemitir=([A-Za-z0-9_-]+)$/.exec(location.hash || "");
+    if (!m) return;
+    let g;
+    try {
+      const sn = await getDoc(doc(db, "documentos", m[1]));
+      if (!sn.exists()) { mostrarNotificacao(_icon("alert") + " A guia a reemitir não foi encontrada.", "erro"); return; }
+      g = { id: sn.id, ...sn.data() };
+    } catch (e) { mostrarNotificacao(_icon("x-circle") + " Não foi possível abrir a guia a reemitir (sem ligação?).", "erro"); return; }
+    if (!reemitivel(g)) {
+      mostrarNotificacao(_icon("alert") + (g.substituidaPor || g.substituida ? " Esta guia já foi reemitida." : " Esta guia não pode ser reemitida."), "erro");
+      return;
+    }
+    if (!g.funcionarioId || !todosFuncionarios.some(x => x.id === g.funcionarioId)) {
+      mostrarNotificacao(_icon("alert") + " O funcionário desta guia não está no Cadastro: não é possível reemitir.", "erro");
+      return;
+    }
+    _reemissao = { id: g.id, g, ref: refGuia(g) };
+    const tipo = document.getElementById("tipo-documento");
+    tipo.value = "guia-ferias"; tipo.disabled = true;
+    actualizarCamposFormulario();
+    seleccionarFuncionario(g.funcionarioId);
+    const pesq = document.getElementById("pesquisa-func"); if (pesq) pesq.readOnly = true;
+    const ano = document.getElementById("ano-guia"), num = document.getElementById("num-guia");
+    ano.value = g.anoGuia; num.value = g.numGuia; ano.readOnly = true; num.readOnly = true;
+    const selB = document.getElementById("dias-base"), selA = document.getElementById("dias-adicionais");
+    const base = String(g.diasBase || g.numDias || 22), adic = String(g.diasAdicionais || 0);
+    if (selB && ![...selB.options].some(o => o.value === base)) selB.insertAdjacentHTML("afterbegin", `<option value="${escaparHTML(base)}">${escaparHTML(base)} dias</option>`);
+    if (selB) selB.value = base;
+    if (selA && ![...selA.options].some(o => o.value === adic)) selA.insertAdjacentHTML("beforeend", `<option value="${escaparHTML(adic)}">${escaparHTML(adic)} dias</option>`);
+    if (selA) selA.value = adic;
+    document.getElementById("data-inicio").value = g.dataInicio || "";
+    preencherAnosReferencia();
+    window.recalcularDiasTotal();
+    const ban = document.getElementById("reemissao-banner");
+    if (ban) {
+      ban.innerHTML = `<strong>Reemissão da guia Nº ${escaparHTML(g.numGuia)}/${escaparHTML(g.anoGuia)}</strong> — ${escaparHTML(g.funcionarioNome || "")}, emitida em ${escaparHTML(_fmtTs(g.geradoEm) || "—")}: ${escaparHTML(g.numDias || "?")} dias a partir de ${escaparHTML(_fmtCurta(g.dataInicio))}${g.anulada ? " (anulada)" : ""}.
+        <br>Altere a data de início e/ou os dias e guarde. O número mantém-se; a guia original ${g.anulada ? "fica ligada a esta" : "passa a «Substituída» e o QR dela deixa de valer"}.
+        <label for="reemissao-motivo" class="reem-lbl">Motivo da alteração (obrigatório, fica registado)</label>
+        <input type="text" id="reemissao-motivo" class="reem-inp" maxlength="200" placeholder="Ex.: a funcionária pediu para adiar o início das férias">
+        <button type="button" class="reem-cancelar" onclick="cancelarReemissao()">Cancelar a reemissão</button>`;
+      ban.hidden = false;
+    }
+  }
+  window.cancelarReemissao = function () {
+    location.href = "ferias.html";
+  };
+  async function _concluirReemissao(novoId) {
+    const o = _reemissao.g;
+    const motivo = (document.getElementById("reemissao-motivo")?.value || "").trim();
+    const quem = { por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null, porNome: nomeUtilizadorActual || null };
+    const mud = o.anulada
+      ? { substituidaPor: novoId, substituicao: { ...quem, motivo, em: serverTimestamp() } }
+      : { estado: "rejeitado", substituida: true, substituidaPor: novoId, substituicao: { ...quem, motivo, estadoAnterior: o.estado || "gerado", em: serverTimestamp() } };
+    try {
+      await updateDoc(doc(db, "documentos", o.id), mud);
+      if (!o.anulada && o.codigoVerificacao) {
+        try { await updateDoc(doc(db, "verificacoes", o.codigoVerificacao), { estado: "anulado", alteradoEm: serverTimestamp() }); }
+        catch (eV) { console.warn("QR da guia original:", eV); mostrarNotificacao(_icon("alert") + " Atenção: o QR da guia original não foi actualizado — avise o administrador."); }
+      }
+      try {
+        await addDoc(collection(db, "auditoria"), {
+          timestamp: serverTimestamp(), accao: "Reemitiu guia de férias (mesmo número)",
+          emailUtilizador: utilizadorActual?.email || "—", nomeUtilizador: nomeUtilizadorActual || "—",
+          perfilUtilizador: obterPerfilPrincipalDocumentos(window._perfilDocumentos) || "—", uidUtilizador: utilizadorActual?.uid,
+          documentoId: novoId, substituiId: o.id, numero: `${o.numGuia}/${o.anoGuia}`, funcionarioNome: o.funcionarioNome || null, motivo
+        });
+      } catch (eA) { console.warn("Auditoria:", eA); }
+    } catch (e) {
+      console.error("Reemissão:", e);
+      mostrarNotificacao(_icon("x-circle") + " A guia nova foi guardada, mas a original não ficou marcada como substituída. Avise o administrador (guia " + o.numGuia + "/" + o.anoGuia + ").", "erro");
+    }
+    _reemissao = null;
+    ["tipo-documento"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = false; });
+    ["ano-guia", "num-guia", "pesquisa-func"].forEach(id => { const el = document.getElementById(id); if (el) el.readOnly = false; });
+    const ban = document.getElementById("reemissao-banner");
+    if (ban) { ban.innerHTML = `<strong>Guia reemitida.</strong> A versão nova tem o Nº ${escaparHTML(o.numGuia)}/${escaparHTML(o.anoGuia)}; a anterior ficou ${o.anulada ? "ligada a esta" : "«Substituída»"}. Imprima e assine a versão nova.`; ban.classList.add("reem-ok"); }
+    if (location.hash) history.replaceState(null, "", location.pathname);
   }
 
   // ── Fase 49: cobertura da unidade ──
@@ -4025,7 +4139,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const ids = new Set(daUnidade.map(x => x.id));
     const fora = new Map();
     _cobertura.guias.forEach(g => {
-      if (!guiaValida(g) || !g.funcionarioId || g.funcionarioId === f.id || !ids.has(g.funcionarioId)) return;
+      if (!guiaValida(g) || !g.funcionarioId || g.funcionarioId === f.id || !ids.has(g.funcionarioId) || g.id === _reemissao?.id) return;
       const gi = g.dataInicio, gf = fimEfectivo(g);
       if (gi && gf && gi <= fim && inicio <= gf) fora.set(g.funcionarioId, g.funcionarioNome || "—");
     });
@@ -4072,7 +4186,18 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       }
       confirmacao = { por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null, em: new Date().toISOString() };
     }
-    return { ok: true, extras: { ...av.extras, ...(excepcao ? { excepcaoFerias: excepcao } : {}), ...(confirmacao ? { confirmacaoAnoAnterior: confirmacao } : {}) } };
+    let reem = null;
+    if (_reemissao) {
+      const motivo = (document.getElementById("reemissao-motivo")?.value || "").trim();
+      if (motivo.length < 10) {
+        document.getElementById("reemissao-motivo")?.focus();
+        return { ok: false, msg: "Reemissão: escreva o motivo da alteração (pelo menos 10 caracteres)." };
+      }
+      const o = _reemissao.g;
+      reem = { versao: (Number(o.versao) || 1) + 1,
+               substitui: { id: o.id, numero: `${o.numGuia}/${o.anoGuia}`, emitidaEm: o.geradoEm || null, dataInicio: o.dataInicio || null, numDias: o.numDias || null, motivo } };
+    }
+    return { ok: true, extras: { ...av.extras, ...(excepcao ? { excepcaoFerias: excepcao } : {}), ...(confirmacao ? { confirmacaoAnoAnterior: confirmacao } : {}), ...(reem || {}) } };
   }
 
 
@@ -4941,7 +5066,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
       htmlDoc = construirGuiaFerias({
         numGuia, anoGuia, nomeFuncionario, categoria, localColocacao,
-        numDias, dataInicio, dataEmissao, dataApresentacao, nomeChefe, sexo
+        numDias, dataInicio, dataEmissao, dataApresentacao, nomeChefe, sexo,
+        notaVersao: _notaVersaoReemissao()   // Fase 50
       });
 
       document.getElementById("area-preview").innerHTML =
@@ -5132,6 +5258,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         aprovadoEm: null,
         observacao: ""
       });
+      if (dadosUltimoDocumento.tipo === "guia-ferias" && _reemissao) await _concluirReemissao(docRef.id);   // Fase 50
       if (dadosUltimoDocumento.tipo === "guia-ferias") { _histFerias.estado = "vazio"; window._fcMotivo = ""; window._fcConfirma = false;
         if (_cobertura.estado === "ok") _cobertura.guias.push({ id: docRef.id, ...dadosUltimoDocumento }); }   // Fase 47/49: o saldo e a cobertura passam a contar esta guia
 

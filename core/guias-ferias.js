@@ -6,13 +6,17 @@
 //  Campos de acompanhamento (Fase 49), gravados pelo RH em Férias e ausências:
 //    regresso    {data, confirmadoPor, confirmadoPorNome, em}       — regresso efectivo
 //    interrupcao {data, motivo, diasGozados, diasDevolvidos, por, porNome, em}
+//  Reemissão (Fase 50): a versão nova traz  versao, substitui {id, numero, emitidaEm, motivo};
+//    a antiga fica  substituida: true (estado "rejeitado"), substituidaPor, substituicao {…}.
+//    Uma guia anulada pode ser reemitida: fica anulada e ganha substituidaPor.
 //                — férias interrompidas por doença (LBFP art. 84.º): os dias não gozados
 //                  voltam ao saldo e retomam-se numa nova guia.
 // ═══════════════════════════════════════════════════════════════
 import { periodoDiasUteis, chaveData } from "./feriados.js";
 
-/** Estado administrativo: anulado | rejeitado | pendente | aprovado (emitida). */
+/** Estado administrativo: substituido | anulado | rejeitado | pendente | aprovado (emitida). */
 export function estadoGuia(g) {
+  if (g?.substituida) return "substituido";   // Fase 50: trocada por uma nova versão com o mesmo número
   if (g?.anulada) return "anulado";
   if (g?.estado === "rejeitado") return "rejeitado";
   if (g?.estado === "pendente") return "pendente";
@@ -20,6 +24,19 @@ export function estadoGuia(g) {
 }
 /** A guia conta para o saldo (não anulada nem rejeitada). */
 export function guiaValida(g) { const e = estadoGuia(g); return e === "aprovado" || e === "pendente"; }
+/**
+ * Fase 50: pode ser reemitida com o mesmo número (alteração de datas)?
+ * Guia em vigor, ou anulada e ainda não reemitida; de 2026 em diante; nunca uma já substituída.
+ */
+export function reemitivel(g) {
+  if (!g || g.tipo && g.tipo !== "guia-ferias") return false;
+  if (g.substituida || g.substituidaPor) return false;
+  if ((refGuia(g) || 0) < 2026) return false;
+  return guiaValida(g) || !!g.anulada;
+}
+/** Texto «2.ª versão» (ou vazio na 1.ª). */
+export function rotuloVersao(g) { const v = Number(g?.versao) || 1; return v > 1 ? v + ".ª versão" : ""; }
+
 /** Ano de referência: o gravado ou, nas guias antigas, o ano do início. */
 export function refGuia(g) { return Number(g?.anoReferencia) || Number(String(g?.dataInicio || "").slice(0, 4)) || null; }
 

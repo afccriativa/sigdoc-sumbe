@@ -64,6 +64,8 @@
         '</div>' +
 
         '<div class="doc-titulo">GUIA DE F&Eacute;RIAS N&ordm; ' + numFmt + '</div>' +
+        // Fase 50: reemissão com o mesmo número — linha discreta por baixo do título
+        (d.notaVersao ? '<div class="doc-versao">' + esc(d.notaVersao) + '</div>' : '') +
 
         '<div class="doc-corpo">' +
           '<p>Por esta Direc&ccedil;&atilde;o Municipal se faz constar as autoridades a quem o conhecimento desta competir que ' +
@@ -117,6 +119,13 @@
 
       /* CORRECÇÃO 1: Rodapé justificado + fonte reduzida
          Elimina o espaço irregular após "RECURSOS" */
+      '.documento-oficial .doc-versao {' +
+        'font-size: 8.5pt !important;' +
+        'font-style: italic !important;' +
+        'text-align: center !important;' +
+        'margin: -4px 0 8px !important;' +
+      '}' +
+
       '.doc-local-data {' +
         'font-size: 10pt !important;' +
         'text-align: justify !important;' +

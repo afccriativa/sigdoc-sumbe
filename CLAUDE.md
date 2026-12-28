@@ -128,3 +128,12 @@ Não as quebrar sem medir de novo.
 - Desfazer regresso/interrupção: só admin e chefe (`deleteField`), com registo na Auditoria.
 - Cobertura (Documentos, ao emitir): aviso se, com a guia, ficam fora mais de 25% dos funcionários activos da unidade; em unidades com menos de 4, logo que haja outro fora. Lê as guias do ano (`anoGuia in`) e `ferias_ausencias` (`dataFim >=` há 31 dias) UMA vez por sessão. Unidade = `unidadeId`, ou o nome da unidade.
 - Dashboard (fila de atenção, categoria Férias): «Regresso de férias por confirmar» (até 30 dias depois do previsto, liga a `ferias.html#guia=<id>`) e, só de 1/1 a 31/3/2027, «férias de 2026 por gozar» (consulta `funcionarios` com `feriasSaldoInicial2026.dias > 0`; desconta as guias de 2026 lidas nos 90 dias da fila).
+
+## Reemitir guia de férias com o mesmo número (Fase 50)
+
+- Uma guia emitida NUNCA é editada no sítio (o papel assinado e o QR ficariam a dizer coisas diferentes). Alteração de datas = «Reemitir com novas datas»: em Férias e ausências (detalhe da guia e ficha) → `documentos.html#reemitir=<id>`.
+- Pode reemitir quem emite guias (admin, chefe, técnico). Condição: `reemitivel(g)` em `core/guias-ferias.js` — guia em vigor, ou anulada e ainda não reemitida; de 2026 em diante; nunca uma já substituída.
+- Na reemissão ficam presos: tipo, funcionário, número, ano da guia e ano de referência. Mudam: data de início e dias. Motivo obrigatório (≥ 10 caracteres). As regras de saldo, parcelas, sobreposição e cobertura valem, mas sem contar a guia original.
+- A versão nova grava `versao` (2, 3…) e `substitui {id, numero, emitidaEm, dataInicio, numDias, motivo}`, e o papel leva a linha «N.ª versão — substitui a guia emitida em dd/mm/aaaa (alteração de datas)» (`notaVersao` em guia-ferias-builder.js).
+- A original: se estava em vigor → `estado: "rejeitado"`, `substituida: true`, `substituidaPor`, `substituicao {…}`, e o QR passa a «anulado» (as regras de `verificacoes` só aceitam aprovado/anulado); se estava anulada → fica anulada e ganha `substituidaPor`. `estadoGuia` devolve «substituido»; os ecrãs mostram «Substituída». Fica registo na Auditoria.
+- Número único: o número só se repete dentro da cadeia da própria guia (a original e as versões já substituídas).
