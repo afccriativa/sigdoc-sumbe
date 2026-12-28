@@ -264,7 +264,12 @@
     .fer-nota-anul{background:#FDECEA;border-color:#F5C2BC;color:#7A1C12}
     .fer-accoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
     .fer-btn-ficha{margin-top:6px}
-    #modal-anular{z-index:520}   /* abre por cima da ficha */
+    #modal-anular,#modal-acomp{z-index:520}   /* abrem por cima da ficha */
+    .acomp-agendada{background:#EEF2F7;color:#2D4A6B;border:1px solid #D5DEEA}
+    .acomp-gozo{background:#E6F4EC;color:#0B5A3C;border:1px solid #BFE0CD}
+    .acomp-confirmar{background:#FDF6EE;color:#7A3E00;border:1px solid #F2D7B6}
+    .acomp-ok{background:#F1F3F2;color:#4A5953;border:1px solid #DDE3DF}
+    .acomp-int{background:#FDECEA;color:#8A1C12;border:1px solid #F5C2BC}
     .modal-box.modal-ficha{max-width:760px;max-height:calc(100vh - 40px);overflow:auto;padding:22px 24px}
     .ficha-topo{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
     .ficha-fechar{background:none;border:none;cursor:pointer;font-size:16px;color:#5B6660;min-width:44px;min-height:44px}
@@ -515,6 +520,19 @@
   </div>
 </div>
 
+<!-- Fase 49: REGRESSO / INTERRUPÇÃO -->
+<div class="modal-overlay" id="modal-acomp" role="dialog" aria-modal="true" aria-labelledby="acomp-tit">
+  <div class="modal-box">
+    <div class="modal-titulo" id="acomp-tit">—</div>
+    <div class="modal-sub" id="acomp-sub"></div>
+    <div id="acomp-corpo"></div>
+    <div class="modal-acoes">
+      <button class="btn btn-secondary" onclick="fecharAcomp()">Cancelar</button>
+      <button class="btn btn-aprovar" id="btn-acomp-ok" onclick="confirmarAcomp()">Gravar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Fase 48: FICHA DE FÉRIAS -->
 <div class="modal-overlay" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nome">
   <div class="modal-box modal-ficha">
@@ -536,13 +554,15 @@ import { getAuth, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import {
   getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc,
-  query, orderBy, where, Timestamp, serverTimestamp
+  query, orderBy, where, Timestamp, serverTimestamp, deleteField
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // Fase 1: arranque e escape vêm do núcleo comum (core/)
 import { app, auth, db } from "./core/firebase.js";
 import { esc as escF } from "./core/utils.js";
-import { periodoDiasUteis } from "./core/feriados.js";   // Fase 48
+import { periodoDiasUteis, chaveData, diasUteisEntre } from "./core/feriados.js";   // Fase 48
+import { estadoGuia, guiaValida, refGuia, periodoPrevisto, fimEfectivo, diasContados, contaComoParcela,
+         acompanhamento, ROTULO_ACOMP, diaAnterior } from "./core/guias-ferias.js";   // Fase 49
 
 // ── Estado global ──
 let _user       = null;
@@ -771,6 +791,7 @@ async function carregarDados() {
     _todosRegistos = [..._registosManuais, ...guias.map(guiaParaRegisto)]
       .sort((a, b) => _segundos(b.criadoEm) - _segundos(a.criadoEm));
     marcarPossiveisDuplicados();
+    if (location.hash) setTimeout(abrirGuiaDoEndereco, 0);   // Fase 49: vindo do Dashboard
 
     actualizarKPIs();
     renderLista();
@@ -849,7 +870,7 @@ function renderLista() {
   el.innerHTML = '<div class="lista-wrap">' + lista.map(r => {
     const badgeEstado = _badgeEstado(r);
     const badgeTipo = `<span class="badge ${TIPO_BADGE[r.tipo]||'badge-tipo-ferias'}">${escF(TIPO_LABEL[r.tipo]||r.tipo||'—')}</span>`
-      + (r._guia ? ` <span class="badge badge-guia">Guia Nº ${escF(r._guia.numGuia||'?')}/${escF(r._guia.anoGuia||'')}</span>` : '')
+      + (r._guia ? ` <span class="badge badge-guia">Guia Nº ${escF(r._guia.numGuia||'?')}/${escF(r._guia.anoGuia||'')}</span> ${_chipAcomp(r._guia)}` : '')
       + (r._dup ? ' <span class="badge badge-dup" title="Há uma guia e um registo manual do mesmo funcionário em datas que se sobrepõem">Possível duplicado</span>' : '');
     const datas = fmtIntervalo(r.dataInicio, r.dataFim);
     const dias  = r.diasSolicitados ? `<span class="dias">${escF(r.diasSolicitados)}d</span>` : '';
@@ -1176,18 +1197,11 @@ async function carregarGuiasFuncionario(f) {
   snaps.forEach(sn => sn.forEach(d => m.set(d.id, { id: d.id, ...d.data() })));
   return [...m.values()].sort((a, b) => String(b.dataInicio || '').localeCompare(String(a.dataInicio || '')));
 }
-function _estadoGuia(g) {
-  if (g.anulada) return 'anulado';
-  if (g.estado === 'rejeitado') return 'rejeitado';
-  if (g.estado === 'pendente') return 'pendente';
-  return 'aprovado';   // emitida pelo RH
-}
-function _guiaConta(g) { return _estadoGuia(g) === 'aprovado' || _estadoGuia(g) === 'pendente'; }
-function _refGuia(g) { return Number(g.anoReferencia) || Number(String(g.dataInicio || '').slice(0, 4)) || null; }
-function _periodoGuia(g) {
-  const p = periodoDiasUteis(g.dataInicio, parseInt(g.numDias, 10) || 0);
-  return { fim: g.dataFim || p.fim, regresso: g.dataApresentacao || p.apresentacao };
-}
+// Fase 49: as contas da guia vivem em core/guias-ferias.js (partilhado com Documentos e Dashboard)
+function _estadoGuia(g) { return estadoGuia(g); }
+function _guiaConta(g) { return guiaValida(g); }
+function _refGuia(g) { return refGuia(g); }
+function _periodoGuia(g) { const p = periodoPrevisto(g); return { fim: fimEfectivo(g), fimPrevisto: p.fim, regresso: p.regresso }; }
 function guiaParaRegisto(g) {
   const f = g.funcionarioId ? _mapaFuncPorId.get(g.funcionarioId) : null;
   return {
@@ -1226,6 +1240,8 @@ function _blocosRegisto(g) {
   let h = '';
   if (g.confirmacaoAnoAnterior) h += `<div class="fer-nota">Férias de ${escF(_refGuia(g))} confirmadas como não gozadas por ${escF(g.confirmacaoAnoAnterior.porEmail || '—')}.</div>`;
   if (g.excepcaoFerias) h += `<div class="fer-nota fer-nota-exc"><strong>Emitida com excepção</strong> por ${escF(g.excepcaoFerias.porEmail || '—')}: «${escF(g.excepcaoFerias.motivo || '')}»</div>`;
+  if (g.interrupcao) h += `<div class="fer-nota fer-nota-exc"><strong>Interrompida por doença</strong> a ${fmtData(g.interrupcao.data)}: gozou ${escF(g.interrupcao.diasGozados)} dias; ${escF(g.interrupcao.diasDevolvidos)} voltaram ao saldo. Registado por ${escF(g.interrupcao.porNome || '—')}${g.interrupcao.motivo ? `: «${escF(g.interrupcao.motivo)}»` : ''}.</div>`;
+  if (g.regresso) h += `<div class="fer-nota">Regresso confirmado a ${fmtData(g.regresso.data)} por ${escF(g.regresso.confirmadoPorNome || '—')}${_atrasoTxt(g)}.</div>`;
   if (g.anulada && g.anulacao) h += `<div class="fer-nota fer-nota-anul"><strong>Anulada</strong> por ${escF(g.anulacao.porNome || g.anulacao.porEmail || '—')} em ${fmtTimestamp(g.anulacao.em)}: «${escF(g.anulacao.motivo || '')}»</div>`;
   return h;
 }
@@ -1241,16 +1257,18 @@ function renderDetalheGuia(r) {
       ${_campo('Estado', _badgeEstado(r))}
       ${_campo('Férias de', ref ? escF(ref) + (g.anoReferencia ? '' : ' <small>(pelo início)</small>') : '—')}
       ${_campo('Início', fmtData(g.dataInicio), true)}
-      ${_campo('Último dia', fmtData(per.fim), true)}
-      ${_campo('Regresso', fmtData(per.regresso), true)}
+      ${_campo('Último dia', fmtData(per.fim) + (per.fim !== per.fimPrevisto ? ` <small>(previsto ${fmtData(per.fimPrevisto)})</small>` : ''), true)}
+      ${_campo('Regresso', g.regresso ? fmtData(g.regresso.data) + ' <small>(confirmado)</small>' : fmtData(per.regresso) + ' <small>(previsto)</small>', true)}
       ${_campo('Dias úteis', escF(g.numDias || '—') + (g.diasAdicionais ? ` <small>(${escF(g.diasAdicionais)} adicionais)</small>` : ''), true)}
       ${_campo('Parcela', g.parcela ? escF(g.parcela) + ' de 2' : '—', true)}
+      ${_campo('Acompanhamento', _chipAcomp(g) || '—')}
       ${_campo('Emitida em', fmtTimestamp(g.geradoEm) + (g.geradoPorEmail ? ' · ' + escF(g.geradoPorEmail) : ''), true)}
     </div>
     ${_blocosRegisto(g)}
     ${r._dup ? `<div class="fer-aviso">Há um registo manual de férias deste funcionário em datas que se sobrepõem a esta guia.</div>` : ''}
     <div class="fer-accoes">
       ${r.funcionarioId ? `<button class="btn btn-secondary btn-sm" onclick="abrirFichaFerias('${escF(r.funcionarioId)}')">Ficha de férias</button>` : ''}
+      ${_botoesAcomp(g)}
       ${podeAnular ? `<button class="btn btn-rejeitar" onclick="abrirModalAnular('${escF(g.id)}')">Anular guia</button>` : ''}
     </div>`;
   document.getElementById('card-detalhe').style.display = 'block';
@@ -1385,9 +1403,9 @@ function _cartaoAno(f, ano) {
     contam = guiasAno;
     const adic = guiasAno.reduce((m, g) => Math.max(m, parseInt(g.diasAdicionais, 10) || 0), 0);
     direito = 22 + adic;
-    nota = `22 dias${adic ? ` + ${adic} adicionais (registados nas guias)` : ''} · parcelas usadas: ${guiasAno.length} de 2`;
+    nota = `22 dias${adic ? ` + ${adic} adicionais (registados nas guias)` : ''} · parcelas usadas: ${guiasAno.filter(contaComoParcela).length} de 2`;
   }
-  const emitido = contam.reduce((t, g) => t + (parseInt(g.numDias, 10) || 0), 0);
+  const emitido = contam.reduce((t, g) => t + diasContados(g), 0);   // Fase 49: interrompida conta os gozados
   const porGozar = direito == null ? '—' : Math.max(0, direito - emitido);
   const podeRegistar = ehAnoAntigo && ano === FERIAS_ANO_ARRANQUE - 1 && podeCriarRegistoFerias(_perfilDoc || _perfil)
     && (saldoIni == null || podeAnularGuias());   // alterar um saldo já registado: só admin e chefe
@@ -1417,10 +1435,10 @@ function renderFicha() {
       <td class="mono">${escF(g.numGuia || '?')}/${escF(g.anoGuia || '')}</td>
       <td>${escF(_refGuia(g) || '—')}</td>
       <td class="mono">${fmtData(g.dataInicio)} → ${fmtData(per.fim)}</td>
-      <td class="mono">${escF(g.numDias || '—')}</td>
-      <td>${_badgeEstado({ estado: est, _guia: g })}</td>
+      <td class="mono">${g.interrupcao ? `${diasContados(g)} de ${escF(g.numDias || '—')}` : escF(g.numDias || '—')}</td>
+      <td>${_badgeEstado({ estado: est, _guia: g })} ${_chipAcomp(g)}</td>
       <td>${_anulavel(g) ? `<button class="btn btn-rejeitar btn-sm" onclick="abrirModalAnular('${escF(g.id)}')">Anular</button>` : ''}</td>
-    </tr>${(g.excepcaoFerias || g.anulada || g.confirmacaoAnoAnterior) ? `<tr class="ficha-sub-linha"><td colspan="6">${_blocosRegisto(g)}</td></tr>` : ''}`;
+    </tr>${(g.excepcaoFerias || g.anulada || g.confirmacaoAnoAnterior || g.interrupcao || g.regresso) ? `<tr class="ficha-sub-linha"><td colspan="6">${_blocosRegisto(g)}</td></tr>` : ''}`;
   }).join('');
   const aus = _registosManuais.filter(r => r.funcionarioId === f.id)
     .sort((a, b) => String(b.dataInicio || '').localeCompare(String(a.dataInicio || '')));
@@ -1464,9 +1482,161 @@ window.gravarSaldoInicial = async function () {
 };
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (document.getElementById('modal-anular')?.classList.contains('vis')) fecharModalAnular();
+  if (document.getElementById('modal-acomp')?.classList.contains('vis')) fecharAcomp();
+  else if (document.getElementById('modal-anular')?.classList.contains('vis')) fecharModalAnular();
   else if (document.getElementById('modal-ficha')?.classList.contains('vis')) fecharFicha();
 });
+
+// ═══════════════════════════════════════════════════════════════
+//  Fase 49 — acompanhamento: regresso confirmado pelo RH e interrupção por doença
+// ═══════════════════════════════════════════════════════════════
+let _acomp = null;   // { tipo: 'regresso'|'interrupcao', id }
+const _CHIP_ACOMP = { 'agendada': 'acomp-agendada', 'em-gozo': 'acomp-gozo', 'por-confirmar': 'acomp-confirmar', 'regressou': 'acomp-ok', 'interrompida': 'acomp-int' };
+function _chipAcomp(g) {
+  const a = acompanhamento(g);
+  return a ? `<span class="badge ${_CHIP_ACOMP[a]}">${ROTULO_ACOMP[a]}</span>` : '';
+}
+function _atrasoTxt(g) {
+  if (!g.regresso?.data) return '';
+  const prev = periodoPrevisto(g).regresso;
+  if (!prev || g.regresso.data === prev) return '';
+  if (g.regresso.data > prev) { const n = diasUteisEntre(prev, g.regresso.data); return n ? ` — ${n} dia${n !== 1 ? 's' : ''} út${n !== 1 ? 'eis' : 'il'} depois do previsto (${fmtData(prev)})` : ''; }
+  return ` — antes do previsto (${fmtData(prev)})`;
+}
+function _podeAcompanhar() { return podeCriarRegistoFerias(_perfilDoc || _perfil); }
+function _botoesAcomp(g) {
+  const a = acompanhamento(g);
+  if (!a || !_podeAcompanhar()) return '';
+  let h = '';
+  if (a === 'em-gozo' || a === 'por-confirmar') {
+    h += `<button class="btn btn-aprovar" onclick="abrirAcomp('regresso','${escF(g.id)}')">Confirmar regresso</button>`;
+    h += `<button class="btn btn-secondary btn-sm" onclick="abrirAcomp('interrupcao','${escF(g.id)}')">Interromper por doença</button>`;
+  }
+  if ((a === 'regressou' || a === 'interrompida') && podeAnularGuias())
+    h += `<button class="btn btn-secondary btn-sm" onclick="desfazerAcomp('${escF(g.id)}')">Desfazer ${a === 'regressou' ? 'regresso' : 'interrupção'}</button>`;
+  return h;
+}
+window.abrirAcomp = function (tipo, id) {
+  const g = _guiaPorId(id);
+  if (!g || !_podeAcompanhar()) return;
+  _acomp = { tipo, id };
+  const per = periodoPrevisto(g);
+  const tit = document.getElementById('acomp-tit'), sub = document.getElementById('acomp-sub'), corpo = document.getElementById('acomp-corpo');
+  const quem = `Guia Nº ${escF(g.numGuia || '?')}/${escF(g.anoGuia || '')} · ${escF(g.funcionarioNome || '')} · ${escF(g.numDias || '?')} dias úteis, de ${fmtData(g.dataInicio)} a ${fmtData(per.fim)}`;
+  if (tipo === 'regresso') {
+    tit.textContent = 'Confirmar regresso ao serviço';
+    sub.innerHTML = quem;
+    corpo.innerHTML = `<label class="form-label" for="acomp-data">Dia em que se apresentou ao serviço</label>
+      <input type="date" class="form-input" id="acomp-data" value="${escF(per.regresso || '')}" min="${escF(g.dataInicio || '')}"/>
+      <div class="form-hint">Regresso previsto pela guia: ${fmtData(per.regresso)}. Se adoeceu durante as férias, use «Interromper por doença».</div>`;
+  } else {
+    tit.textContent = 'Interromper férias por doença';
+    sub.innerHTML = quem;
+    corpo.innerHTML = `<label class="form-label" for="acomp-data">Primeiro dia de doença</label>
+      <input type="date" class="form-input" id="acomp-data" min="${escF(g.dataInicio || '')}" max="${escF(per.fim || '')}" oninput="previewInterrupcao()"/>
+      <label class="form-label" for="acomp-motivo" style="margin-top:10px">Observação (ex.: n.º do atestado médico)</label>
+      <input type="text" class="form-input" id="acomp-motivo" maxlength="200"/>
+      <div class="form-hint" id="acomp-preview">Os dias úteis que faltarem voltam ao saldo do ano da guia. Para os gozar, emita depois uma nova guia no Documentos. Registe a licença médica no formulário desta página.</div>`;
+  }
+  document.getElementById('modal-acomp').classList.add('vis');
+  setTimeout(() => document.getElementById('acomp-data')?.focus(), 30);
+};
+window.fecharAcomp = function () { document.getElementById('modal-acomp').classList.remove('vis'); _acomp = null; };
+function _contaInterrupcao(g, data) {
+  const total = parseInt(g.numDias, 10) || 0;
+  const gozados = Math.min(total, diasUteisEntre(g.dataInicio, data));
+  return { gozados, devolvidos: total - gozados };
+}
+window.previewInterrupcao = function () {
+  const g = _acomp && _guiaPorId(_acomp.id), data = document.getElementById('acomp-data')?.value;
+  const el = document.getElementById('acomp-preview');
+  if (!g || !data || !el) return;
+  const c = _contaInterrupcao(g, data);
+  el.textContent = `Gozou ${c.gozados} dia${c.gozados !== 1 ? 's úteis' : ' útil'}; ${c.devolvidos} volta${c.devolvidos !== 1 ? 'm' : ''} ao saldo de ${refGuia(g)}. Para os gozar, emita depois uma nova guia no Documentos.`;
+};
+function _aplicarLocal(g, mud) {
+  [g, ..._fichaGuias.filter(x => x.id === g.id), ..._todosRegistos.filter(x => x._guia && x._guia.id === g.id).map(x => x._guia)]
+    .forEach(x => { Object.keys(mud).forEach(k => { if (mud[k] === undefined) delete x[k]; else x[k] = mud[k]; }); });
+  _todosRegistos.filter(x => x._guia && x._guia.id === g.id).forEach(r => { r.dataFim = fimEfectivo(r._guia); });
+  _todosRegistos.forEach(x => { x._dup = false; });
+  marcarPossiveisDuplicados();
+  actualizarKPIs(); renderLista();
+  const r = _todosRegistos.find(x => x._guia && x._guia.id === g.id);
+  if (r && _registoSelId === r.id) renderDetalheGuia(r);
+  if (_fichaFuncId) renderFicha();
+}
+window.confirmarAcomp = async function () {
+  if (!_acomp) return;
+  const g = _guiaPorId(_acomp.id);
+  const data = document.getElementById('acomp-data')?.value;
+  if (!g) return;
+  if (!data) { toast('Indique a data.', 'aviso'); return; }
+  if (data < g.dataInicio) { toast('A data não pode ser anterior ao início das férias.', 'aviso'); return; }
+  const btn = document.getElementById('btn-acomp-ok');
+  btn.disabled = true;
+  try {
+    if (_acomp.tipo === 'regresso') {
+      if (data > chaveData(new Date())) { toast('O regresso não pode ser numa data futura.', 'aviso'); btn.disabled = false; return; }
+      const reg = { data, confirmadoPor: _user.uid, confirmadoPorNome: _nome || null };
+      await updateDoc(doc(db, 'documentos', g.id), { regresso: { ...reg, em: serverTimestamp() } });
+      _auditar('Confirmou regresso de férias', { documentoId: g.id, numero: `${g.numGuia || '?'}/${g.anoGuia || ''}`, funcionarioNome: g.funcionarioNome || null, data });
+      fecharAcomp();
+      _aplicarLocal(g, { regresso: { ...reg, em: { seconds: Date.now() / 1000 } } });
+      toast('Regresso confirmado.' + (_atrasoTxt(g) ? ' Atenção:' + _atrasoTxt(g).replace(' — ', ' ') + '.' : ''));
+    } else {
+      const fimPrev = periodoPrevisto(g).fim;
+      if (fimPrev && data > fimPrev) { toast('A data tem de estar dentro do período de férias.', 'aviso'); btn.disabled = false; return; }
+      const c = _contaInterrupcao(g, data);
+      if (c.devolvidos <= 0) { toast('Nesta data já não sobra nenhum dia por gozar.', 'aviso'); btn.disabled = false; return; }
+      const motivo = (document.getElementById('acomp-motivo')?.value || '').trim();
+      const inter = { data, motivo: motivo || null, diasGozados: c.gozados, diasDevolvidos: c.devolvidos, por: _user.uid, porNome: _nome || null };
+      await updateDoc(doc(db, 'documentos', g.id), { interrupcao: { ...inter, em: serverTimestamp() } });
+      _auditar('Interrompeu férias por doença', { documentoId: g.id, numero: `${g.numGuia || '?'}/${g.anoGuia || ''}`, funcionarioNome: g.funcionarioNome || null, data, diasDevolvidos: c.devolvidos });
+      fecharAcomp();
+      _aplicarLocal(g, { interrupcao: { ...inter, em: { seconds: Date.now() / 1000 } } });
+      toast(`Férias interrompidas. ${c.devolvidos} dia${c.devolvidos !== 1 ? 's' : ''} voltaram ao saldo. Registe a licença médica e, depois, emita a guia para os dias que faltam.`);
+    }
+  } catch (e) {
+    toast('Erro ao gravar: ' + (e.message || e), 'erro');
+  } finally { btn.disabled = false; }
+};
+window.desfazerAcomp = async function (id) {
+  const g = _guiaPorId(id);
+  if (!g || !podeAnularGuias()) return;
+  const campo = g.interrupcao ? 'interrupcao' : (g.regresso ? 'regresso' : null);
+  if (!campo) return;
+  if (!confirmarSimples(campo === 'interrupcao'
+      ? `Desfazer a interrupção da guia Nº ${g.numGuia}/${g.anoGuia}? Os ${g.interrupcao.diasDevolvidos} dias devolvidos voltam a contar como gozados.`
+      : `Desfazer a confirmação de regresso da guia Nº ${g.numGuia}/${g.anoGuia}?`)) return;
+  try {
+    await updateDoc(doc(db, 'documentos', g.id), { [campo]: deleteField() });
+    _auditar(campo === 'interrupcao' ? 'Desfez interrupção de férias' : 'Desfez confirmação de regresso',
+      { documentoId: g.id, numero: `${g.numGuia || '?'}/${g.anoGuia || ''}`, funcionarioNome: g.funcionarioNome || null });
+    _aplicarLocal(g, { [campo]: undefined });
+    toast('Desfeito.');
+  } catch (e) { toast('Erro: ' + (e.message || e), 'erro'); }
+};
+// Confirmação sem window.confirm (que bloqueia a página): modal próprio
+function confirmarSimples(msg) {
+  return window.__confirmarAcomp ? window.__confirmarAcomp(msg) : window.confirm(msg);
+}
+
+// Ligação directa do Dashboard: ferias.html#guia=<id>
+async function abrirGuiaDoEndereco() {
+  const m = /[#&]guia=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return;
+  const id = m[1];
+  let r = _todosRegistos.find(x => x._guia && x._guia.id === id);
+  if (!r) {
+    try {
+      const s = await getDoc(doc(db, 'documentos', id));
+      if (!s.exists() || s.data().tipo !== 'guia-ferias') { toast('A guia indicada não foi encontrada.', 'aviso'); return; }
+      r = guiaParaRegisto({ id: s.id, ...s.data() });
+      _todosRegistos.push(r);
+    } catch (e) { console.warn(e); return; }
+  }
+  _registoSelId = r.id; renderLista(); renderDetalheGuia(r);
+}
 
 // ── Formatação ──
 function fmtData(str) {

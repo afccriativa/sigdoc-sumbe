@@ -75,3 +75,12 @@ export function periodoDiasUteis(inicioIso, numDias) {
   do { d.setDate(d.getDate() + 1); } while (_naoUtil(d));
   return { fim, apresentacao: chaveData(d) };
 }
+
+/** Dias úteis d com inicioIso <= d < fimExclIso (fins-de-semana, feriados e pontes não contam). Fase 49. */
+export function diasUteisEntre(inicioIso, fimExclIso) {
+  if (!inicioIso || !fimExclIso || fimExclIso <= inicioIso) return 0;
+  const d = new Date(inicioIso + "T12:00:00");
+  let n = 0;
+  while (chaveData(d) < fimExclIso) { if (!_naoUtil(d)) n++; d.setDate(d.getDate() + 1); }
+  return n;
+}

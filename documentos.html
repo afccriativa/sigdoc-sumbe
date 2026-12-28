@@ -2720,6 +2720,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
   import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
   import { feriadosDoAno } from "./core/feriados.js"; // Fase 48: lista legal de feriados num só sítio
+  import { guiaValida, diasContados, contaComoParcela, fimEfectivo } from "./core/guias-ferias.js"; // Fase 49
 
 
 
@@ -3846,10 +3847,10 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
   function _guiaConta(g) { return g.estado !== "rejeitado" && g.estado !== "anulado" && !g.anulada; }
   function _refDaGuia(g) { return Number(g.anoReferencia) || _anoDe(g.dataInicio); }
+  // Fase 49: último dia efectivo (conta com interrupção por doença e regresso antecipado)
   function _fimDaGuia(g) {
-    if (g.dataFim) return g.dataFim;
     if (!g.dataInicio || !g.numDias) return g.dataInicio || null;
-    return adicionarDiasUteisComFeriados(g.dataInicio, parseInt(g.numDias, 10)).fim;
+    return fimEfectivo(g);
   }
 
   // Avalia as regras com o que está no formulário e desenha o painel
@@ -3895,8 +3896,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (h.estado === "ok") {
       anteriores = guiasConta.slice()
         .sort((a, b) => String(a.dataInicio || "").localeCompare(String(b.dataInicio || "")));
-      parcelas = anteriores.length;
-      usados = anteriores.reduce((s, g) => s + (parseInt(g.numDias, 10) || 0), 0);
+      // Fase 49: guia interrompida por doença conta só os dias gozados e não conta como parcela
+      parcelas = anteriores.filter(contaComoParcela).length;
+      usados = anteriores.reduce((s, g) => s + diasContados(g), 0);
       if (parcelas >= FERIAS_MAX_PARCELAS)
         bloqueios.push(`Já tem ${parcelas} guias de férias de ${anoRef}: a lei permite no máximo ${FERIAS_MAX_PARCELAS} parcelas.`);
       if (dias && usados + dias > dir.total)
@@ -3917,6 +3919,10 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     } else if (h.estado === "erro") {
       avisos.push("Não foi possível verificar o histórico de férias (sem ligação?). Confirme o saldo antes de emitir.");
     }
+    // Fase 49: cobertura da unidade (aviso, não bloqueia)
+    if (_cobertura.estado === "vazio") carregarCobertura();
+    const avCob = _avisoCobertura(f, inicio, fim);
+    if (avCob) avisos.push(avCob);
 
     const disponivel = Math.max(0, dir.total - usados);
     const podeForcar = _ehAdminDocs();
@@ -3930,7 +3936,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
     if (painel) {
       const motivoAnterior = document.getElementById("fc-excepcao")?.value || window._fcMotivo || "";
-      const linhasAnt = anteriores.map(g => `<li>Nº ${escaparHTML(String(g.numGuia || "?"))}/${escaparHTML(String(g.anoGuia || ""))} · ${parseInt(g.numDias, 10) || 0} dias · ${_fmtCurta(g.dataInicio)} a ${_fmtCurta(_fimDaGuia(g))}</li>`).join("");
+      const linhasAnt = anteriores.map(g => `<li>Nº ${escaparHTML(String(g.numGuia || "?"))}/${escaparHTML(String(g.anoGuia || ""))} · ${g.interrupcao ? `${diasContados(g)} de ${parseInt(g.numDias, 10) || 0} dias (interrompida)` : `${parseInt(g.numDias, 10) || 0} dias`} · ${_fmtCurta(g.dataInicio)} a ${_fmtCurta(_fimDaGuia(g))}</li>`).join("");
       painel.innerHTML = `
         <div class="fc-cab"><strong>Saldo de férias ${anoRef}</strong>${h.estado === "carregando" ? '<span class="fc-carrega">a verificar o histórico…</span>' : ""}</div>
         <dl class="fc-numeros">
@@ -3980,6 +3986,59 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const guias = await _guiasDoAno(tipo, anoGuia);
     // Fase 48: um número anulado ou rejeitado também não volta a ser usado (rasto da numeração)
     return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10))) || null;
+  }
+
+  // ── Fase 49: cobertura da unidade ──
+  // Guias de férias e ausências aprovadas dos colegas, lidas UMA vez por sessão quando é preciso.
+  // Aviso quando, com esta guia, ficam fora mais de 25% dos funcionários activos da unidade
+  // (em unidades com menos de 4 funcionários: logo que haja outro fora). Não bloqueia.
+  const COBERTURA_LIMITE = 0.25, COBERTURA_UNIDADE_PEQUENA = 4;
+  let _cobertura = { estado: "vazio", guias: [], aus: [] };
+  function _anosCobertura() {
+    const h = new Date(), a = h.getFullYear(), m = h.getMonth();
+    return m <= 2 ? [a - 1, a] : m === 11 ? [a, a + 1] : [a];
+  }
+  async function carregarCobertura() {
+    _cobertura = { estado: "carregando", guias: [], aus: [] };
+    try {
+      const vals = []; _anosCobertura().forEach(a => { vals.push(String(a)); vals.push(a); });
+      const desde = chaveData(new Date(Date.now() - 31 * 86400000));
+      const [sg, sa] = await Promise.all([
+        getDocs(query(collection(db, "documentos"), where("tipo", "==", "guia-ferias"), where("anoGuia", "in", vals))),
+        getDocs(query(collection(db, "ferias_ausencias"), where("dataFim", ">=", desde)))
+      ]);
+      _cobertura = { estado: "ok", guias: sg.docs.map(d => ({ id: d.id, ...d.data() })), aus: sa.docs.map(d => ({ id: d.id, ...d.data() })) };
+    } catch (e) {
+      console.warn("Cobertura da unidade:", e);
+      _cobertura = { estado: "erro", guias: [], aus: [] };
+    }
+    avaliarFeriasGuia();
+  }
+  function _chaveUnidade(x) { return x?.unidadeId || String(x?.unidade || "").trim().toLowerCase(); }
+  function _avisoCobertura(f, inicio, fim) {
+    if (!f || !inicio || !fim || _cobertura.estado !== "ok") return null;
+    const u = _chaveUnidade(f);
+    if (!u) return null;
+    const daUnidade = todosFuncionarios.filter(x => _chaveUnidade(x) === u && (!x.estado || x.estado === "activo"));
+    const total = daUnidade.length;
+    if (total < 2) return null;
+    const ids = new Set(daUnidade.map(x => x.id));
+    const fora = new Map();
+    _cobertura.guias.forEach(g => {
+      if (!guiaValida(g) || !g.funcionarioId || g.funcionarioId === f.id || !ids.has(g.funcionarioId)) return;
+      const gi = g.dataInicio, gf = fimEfectivo(g);
+      if (gi && gf && gi <= fim && inicio <= gf) fora.set(g.funcionarioId, g.funcionarioNome || "—");
+    });
+    _cobertura.aus.forEach(r => {
+      if (r.estado !== "aprovado" || !r.funcionarioId || r.funcionarioId === f.id || !ids.has(r.funcionarioId)) return;
+      if (r.dataInicio && r.dataFim && r.dataInicio <= fim && inicio <= r.dataFim) fora.set(r.funcionarioId, r.funcionarioNome || "—");
+    });
+    const n = fora.size;
+    if (!n) return null;
+    const pct = (n + 1) / total;
+    if (total >= COBERTURA_UNIDADE_PEQUENA ? pct <= COBERTURA_LIMITE : n < 1) return null;
+    const nomes = [...fora.values()];
+    return `Cobertura de ${escaparHTML(f.unidade || "da unidade")}: com esta guia ficam ${n + 1} de ${total} funcionários fora ao mesmo tempo (${Math.round(pct * 100)}%). Também fora neste período: ${escaparHTML(nomes.slice(0, 4).join(", "))}${nomes.length > 4 ? ` e mais ${nomes.length - 4}` : ""}.`;
   }
 
   // Verificação antes de guardar (chamada por submeterDocumento)
@@ -5073,7 +5132,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         aprovadoEm: null,
         observacao: ""
       });
-      if (dadosUltimoDocumento.tipo === "guia-ferias") { _histFerias.estado = "vazio"; window._fcMotivo = ""; window._fcConfirma = false; }   // Fase 47: o saldo passa a contar esta guia
+      if (dadosUltimoDocumento.tipo === "guia-ferias") { _histFerias.estado = "vazio"; window._fcMotivo = ""; window._fcConfirma = false;
+        if (_cobertura.estado === "ok") _cobertura.guias.push({ id: docRef.id, ...dadosUltimoDocumento }); }   // Fase 47/49: o saldo e a cobertura passam a contar esta guia
 
       // ── Fase 5: registo público de verificação (dados mínimos, nome abreviado) ──
       if (codigoVerif) {

@@ -17,6 +17,8 @@ const firebaseConfig = window.SIGDOC_CONFIG.config;
 // Fase 1: a sessão principal vem do núcleo comum. firebaseConfig e initializeApp
 // continuam aqui só para a app secundária que cria contas sem trocar a sessão do admin.
 import { app, auth, db } from "./core/firebase.js";
+import { periodoDiasUteis } from "./core/feriados.js";                                    // Fase 49
+import { guiaValida, fimEfectivo, acompanhamento, periodoPrevisto, refGuia, diasContados } from "./core/guias-ferias.js";   // Fase 49
 
 setPersistence(auth, browserLocalPersistence).catch(console.warn);
 
@@ -1622,15 +1624,19 @@ async function carregarFilaAtencao(perfil) {
   sec.hidden = false; secDocs.hidden = false;
   const podeAprovar = ["admin", "director", "chefe"].includes(perfil);
   const desde = new Date(Date.now() - _FILA_DIAS * 86400000);
-  const [rPend, rSols, rDocs, rCods] = await Promise.allSettled([
+  const hojeIso = _filaHoje();
+  const vigiaSaldo2026 = hojeIso >= "2027-01-01" && hojeIso <= "2027-03-31" && ["admin", "director", "chefe", "tecnico"].includes(perfil);
+  const [rPend, rSols, rDocs, rCods, rSaldo] = await Promise.allSettled([
     podeAprovar ? getDocs(query(collection(db, "documentos"), where("estado", "==", "pendente"))) : Promise.resolve(null),
     getDocs(query(collection(db, "solicitacoes"), where("estado", "==", "nova"))),
     getDocs(query(collection(db, "documentos"), where("geradoEm", ">=", desde))),
-    perfil === "admin" ? getDocs(query(collection(db, "codigos_activacao"), where("usado", "==", false))) : Promise.resolve(null)
+    perfil === "admin" ? getDocs(query(collection(db, "codigos_activacao"), where("usado", "==", false))) : Promise.resolve(null),
+    // Fase 49: quem ainda tem férias de 2026 (prazo 31/03/2027)
+    vigiaSaldo2026 ? getDocs(query(collection(db, "funcionarios"), where("feriasSaldoInicial2026.dias", ">", 0))) : Promise.resolve(null)
   ]);
   const itens = [];
-  _filaFalhas = [rPend, rSols, rDocs, rCods].filter(r => r.status === "rejected").length;
-  [rPend, rSols, rDocs, rCods].forEach(r => { if (r.status === "rejected") console.warn("Fila de atenção:", r.reason); });
+  _filaFalhas = [rPend, rSols, rDocs, rCods, rSaldo].filter(r => r.status === "rejected").length;
+  [rPend, rSols, rDocs, rCods, rSaldo].forEach(r => { if (r.status === "rejected") console.warn("Fila de atenção:", r.reason); });
 
   if (rPend.status === "fulfilled" && rPend.value) rPend.value.docs.forEach(s => {
     const d = s.data(), quando = _filaData(d.geradoEm);
@@ -1660,7 +1666,18 @@ async function carregarFilaAtencao(perfil) {
           chip: d.aviso ? ["Avisado", "info"] : ["Por avisar", "aviso"],
           accoes: [ ...(d.aviso ? [] : [{ txt: "Avisar", href: "documentos.html#avisar=" + encodeURIComponent(d.id) }]), { txt: "Levantado", levantar: d.id, prim: !!d.aviso } ] });
       }
-      if (d.tipo === "guia-ferias" && d.estado !== "rejeitado" && d.dataInicio && d.dataInicio >= hoje && d.dataInicio <= daqui7) {
+      // Fase 49: regresso por confirmar (até 30 dias depois do regresso previsto)
+      if (d.tipo === "guia-ferias" && acompanhamento(d, hoje) === "por-confirmar") {
+        const prev = periodoPrevisto(d).regresso;
+        if (prev && prev >= _latIsoLocal(new Date(Date.now() - 30 * 86400000))) {
+          const pd = new Date(prev + "T12:00:00");
+          itens.push({ cat: "ferias", id: d.id + "-r", ordem: pd.getTime(),
+            titulo: "Regresso de férias por confirmar",
+            meta: [d.funcionarioNome, "previsto " + _filaDataCurta(pd)].filter(Boolean).join(" · "),
+            chip: ["Por confirmar", "aviso"], accoes: [{ txt: "Confirmar", href: "ferias.html#guia=" + encodeURIComponent(d.id), prim: true }] });
+        }
+      }
+      if (d.tipo === "guia-ferias" && guiaValida(d) && d.dataInicio && d.dataInicio >= hoje && d.dataInicio <= daqui7) {
         const ini = new Date(d.dataInicio + "T12:00:00");
         const dia = ini.toLocaleDateString("pt-PT", { weekday: "long" });
         const mes = ini.toLocaleDateString("pt-PT", { month: "short" }).replace(".", "");
@@ -1670,6 +1687,27 @@ async function carregarFilaAtencao(perfil) {
           chip: ["Esta semana", "ok"], accoes: [] });
       }
     });
+  }
+  // Fase 49: férias de 2026 ainda por gozar (saldo registado na ficha − guias de 2026 gozadas desde 1/1/2027)
+  if (rSaldo.status === "fulfilled" && rSaldo.value && rSaldo.value.size && rDocs.status === "fulfilled") {
+    const usados = new Map();
+    docsRecentes.forEach(d => {
+      if (d.tipo !== "guia-ferias" || !guiaValida(d) || !d.funcionarioId || refGuia(d) !== 2026 || String(d.dataInicio || "") < "2027-01-01") return;
+      usados.set(d.funcionarioId, (usados.get(d.funcionarioId) || 0) + diasContados(d));
+    });
+    const falta = [];
+    rSaldo.value.forEach(s => {
+      const f = s.data(), resto = Number(f.feriasSaldoInicial2026?.dias || 0) - (usados.get(s.id) || 0);
+      if (resto > 0 && (!f.estado || f.estado === "activo")) falta.push({ nome: f.nomeCompleto || f.nome || "—", resto });
+    });
+    if (falta.length) {
+      falta.sort((a, b) => b.resto - a.resto);
+      const n = falta.length, marco = hojeIso >= "2027-03-01";
+      itens.push({ cat: "ferias", id: "saldo-2026", ordem: Date.now(),
+        titulo: n + (n === 1 ? " funcionário ainda tem" : " funcionários ainda têm") + " férias de 2026 por gozar",
+        meta: "Prazo: 31 de Março · " + falta.slice(0, 3).map(x => x.nome + " (" + x.resto + ")").join(", ") + (n > 3 ? " e mais " + (n - 3) : ""),
+        chip: [marco ? "Prazo a acabar" : "Até 31/03", marco ? "erro" : "aviso"], accoes: [{ txt: "Ver fichas", href: "ferias.html" }] });
+    }
   }
   if (rCods.status === "fulfilled" && rCods.value && rCods.value.size) {
     const n = rCods.value.size;
@@ -1798,14 +1836,11 @@ const _LAT_MAX = 5;
 
 function _latIsoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function _latDeIso(iso) { const [a, m, d] = String(iso || "").split("-").map(Number); return (a && m && d) ? new Date(a, m - 1, d) : null; }
-// Último dia de uma guia de férias: conta «numDias» dias úteis (seg–sex) a partir de dataInicio.
-// Não conhece os feriados — o fim pode sair um ou dois dias mais cedo do que o real.
+// Último dia de uma guia de férias: Fase 49 — conta com feriados e pontes (core/feriados.js)
 function _latFimFerias(inicioIso, numDias) {
-  const d = _latDeIso(inicioIso); const n = Number(numDias) || 0;
-  if (!d || n <= 0) return null;
-  let conta = 0;
-  while (true) { const w = d.getDay(); if (w !== 0 && w !== 6) { conta++; if (conta >= n) break; } d.setDate(d.getDate() + 1); }
-  return _latIsoLocal(d);
+  const n = Number(numDias) || 0;
+  if (!inicioIso || n <= 0) return null;
+  return periodoDiasUteis(inicioIso, n).fim;
 }
 const _LAT_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const _LAT_SEM = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -1875,8 +1910,8 @@ async function _latEquipa(docsJaLidos) {
   if (Array.isArray(docsJaLidos)) {
     leu = true;
     docsJaLidos.forEach(d => {
-      if (d.tipo !== "guia-ferias" || d.estado === "rejeitado" || d.estado === "pendente" || !d.dataInicio || d.dataInicio > hoje) return;
-      const fim = d.dataFim || _latFimFerias(d.dataInicio, d.numDias);   // Fase 47: as guias novas trazem o último dia exacto
+      if (d.tipo !== "guia-ferias" || !guiaValida(d) || d.estado === "pendente" || !d.dataInicio || d.dataInicio > hoje) return;
+      const fim = fimEfectivo(d);   // Fase 49: com interrupção por doença e regresso antecipado
       if (fim && fim >= hoje) juntar(d.funcionarioNome, "Férias", fim);
     });
   }
