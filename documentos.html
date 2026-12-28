@@ -2037,6 +2037,9 @@ body { background: #F4F5F2; }
 .reem-lbl { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: #17201B; }
 .reem-inp { width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #CDD3CB; border-radius: 4px; background: #fff; }
 .reem-inp:focus-visible, .reem-cancelar:focus-visible { outline: 2px solid #0B6E4F; outline-offset: 1px; }
+.reem-opcao { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 12.5px; color: #17201B; cursor: pointer; }
+.reem-opcao input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: #0B6E4F; }
+.reem-opcao span { color: #6B5A3A; }
 .reem-cancelar { margin-top: 8px; background: none; border: none; padding: 6px 0; color: #7A3E00; text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px; min-height: 32px; }
 input[readonly]#num-guia, input[readonly]#ano-guia { background: #F1F3F2; color: #4A5953; }
 .fc-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 14px; }
@@ -4018,7 +4021,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     return d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() : "";
   }
   function _notaVersaoReemissao() {
-    if (!_reemissao) return "";
+    // Fase 51: a linha só vai para o papel se o técnico marcar a opção (por omissão, não vai)
+    if (!_reemissao || !document.getElementById("reemissao-no-papel")?.checked) return "";
     const o = _reemissao.g, v = (Number(o.versao) || 1) + 1, em = _fmtTs(o.geradoEm);
     return `${v}.ª versão — substitui a guia emitida${em ? " em " + em : ""} (alteração de datas)`;
   }
@@ -4062,6 +4066,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         <br>Altere a data de início e/ou os dias e guarde. O número mantém-se; a guia original ${g.anulada ? "fica ligada a esta" : "passa a «Substituída» e o QR dela deixa de valer"}.
         <label for="reemissao-motivo" class="reem-lbl">Motivo da alteração (obrigatório, fica registado)</label>
         <input type="text" id="reemissao-motivo" class="reem-inp" maxlength="200" placeholder="Ex.: a funcionária pediu para adiar o início das férias">
+        <label class="reem-opcao"><input type="checkbox" id="reemissao-no-papel" onchange="actualizarPreview()"> Indicar no papel que é uma nova versão <span>(«${(Number(g.versao) || 1) + 1}.ª versão — substitui a guia emitida em ${escaparHTML(_fmtTs(g.geradoEm) || "…")}»)</span></label>
         <button type="button" class="reem-cancelar" onclick="cancelarReemissao()">Cancelar a reemissão</button>`;
       ban.hidden = false;
     }
