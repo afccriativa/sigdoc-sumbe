@@ -2030,6 +2030,34 @@ body { background: #F4F5F2; }
 #campos-filho{border-left:3px solid #146C4E;padding-left:12px;margin-bottom:16px}
 #campos-filho>div{margin-bottom:10px}
 .hint-gm{font-size:11px;color:#5B6660;margin-top:4px;line-height:1.4}
+
+/* ── Fase 47: regras das guias de férias ── */
+.fc-linha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 14px; }
+.fc-ref select { width: 100%; }
+.fc-saldo { min-width: 0; overflow-wrap: anywhere; border: 1px solid #CFD9D4; border-radius: 6px; background: #F9FAF8; padding: 12px 14px; font-size: 13px; color: #17201B; min-height: 44px; }
+.fc-saldo:empty { display: none; }
+.fc-vazio { color: #5B6660; }
+.fc-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.fc-carrega { font-size: 12px; color: #5B6660; }
+.fc-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
+.fc-numeros div { background: #fff; border: 1px solid #E3E6E1; border-radius: 4px; padding: 6px 8px; }
+.fc-numeros dt { font-size: 11px; color: #5B6660; }
+.fc-numeros dd { margin: 2px 0 0; font: 600 18px/1.1 'DM Mono', ui-monospace, monospace; color: #17201B; }
+.fc-nota { margin: 0 0 6px; font-size: 12px; color: #4A5953; line-height: 1.45; }
+.fc-nota-bloq { color: #B42318; font-weight: 600; margin-top: 8px; }
+.fc-anteriores { margin: 0 0 8px; padding-left: 18px; font-size: 12px; color: #4A5953; }
+.fc-msg { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 4px; font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
+.fc-msg svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+.fc-bloq { background: #FDECEA; color: #8A1C12; border: 1px solid #F5C2BC; }
+.fc-aviso { background: #FDF6EE; color: #7A3E00; border: 1px solid #F2D7B6; }
+.fc-conf { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; padding: 8px 10px; border: 1px solid #F2D7B6; background: #FDF6EE; border-radius: 4px; font-size: 12.5px; line-height: 1.4; color: #4A3200; cursor: pointer; }
+.fc-conf input { margin-top: 2px; flex-shrink: 0; width: 16px; height: 16px; accent-color: #0B6E4F; }
+.fc-conf em { font-style: normal; color: #7A5A2A; }
+#ferias-saldo label.fc-conf, #ferias-saldo .fc-conf span { text-transform: none; letter-spacing: normal; font-weight: 400; font-size: 12.5px; }
+.fc-exc-lbl { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; color: #17201B; }
+.fc-exc { width: 100%; margin-top: 4px; box-sizing: border-box; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #CDD3CB; border-radius: 4px; resize: vertical; }
+.fc-exc:focus-visible { outline: 2px solid #0B6E4F; outline-offset: 1px; }
+@media (max-width: 768px) { .fc-linha { grid-template-columns: 1fr; } .fc-numeros { grid-template-columns: repeat(2, 1fr); } }
 </style>
   <!-- preconnect: elimina latência de DNS + TLS para Google Fonts -->
   <link rel="stylesheet" href="core/tokens.css"/>
@@ -2094,9 +2122,9 @@ body { background: #F4F5F2; }
                      oninput="actualizarPreview()"/>
             </div>
             <div id="campo-ano-guia">
-              <input type="number" id="ano-guia" placeholder="Ano" value="2026"
+              <input type="number" id="ano-guia" placeholder="Ano" value=""
                      aria-label="Ano da guia" aria-required="true" aria-invalid="false"
-                     oninput="actualizarPreview()"/>
+                     oninput="actualizarPreview()" onchange="document.getElementById('num-guia').value='';sugerirNumeroGuia()"/>
             </div>
           </div>
         </div>
@@ -2280,6 +2308,15 @@ body { background: #F4F5F2; }
           </div>
         </div>
 
+        <!-- Fase 47: a que ano respeitam as férias + saldo e regras -->
+        <div id="linha-ferias-controlo" class="fc-linha">
+          <div class="fc-ref">
+            <label for="ano-referencia">Férias referentes a</label>
+            <select id="ano-referencia" onchange="mudarAnoReferencia()"></select>
+          </div>
+          <div id="ferias-saldo" class="fc-saldo" aria-live="polite"></div>
+        </div>
+
         <!-- Dias úteis + Dias adicionais (manual) + Data de início (só férias) -->
         <div class="row3" id="linha-ferias-periodo">
           <div id="campo-num-dias">
@@ -2318,7 +2355,7 @@ body { background: #F4F5F2; }
             <label for="data-emissao">Data de emissão</label>
             <input type="date" id="data-emissao"
                    aria-required="true" aria-invalid="false"
-                   oninput="actualizarPreview()"/>
+                   oninput="actualizarPreview(); avaliarFeriasGuia()"/>
           </div>
           <div id="campo-data-apresentacao" class="campo-auto">
             <label for="data-apresentacao">
@@ -2718,33 +2755,44 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   }
 
-  // Gerar conjunto de feriados para um dado ano
+  // Fase 47: feriados nacionais da Lei n.º 10/11, alterada pela Lei n.º 11/18 (art. 2.º),
+  // com a «ponte» do art. 6.º: feriado à terça → ponte na segunda anterior;
+  // feriado à quinta → ponte na sexta seguinte. (Antes faltavam 8/3 e 4/4 e as
+  // pontes estavam fixas em 2/1 e 18/9, o que retirava dias de férias.)
+  const _cacheFeriados = {};
   function feriados(ano) {
+    if (_cacheFeriados[ano]) return _cacheFeriados[ano];
     const pascoa = calcularPascoa(ano);
-    const sextaFeiraSanta = adicionarDias(pascoa, -2);
-    const carnavalSegunda = adicionarDias(pascoa, -48);
-    const carnavalTerca   = adicionarDias(pascoa, -47);
-
-    const fixos = [
-      `${ano}-01-01`,  // Ano Novo
-      `${ano}-01-02`,  // Ponte Ano Novo
-      `${ano}-02-04`,  // Início da Luta Armada
-      `${ano}-03-23`,  // Libertação da África Austral
-      `${ano}-05-01`,  // Dia do Trabalhador
-      `${ano}-09-17`,  // Fundador da Nação
-      `${ano}-09-18`,  // Ponte Fundador da Nação
-      `${ano}-11-02`,  // Dia de Finados
-      `${ano}-11-11`,  // Dia da Independência
-      `${ano}-12-25`,  // Natal
+    const nacionais = [
+      new Date(ano, 0, 1),               // 1 de Janeiro — Dia do Ano Novo
+      new Date(ano, 1, 4),               // 4 de Fevereiro — Início da Luta Armada
+      new Date(ano, 2, 8),               // 8 de Março — Dia Internacional da Mulher
+      new Date(ano, 2, 23),              // 23 de Março — Libertação da África Austral
+      adicionarDias(pascoa, -47),        // Dia do Carnaval (terça-feira)
+      new Date(ano, 3, 4),               // 4 de Abril — Dia da Paz e da Reconciliação Nacional
+      adicionarDias(pascoa, -2),         // Sexta-Feira Santa
+      new Date(ano, 4, 1),               // 1 de Maio — Dia Internacional do Trabalhador
+      new Date(ano, 8, 17),              // 17 de Setembro — Fundador da Nação e Herói Nacional
+      new Date(ano, 10, 2),              // 2 de Novembro — Dia dos Finados
+      new Date(ano, 10, 11),             // 11 de Novembro — Dia da Independência
+      new Date(ano, 11, 25)              // 25 de Dezembro — Natal e da Família
     ];
-
-    const moveis = [
-      chaveData(carnavalSegunda),
-      chaveData(carnavalTerca),
-      chaveData(sextaFeiraSanta),
-    ];
-
-    return new Set([...fixos, ...moveis]);
+    const conj = new Set();
+    nacionais.forEach(d => {
+      conj.add(chaveData(d));
+      const w = d.getDay();
+      if (w === 2) conj.add(chaveData(adicionarDias(d, -1)));   // ponte à segunda
+      if (w === 4) conj.add(chaveData(adicionarDias(d, 1)));    // ponte à sexta
+    });
+    _cacheFeriados[ano] = conj;
+    return conj;
+  }
+  // Conjunto que cresce com os anos atravessados (férias que passam de um ano para outro)
+  function _feriadosAte(d, conj) {
+    const ano = d.getFullYear();
+    if (!conj._anos) conj._anos = new Set();
+    if (!conj._anos.has(ano)) { feriados(ano).forEach(x => conj.add(x)); conj._anos.add(ano); }
+    return conj;
   }
 
   function eFeriado(data, conjuntoFeriados) {
@@ -2755,9 +2803,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (!dataStr || !numDias) return { data: null, feriadosEncontrados: [] };
     const feriadosEncontrados = [];
     const d = new Date(dataStr + "T12:00:00");
-    const feriados2026 = feriados(d.getFullYear());
-    const feriados2027 = feriados(d.getFullYear() + 1);
-    const todosFeriados = new Set([...feriados2026, ...feriados2027]);
+    const todosFeriados = new Set();
+    _feriadosAte(d, todosFeriados);
+    let ultimoDia = null;   // Fase 47: último dia de gozo (vai para o registo da guia)
 
     // O dia de início conta como dia 1 se for dia útil.
     // Se cair em fim-de-semana ou feriado, não conta — o ciclo avança
@@ -2769,11 +2817,13 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         feriadosEncontrados.push(chaveData(d)); // início em feriado: regista mas não conta
       } else {
         contagem = 1; // início em dia útil: conta como dia 1
+        ultimoDia = chaveData(d);
       }
     }
 
     while (contagem < numDias) {
       d.setDate(d.getDate() + 1);
+      _feriadosAte(d, todosFeriados);
       const diaSemana = d.getDay();
       if (diaSemana === 0 || diaSemana === 6) continue; // fim-de-semana
       if (eFeriado(d, todosFeriados)) {
@@ -2781,15 +2831,19 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         continue; // feriado
       }
       contagem++;
+      ultimoDia = chaveData(d);
     }
 
     // Avançar para o 1º dia útil após o fim das férias (data de apresentação)
     d.setDate(d.getDate() + 1);
+    _feriadosAte(d, todosFeriados);
     while (d.getDay() === 0 || d.getDay() === 6 || eFeriado(d, todosFeriados)) {
       d.setDate(d.getDate() + 1);
+      _feriadosAte(d, todosFeriados);
     }
 
-    return { data: d.toISOString().split("T")[0], feriadosEncontrados };
+    // Fase 47: data local (toISOString passava para UTC)
+    return { data: chaveData(d), fim: ultimoDia, feriadosEncontrados };
   }
 
   let todosFuncionarios = [];
@@ -2913,6 +2967,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         return;
       }
       window._sigdocAuth = auth;
+      window._perfilDocumentos = dadosU;   // Fase 47: excepções às regras de férias (só administrador)
       SIGDOC_NAV.mount({
         pagina:   "documentos",
         nome:     dadosU.nome || u.email,
@@ -2931,6 +2986,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
     await carregarFuncionarios();
     document.getElementById("data-emissao").value = new Date().toISOString().split("T")[0];
+    { const ag = document.getElementById("ano-guia"); if (ag && !ag.value) ag.value = String(new Date().getFullYear()); }   // Fase 47
+    preencherAnosReferencia();   // Fase 47
     actualizarCamposFormulario();
     await verificarParamsPortal();
     await verificarParamSecretaria();
@@ -3261,7 +3318,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     if (funcObj) {
       funcionarioSeleccionado = funcObj;
       const anos = calcularAnos(funcObj.admissao || adm);
+      aplicarSugestaoFerias(funcObj);   // Fase 47
       window.recalcularDiasTotal();
+      carregarHistoricoFerias(funcObj); // Fase 47
       document.getElementById('num-dias').classList.add('campo-preenchido');
 
       // "X anos de serviço" mantém-se como informação de apoio ao preenchimento
@@ -3652,7 +3711,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   function obterDiasBaseSeleccionados() {
     const el = document.getElementById("dias-base");
     const v = el ? parseInt(el.value, 10) : DIAS_BASE_FERIAS;
-    return v === 11 ? 11 : DIAS_BASE_FERIAS;
+    // Fase 47: além de 22 e 11, aceita o direito do ano de admissão (6 a 22)
+    return Number.isFinite(v) && v >= 1 && v <= DIAS_BASE_FERIAS ? v : DIAS_BASE_FERIAS;
   }
 
   function obterDiasAdicionaisSeleccionados() {
@@ -3680,6 +3740,291 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     calcularApresentacao();
     return total;
   };
+  // ═════════════════════════════════════════════════════════════
+  //  Fase 47 — REGRAS DAS GUIAS DE FÉRIAS (Lei n.º 26/22, arts. 77.º a 84.º)
+  //  · 22 dias úteis por ano + 3 por cada 10 anos de serviço (art. 79.º)
+  //  · ano de admissão: 2 dias por mês completo, mínimo 6; vencem a 1/1 seguinte
+  //    e só se gozam após 6 meses de trabalho (arts. 77.º e 79.º)
+  //  · gozo no ano em que vencem ou até ao 1.º trimestre seguinte; máximo 2 parcelas (art. 83.º)
+  //  · sem sobreposição com outras férias; funcionário em serviço activo
+  //  Bloqueios só podem ser ultrapassados por um administrador, com justificação registada.
+  // ═════════════════════════════════════════════════════════════
+  const FERIAS_MAX_PARCELAS = 2;
+  const FERIAS_ANO_ARRANQUE = 2027;   // primeiro ano com todas as guias de férias emitidas no sistema
+  let _histFerias = { funcId: null, guias: [], ausencias: [], estado: "vazio" };   // vazio | carregando | ok | erro
+  let _avaliacaoFerias = null;
+
+  function _isoHoje() { return chaveData(new Date()); }
+  function _anoDe(iso) { return iso ? parseInt(String(iso).slice(0, 4), 10) : NaN; }
+  function _fmtCurta(iso) { if (!iso) return "—"; const [a, m, d] = String(iso).split("-"); return d + "/" + m + "/" + a; }
+  function _somarMeses(iso, n) { const d = new Date(iso + "T12:00:00"); d.setMonth(d.getMonth() + n); return chaveData(d); }
+  function _mesesCompletos(deIso, ateIso) {   // meses completos de deIso até ateIso (exclusivo)
+    const a = new Date(deIso + "T12:00:00"), b = new Date(ateIso + "T12:00:00");
+    let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+    if (b.getDate() < a.getDate()) m--;
+    return Math.max(0, m);
+  }
+  function _anosServicoEm(admIso, refIso) {
+    if (!admIso) return null;
+    const m = _mesesCompletos(admIso, refIso);
+    return Math.floor(m / 12);
+  }
+  function _ehAdminDocs() {
+    const p = window._perfilDocumentos;
+    return !!p && temAlgumRoleDocumentos(p, ["admin"]);
+  }
+
+  // Anos de referência possíveis, a partir do ANO DE INÍCIO das férias (ou do ano corrente):
+  // o próprio ano e, se o início cair até 31 de Março, também o anterior (art. 83.º)
+  window.preencherAnosReferencia = function () {
+    const sel = document.getElementById("ano-referencia");
+    if (!sel) return;
+    const inicio = document.getElementById("data-inicio")?.value || "";
+    const ano = inicio ? _anoDe(inicio) : new Date().getFullYear();
+    const noTrimestre = inicio ? inicio <= `${ano}-03-31` : new Date().getMonth() <= 2;
+    const actual = sel.value;
+    const opcoes = [];
+    if (noTrimestre) opcoes.push([ano - 1, `${ano - 1} — por gozar (até 31/03/${ano})`]);
+    opcoes.push([ano, `${ano} — vencidas a 1 de Janeiro de ${ano}`]);
+    const chave = opcoes.map(o => o[0]).join(",");
+    if (sel.dataset.chave !== chave) {
+      sel.innerHTML = opcoes.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+      sel.dataset.chave = chave;
+    }
+    // Escolha manual mantém-se; por omissão, o ano do início (o anterior só por escolha do RH)
+    if (sel.dataset.manual === "1" && opcoes.some(o => String(o[0]) === actual)) { sel.value = actual; return; }
+    sel.dataset.manual = "";
+    sel.value = String(ano);
+  };
+
+  // Direito a férias de um ano de referência.
+  // Decisão do RH (28/12/2026): os dias adicionais continuam a ser inseridos à mão, até as datas de
+  // admissão estarem verificadas. Direito = 22 + adicionais (os desta guia ou, se maiores, os já
+  // gravados numa guia do mesmo ano). A data de admissão só gera avisos, nunca bloqueios.
+  function direitoFerias(f, anoRef, adicionaisGuia, guiasDoAno) {
+    const jaGravados = (guiasDoAno || []).reduce((m, g) => Math.max(m, parseInt(g.diasAdicionais, 10) || 0), 0);
+    const adicionais = Math.max(adicionaisGuia || 0, jaGravados);
+    return {
+      base: DIAS_BASE_FERIAS, adicionais, total: DIAS_BASE_FERIAS + adicionais,
+      nota: `22 dias` + (adicionais ? ` + ${adicionais} adicionais (inseridos pelo RH)` : "")
+    };
+  }
+  // Avisos tirados da data de admissão (por confirmar no Cadastro)
+  function _avisosAdmissao(f, anoRef, inicio) {
+    const adm = f?.admissao || "", out = [];
+    if (!adm) return out;
+    const nota = " (data de admissão do Cadastro, ainda por confirmar)";
+    if (_anoDe(adm) >= anoRef) out.push(`Admitido(a) em ${_fmtCurta(adm)}: pela lei, as primeiras férias só vencem a 1/1/${_anoDe(adm) + 1}${nota}.`);
+    else if (inicio && inicio < _somarMeses(adm, 6)) out.push(`Pela lei, só pode gozar férias depois de 6 meses de trabalho, a partir de ${_fmtCurta(_somarMeses(adm, 6))}${nota}.`);
+    else if (_anoDe(adm) === anoRef - 1) {
+      const meses = _mesesCompletos(adm, `${anoRef}-01-01`);
+      out.push(`Ano de admissão: pela lei tem ${Math.min(22, Math.max(6, 2 * meses))} dias (2 por mês completo, mínimo 6)${nota}.`);
+    }
+    return out;
+  }
+
+  window.mudarAnoReferencia = function () {
+    const sel = document.getElementById("ano-referencia");
+    if (sel) sel.dataset.manual = "1";
+    window.recalcularDiasTotal();   // recalcula e reavalia
+  };
+
+  // Ao escolher o funcionário: adicionais a 0 (inseridos à mão pelo RH) e base 22, como antes da Fase 47
+  window.aplicarSugestaoFerias = function () {
+    const selA = document.getElementById("dias-adicionais");
+    if (selA) selA.value = "0";
+  };
+
+  // Histórico de férias do funcionário: guias de férias + registos do módulo Férias/Ausências
+  window.carregarHistoricoFerias = async function (f, forcar) {
+    if (!f) { _histFerias = { funcId: null, guias: [], ausencias: [], estado: "vazio" }; avaliarFeriasGuia(); return _histFerias; }
+    if (!forcar && _histFerias.funcId === f.id && _histFerias.estado === "ok") { avaliarFeriasGuia(); return _histFerias; }
+    _histFerias = { funcId: f.id, guias: [], ausencias: [], estado: "carregando" };
+    avaliarFeriasGuia();
+    try {
+      const consultas = [getDocs(query(collection(db, "documentos"), where("funcionarioId", "==", f.id), where("tipo", "==", "guia-ferias")))];
+      // guias antigas emitidas sem ligação ao Cadastro (só com o nome)
+      if (f.nome) consultas.push(getDocs(query(collection(db, "documentos"), where("funcionarioNome", "==", f.nome), where("tipo", "==", "guia-ferias"))));
+      const snaps = await Promise.all(consultas);
+      const porId = new Map();
+      snaps.forEach(sn => sn.forEach(d => porId.set(d.id, { id: d.id, ...d.data() })));
+      let ausencias = [];
+      try {
+        const sa = await getDocs(query(collection(db, "ferias_ausencias"), where("funcionarioId", "==", f.id)));
+        ausencias = sa.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (eA) { console.warn("Ausências (sem acesso ou sem ligação):", eA); }
+      if (_histFerias.funcId !== f.id) return _histFerias;   // entretanto escolheu outro funcionário
+      _histFerias = { funcId: f.id, guias: [...porId.values()], ausencias, estado: "ok" };
+    } catch (e) {
+      console.warn("Histórico de férias:", e);
+      if (_histFerias.funcId === f.id) _histFerias.estado = "erro";
+    }
+    avaliarFeriasGuia();
+    return _histFerias;
+  };
+
+  function _guiaConta(g) { return g.estado !== "rejeitado" && g.estado !== "anulado" && !g.anulada; }
+  function _refDaGuia(g) { return Number(g.anoReferencia) || _anoDe(g.dataInicio); }
+  function _fimDaGuia(g) {
+    if (g.dataFim) return g.dataFim;
+    if (!g.dataInicio || !g.numDias) return g.dataInicio || null;
+    return adicionarDiasUteisComFeriados(g.dataInicio, parseInt(g.numDias, 10)).fim;
+  }
+
+  // Avalia as regras com o que está no formulário e desenha o painel
+  window.avaliarFeriasGuia = function () {
+    const painel = document.getElementById("ferias-saldo");
+    const tipo = document.getElementById("tipo-documento")?.value || "guia-ferias";
+    if (tipo !== "guia-ferias") { _avaliacaoFerias = null; if (painel) painel.innerHTML = ""; return null; }
+    preencherAnosReferencia();   // as opções dependem do ano de início
+    const f = funcionarioSeleccionado;
+    if (!f) { _avaliacaoFerias = null; if (painel) painel.innerHTML = '<div class="fc-vazio">Escolha o funcionário para ver o saldo de férias.</div>'; return null; }
+    const anoRef = parseInt(document.getElementById("ano-referencia")?.value, 10) || new Date().getFullYear();
+    const inicio = document.getElementById("data-inicio")?.value || "";
+    const emissao = document.getElementById("data-emissao")?.value || "";
+    const dias = parseInt(document.getElementById("num-dias")?.value, 10) || 0;
+    const base = obterDiasBaseSeleccionados(), adic = obterDiasAdicionaisSeleccionados();
+    const fim = inicio && dias ? adicionarDiasUteisComFeriados(inicio, dias).fim : null;
+    const h = _histFerias.funcId === f.id ? _histFerias : { estado: "vazio", guias: [], ausencias: [] };
+    const guiasAno = h.estado === "ok" ? h.guias.filter(g => _guiaConta(g) && _refDaGuia(g) === anoRef) : [];
+    const dir = direitoFerias(f, anoRef, adic, guiasAno);
+    const bloqueios = [], avisos = [];
+    // Ano anterior ao arranque do sistema (2026): o histórico está incompleto — o RH confirma
+    const precisaConfirmar = anoRef < FERIAS_ANO_ARRANQUE;
+
+    // funcionário em serviço
+    if (f.estado && f.estado !== "activo") bloqueios.push(`O funcionário não está em serviço activo (estado no Cadastro: «${escaparHTML(String(f.estado))}»).`);
+    _avisosAdmissao(f, anoRef, inicio).forEach(a => avisos.push(a));
+    // janela de gozo do ano de referência
+    if (inicio) {
+      if (_anoDe(inicio) < anoRef) bloqueios.push(`As férias de ${anoRef} não podem começar antes de 1/1/${anoRef}.`);
+      if (inicio > `${anoRef + 1}-03-31`) bloqueios.push(`As férias de ${anoRef} só podem ser gozadas até 31/03/${anoRef + 1}.`);
+      if (emissao && inicio < emissao) avisos.push(`O início (${_fmtCurta(inicio)}) é anterior à data de emissão (${_fmtCurta(emissao)}).`);
+    }
+    let usados = 0, parcelas = 0, anteriores = [];
+    if (h.estado === "ok") {
+      anteriores = guiasAno.slice()
+        .sort((a, b) => String(a.dataInicio || "").localeCompare(String(b.dataInicio || "")));
+      parcelas = anteriores.length;
+      usados = anteriores.reduce((s, g) => s + (parseInt(g.numDias, 10) || 0), 0);
+      if (parcelas >= FERIAS_MAX_PARCELAS)
+        bloqueios.push(`Já tem ${parcelas} guias de férias de ${anoRef}: a lei permite no máximo ${FERIAS_MAX_PARCELAS} parcelas.`);
+      if (dias && usados + dias > dir.total)
+        bloqueios.push(`Excede o direito de ${anoRef}: ${dir.total} dias, já emitidos ${usados}, disponíveis ${Math.max(0, dir.total - usados)}.`);
+      // sobreposição com outras guias de férias (de qualquer ano)
+      if (inicio && fim) {
+        h.guias.filter(_guiaConta).forEach(g => {
+          const gi = g.dataInicio, gf = _fimDaGuia(g);
+          if (gi && gf && inicio <= gf && gi <= fim)
+            bloqueios.push(`Sobrepõe-se à guia Nº ${escaparHTML(String(g.numGuia || "?"))}/${escaparHTML(String(g.anoGuia || ""))} (${_fmtCurta(gi)} a ${_fmtCurta(gf)}).`);
+        });
+        const rot = { ferias: "férias", "licenca-medica": "licença", "licenca-especial": "licença", "licenca-maternidade": "licença", "licenca-paternidade": "licença", "falta-justificada": "falta", "falta-injustificada": "falta" };
+        h.ausencias.filter(a => a.estado !== "rejeitado").forEach(a => {
+          if (a.dataInicio && a.dataFim && inicio <= a.dataFim && a.dataInicio <= fim)
+            avisos.push(`Já há um registo de ${rot[a.tipo] || "ausência"} de ${_fmtCurta(a.dataInicio)} a ${_fmtCurta(a.dataFim)} no módulo Férias e ausências.`);
+        });
+      }
+    } else if (h.estado === "erro") {
+      avisos.push("Não foi possível verificar o histórico de férias (sem ligação?). Confirme o saldo antes de emitir.");
+    }
+
+    const disponivel = Math.max(0, dir.total - usados);
+    const podeForcar = _ehAdminDocs();
+    _avaliacaoFerias = {
+      bloqueios, avisos, podeForcar, carregando: h.estado === "carregando", precisaConfirmar,
+      extras: {
+        anoReferencia: anoRef, parcela: parcelas + 1, diasBase: base, diasAdicionais: adic,
+        direitoDias: dir.total, dataFim: fim || null, regrasFerias: "v1"
+      }
+    };
+
+    if (painel) {
+      const motivoAnterior = document.getElementById("fc-excepcao")?.value || window._fcMotivo || "";
+      const linhasAnt = anteriores.map(g => `<li>Nº ${escaparHTML(String(g.numGuia || "?"))}/${escaparHTML(String(g.anoGuia || ""))} · ${parseInt(g.numDias, 10) || 0} dias · ${_fmtCurta(g.dataInicio)} a ${_fmtCurta(_fimDaGuia(g))}</li>`).join("");
+      painel.innerHTML = `
+        <div class="fc-cab"><strong>Saldo de férias ${anoRef}</strong>${h.estado === "carregando" ? '<span class="fc-carrega">a verificar o histórico…</span>' : ""}</div>
+        <dl class="fc-numeros">
+          <div><dt>Direito</dt><dd>${dir.total}</dd></div>
+          <div><dt>Já emitido</dt><dd>${h.estado === "ok" ? usados : "…"}</dd></div>
+          <div><dt>Esta guia</dt><dd>${dias || "—"}</dd></div>
+          <div><dt>Fica por gozar</dt><dd>${h.estado === "ok" && dias ? Math.max(0, disponivel - dias) : "…"}</dd></div>
+        </dl>
+        <p class="fc-nota">${escaparHTML(dir.nota)}${h.estado === "ok" ? ` · parcela ${Math.min(parcelas + 1, FERIAS_MAX_PARCELAS + 1)} de ${FERIAS_MAX_PARCELAS}` : ""}${fim ? ` · último dia ${_fmtCurta(fim)}` : ""}</p>
+        ${linhasAnt ? `<ul class="fc-anteriores">${linhasAnt}</ul>` : ""}
+        ${bloqueios.map(b => `<div class="fc-msg fc-bloq" role="alert">${_icon("x-circle")} ${b}</div>`).join("")}
+        ${avisos.map(a => `<div class="fc-msg fc-aviso">${_icon("alert")} ${a}</div>`).join("")}
+        ${precisaConfirmar ? `<label class="fc-conf"><input type="checkbox" id="fc-confirma-anterior" onchange="window._fcConfirma=this.checked" ${window._fcConfirma ? "checked" : ""}>
+          <span>O sistema só tem as guias de ${anoRef} que foram emitidas nele. Confirmo, pelo conhecimento do RH, que estes ${dias || "…"} dias de férias de ${anoRef} ainda não foram gozados. <em>A confirmação fica registada na guia.</em></span></label>` : ""}
+        ${bloqueios.length ? (podeForcar
+          ? `<label class="fc-exc-lbl" for="fc-excepcao">Excepção de administrador — justificação (fica registada na guia)</label>
+             <textarea id="fc-excepcao" class="fc-exc" oninput="window._fcMotivo=this.value" rows="2" maxlength="300" placeholder="Ex.: decisão do Director Municipal, despacho n.º …">${escaparHTML(motivoAnterior)}</textarea>`
+          : `<p class="fc-nota fc-nota-bloq">Esta guia não pode ser guardada. Só um administrador pode emitir com excepção.</p>`) : ""}`;
+    }
+    return _avaliacaoFerias;
+  };
+
+  // Número da guia: propõe o seguinte do ano e impede números repetidos
+  async function _guiasDoAno(tipo, ano) {
+    const anoS = String(ano), anoN = parseInt(ano, 10);
+    const qs = [getDocs(query(collection(db, "documentos"), where("anoGuia", "==", anoS)))];
+    if (Number.isFinite(anoN)) qs.push(getDocs(query(collection(db, "documentos"), where("anoGuia", "==", anoN))));
+    const snaps = await Promise.all(qs);
+    const out = new Map();
+    snaps.forEach(sn => sn.forEach(d => { const x = d.data(); if ((x.tipo || "") === tipo) out.set(d.id, { id: d.id, ...x }); }));
+    return [...out.values()];
+  }
+  window.sugerirNumeroGuia = async function () {
+    const tipo = document.getElementById("tipo-documento")?.value;
+    if (tipo !== "guia-ferias") return;
+    const elN = document.getElementById("num-guia"), elA = document.getElementById("ano-guia");
+    if (!elN || !elA || !elA.value) return;
+    try {
+      const guias = await _guiasDoAno(tipo, elA.value);
+      const max = guias.reduce((m, g) => Math.max(m, parseInt(g.numGuia, 10) || 0), 0);
+      elN.placeholder = max ? `Próximo: ${max + 1} (último: ${max})` : "Primeira do ano: 1";
+      if (!elN.value && document.activeElement !== elN) { elN.value = String(max + 1); if (typeof actualizarPreview === "function") actualizarPreview(); }
+    } catch (e) { console.warn("Número da guia:", e); }
+  };
+  async function _numeroRepetido(tipo, numGuia, anoGuia) {
+    if (!numGuia || !anoGuia) return null;
+    const guias = await _guiasDoAno(tipo, anoGuia);
+    return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10)) && g.estado !== "anulado" && !g.anulada) || null;
+  }
+
+  // Verificação antes de guardar (chamada por submeterDocumento)
+  async function verificarRegrasFeriasAntesDeGuardar() {
+    const tipo = dadosUltimoDocumento?.tipo;
+    if (tipo !== "guia-ferias" && tipo !== "guia-medica") return { ok: true };
+    // número repetido: bloqueia sempre (também nas guias médicas)
+    try {
+      const rep = await _numeroRepetido(tipo, dadosUltimoDocumento.numGuia, dadosUltimoDocumento.anoGuia);
+      if (rep) return { ok: false, msg: `Já existe a guia Nº ${dadosUltimoDocumento.numGuia}/${dadosUltimoDocumento.anoGuia} (${rep.funcionarioNome || "outro funcionário"}). Use outro número.` };
+    } catch (e) { console.warn("Verificação do número:", e); }
+    if (tipo !== "guia-ferias") return { ok: true };
+    if (funcionarioSeleccionado) await carregarHistoricoFerias(funcionarioSeleccionado, true);
+    const av = avaliarFeriasGuia();
+    if (!av) return { ok: false, msg: "Escolha o funcionário da lista antes de guardar a guia de férias." };
+    let excepcao = null;
+    if (av.bloqueios.length) {
+      const motivo = (document.getElementById("fc-excepcao")?.value || window._fcMotivo || "").trim();
+      if (!av.podeForcar) return { ok: false, msg: "A guia não cumpre as regras de férias (ver o quadro «Saldo de férias»)." };
+      if (motivo.length < 10) {
+        document.getElementById("fc-excepcao")?.focus();
+        return { ok: false, msg: "Para emitir com excepção, escreva a justificação (pelo menos 10 caracteres)." };
+      }
+      excepcao = { motivo, regras: av.bloqueios.map(b => b.replace(/<[^>]+>/g, "")), por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null, em: new Date().toISOString() };
+    }
+    let confirmacao = null;
+    if (av.precisaConfirmar) {
+      if (!document.getElementById("fc-confirma-anterior")?.checked && !window._fcConfirma) {
+        document.getElementById("fc-confirma-anterior")?.focus();
+        return { ok: false, msg: `Férias de ${av.extras.anoReferencia}: marque a confirmação de que ainda não foram gozadas (quadro «Saldo de férias»).` };
+      }
+      confirmacao = { por: utilizadorActual?.uid || null, porEmail: utilizadorActual?.email || null, em: new Date().toISOString() };
+    }
+    return { ok: true, extras: { ...av.extras, ...(excepcao ? { excepcaoFerias: excepcao } : {}), ...(confirmacao ? { confirmacaoAnoAnterior: confirmacao } : {}) } };
+  }
+
 
   window.calcularApresentacao = function() {
     const inicio = document.getElementById("data-inicio").value;
@@ -3697,12 +4042,13 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
           const [a, m, d] = f.split("-");
           return d + "/" + m + "/" + a;
         }).join(", ");
-        infoFeriados.textContent = "Feriados excluídos do cálculo: " + nomes;
+        infoFeriados.textContent = "Feriados e pontes excluídos do cálculo: " + nomes;
         infoFeriados.style.display = "block";
       } else {
         infoFeriados.style.display = "none";
       }
     }
+    if (typeof avaliarFeriasGuia === "function") avaliarFeriasGuia();   // Fase 47
   };
 
   // ✅ Actualizar campos do formulário conforme tipo de documento
@@ -3721,6 +4067,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const camposSoFerias = [
       "campo-cargo-categoria",
       "campo-local-colocacao",
+      "linha-ferias-controlo",
       "linha-ferias-periodo",
       "linha-ferias-datas",
       "info-feriados"
@@ -3801,6 +4148,9 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     actualizarEstadoStepCards();
     if (funcionarioSeleccionado) actualizarCartaoResumoFuncionario();
     actualizarMockupDocumento(); // UX v2: actualizar micro-estado (tipo alterado)
+    // Fase 47: guia de férias — propor o número seguinte e reavaliar as regras
+    if (!isGuiaMedica && !isDeclaracaoServico) { sugerirNumeroGuia(); }
+    if (typeof avaliarFeriasGuia === "function") avaliarFeriasGuia();
   };
 
   // F2-D: variável de controlo do debounce — partilhada entre chamadas
@@ -3909,12 +4259,13 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     reporGuiaParaFuncionario();
 
     const anos = calcularAnos(f.admissao);
-    // Novo funcionário seleccionado → reinicia dias adicionais para 0 (insere-se manualmente)
-    const elAdicionais = document.getElementById("dias-adicionais");
-    if (elAdicionais) elAdicionais.value = "0";
+    // Fase 47: propõe os dias adicionais pela antiguidade (+3 por cada 10 anos); o técnico pode mudar
     const elBase = document.getElementById("dias-base");
     if (elBase) elBase.value = "22";
+    { const s = document.getElementById("ano-referencia"); if (s) s.dataset.manual = ""; window._fcMotivo = ""; window._fcConfirma = false; }
+    aplicarSugestaoFerias(f);
     window.recalcularDiasTotal();
+    carregarHistoricoFerias(f);
 
     const infoEl = document.getElementById("info-dias");
     if (anos !== null && infoEl) {
@@ -4623,6 +4974,19 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
 
     const btnSub = document.getElementById("btn-submeter");
 
+    // ── Fase 47: regras das guias (número único; férias: saldo, parcelas, sobreposição) ──
+    if (dadosUltimoDocumento.tipo === "guia-ferias" || dadosUltimoDocumento.tipo === "guia-medica") {
+      const _txtBtn = btnSub.innerHTML;
+      btnSub.disabled = true; btnSub.innerHTML = '<span class="sigdoc-spinner"></span> A verificar…';
+      let _v;
+      try { _v = await verificarRegrasFeriasAntesDeGuardar(); }
+      finally { btnSub.disabled = false; btnSub.innerHTML = _txtBtn; }
+      if (!_v.ok) { mostrarNotificacao(_icon("x-circle") + " " + escaparHTML(_v.msg), "erro"); return; }
+      if (_v.extras) Object.assign(dadosUltimoDocumento, _v.extras);
+      // nas guias de férias, o saldo substitui o aviso genérico dos 30 dias
+      if (dadosUltimoDocumento.tipo === "guia-ferias") { btnSub.dataset.confirmar = ""; await _criarDocumento(btnSub); return; }
+    }
+
     // Segundo clique após aviso de duplicado — confirmar e prosseguir
     if (btnSub.dataset.confirmar === "true") {
       btnSub.dataset.confirmar = "";
@@ -4718,6 +5082,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
         aprovadoEm: null,
         observacao: ""
       });
+      if (dadosUltimoDocumento.tipo === "guia-ferias") { _histFerias.estado = "vazio"; window._fcMotivo = ""; window._fcConfirma = false; }   // Fase 47: o saldo passa a contar esta guia
 
       // ── Fase 5: registo público de verificação (dados mínimos, nome abreviado) ──
       if (codigoVerif) {

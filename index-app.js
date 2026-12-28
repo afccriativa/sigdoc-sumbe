@@ -1876,7 +1876,7 @@ async function _latEquipa(docsJaLidos) {
     leu = true;
     docsJaLidos.forEach(d => {
       if (d.tipo !== "guia-ferias" || d.estado === "rejeitado" || d.estado === "pendente" || !d.dataInicio || d.dataInicio > hoje) return;
-      const fim = _latFimFerias(d.dataInicio, d.numDias);
+      const fim = d.dataFim || _latFimFerias(d.dataInicio, d.numDias);   // Fase 47: as guias novas trazem o último dia exacto
       if (fim && fim >= hoje) juntar(d.funcionarioNome, "Férias", fim);
     });
   }

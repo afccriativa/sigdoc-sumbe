@@ -94,3 +94,18 @@ Não as quebrar sem medir de novo.
 - Fase 44: `core/executivo.css` leva o visual às páginas com menu (por agora Documentos, Cadastro e Aprovações). Liga-se em ÚLTIMO lugar no `<head>` e usa o prefixo `body.sigdoc-nav-ready` para ganhar às regras de cada página. O cabeçalho `.pag-cab` passa a faixa verde (`flex-shrink: 0`, senão encolhe dentro de `#sigdoc-page-content`). Para levar outra página ao visual: ligar o ficheiro e acrescentar as regras dela no fim.
 - Fase 45: `core/executivo.css` passa também a Estatísticas, Painel RH, Unidades e Ficha da unidade. Muda os tokens `--sd-*` (fundo, linhas, verde, cantos) só nas páginas que o ligam. Em Unidades e na Ficha o cabeçalho está dentro de um bloco com largura máxima: a faixa chega à margem direita com `box-shadow` + `clip-path`. Regras de uma página só: dar-lhes um contentor próprio (ex.: `.kpi-row .kpi-card` no Cadastro), porque há classes com o mesmo nome noutras páginas.
 - Fase 46: `core/executivo.css` ligado também em Relatórios, Férias/Ausências, Auditoria e Códigos de activação — todas as páginas com menu têm agora o visual executivo. Botões dentro da faixa: `.pag-cab .btn` (escuro) e `.pag-cab .btn-pri` (branco). Uma página nova com menu deve ligar `core/executivo.css` em último lugar e usar `<header class="pag-cab">`.
+
+## Guias de férias — regras (Fase 47, `regrasFerias: "v1"`)
+
+- Base legal: Lei 26/22 (LBFP) — 22 dias úteis + 3 por cada 10 anos de serviço (art. 79.º); no ano de admissão, 2 dias por mês completo, mínimo 6, e só depois de 6 meses de trabalho (art. 77.º); gozo no ano ou até 31 de Março do seguinte; no máximo 2 parcelas (art. 83.º).
+- Feriados: `feriados(ano)` em documentos.html segue a Lei 10/11 alterada pela Lei 11/18, com pontes (feriado à terça → segunda; à quinta → sexta). As pontes contam como dias não úteis. Não voltar a listas fixas por ano.
+- Decisões do RH (28/12/2026):
+  - Os dias adicionais são inseridos À MÃO pelo RH (as datas de admissão ainda não estão verificadas). Direito = 22 + adicionais (os da guia ou, se maiores, os já gravados numa guia do mesmo ano). Não sugerir adicionais pela admissão.
+  - A data de admissão só gera AVISOS (ano de admissão, 6 meses, proporcional), nunca bloqueios — até o Cadastro ter as datas confirmadas. Quando estiverem, estes avisos podem passar a bloqueios.
+  - Emissão directa pelo RH, sem passo de autorização. Acima do saldo, só um admin força, com justificação (`excepcaoFerias`).
+- Cada guia pertence a um **ano de referência** (`anoReferencia`); por omissão, o ano do início. Até 31 de Março, o RH pode escolher o ano anterior. Guias antigas sem o campo contam pelo ano de `dataInicio`. Saldo do ano = direito − soma de `numDias` das guias desse ano (excepto `rejeitado`/`anulado`).
+- `FERIAS_ANO_ARRANQUE = 2027`: antes disso o histórico no sistema está incompleto (houve guias fora do sistema em 2026). Uma guia com ano de referência anterior exige que o técnico marque a confirmação de que os dias ainda não foram gozados; fica em `confirmacaoAnoAnterior {por, porEmail, em}`.
+- Bloqueios ao guardar: funcionário não activo; início fora da janela do ano; 3.ª parcela; excede o saldo; sobrepõe outra guia de férias.
+- Número da guia: único por tipo e ano (guia de férias e guia médica). Bloqueio sem excepção. `anoGuia` é lido como texto e como número, porque há registos dos dois tipos.
+- Cada guia nova grava: `anoReferencia`, `parcela`, `diasBase`, `diasAdicionais`, `direitoDias`, `dataFim`, `regrasFerias`. Não remover — as fases seguintes (ficha de férias, mapa anual) leem estes campos.
+- Regras do Firestore (rules_5): `documentos` só exige `podeOperar()` e `geradoPor` no create, sem lista de campos — os campos novos não precisam de mudança nas regras.
