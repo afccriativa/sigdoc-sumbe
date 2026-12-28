@@ -517,7 +517,7 @@ window.SIGDOC_NAV = (function () {
      Fase 41 — PAINEL DA CONTA (avatar), igual em todas as páginas
      Versão: «1.<n.º da fase publicada>». Subir em cada fase publicada.
   ───────────────────────────────────────── */
-  const VERSAO = '1.47';
+  const VERSAO = '1.48';
   const VERSAO_DATA = '28/12/2026';
   const AJUDA_WHATSAPP = '244953494800';   // suporte técnico do SIGDOC
 

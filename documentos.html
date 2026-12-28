@@ -2719,6 +2719,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, setDoc, onSnapshot, serverTimestamp, query, where, orderBy, limit, startAfter, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   import { app, auth, db } from "./core/firebase.js"; // Fase 1: núcleo comum
+  import { feriadosDoAno } from "./core/feriados.js"; // Fase 48: lista legal de feriados num só sítio
 
 
 
@@ -2759,34 +2760,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   // com a «ponte» do art. 6.º: feriado à terça → ponte na segunda anterior;
   // feriado à quinta → ponte na sexta seguinte. (Antes faltavam 8/3 e 4/4 e as
   // pontes estavam fixas em 2/1 e 18/9, o que retirava dias de férias.)
-  const _cacheFeriados = {};
-  function feriados(ano) {
-    if (_cacheFeriados[ano]) return _cacheFeriados[ano];
-    const pascoa = calcularPascoa(ano);
-    const nacionais = [
-      new Date(ano, 0, 1),               // 1 de Janeiro — Dia do Ano Novo
-      new Date(ano, 1, 4),               // 4 de Fevereiro — Início da Luta Armada
-      new Date(ano, 2, 8),               // 8 de Março — Dia Internacional da Mulher
-      new Date(ano, 2, 23),              // 23 de Março — Libertação da África Austral
-      adicionarDias(pascoa, -47),        // Dia do Carnaval (terça-feira)
-      new Date(ano, 3, 4),               // 4 de Abril — Dia da Paz e da Reconciliação Nacional
-      adicionarDias(pascoa, -2),         // Sexta-Feira Santa
-      new Date(ano, 4, 1),               // 1 de Maio — Dia Internacional do Trabalhador
-      new Date(ano, 8, 17),              // 17 de Setembro — Fundador da Nação e Herói Nacional
-      new Date(ano, 10, 2),              // 2 de Novembro — Dia dos Finados
-      new Date(ano, 10, 11),             // 11 de Novembro — Dia da Independência
-      new Date(ano, 11, 25)              // 25 de Dezembro — Natal e da Família
-    ];
-    const conj = new Set();
-    nacionais.forEach(d => {
-      conj.add(chaveData(d));
-      const w = d.getDay();
-      if (w === 2) conj.add(chaveData(adicionarDias(d, -1)));   // ponte à segunda
-      if (w === 4) conj.add(chaveData(adicionarDias(d, 1)));    // ponte à sexta
-    });
-    _cacheFeriados[ano] = conj;
-    return conj;
-  }
+  // Fase 48: a lista vive em core/feriados.js (partilhada com ferias.html)
+  function feriados(ano) { return feriadosDoAno(ano); }
   // Conjunto que cresce com os anos atravessados (férias que passam de um ano para outro)
   function _feriadosAte(d, conj) {
     const ano = d.getFullYear();
@@ -3809,6 +3784,12 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
       nota: `22 dias` + (adicionais ? ` + ${adicionais} adicionais (inseridos pelo RH)` : "")
     };
   }
+  // Fase 48: saldo de 2026 registado na ficha de férias (null se ainda não foi registado)
+  function _saldoInicialFerias(f) {
+    const v = f?.feriasSaldoInicial2026;
+    const n = v != null && typeof v === "object" ? Number(v.dias) : NaN;
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  }
   // Avisos tirados da data de admissão (por confirmar no Cadastro)
   function _avisosAdmissao(f, anoRef, inicio) {
     const adm = f?.admissao || "", out = [];
@@ -3887,10 +3868,19 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     const fim = inicio && dias ? adicionarDiasUteisComFeriados(inicio, dias).fim : null;
     const h = _histFerias.funcId === f.id ? _histFerias : { estado: "vazio", guias: [], ausencias: [] };
     const guiasAno = h.estado === "ok" ? h.guias.filter(g => _guiaConta(g) && _refDaGuia(g) === anoRef) : [];
-    const dir = direitoFerias(f, anoRef, adic, guiasAno);
+    let dir = direitoFerias(f, anoRef, adic, guiasAno);
     const bloqueios = [], avisos = [];
-    // Ano anterior ao arranque do sistema (2026): o histórico está incompleto — o RH confirma
-    const precisaConfirmar = anoRef < FERIAS_ANO_ARRANQUE;
+    // Fase 48: saldo de 2026 registado pelo RH na ficha de férias (feriasSaldoInicial2026).
+    // Com saldo: contam só as guias de 2026 gozadas a partir de 1/1/2027, contra esse saldo.
+    const saldoIni = anoRef === FERIAS_ANO_ARRANQUE - 1 ? _saldoInicialFerias(f) : null;
+    let guiasConta = guiasAno;
+    if (saldoIni != null) {
+      guiasConta = guiasAno.filter(g => String(g.dataInicio || "") >= `${FERIAS_ANO_ARRANQUE}-01-01`);
+      dir = { base: DIAS_BASE_FERIAS, adicionais: 0, total: saldoIni,
+              nota: `Saldo de ${anoRef} registado pelo RH: ${saldoIni} dias por gozar a 1/1/${FERIAS_ANO_ARRANQUE}` };
+    }
+    // Ano anterior ao arranque do sistema (2026) sem saldo registado: o RH confirma na hora
+    const precisaConfirmar = anoRef < FERIAS_ANO_ARRANQUE && saldoIni == null;
 
     // funcionário em serviço
     if (f.estado && f.estado !== "activo") bloqueios.push(`O funcionário não está em serviço activo (estado no Cadastro: «${escaparHTML(String(f.estado))}»).`);
@@ -3903,7 +3893,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     }
     let usados = 0, parcelas = 0, anteriores = [];
     if (h.estado === "ok") {
-      anteriores = guiasAno.slice()
+      anteriores = guiasConta.slice()
         .sort((a, b) => String(a.dataInicio || "").localeCompare(String(b.dataInicio || "")));
       parcelas = anteriores.length;
       usados = anteriores.reduce((s, g) => s + (parseInt(g.numDias, 10) || 0), 0);
@@ -3988,7 +3978,8 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
   async function _numeroRepetido(tipo, numGuia, anoGuia) {
     if (!numGuia || !anoGuia) return null;
     const guias = await _guiasDoAno(tipo, anoGuia);
-    return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10)) && g.estado !== "anulado" && !g.anulada) || null;
+    // Fase 48: um número anulado ou rejeitado também não volta a ser usado (rasto da numeração)
+    return guias.find(g => String(parseInt(g.numGuia, 10)) === String(parseInt(numGuia, 10))) || null;
   }
 
   // Verificação antes de guardar (chamada por submeterDocumento)
@@ -3998,7 +3989,7 @@ import { sanitizarHtmlDoc, esc as escaparHTML } from "./core/utils.js";
     // número repetido: bloqueia sempre (também nas guias médicas)
     try {
       const rep = await _numeroRepetido(tipo, dadosUltimoDocumento.numGuia, dadosUltimoDocumento.anoGuia);
-      if (rep) return { ok: false, msg: `Já existe a guia Nº ${dadosUltimoDocumento.numGuia}/${dadosUltimoDocumento.anoGuia} (${rep.funcionarioNome || "outro funcionário"}). Use outro número.` };
+      if (rep) return { ok: false, msg: `Já existe a guia Nº ${dadosUltimoDocumento.numGuia}/${dadosUltimoDocumento.anoGuia} (${rep.funcionarioNome || "outro funcionário"}${rep.anulada ? ", anulada" : ""}). Use outro número.` };
     } catch (e) { console.warn("Verificação do número:", e); }
     if (tipo !== "guia-ferias") return { ok: true };
     if (funcionarioSeleccionado) await carregarHistoricoFerias(funcionarioSeleccionado, true);

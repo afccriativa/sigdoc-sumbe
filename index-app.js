@@ -1768,7 +1768,7 @@ function desenharDocsRecentes(docs, falhou) {
   if (!ult.length) { corpo.innerHTML = `<tr><td colspan="5" class="docs-rec-estado">Ainda não há documentos nos últimos ${_FILA_DIAS} dias. <a class="bloco-link" href="documentos.html">Gerar documento</a></td></tr>`; return; }
   corpo.innerHTML = ult.map(d => {
     let chip = ["Por levantar", "info"];
-    if (d.estado === "rejeitado") chip = ["Rejeitado", "erro"];
+    if (d.estado === "rejeitado") chip = [d.anulada ? "Anulada" : "Rejeitado", "erro"];   // Fase 48
     else if (d.estado === "pendente") chip = ["Pendente", "aviso"];
     else if (d.levantamento) chip = ["Levantado", "ok"];
     else if (!_FILA_TIPOS[d.tipo]) chip = ["Emitido", "ok"];

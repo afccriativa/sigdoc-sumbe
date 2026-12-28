@@ -849,7 +849,7 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
       const dataFmt=d.geradoEm?fmtTs(d.geradoEm):"—";
       const selCls=docSel&&docSel.id===d.id?" sel":"";
       const bCls={pendente:"b-pend",aprovado:"b-aprov",rejeitado:"b-rej"}[d.estado];
-      const bTxt={pendente:"Pendente",aprovado:"Aprovado",rejeitado:"Rejeitado"}[d.estado];
+      const bTxt=d.anulada?"Anulada":{pendente:"Pendente",aprovado:"Aprovado",rejeitado:"Rejeitado"}[d.estado];
       return `<div class="item-doc${selCls}" onclick="selDoc(window._docs['${d.id}'])">
         <div class="item-nome">${escA(d.funcionarioNome||"—")}</div>
         <div class="item-meta">${escA(numDoc)} · ${escA(dataFmt)}</div>
@@ -916,7 +916,10 @@ import { esc as escA, sanitizarHtmlDoc } from "./core/utils.js";
     }else if(d.estado==="rejeitado"){
       accBt.style.display="none";
       estadoF.className="estado-final rejeitado";
-      estadoF.innerHTML=`Rejeitado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}<br><small>Motivo: ${escA(d.observacao||"—")}</small>`;
+      // Fase 48: guia de férias anulada em Férias e ausências
+      estadoF.innerHTML=d.anulada&&d.anulacao
+        ?`Anulada em ${fmtTs(d.anulacao.em)} por ${escA(d.anulacao.porEmail||d.anulacao.porNome||"—")}<br><small>Motivo: ${escA(d.anulacao.motivo||"—")}</small>`
+        :`Rejeitado em ${fmtTs(d.aprovadoEm)} por ${escA(d.aprovadoPorEmail||"—")}<br><small>Motivo: ${escA(d.observacao||"—")}</small>`;
       estadoF.style.display="block";
     }
     // mostrar painéis, esconder sol e placeholder
