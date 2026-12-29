@@ -137,3 +137,11 @@ Não as quebrar sem medir de novo.
 - A versão nova grava `versao` (2, 3…) e `substitui {id, numero, emitidaEm, dataInicio, numDias, motivo}`, e o papel só leva a linha «N.ª versão — substitui a guia emitida em dd/mm/aaaa (alteração de datas)» se o técnico marcar a opção no aviso da reemissão (Fase 51: por omissão NÃO vai; `notaVersao` em guia-ferias-builder.js). No sistema e no QR a ligação fica sempre.
 - A original: se estava em vigor → `estado: "rejeitado"`, `substituida: true`, `substituidaPor`, `substituicao {…}`, e o QR passa a «anulado» (as regras de `verificacoes` só aceitam aprovado/anulado); se estava anulada → fica anulada e ganha `substituidaPor`. `estadoGuia` devolve «substituido»; os ecrãs mostram «Substituída». Fica registo na Auditoria.
 - Número único: o número só se repete dentro da cadeia da própria guia (a original e as versões já substituídas).
+
+## Férias e ausências — lista (Fase 52)
+
+- Desenho inspirado numa proposta do Stitch, ADAPTADO ao sistema: mesmas cores, letras e ícones SVG; sem Tailwind, Google Fonts nem Material Symbols (a CSP não os permite e pesam em ligações fracas); sem desfoque «glass» (lento em computadores modestos) — só fundos brancos com sombra suave.
+- Separadores em pílula com contagens; filtros em grelha; cada registo é um cartão (nome e dias; etiquetas; datas e unidade).
+- Paginação de 10 em 10 (`PAGINA_TAM`). Mudar de separador ou de filtro volta à página 1; uma ligação `ferias.html#guia=<id>` abre a página onde está essa guia.
+- `aplicarFiltros` tem de estar em `window` (os filtros chamam-na no onchange; dentro do módulo não é visível — estava avariado até à Fase 52).
+- Etiqueta «Número repetido»: duas ou mais guias EM VIGOR com o mesmo número/ano (gravadas duas vezes). Não se corrige sozinho: o RH confirma no Arquivo e anula a que estiver a mais.

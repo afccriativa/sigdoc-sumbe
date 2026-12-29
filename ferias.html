@@ -307,6 +307,62 @@
     .ficha-accoes .btn+.btn{margin-left:4px}
     a.btn{text-decoration:none;display:inline-flex;align-items:center}
     @media(max-width:768px){.modal-box.modal-ficha{padding:16px}.ficha-num dd{font-size:16px}}
+    /* ═══ Fase 52: desenho inspirado no Stitch, adaptado às cores e letras do sistema ═══ */
+    .kpi{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lbl icon" "val val";align-items:start;gap:14px 10px;border-radius:16px;border:1px solid #E3EAE6;
+      background:linear-gradient(160deg,#FFFFFF 0%,#FAFCFB 100%);box-shadow:0 6px 20px -6px rgba(13,38,29,.07),inset 0 1px 0 #fff}
+    .kpi-icon{grid-area:icon;margin:0;width:36px;height:36px;border-radius:9px;border:1px solid rgba(0,0,0,.04)}
+    .kpi-lbl{grid-area:lbl;margin:2px 0 0;font-size:12px;font-weight:600;color:#475B54;line-height:1.35}
+    .kpi-val{grid-area:val;font-size:30px;font-weight:600;letter-spacing:-.5px;color:#12211C}
+    .card{border-radius:16px;border-color:#E3EAE6;background:linear-gradient(165deg,#FFFFFF 0%,#FBFCFB 100%);box-shadow:0 10px 28px -10px rgba(13,38,29,.08),inset 0 1px 0 #fff}
+    /* separadores em pílula */
+    .abas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px 16px 0;padding:4px;border:none;border-radius:12px;background:rgba(18,33,28,.05)}
+    .aba{min-height:38px;padding:8px 6px;border:none;border-radius:9px;font-size:12.5px;font-weight:600;color:#475B54;background:transparent;border-bottom:none}
+    .aba:hover{color:#12211C}
+    .aba.activa{background:#fff;color:#074E38;border-bottom:none;box-shadow:0 1px 3px rgba(13,38,29,.10)}
+    .conta-aba{font-family:var(--mono);font-size:11px;font-weight:500;color:#7A8A84}
+    .aba.activa .conta-aba{color:#0B6E4F}
+    /* filtros */
+    .filtros-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px 16px;background:none;border-bottom:none}
+    .filtro-sel{height:40px;padding:0 12px;border:1px solid #D5DDD9;border-radius:9px;font-size:12.5px;color:#12211C;background:#fff;min-width:0!important}
+    .filtro-sel:focus{border-color:#0B6E4F;box-shadow:0 0 0 3px rgba(11,110,79,.14)}
+    .lista-resumo{padding:0 18px 6px;font-size:11.5px;color:#6B7B75}
+    /* linhas em cartão */
+    .lista-wrap{display:flex;flex-direction:column;gap:8px;padding:0 16px 16px}
+    .registo-item{border:1px solid #E6ECE9;border-radius:12px;background:#fff;padding:13px 16px;box-shadow:0 2px 8px -3px rgba(13,38,29,.05);
+      transition:box-shadow .16s ease,transform .16s ease,border-color .16s ease;cursor:pointer}
+    .registo-item:last-child{border-bottom:1px solid #E6ECE9}
+    .registo-item:hover{background:#fff;box-shadow:0 8px 20px -8px rgba(11,110,79,.16);transform:translateY(-1px)}
+    .registo-item.activo{background:#fff;border-color:#0B6E4F;border-left:1px solid #0B6E4F;box-shadow:inset 3px 0 0 #0B6E4F,0 6px 16px -8px rgba(11,110,79,.25)}
+    .registo-item:focus-visible{outline:2px solid #0B6E4F;outline-offset:2px}
+    .registo-item.inactivo{background:#FAFBFA}
+    .registo-item.inactivo .reg-nome{color:#5B6660}
+    .reg-cabecalho{align-items:center;margin-bottom:0}
+    .reg-nome{font-size:14px;font-weight:700;color:#12211C}
+    .reg-dias{flex-shrink:0;font-family:var(--mono);font-size:12px;font-weight:600;color:#074E38;background:rgba(11,110,79,.10);padding:2px 10px;border-radius:999px}
+    .registo-item.inactivo .reg-dias{color:#5B6660;background:rgba(18,33,28,.06)}
+    .reg-tipo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+    .reg-tipo .badge{border-radius:6px;font-size:11px;font-weight:600;padding:2px 9px}
+    .reg-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+    .reg-rodape .reg-datas{margin:0;font-size:12px;color:#475B54}
+    .reg-rodape .reg-unidade{margin:0;font-size:12px;font-weight:500;color:#12211C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+    /* paginação */
+    .paginacao{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 16px;border-top:1px solid #EEF2EF}
+    .pag-nums{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+    .pag-btn,.pag-num{min-height:36px;min-width:36px;padding:0 12px;border:1px solid #D5DDD9;border-radius:9px;background:#fff;color:#12211C;font:600 12.5px var(--font);cursor:pointer}
+    .pag-num{padding:0 8px;font-family:var(--mono)}
+    .pag-btn:hover:not(:disabled),.pag-num:hover:not(.activa){border-color:#9CC3B0;background:#F2F7F4}
+    .pag-num.activa{background:#0B6E4F;border-color:#0B6E4F;color:#fff}
+    .pag-btn:disabled{opacity:.45;cursor:default}
+    .pag-btn:focus-visible,.pag-num:focus-visible{outline:2px solid #0B6E4F;outline-offset:2px}
+    .pag-reticencias{color:#7A8A84;padding:0 2px}
+    @media(prefers-reduced-motion:reduce){.registo-item{transition:none}.registo-item:hover{transform:none}}
+    @media(max-width:768px){
+      .filtros-strip{grid-template-columns:1fr}
+      .abas{margin:12px 12px 0}.aba{font-size:12px;padding:8px 2px}
+      .lista-wrap{padding:0 12px 12px}.filtros-strip{padding:12px}
+      .paginacao{padding:12px}.pag-btn{padding:0 10px}
+      .kpi-val{font-size:26px}
+    }
     @media(max-width:768px){.pag-cab{padding:72px 16px 4px}.kpi-strip{padding:0 16px;grid-template-columns:1fr 1fr}.layout{padding:16px}}
   </style>
   <link rel="stylesheet" href="core/icones.css">
@@ -448,11 +504,11 @@
 
       <!-- LISTA -->
       <div class="card">
-        <div class="abas" id="abas-wrap">
-          <button class="aba activa" id="aba-todos" onclick="mudarAba('todos')">Todos <span class="badge-aba" id="badge-todos"></span></button>
+        <div class="abas" id="abas-wrap" role="tablist" aria-label="Estado dos registos">
+          <button class="aba activa" id="aba-todos" onclick="mudarAba('todos')">Todos <span class="conta-aba" id="conta-todos"></span></button>
           <button class="aba" id="aba-pendentes" onclick="mudarAba('pendentes')">Pendentes <span class="badge-aba vis" id="badge-pendentes-aba">0</span></button>
-          <button class="aba" id="aba-aprovados" onclick="mudarAba('aprovados')">Aprovados</button>
-          <button class="aba" id="aba-rejeitados" onclick="mudarAba('rejeitados')">Rejeitados</button>
+          <button class="aba" id="aba-aprovados" onclick="mudarAba('aprovados')">Aprovados <span class="conta-aba" id="conta-aprovados"></span></button>
+          <button class="aba" id="aba-rejeitados" onclick="mudarAba('rejeitados')">Rejeitados <span class="conta-aba" id="conta-rejeitados"></span></button>
         </div>
         <div class="filtros-strip">
           <select class="filtro-sel" id="fil-tipo" onchange="aplicarFiltros()">
@@ -470,12 +526,14 @@
           </select>
           <input type="text" class="filtro-sel" id="fil-nome" placeholder="Nome…" oninput="aplicarFiltros()" style="min-width:140px"/>
         </div>
+        <div class="lista-resumo" id="lista-resumo" aria-live="polite"></div>
         <div id="lista-registos">
           <div class="vazio-estado">
             <div class="icone"><div class="spinner" style="margin:0 auto"></div></div>
             <p>A carregar registos…</p>
           </div>
         </div>
+        <nav class="paginacao" id="paginacao" aria-label="Páginas da lista" hidden></nav>
       </div>
 
       <!-- DETALHE -->
@@ -837,17 +895,54 @@ function actualizarKPIs() {
 
   document.getElementById('badge-pendentes-aba').textContent = pendentes;
   document.getElementById('badge-pendentes-aba').classList.toggle('vis', pendentes > 0);
+  // Fase 52: contagem em cada separador
+  const rej = _todosRegistos.filter(r => ['rejeitado', 'anulado', 'substituido'].includes(r.estado)).length;
+  [['conta-todos', total], ['conta-aprovados', aprovados], ['conta-rejeitados', rej]].forEach(([id, n]) => {
+    const el = document.getElementById(id); if (el) el.textContent = n;
+  });
 }
 
 // ── Render lista ──
-function aplicarFiltros() { renderLista(); }
+// Fase 52: exposta à página (os filtros chamam-na no onchange; num módulo não ficava visível)
+window.aplicarFiltros = function () { _pagina = 1; renderLista(); };
 window.mudarAba = function(aba) {
   _abaActiva = aba;
+  _pagina = 1;
   ['todos','pendentes','aprovados','rejeitados'].forEach(a => {
-    document.getElementById('aba-'+a)?.classList.toggle('activa', a === aba);
+    const b = document.getElementById('aba-'+a);
+    if (b) { b.classList.toggle('activa', a === aba); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', a === aba ? 'true' : 'false'); }
   });
   renderLista();
 };
+
+// ── Fase 52: paginação (10 por página) ──
+const PAGINA_TAM = 10;
+let _pagina = 1;
+let _paginaPorSeleccao = false;   // ao abrir um registo por ligação (ex.: Dashboard), saltar para a página dele
+window.irParaPagina = function (n) {
+  _pagina = n;
+  renderLista();
+  document.getElementById('abas-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+function _botoesPaginas(total, actual) {
+  const set = new Set([1, total, actual - 1, actual, actual + 1].filter(n => n >= 1 && n <= total));
+  const nums = [...set].sort((a, b) => a - b), out = [];
+  nums.forEach((n, i) => { if (i && n - nums[i - 1] > 1) out.push('…'); out.push(n); });
+  return out;
+}
+function _renderPaginacao(totalItens) {
+  const nav = document.getElementById('paginacao');
+  if (!nav) return;
+  const paginas = Math.ceil(totalItens / PAGINA_TAM);
+  if (paginas <= 1) { nav.hidden = true; nav.innerHTML = ''; return; }
+  nav.hidden = false;
+  nav.innerHTML =
+    `<button type="button" class="pag-btn" onclick="irParaPagina(${_pagina - 1})" ${_pagina <= 1 ? 'disabled' : ''} aria-label="Página anterior">‹ Anterior</button>`
+    + `<span class="pag-nums">${_botoesPaginas(paginas, _pagina).map(n => n === '…'
+        ? '<span class="pag-reticencias" aria-hidden="true">…</span>'
+        : `<button type="button" class="pag-num${n === _pagina ? ' activa' : ''}" onclick="irParaPagina(${n})" ${n === _pagina ? 'aria-current="page"' : ''} aria-label="Página ${n}">${n}</button>`).join('')}</span>`
+    + `<button type="button" class="pag-btn" onclick="irParaPagina(${_pagina + 1})" ${_pagina >= paginas ? 'disabled' : ''} aria-label="Página seguinte">Seguinte ›</button>`;
+}
 
 function renderLista() {
   const filTipo    = document.getElementById('fil-tipo')?.value || '';
@@ -865,27 +960,46 @@ function renderLista() {
   if (filNome)    lista = lista.filter(r => (r.funcionarioNome||'').toLowerCase().includes(filNome));
 
   const el = document.getElementById('lista-registos');
+  const resumo = document.getElementById('lista-resumo');
   if (!lista.length) {
     el.innerHTML = `<div class="vazio-estado"><div class="icone"></div><p>Sem registos</p><small>Nenhum registo corresponde aos filtros seleccionados.</small></div>`;
+    if (resumo) resumo.textContent = '';
+    _renderPaginacao(0);
     return;
   }
+  // Fase 52: 10 por página; ao abrir um registo por ligação, ir para a página dele
+  const paginas = Math.ceil(lista.length / PAGINA_TAM);
+  if (_paginaPorSeleccao && _registoSelId) {
+    const i = lista.findIndex(r => r.id === _registoSelId);
+    if (i >= 0) _pagina = Math.floor(i / PAGINA_TAM) + 1;
+    _paginaPorSeleccao = false;
+  }
+  _pagina = Math.min(Math.max(1, _pagina), paginas);
+  const ini = (_pagina - 1) * PAGINA_TAM;
+  const pagina = lista.slice(ini, ini + PAGINA_TAM);
+  if (resumo) resumo.textContent = `A mostrar ${ini + 1}–${ini + pagina.length} de ${lista.length}`;
+  _renderPaginacao(lista.length);
 
-  el.innerHTML = '<div class="lista-wrap">' + lista.map(r => {
+  el.innerHTML = '<div class="lista-wrap">' + pagina.map(r => {
     const badgeEstado = _badgeEstado(r);
     const badgeTipo = `<span class="badge ${TIPO_BADGE[r.tipo]||'badge-tipo-ferias'}">${escF(TIPO_LABEL[r.tipo]||r.tipo||'—')}</span>`
       + (r._guia ? ` <span class="badge badge-guia">Guia Nº ${escF(r._guia.numGuia||'?')}/${escF(r._guia.anoGuia||'')}${rotuloVersao(r._guia) ? ' · ' + rotuloVersao(r._guia) : ''}</span> ${_chipAcomp(r._guia)}` : '')
-      + (r._dup ? ' <span class="badge badge-dup" title="Há uma guia e um registo manual do mesmo funcionário em datas que se sobrepõem">Possível duplicado</span>' : '');
+      + (r._dup ? ' <span class="badge badge-dup" title="Há uma guia e um registo manual do mesmo funcionário em datas que se sobrepõem">Possível duplicado</span>' : '')
+      + (r._numRep ? ' <span class="badge badge-dup" title="Há mais do que uma guia em vigor com este número. Confirme no Arquivo e anule a que estiver a mais.">Número repetido</span>' : '');
     const datas = fmtIntervalo(r.dataInicio, r.dataFim);
-    const dias  = r.diasSolicitados ? `<span class="dias">${escF(r.diasSolicitados)}d</span>` : '';
-    return `<div class="registo-item${_registoSelId===r.id?' activo':''}" onclick="verDetalhe('${r.id}')">
+    const inactivo = ['rejeitado', 'anulado', 'substituido'].includes(r.estado);
+    const dias  = r.diasSolicitados ? `<span class="reg-dias">${escF(r.diasSolicitados)}d</span>` : '';
+    // Fase 52: linha em cartão — nome e dias; etiquetas; datas e unidade
+    return `<div class="registo-item${_registoSelId===r.id?' activo':''}${inactivo ? ' inactivo' : ''}" role="button" tabindex="0" onclick="verDetalhe('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();verDetalhe('${r.id}')}">
       <div class="reg-cabecalho">
-        <div>
-          <div class="reg-nome">${escF(r.funcionarioNome||'—')}</div>
-          <div class="reg-tipo">${badgeTipo} ${badgeEstado}</div>
-        </div>
+        <div class="reg-nome">${escF(r.funcionarioNome||'—')}</div>
+        ${dias}
       </div>
-      <div class="reg-datas">${datas} ${dias}</div>
-      <div class="reg-unidade">${escF(_abrvUnidade(r.unidade||'—'))}</div>
+      <div class="reg-tipo">${badgeTipo} ${badgeEstado}</div>
+      <div class="reg-rodape">
+        <span class="reg-datas">${datas}</span>
+        <span class="reg-unidade">${escF(_abrvUnidade(r.unidade||'—'))}</span>
+      </div>
     </div>`;
   }).join('') + '</div>';
 }
@@ -1219,6 +1333,16 @@ function guiaParaRegisto(g) {
 }
 // Guia e registo manual de férias do mesmo funcionário com datas sobrepostas
 function marcarPossiveisDuplicados() {
+  // Fase 52: duas guias EM VIGOR com o mesmo número (ex.: gravada duas vezes)
+  const porNum = new Map();
+  _todosRegistos.forEach(r => {
+    r._numRep = false;
+    if (!r._guia || !guiaValida(r._guia)) return;
+    const k = `${parseInt(r._guia.numGuia, 10)}/${r._guia.anoGuia}`;
+    if (!porNum.has(k)) porNum.set(k, []);
+    porNum.get(k).push(r);
+  });
+  porNum.forEach(arr => { if (arr.length > 1) arr.forEach(r => { r._numRep = true; }); });
   const vivos = r => r.estado !== 'rejeitado' && r.estado !== 'anulado' && r.estado !== 'substituido' && r.dataInicio && r.dataFim && r.funcionarioId;
   const guias = _todosRegistos.filter(r => r._guia && vivos(r));
   _todosRegistos.filter(r => !r._guia && r.tipo === 'ferias' && vivos(r)).forEach(m => {
@@ -1644,7 +1768,7 @@ async function abrirGuiaDoEndereco() {
       _todosRegistos.push(r);
     } catch (e) { console.warn(e); return; }
   }
-  _registoSelId = r.id; renderLista(); renderDetalheGuia(r);
+  _registoSelId = r.id; _paginaPorSeleccao = true; renderLista(); renderDetalheGuia(r);
 }
 
 // ── Formatação ──
