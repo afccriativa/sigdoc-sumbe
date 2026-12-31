@@ -1939,6 +1939,10 @@ body { background: #F4F5F2; }
   .pag-cab { padding: 72px 16px 4px; }
   .layout { padding: 14px 16px; } .arquivo-wrap { padding: 0 16px 32px; }
 }
+/* Fase 54: em ecrãs largos o formulário, a pré-visualização e o arquivo ocupam a largura toda, como no Cadastro.
+   A coluna da pré-visualização alarga; as folhas A4 nunca passam do tamanho real (o visor só reduz, Math.min(1, …)).
+   Abaixo de ~1416 px o limite de 1344 px nunca chegava a actuar, por isso telemóvel e ecrãs pequenos ficam iguais. */
+@media (min-width: 1025px) { .layout, .arquivo-wrap { max-width: none; } }
 
 /* Cartões e etapas */
 .cartao { border-radius: 14px; border-color: #E3E6E1; box-shadow: none; }
