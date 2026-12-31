@@ -24,6 +24,9 @@ body::before, body::after { display: none; }
 .pag-desc { color: var(--sd-texto-aux); margin-top: 6px; max-width: 640px; font: var(--sd-t-corpo); }
 .conteudo { padding: 0 32px 48px; }
 @media (max-width: 768px) { .pag-cab { padding: 72px 16px 16px; } .conteudo { margin: 0; padding: 0 16px 40px; } }
+/* Fase 53: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas.
+   Abaixo de ~1530 px o limite de 1280 px nunca chegava a actuar, por isso telemóvel e ecrãs pequenos ficam iguais. */
+@media (min-width: 1025px) { .conteudo { max-width: none; } }
 
 /* Indicadores: cartões brancos sóbrios */
 .kpi-row { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
