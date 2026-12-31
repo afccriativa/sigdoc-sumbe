@@ -1388,6 +1388,9 @@ html,body{font-family:var(--sd-fonte);-webkit-font-smoothing:antialiased}
 .cell-cob-bar-fundo{background:var(--sd-superficie-alt);height:6px}
 .batch-bar{background:var(--sd-autoridade)}
 @media(max-width:768px){.page{padding:72px 16px 100px}}
+/* Fase 55: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas, no Cadastro e nos Documentos.
+   Abaixo de 1025 px nada muda (o limite nem chegava a actuar), por isso telemóvel e ecrãs pequenos ficam iguais. */
+@media (min-width:1025px){.page{max-width:none}}
 /* Fase 12: enquanto o acesso é confirmado mostra-se só um indicador; sem sessão vai para a entrada */
 .acesso-ecra{position:fixed;inset:0;z-index:500;background:#F4F5F2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#5B6660;font-size:14px}
 .acesso-roda{width:28px;height:28px;border-radius:50%;border:3px solid #D5DAD3;border-top-color:#146C4E;animation:acesso-gira .8s linear infinite}

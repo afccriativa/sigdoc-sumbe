@@ -48,6 +48,9 @@
     @media(max-width:768px){.pag-cab{padding-top:72px}}
     @media(max-width:760px){.rel-grid{grid-template-columns:1fr}.pag-cab,.cat-tabs{padding-left:16px;padding-right:16px}.content{padding:20px 16px 40px}
       .cat-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cat-tabs::-webkit-scrollbar{display:none}.cat-tab{flex-shrink:0}}
+    /* Fase 55: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas, no Cadastro e nos Documentos.
+       Abaixo de 1025 px nada muda (o limite nem chegava a actuar), por isso telemóvel e ecrãs pequenos ficam iguais. */
+    @media (min-width:1025px){.rel-grid,.cat-tabs{max-width:none}}
     .rel-sec,.g2{display:contents}
     .rel-sec[hidden]{display:none}
     .sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:12px;font:var(--sd-t-cabecalho);letter-spacing:.6px;text-transform:uppercase;color:var(--sd-texto-aux)}

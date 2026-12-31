@@ -871,6 +871,9 @@
     .pag-cab .info-utilizador{display:none}   /* o utilizador já aparece no menu lateral */
     .conteudo{width:100%;max-width:1344px;min-width:0;box-sizing:border-box;margin:0;padding:16px 32px 48px}
     @media(max-width:768px){.pag-cab{padding:72px 16px 4px}.conteudo{padding:12px 16px 40px}}
+    /* Fase 55: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas, no Cadastro e nos Documentos.
+       Abaixo de 1025 px nada muda (o limite nem chegava a actuar), por isso telemóvel e ecrãs pequenos ficam iguais. */
+    @media (min-width:1025px){.conteudo{max-width:none}}
     .indicadores-rapidos{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
     .ind-card{box-shadow:none}
     .ind-icone{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}

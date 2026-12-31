@@ -144,6 +144,9 @@ button{font:inherit;cursor:pointer}
   .faixa-item:nth-child(n+3){border-top:1px solid var(--sd-linha)}
 }
 @media(max-width:768px){.fu-cab{padding:72px 16px 0}.fu-corpo{padding:16px 16px 40px}}
+/* Fase 55: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas, no Cadastro e nos Documentos.
+   Abaixo de 1025 px nada muda (o limite nem chegava a actuar), por isso telemóvel e ecrãs pequenos ficam iguais. */
+@media (min-width:1025px){.fu-cab,.fu-corpo{max-width:none}}
 @media(max-width:480px){
   .faixa-item{padding:14px 16px}
   .faixa-val{font:var(--sd-t-num-md)}

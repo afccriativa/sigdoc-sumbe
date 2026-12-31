@@ -460,3 +460,10 @@
 @media (prefers-reduced-motion: reduce) { .sino-drop { transition: none !important; } }
 .secretaria-lista .secretaria-empty { border: 0 !important; background: none !important; margin: 0 !important; padding: 24px 16px !important; text-align: center; color: var(--pv-aux) !important; font-size: 13px !important; }
 .perfil-header-aba { min-height: 0 !important; justify-content: flex-start !important; gap: 20px !important; }
+
+/* Fase 55: no computador as abas do portal ocupam a largura toda, como as outras páginas.
+   Abaixo de 1025 px nada muda, por isso telemóvel e ecrãs pequenos ficam iguais. */
+@media (min-width: 1025px) {
+  .pv-inicio, #banner-completar[style*="block"],
+  #aba-meus-docs.activa, #aba-solicitar.activa, #aba-secretaria.activa, #aba-perfil.activa { max-width: none !important; }
+}

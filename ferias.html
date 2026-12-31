@@ -364,6 +364,9 @@
       .kpi-val{font-size:26px}
     }
     @media(max-width:768px){.pag-cab{padding:72px 16px 4px}.kpi-strip{padding:0 16px;grid-template-columns:1fr 1fr}.layout{padding:16px}}
+    /* Fase 55: em ecrãs largos o conteúdo ocupa a largura toda, como nas Estatísticas, no Cadastro e nos Documentos.
+       Abaixo de 1025 px nada muda (o limite nem chegava a actuar), por isso telemóvel e ecrãs pequenos ficam iguais. */
+    @media (min-width:1025px){.kpi-strip,.layout{max-width:none}}
   </style>
   <link rel="stylesheet" href="core/icones.css">
   <!-- Fase 46: visual «Executivo» (carregado em último lugar) -->
