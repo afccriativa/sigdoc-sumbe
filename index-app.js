@@ -1626,14 +1626,20 @@ async function carregarFilaAtencao(perfil) {
   const desde = new Date(Date.now() - _FILA_DIAS * 86400000);
   const hojeIso = _filaHoje();
   const vigiaSaldo2026 = hojeIso >= "2027-01-01" && hojeIso <= "2027-03-31" && ["admin", "director", "chefe", "tecnico"].includes(perfil);
-  const [rPend, rSols, rDocs, rCods, rSaldo] = await Promise.allSettled([
+  // Fase 58: guias de férias que ainda acabam (ou acabaram há pouco) — também as emitidas há mais de 90 dias.
+  // Precisa do índice composto documentos (tipo ASC, dataFim ASC); sem ele a consulta falha e fica como antes.
+  const vigiaFerias = ["admin", "director", "chefe", "tecnico"].includes(perfil);
+  const desdeFim = new Date(Date.now() - 45 * 86400000).toISOString().slice(0, 10);
+  const [rPend, rSols, rDocs, rCods, rSaldo, rGuiasF] = await Promise.allSettled([
     podeAprovar ? getDocs(query(collection(db, "documentos"), where("estado", "==", "pendente"))) : Promise.resolve(null),
     getDocs(query(collection(db, "solicitacoes"), where("estado", "==", "nova"))),
     getDocs(query(collection(db, "documentos"), where("geradoEm", ">=", desde))),
     perfil === "admin" ? getDocs(query(collection(db, "codigos_activacao"), where("usado", "==", false))) : Promise.resolve(null),
     // Fase 49: quem ainda tem férias de 2026 (prazo 31/03/2027)
-    vigiaSaldo2026 ? getDocs(query(collection(db, "funcionarios"), where("feriasSaldoInicial2026.dias", ">", 0))) : Promise.resolve(null)
+    vigiaSaldo2026 ? getDocs(query(collection(db, "funcionarios"), where("feriasSaldoInicial2026.dias", ">", 0))) : Promise.resolve(null),
+    vigiaFerias ? getDocs(query(collection(db, "documentos"), where("tipo", "==", "guia-ferias"), where("dataFim", ">=", desdeFim))) : Promise.resolve(null)
   ]);
+  if (rGuiasF.status === "rejected") console.warn("Guias de férias em curso (falta o índice tipo + dataFim?):", rGuiasF.reason);
   const itens = [];
   _filaFalhas = [rPend, rSols, rDocs, rCods, rSaldo].filter(r => r.status === "rejected").length;
   [rPend, rSols, rDocs, rCods, rSaldo].forEach(r => { if (r.status === "rejected") console.warn("Fila de atenção:", r.reason); });
@@ -1666,6 +1672,16 @@ async function carregarFilaAtencao(perfil) {
           chip: d.aviso ? ["Avisado", "info"] : ["Por avisar", "aviso"],
           accoes: [ ...(d.aviso ? [] : [{ txt: "Avisar", href: "documentos.html#avisar=" + encodeURIComponent(d.id) }]), { txt: "Levantado", levantar: d.id, prim: !!d.aviso } ] });
       }
+    });
+  }
+  // Fase 58: guias de férias = as dos últimos 90 dias + as que ainda acabam (emitidas há mais tempo)
+  const _guiasF = new Map();
+  docsRecentes.forEach(d => { if (d.tipo === "guia-ferias") _guiasF.set(d.id, d); });
+  if (rGuiasF.status === "fulfilled" && rGuiasF.value) rGuiasF.value.docs.forEach(s => { if (!_guiasF.has(s.id)) _guiasF.set(s.id, { id: s.id, ...s.data() }); });
+  const guiasFerias = [..._guiasF.values()];
+  {
+    const hoje = _filaHoje(), daqui7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    guiasFerias.forEach(d => {
       // Fase 49: regresso por confirmar (até 30 dias depois do regresso previsto)
       if (d.tipo === "guia-ferias" && acompanhamento(d, hoje) === "por-confirmar") {
         const prev = periodoPrevisto(d).regresso;
@@ -1691,7 +1707,7 @@ async function carregarFilaAtencao(perfil) {
   // Fase 49: férias de 2026 ainda por gozar (saldo registado na ficha − guias de 2026 gozadas desde 1/1/2027)
   if (rSaldo.status === "fulfilled" && rSaldo.value && rSaldo.value.size && rDocs.status === "fulfilled") {
     const usados = new Map();
-    docsRecentes.forEach(d => {
+    guiasFerias.forEach(d => {
       if (d.tipo !== "guia-ferias" || !guiaValida(d) || !d.funcionarioId || refGuia(d) !== 2026 || String(d.dataInicio || "") < "2027-01-01") return;
       usados.set(d.funcionarioId, (usados.get(d.funcionarioId) || 0) + diasContados(d));
     });
@@ -1728,7 +1744,7 @@ async function carregarFilaAtencao(perfil) {
     rSols.status === "fulfilled" ? rSols.value.size : null,
     (rPend.status === "fulfilled" && rPend.value) ? rPend.value.size : (podeAprovar ? null : -1));
   // Fase 37: a coluna lateral carrega uma vez e reaproveita os documentos já lidos
-  if (!_latIniciada) { _latIniciada = true; carregarColunaLateral(perfil, rDocs.status === "fulfilled" ? docsRecentes : null); }
+  if (!_latIniciada) { _latIniciada = true; carregarColunaLateral(perfil, rDocs.status === "fulfilled" ? [...docsRecentes.filter(d => d.tipo !== "guia-ferias"), ...guiasFerias] : null); }
 }
 
 function desenharFilaAtencao(tudoFalhou) {
