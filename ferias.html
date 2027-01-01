@@ -480,7 +480,6 @@
             <label class="form-label">Tipo de Ausência <span class="obrig">*</span></label>
             <select class="form-select" id="tipo-ausencia" onchange="onTipoChange()">
               <option value="">Seleccionar…</option>
-              <option value="ferias">Férias Anuais</option>
               <option value="licenca-medica">Licença Médica</option>
               <option value="licenca-especial">Licença Especial</option>
               <option value="licenca-maternidade">Licença de Maternidade</option>
@@ -488,6 +487,7 @@
               <option value="falta-justificada">Falta Justificada</option>
               <option value="falta-injustificada">Falta Injustificada</option>
             </select>
+            <div class="form-hint" id="hint-ferias-guia">Férias anuais: emita a guia no <a href="documentos.html?novo=guia-ferias">Documentos</a>. É lá que se controlam o saldo, as parcelas e as datas sobrepostas.</div>
           </div>
 
           <div class="form-row2">
@@ -877,16 +877,25 @@ async function carregarDados() {
     }
 
     // Registos de férias/ausências
-    let q;
+    // Fase 57: a gestão lê só os registos que acabam no período da lista (mesmos anos das guias)
+    // e TODOS os pendentes (nenhum pode ficar de fora). A ficha de cada funcionário lê o histórico dele.
+    let docsR;
     if (temAlgumRoleFerias(_perfilDoc || _perfil, PERFIS_GESTAO)) {
-      q = query(collection(db, 'ferias_ausencias'), orderBy('criadoEm', 'desc'));
+      const corte = `${Math.min(..._anosGuiasLista())}-01-01`;
+      const [sPer, sPend] = await Promise.all([
+        getDocs(query(collection(db, 'ferias_ausencias'), where('dataFim', '>=', corte))),
+        getDocs(query(collection(db, 'ferias_ausencias'), where('estado', '==', 'pendente')))
+      ]);
+      const m = new Map();
+      [sPer, sPend].forEach(sn => sn.docs.forEach(d => m.set(d.id, d)));
+      docsR = [...m.values()];
     } else {
-      q = query(collection(db, 'ferias_ausencias'),
+      docsR = (await getDocs(query(collection(db, 'ferias_ausencias'),
                 where('funcionarioUid', '==', _user.uid),
-                orderBy('criadoEm', 'desc'));
+                orderBy('criadoEm', 'desc')))).docs;
     }
-    const snapR = await getDocs(q);
-    _registosManuais = snapR.docs.map(d => normalizarRegistoFerias({id:d.id,...d.data()}));
+    _registosManuais = docsR.map(d => normalizarRegistoFerias({id:d.id,...d.data()}))
+      .sort((a, b) => _segundos(b.criadoEm) - _segundos(a.criadoEm));
 
     // Fase 48: guias de férias emitidas no Documentos (fonte única; nada é copiado)
     let guias = [];
@@ -1080,6 +1089,7 @@ window.verDetalhe = function(id) {
     ${r.observacoes ? `<div class="detalhe-campo"><div class="detalhe-lbl">Observações</div><div class="detalhe-val" style="background:var(--neu-50);padding:10px;border-radius:var(--r-sm);font-size:12px;line-height:1.5">${escF(r.observacoes)}</div></div>` : ''}
     ${r.estado === 'rejeitado' && r.motivoRejeicao ? `<div class="detalhe-campo"><div class="detalhe-lbl">Motivo da Rejeição</div><div style="background:var(--r-100);border:1px solid rgba(220,38,38,.15);border-radius:var(--r-sm);padding:10px;font-size:12px;color:var(--r-600)">${escF(r.motivoRejeicao)}</div></div>` : ''}
     ${r.estado !== 'pendente' ? `<div class="detalhe-campo"><div class="detalhe-lbl">Decisão por</div><div class="detalhe-val">${escF(r.aprovadoPor||'—')} · ${fmtTimestamp(r.aprovadoEm)}</div></div>` : ''}
+    ${r.tipo === 'ferias' && !r._guia && r.estado === 'pendente' ? `<div class="fer-aviso">Registo manual de férias: não passou pelas regras das guias (saldo, parcelas, datas sobrepostas). Desde 2027 as férias emitem-se por guia no Documentos; ao aprovar, confirme primeiro o saldo na ficha de férias.</div>` : ''}
     ${r._dup ? `<div class="fer-aviso">Há uma guia de férias deste funcionário em datas que se sobrepõem a este registo. Confirme na ficha de férias se é o mesmo período registado duas vezes.</div>` : ''}
     ${r.funcionarioId ? `<button class="btn btn-secondary btn-sm fer-btn-ficha" onclick="abrirFichaFerias('${escF(r.funcionarioId)}')">Ficha de férias</button>` : ''}
     ${podeAprovar ? `
@@ -1349,6 +1359,14 @@ async function carregarGuiasLista() {
     where('tipo', '==', 'guia-ferias'), where('anoGuia', 'in', valores)));
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
+// Fase 57: registos manuais de um funcionário (todas as épocas), para a ficha
+let _fichaAusencias = [];
+async function carregarAusenciasFuncionario(f) {
+  try {
+    const sn = await getDocs(query(collection(db, 'ferias_ausencias'), where('funcionarioId', '==', f.id)));
+    return sn.docs.map(d => normalizarRegistoFerias({ id: d.id, ...d.data() }));
+  } catch (e) { console.warn('Registos manuais do funcionário:', e); return []; }
+}
 async function carregarGuiasFuncionario(f) {
   const cons = [getDocs(query(collection(db, 'documentos'), where('funcionarioId', '==', f.id), where('tipo', '==', 'guia-ferias')))];
   const nome = obterNomeFuncionarioFerias(f);
@@ -1547,13 +1565,14 @@ window.pesquisarFicha = function (termo) {
 window.abrirFichaFerias = async function (funcId) {
   const f = _mapaFuncPorId.get(funcId);
   if (!f) { toast('Funcionário não encontrado no Cadastro.', 'erro'); return; }
-  _fichaFuncId = funcId; _fichaGuias = [];
+  _fichaFuncId = funcId; _fichaGuias = []; _fichaAusencias = [];
   document.getElementById('ficha-nome').textContent = obterNomeFuncionarioFerias(f);
   document.getElementById('ficha-sub').textContent = [f.categoria, _abrvUnidade(f.unidade || '')].filter(Boolean).join(' · ') || '—';
   document.getElementById('ficha-corpo').innerHTML = '<div class="ficha-vazio"><div class="spinner" style="margin:0 auto 8px"></div>A carregar as guias…</div>';
   document.getElementById('modal-ficha').classList.add('vis');
   try {
-    _fichaGuias = await carregarGuiasFuncionario(f);
+    const [guiasF, ausF] = await Promise.all([carregarGuiasFuncionario(f), carregarAusenciasFuncionario(f)]);
+    _fichaGuias = guiasF; _fichaAusencias = ausF;
     if (_fichaFuncId !== funcId) return;
     renderFicha();
   } catch (e) {
@@ -1617,7 +1636,10 @@ function renderFicha() {
       <td class="ficha-accoes">${_podeReemitir(g) ? `<a class="btn btn-secondary btn-sm" href="documentos.html#reemitir=${encodeURIComponent(g.id)}">Reemitir</a>` : ''}${_anulavel(g) ? `<button class="btn btn-rejeitar btn-sm" onclick="abrirModalAnular('${escF(g.id)}')">Anular</button>` : ''}</td>
     </tr>${(g.excepcaoFerias || g.anulada || g.confirmacaoAnoAnterior || g.interrupcao || g.regresso || g.substitui || g.substituidaPor) ? `<tr class="ficha-sub-linha"><td colspan="6">${_blocosRegisto(g)}</td></tr>` : ''}`;
   }).join('');
-  const aus = _registosManuais.filter(r => r.funcionarioId === f.id)
+  // Fase 57: histórico lido na ficha + o que a lista já tem (registos antigos sem funcionarioId)
+  const mAus = new Map();
+  [..._fichaAusencias, ..._registosManuais.filter(r => r.funcionarioId === f.id)].forEach(r => mAus.set(r.id, r));
+  const aus = [...mAus.values()]
     .sort((a, b) => String(b.dataInicio || '').localeCompare(String(a.dataInicio || '')));
   const linhasA = aus.map(r => `<tr><td>${escF(TIPO_LABEL[r.tipo] || r.tipo || '—')}</td><td class="mono">${fmtIntervalo(r.dataInicio, r.dataFim)}</td><td class="mono">${escF(r.diasSolicitados || '—')}</td><td>${_badgeEstado(r)}</td></tr>`).join('');
   document.getElementById('ficha-corpo').innerHTML = `

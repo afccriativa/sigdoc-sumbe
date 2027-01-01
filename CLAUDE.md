@@ -152,3 +152,9 @@ Não as quebrar sem medir de novo.
 - Grava o MESMO campo da ficha (`funcionarios/{id}.feriasSaldoInicial2026`) pela função partilhada `_gravarSaldo2026(f, valor)`; as regras não mudam: técnico regista se vazio, corrigir só admin e chefe (na ficha). Cada gravação vai para a Auditoria.
 - Não lê nada novo do Firestore: usa os funcionários e as guias já carregados pela lista. «Emitido desde 1/1/2027» = guias válidas com ano de referência 2026 e início a partir de 1/1/2027 (as mesmas contas da ficha e do Dashboard).
 - Enter grava e passa ao campo seguinte, para o RH registar em série sem rato. O modal dos saldos fica antes da ficha no HTML, para a ficha abrir por cima ao clicar no nome.
+
+## Férias só por guia; leitura limitada de ferias_ausencias (Fase 57)
+
+- O formulário manual de Férias e ausências deixou de oferecer «Férias Anuais»: as férias emitem-se por guia no Documentos (saldo, parcelas, sobreposição). O formulário serve para licenças e faltas. Os registos manuais de férias antigos continuam a aparecer, a contar como «Possível duplicado» e a poder ser aprovados; o detalhe de um pendente avisa que não passou pelas regras.
+- A gestão lê `ferias_ausencias` com `dataFim >= 1/1 do primeiro ano da lista` (os mesmos anos das guias) e, à parte, TODOS os pendentes (`estado == "pendente"`); junta por id e ordena em memória por `criadoEm`. Só índices de um campo: não é preciso índice composto.
+- A ficha lê o histórico manual do funcionário (`funcionarioId ==`) em paralelo com as guias e junta o que a lista já tem (registos antigos sem `funcionarioId`).
