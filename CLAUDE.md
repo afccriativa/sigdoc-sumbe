@@ -145,3 +145,10 @@ Não as quebrar sem medir de novo.
 - Paginação de 10 em 10 (`PAGINA_TAM`). Mudar de separador ou de filtro volta à página 1; uma ligação `ferias.html#guia=<id>` abre a página onde está essa guia.
 - `aplicarFiltros` tem de estar em `window` (os filtros chamam-na no onchange; dentro do módulo não é visível — estava avariado até à Fase 52).
 - Etiqueta «Número repetido»: duas ou mais guias EM VIGOR com o mesmo número/ano (gravadas duas vezes). Não se corrige sozinho: o RH confirma no Arquivo e anula a que estiver a mais.
+
+## Saldos de 2026 em série (Fase 56)
+
+- Botão «Saldos de 2026» em Férias e ausências (só gestão): quadro com todos os funcionários activos (`estado` vazio ou `activo`), filtros Sem saldo · Com dias por gozar · Registados · Todos, unidade e pesquisa por nome/BI.
+- Grava o MESMO campo da ficha (`funcionarios/{id}.feriasSaldoInicial2026`) pela função partilhada `_gravarSaldo2026(f, valor)`; as regras não mudam: técnico regista se vazio, corrigir só admin e chefe (na ficha). Cada gravação vai para a Auditoria.
+- Não lê nada novo do Firestore: usa os funcionários e as guias já carregados pela lista. «Emitido desde 1/1/2027» = guias válidas com ano de referência 2026 e início a partir de 1/1/2027 (as mesmas contas da ficha e do Dashboard).
+- Enter grava e passa ao campo seguinte, para o RH registar em série sem rato. O modal dos saldos fica antes da ficha no HTML, para a ficha abrir por cima ao clicar no nome.

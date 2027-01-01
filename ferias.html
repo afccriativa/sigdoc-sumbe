@@ -307,6 +307,21 @@
     .ficha-accoes .btn+.btn{margin-left:4px}
     a.btn{text-decoration:none;display:inline-flex;align-items:center}
     @media(max-width:768px){.modal-box.modal-ficha{padding:16px}.ficha-num dd{font-size:16px}}
+    /* Fase 56: quadro «Saldos de 2026» */
+    .modal-box.modal-saldos{max-width:920px}
+    .saldos-barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+    .saldos-filtros{display:flex;flex-wrap:wrap;gap:4px}
+    .saldos-filtros button{border:1px solid #CFD9D4;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#4A5953;cursor:pointer;min-height:36px}
+    .saldos-filtros button[aria-pressed="true"]{background:#0B6E4F;border-color:#0B6E4F;color:#fff}
+    .saldos-filtros button span{font-family:var(--mono);font-weight:500;margin-left:2px}
+    .saldos-filtros button:focus-visible,.saldo-nome:focus-visible{outline:2px solid #0B6E4F;outline-offset:2px}
+    .saldo-form{display:flex;gap:6px;align-items:center;margin:0}
+    .saldo-form .form-input{width:76px;padding:5px 8px;min-height:32px}
+    .saldo-form .btn{width:auto}
+    .saldo-nome{background:none;border:none;padding:0;text-align:left;font:inherit;font-weight:600;color:#17201B;cursor:pointer}
+    .saldo-nome:hover{color:#0B6E4F;text-decoration:underline}
+    .saldo-quem{color:#0B6E4F;font-weight:700}
+    .saldo-falta{color:#7A3E00;font-size:12px}
     /* ═══ Fase 52: desenho inspirado no Stitch, adaptado às cores e letras do sistema ═══ */
     .kpi{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lbl icon" "val val";align-items:start;gap:14px 10px;border-radius:16px;border:1px solid #E3EAE6;
       background:linear-gradient(160deg,#FFFFFF 0%,#FAFCFB 100%);box-shadow:0 6px 20px -6px rgba(13,38,29,.07),inset 0 1px 0 #fff}
@@ -399,6 +414,7 @@
       <span class="badge-perfil" id="badge-perfil" hidden>—</span>
     </div>
     <div class="pag-accoes">
+      <button class="btn" type="button" id="btn-saldos" onclick="abrirSaldos()">Saldos de 2026</button>
       <button class="btn btn-pri" type="button" onclick="abrirFichaPesquisa()">Ficha de férias</button>
     </div>
   </header>
@@ -597,6 +613,30 @@
   </div>
 </div>
 
+<!-- Fase 56: SALDOS DE 2026 (antes da ficha, para a ficha abrir por cima) -->
+<div class="modal-overlay" id="modal-saldos" role="dialog" aria-modal="true" aria-labelledby="saldos-tit">
+<div class="modal-box modal-ficha modal-saldos">
+<div class="ficha-topo">
+<div>
+<div class="modal-titulo" id="saldos-tit">Saldos de férias de 2026</div>
+<div class="modal-sub" id="saldos-resumo" aria-live="polite"></div>
+</div>
+<button type="button" class="ficha-fechar" onclick="fecharSaldos()" aria-label="Fechar">✕</button>
+</div>
+<p class="ficha-nota">Dias de 2026 que cada funcionário ainda tinha por gozar a 1/1/2027. Escreva o número e carregue em Enter: o cursor passa ao funcionário seguinte.</p>
+<div class="saldos-barra">
+<div class="saldos-filtros" id="saldos-filtros" role="group" aria-label="Mostrar">
+<button type="button" data-f="sem" onclick="filtrarSaldos('sem')">Sem saldo <span id="saldos-conta-sem"></span></button>
+<button type="button" data-f="gozar" onclick="filtrarSaldos('gozar')">Com dias por gozar <span id="saldos-conta-gozar"></span></button>
+<button type="button" data-f="com" onclick="filtrarSaldos('com')">Registados <span id="saldos-conta-com"></span></button>
+<button type="button" data-f="todos" onclick="filtrarSaldos('todos')">Todos <span id="saldos-conta-todos"></span></button>
+</div>
+<select class="filtro-sel" id="saldos-unidade" onchange="filtrarSaldos()" aria-label="Unidade"></select>
+<input type="text" class="filtro-sel" id="saldos-pesquisa" placeholder="Nome ou BI…" oninput="filtrarSaldos()" aria-label="Pesquisar funcionário"/>
+</div>
+<div id="saldos-corpo"></div>
+</div>
+</div>
 <!-- Fase 48: FICHA DE FÉRIAS -->
 <div class="modal-overlay" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nome">
   <div class="modal-box modal-ficha">
@@ -804,6 +844,7 @@ onAuthStateChanged(auth, async (user) => {
       document.getElementById('func-uid').value = user.uid;
       document.getElementById('form-sub').textContent = 'Solicitar férias ou comunicar ausência';
       document.getElementById('hero-titulo').textContent = 'As Minhas Férias e Ausências';
+      document.getElementById('btn-saldos')?.setAttribute('hidden', '');   // Fase 56: só a gestão
     }
 
     if (!podeCriarRegistoFerias(_perfilDoc || _perfil)) {
@@ -1589,31 +1630,149 @@ function renderFicha() {
     ${linhasA ? `<div class="ficha-tabela-wrap"><table class="ficha-tabela"><thead><tr><th>Tipo</th><th>Período</th><th>Dias</th><th>Estado</th></tr></thead><tbody>${linhasA}</tbody></table></div>`
       : '<div class="ficha-vazio">Sem registos.</div>'}`;
 }
+// Fase 56: gravação do saldo de 2026 partilhada pela ficha e pelo quadro «Saldos de 2026».
+// Devolve null se gravou, ou o texto do problema (nada foi gravado).
+async function _gravarSaldo2026(f, valor) {
+  const n = Number(valor);
+  if (valor === '' || valor == null || !Number.isInteger(n) || n < 0 || n > 60) return 'Indique um número inteiro de dias, de 0 a 60.';
+  const ant = f.feriasSaldoInicial2026 || null;
+  if (ant && !podeAnularGuias()) return 'Só o administrador ou o chefe de secção podem corrigir um saldo já registado.';
+  if (ant && Number(ant.dias) === n) return 'O saldo já está registado com esse valor.';
+  const novo = {
+    dias: n, registadoPor: _user.uid, registadoPorNome: _nome || null,
+    ...(ant ? { anterior: { dias: Number(ant.dias), registadoPorNome: ant.registadoPorNome || null } } : {})
+  };
+  await updateDoc(doc(db, 'funcionarios', f.id), { feriasSaldoInicial2026: { ...novo, registadoEm: serverTimestamp() } });
+  f.feriasSaldoInicial2026 = { ...novo, registadoEm: { seconds: Date.now() / 1000 } };
+  _auditar(ant ? 'Corrigiu saldo de férias de 2026' : 'Registou saldo de férias de 2026',
+    { funcionarioId: f.id, funcionarioNome: obterNomeFuncionarioFerias(f), dias: n, ...(ant ? { diasAnterior: Number(ant.dias) } : {}) });
+  return null;
+}
 window.gravarSaldoInicial = async function () {
   const f = _mapaFuncPorId.get(_fichaFuncId);
   const el = document.getElementById('ficha-saldo-dias');
   if (!f || !el) return;
-  const n = Number(el.value);
-  if (!Number.isInteger(n) || n < 0 || n > 60) { toast('Indique um número inteiro de dias, de 0 a 60.', 'aviso'); el.focus(); return; }
-  const ant = f.feriasSaldoInicial2026 || null;
-  if (ant && !podeAnularGuias()) { toast('Só o administrador ou o chefe de secção podem corrigir um saldo já registado.', 'erro'); return; }
-  if (ant && Number(ant.dias) === n) { toast('O saldo já está registado com esse valor.', 'aviso'); return; }
   const btn = document.getElementById('btn-gravar-saldo');
   btn.disabled = true;
   try {
-    const novo = {
-      dias: n, registadoPor: _user.uid, registadoPorNome: _nome || null,
-      ...(ant ? { anterior: { dias: Number(ant.dias), registadoPorNome: ant.registadoPorNome || null } } : {})
-    };
-    await updateDoc(doc(db, 'funcionarios', f.id), { feriasSaldoInicial2026: { ...novo, registadoEm: serverTimestamp() } });
-    f.feriasSaldoInicial2026 = { ...novo, registadoEm: { seconds: Date.now() / 1000 } };
-    _auditar(ant ? 'Corrigiu saldo de férias de 2026' : 'Registou saldo de férias de 2026',
-      { funcionarioId: f.id, funcionarioNome: obterNomeFuncionarioFerias(f), dias: n, ...(ant ? { diasAnterior: Number(ant.dias) } : {}) });
+    const erro = await _gravarSaldo2026(f, el.value);
+    if (erro) { toast(erro, 'aviso'); el.focus(); btn.disabled = false; return; }
     renderFicha();
-    toast(`Saldo de 2026 gravado: ${n} dia${n !== 1 ? 's' : ''}.`);
+    if (document.getElementById('modal-saldos')?.classList.contains('vis')) renderSaldos();
+    toast(`Saldo de 2026 gravado: ${f.feriasSaldoInicial2026.dias} dia${f.feriasSaldoInicial2026.dias !== 1 ? 's' : ''}.`);
   } catch (e) {
     toast('Erro ao gravar o saldo: ' + (e.message || e), 'erro');
     btn.disabled = false;
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  Fase 56 — quadro «Saldos de 2026»: todos os funcionários activos numa só lista,
+//  para o RH registar em série os dias de 2026 por gozar (prazo 31/03/2027).
+//  Grava o mesmo campo da ficha (funcionarios/{id}.feriasSaldoInicial2026) com as mesmas regras:
+//  técnico regista se vazio; corrigir só admin e chefe (na ficha). Não lê nada novo do Firestore:
+//  usa os funcionários e as guias já carregados pela lista.
+// ═══════════════════════════════════════════════════════════════
+const SALDO_ANO = FERIAS_ANO_ARRANQUE - 1;   // 2026
+let _saldosFiltro = 'sem', _saldosTermo = '', _saldosUnidade = '';
+function _funcActivo(f) { return !f.estado || f.estado === 'activo'; }
+// Dias de 2026 já emitidos desde 1/1/2027, por funcionário (guias carregadas na lista)
+function _usados2026PorFunc() {
+  const m = new Map(), porNome = new Map();
+  _todosFuncionarios.forEach(f => porNome.set(obterNomeFuncionarioFerias(f), f.id));
+  _todosRegistos.forEach(r => {
+    const g = r._guia;
+    if (!g || !guiaValida(g) || refGuia(g) !== SALDO_ANO || String(g.dataInicio || '') < `${FERIAS_ANO_ARRANQUE}-01-01`) return;
+    const id = g.funcionarioId || porNome.get(g.funcionarioNome);
+    if (id) m.set(id, (m.get(id) || 0) + diasContados(g));
+  });
+  return m;
+}
+window.abrirSaldos = function () {
+  _saldosFiltro = 'sem'; _saldosTermo = ''; _saldosUnidade = '';
+  const unidades = [...new Set(_todosFuncionarios.filter(_funcActivo).map(f => f.unidade).filter(Boolean))].sort();
+  document.getElementById('saldos-unidade').innerHTML = '<option value="">Todas as unidades</option>'
+    + unidades.map(u => `<option value="${escF(u)}">${escF(_abrvUnidade(u))}</option>`).join('');
+  document.getElementById('saldos-pesquisa').value = '';
+  document.querySelectorAll('#saldos-filtros [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === _saldosFiltro ? 'true' : 'false'));
+  document.getElementById('modal-saldos').classList.add('vis');
+  renderSaldos();
+  setTimeout(() => document.querySelector('#saldos-corpo .saldo-input')?.focus(), 30);
+};
+window.fecharSaldos = function () { document.getElementById('modal-saldos').classList.remove('vis'); };
+window.filtrarSaldos = function (f) {
+  if (f) _saldosFiltro = f;
+  _saldosTermo = (document.getElementById('saldos-pesquisa')?.value || '').toLowerCase().trim();
+  _saldosUnidade = document.getElementById('saldos-unidade')?.value || '';
+  document.querySelectorAll('#saldos-filtros [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === _saldosFiltro ? 'true' : 'false'));
+  renderSaldos();
+};
+function renderSaldos() {
+  const podeRegistar = podeCriarRegistoFerias(_perfilDoc || _perfil);
+  const usados = _usados2026PorFunc();
+  const activos = _todosFuncionarios.filter(_funcActivo)
+    .sort((a, b) => obterNomeFuncionarioFerias(a).localeCompare(obterNomeFuncionarioFerias(b), 'pt'));
+  const linhas = activos.map(f => {
+    const s = _saldoInicial(f), u = usados.get(f.id) || 0;
+    return { f, s, u, resto: s == null ? null : s - u };
+  });
+  const nCom = linhas.filter(l => l.s != null).length;
+  const nPorGozar = linhas.filter(l => l.resto != null && l.resto > 0).length;
+  document.getElementById('saldos-resumo').textContent =
+    `${nCom} de ${activos.length} funcionários activos com saldo registado · ${nPorGozar} ainda com dias de ${SALDO_ANO} por gozar · prazo 31/03/${SALDO_ANO + 1}`;
+  const c = { sem: linhas.length - nCom, com: nCom, gozar: nPorGozar, todos: linhas.length };
+  Object.entries(c).forEach(([k, n]) => { const el = document.getElementById('saldos-conta-' + k); if (el) el.textContent = n; });
+  let lista = linhas;
+  if (_saldosFiltro === 'sem') lista = lista.filter(l => l.s == null);
+  if (_saldosFiltro === 'com') lista = lista.filter(l => l.s != null);
+  if (_saldosFiltro === 'gozar') lista = lista.filter(l => l.resto != null && l.resto > 0);
+  if (_saldosUnidade) lista = lista.filter(l => l.f.unidade === _saldosUnidade);
+  if (_saldosTermo) lista = lista.filter(l => obterNomeFuncionarioFerias(l.f).toLowerCase().includes(_saldosTermo) || String(l.f.bi || '').toLowerCase().includes(_saldosTermo));
+  const el = document.getElementById('saldos-corpo');
+  if (!lista.length) {
+    el.innerHTML = `<div class="ficha-vazio">${_saldosFiltro === 'sem' && !_saldosTermo && !_saldosUnidade ? `Todos os funcionários activos têm o saldo de ${SALDO_ANO} registado.` : 'Nenhum funcionário corresponde aos filtros.'}</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="ficha-tabela-wrap"><table class="ficha-tabela saldos-tabela">
+    <thead><tr><th>Funcionário</th><th>Unidade</th><th>Saldo a 1/1/${SALDO_ANO + 1}</th><th>Emitido desde 1/1/${SALDO_ANO + 1}</th><th>Por gozar</th></tr></thead>
+    <tbody>${lista.map(l => {
+      const id = escF(l.f.id), nome = escF(obterNomeFuncionarioFerias(l.f));
+      const saldo = l.s != null
+        ? `<span class="mono">${l.s}</span> <span class="saldo-quem" title="Registado por ${escF(l.f.feriasSaldoInicial2026?.registadoPorNome || '—')}">✓</span>`
+        : podeRegistar
+          ? `<form class="saldo-form" onsubmit="event.preventDefault();gravarSaldoLinha('${id}')">
+               <input type="number" class="form-input saldo-input" id="saldo-${id}" min="0" max="60" step="1" inputmode="numeric" aria-label="Dias de ${SALDO_ANO} por gozar de ${nome}" placeholder="dias"/>
+               <button type="submit" class="btn btn-primary btn-sm" id="saldo-btn-${id}">Gravar</button>
+             </form>`
+          : '<span class="saldo-falta">Por registar</span>';
+      return `<tr>
+        <td><button type="button" class="saldo-nome" onclick="abrirFichaFerias('${id}')" title="Abrir a ficha de férias">${nome}</button></td>
+        <td>${escF(_abrvUnidade(l.f.unidade || '')) || '—'}</td>
+        <td>${saldo}</td>
+        <td class="mono">${l.u || (l.s != null ? 0 : '—')}</td>
+        <td class="mono">${l.resto == null ? '—' : Math.max(0, l.resto)}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>
+    <p class="ficha-nota">Corrigir um saldo já registado faz-se na ficha do funcionário (só administrador ou chefe de secção). Clique no nome para a abrir.</p>`;
+}
+window.gravarSaldoLinha = async function (funcId) {
+  const f = _mapaFuncPorId.get(funcId);
+  const inp = document.getElementById('saldo-' + funcId), btn = document.getElementById('saldo-btn-' + funcId);
+  if (!f || !inp) return;
+  // o próximo campo vazio da lista, para registar em série sem rato
+  const campos = [...document.querySelectorAll('#saldos-corpo .saldo-input')];
+  const seguinteId = campos[campos.indexOf(inp) + 1]?.id || null;
+  if (btn) btn.disabled = true;
+  try {
+    const erro = await _gravarSaldo2026(f, inp.value);
+    if (erro) { toast(erro, 'aviso'); inp.focus(); if (btn) btn.disabled = false; return; }
+    const n = f.feriasSaldoInicial2026.dias;
+    toast(`${obterNomeFuncionarioFerias(f)}: saldo de ${SALDO_ANO} gravado (${n} dia${n !== 1 ? 's' : ''}).`);
+    renderSaldos();
+    (seguinteId && document.getElementById(seguinteId) || document.querySelector('#saldos-corpo .saldo-input'))?.focus();
+  } catch (e) {
+    toast('Erro ao gravar o saldo: ' + (e.message || e), 'erro');
+    if (btn) btn.disabled = false;
   }
 };
 document.addEventListener('keydown', e => {
@@ -1621,6 +1780,7 @@ document.addEventListener('keydown', e => {
   if (document.getElementById('modal-acomp')?.classList.contains('vis')) fecharAcomp();
   else if (document.getElementById('modal-anular')?.classList.contains('vis')) fecharModalAnular();
   else if (document.getElementById('modal-ficha')?.classList.contains('vis')) fecharFicha();
+  else if (document.getElementById('modal-saldos')?.classList.contains('vis')) fecharSaldos();
 });
 
 // ═══════════════════════════════════════════════════════════════
